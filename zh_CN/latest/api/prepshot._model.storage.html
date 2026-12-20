@@ -898,6 +898,20 @@ letting a 1 MW / 10 MWh battery draw 10 MW for one hour.</p>
 <dt class="sig sig-object py" id="prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule">
 <span class="sig-name descname"><span class="pre">end_energy_storage_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/storage.html#AddStorageConstraints.end_energy_storage_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule" title="永久链接至目标">¶</a></dt>
 <dd><p>End energy storage.</p>
+<p>In CEM mode (<code class="docutils literal notranslate"><span class="pre">skip_end_storage</span></code> false), enforces a cyclical
+equality returning storage at the final hour to the prior-hour
+anchor <code class="docutils literal notranslate"><span class="pre">hour_p[0]</span></code>.</p>
+<p>In PCM mode (<code class="docutils literal notranslate"><span class="pre">skip_end_storage</span></code> true):
+* when <code class="docutils literal notranslate"><span class="pre">terminal_storage_penalty</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, adds a soft target</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">storage[h_end]</span> <span class="pre">+</span> <span class="pre">storage_shortfall</span> <span class="pre">&gt;=</span> <span class="pre">target</span> <span class="pre">*</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">epr</span></code>
+whose shortfall is priced in <code class="docutils literal notranslate"><span class="pre">cost.py</span></code> (never infeasible,
+prevents end-of-window drawdown);</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>when <code class="docutils literal notranslate"><span class="pre">terminal_storage_penalty</span> <span class="pre">==</span> <span class="pre">0</span></code>, leaves terminal SOC
+unconstrained.</p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">
@@ -908,7 +922,7 @@ letting a 1 MW / 10 MWh battery draw 10 MW for one hour.</p>
 </ul>
 </dd>
 <dt class="field-even">返回</dt>
-<dd class="field-even"><p>The constraint of the model.</p>
+<dd class="field-even"><p>The constraint of the model, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when unconstrained.</p>
 </dd>
 <dt class="field-odd">返回类型</dt>
 <dd class="field-odd"><p>poi.ConstraintIndex</p>

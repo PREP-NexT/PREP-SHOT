@@ -1164,6 +1164,22 @@ technologies.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule">
+<span class="sig-name descname"><span class="pre">terminal_storage_penalty_rule</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/cost.html#AddCostObjective.terminal_storage_penalty_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule" title="永久链接至目标">¶</a></dt>
+<dd><p>Soft penalty on terminal storage shortfall below target.</p>
+<p>Prices each MWh of <code class="docutils literal notranslate"><span class="pre">model.storage_shortfall</span></code> at
+<code class="docutils literal notranslate"><span class="pre">terminal_storage_penalty</span></code> ($/MWh), discounted by
+<code class="docutils literal notranslate"><span class="pre">var_factor[y,</span> <span class="pre">z]</span> <span class="pre">/</span> <span class="pre">weight</span></code> to match <code class="docutils literal notranslate"><span class="pre">cost_var</span></code> and
+<code class="docutils literal notranslate"><span class="pre">cost_lns</span></code>. Returns a zero ExprBuilder when disabled or in
+CEM mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型</dt>
+<dd class="field-odd"><p><em>ExprBuilder</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.cost.AddCostObjective.var_cost_rule">
 <span class="sig-name descname"><span class="pre">var_cost_rule</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/cost.html#AddCostObjective.var_cost_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.cost.AddCostObjective.var_cost_rule" title="永久链接至目标">¶</a></dt>
 <dd><p>Calculate total variable cost, which is sum of the fuel cost of
