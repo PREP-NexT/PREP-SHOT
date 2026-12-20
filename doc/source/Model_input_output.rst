@@ -321,9 +321,11 @@ is a good entry point.
   * - cost
     - dollar
     - Net present value of total system cost over the planning horizon.
-  * - cost_var, cost_var_breakdown
+  * - cost_var, cost_var_breakdown, cost_fuel_breakdown
     - dollar
-    - Variable O&M + fuel cost (total and per-(year, zone, tech)).
+    - Variable O&M + fuel cost (total and per-(year, zone, tech)),
+      plus the per-(year, zone, tech) fuel cost component on its own
+      (including piecewise heat-rate fuel costs when enabled).
   * - cost_fix, cost_fix_breakdown
     - dollar
     - Fixed O&M cost (total and per-(year, zone, tech)).

@@ -137,7 +137,6 @@ def process_model_solution(
         return False
     if params['iteration_number'] <= 1:
         # If fixed head is True, do not update water head.
-        new_waterhead = old_waterhead
         return True
     # Iterate over each station (station_id is now a tech name string).
     for station_id in stations:

@@ -401,8 +401,12 @@ class AddCostObjective:
         )
         # Per-segment fuel cost for techs with a piecewise-linear heat
         # rate curve; zero ExprBuilder when the module is disabled.
-        from prepshot._model.heat_rate import add_heat_rate_fuel_cost
-        model.cost_fuel_segment = add_heat_rate_fuel_cost(model)
+        from prepshot._model.heat_rate import build_heat_rate_fuel_breakdown
+        seg_breakdown = build_heat_rate_fuel_breakdown(model)
+        model.cost_fuel_segment_breakdown = seg_breakdown
+        model.cost_fuel_segment = poi.ExprBuilder()
+        for expr in seg_breakdown.values():
+            model.cost_fuel_segment += expr
 
         cost_var = poi.ExprBuilder()
         cost_var += poi.quicksum(model.cost_var_tech_breakdown)

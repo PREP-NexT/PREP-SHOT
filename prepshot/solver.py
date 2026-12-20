@@ -45,7 +45,7 @@ def get_solver(params : dict) -> object:
             "%s library failed to load automatically." 
             + "Attempting to load manually.", solver
         )
-        if 'solver_path' not in params:
+        if not params['solver'].get('solver_path'):
             raise ValueError(
                 f"Solver path for {solver} not found in the configuration."
             )

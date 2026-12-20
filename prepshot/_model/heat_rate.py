@@ -207,6 +207,62 @@ class AddHeatRateConstraints:
         return model.add_linear_constraint(lhs, poi.Eq, 0)
 
 
+def build_heat_rate_fuel_breakdown(model) -> dict:
+    """Return per-``(year, zone, tech)`` NPV fuel cost expressions for
+    technologies using a piecewise-linear heat-rate curve.
+
+    Returns an empty dict when piecewise heat rates are disabled or no
+    curves are loaded.
+    """
+    breakdown = {}
+    if not model.params.get('is_piecewise_heat_rate', False):
+        return breakdown
+    if not hasattr(model, 'gen_segment'):
+        return breakdown
+
+    df = model.params.get('heat_rate')
+    if df is None or not hasattr(df, 'iterrows') or df.empty:
+        return breakdown
+
+    fuel_price = model.params.get('fuel_price') or {}
+    vf = model.params['var_factor']
+    w = model.params['weight']
+
+    segs_by_tech = {}
+    for tech, grp in df.groupby('tech'):
+        segs_by_tech[tech] = list(
+            grp.sort_values('frac_max')[
+                ['frac_max', 'multiplier']
+            ].itertuples(index=False, name=None)
+        )
+
+    tech_set = set(model.tech)
+    for te, segs in segs_by_tech.items():
+        if te not in tech_set:
+            continue
+        zones_for_te = model.tech_zones.get(te, [])
+        if not zones_for_te:
+            continue
+        for y in model.year:
+            fp = float(fuel_price.get((te, y), 0.0))
+            if fp == 0.0:
+                continue
+            for z in zones_for_te:
+                factor = vf[y, z] / w
+                expr = poi.ExprBuilder()
+                for s, (_, mult) in enumerate(segs, start=1):
+                    expr += (
+                        fp * float(mult) * factor
+                        * poi.quicksum(
+                            model.gen_segment[h, m, y, z, te, s]
+                            for h in model.hour
+                            for m in model.month
+                        )
+                    )
+                breakdown[y, z, te] = expr
+    return breakdown
+
+
 def add_heat_rate_fuel_cost(model) -> "poi.ExprBuilder":
     """Per-segment fuel cost contribution, NPV-discounted.
 
@@ -227,54 +283,8 @@ def add_heat_rate_fuel_cost(model) -> "poi.ExprBuilder":
     ``segments_by_tech``.
     """
     cost = poi.ExprBuilder()
-    if not model.params.get('is_piecewise_heat_rate', False):
-        return cost
-    if not hasattr(model, 'gen_segment'):
-        return cost
-
-    df = model.params.get('heat_rate')
-    if df is None or not hasattr(df, 'iterrows') or df.empty:
-        return cost
-
-    fuel_price = model.params.get('fuel_price') or {}
-    vf = model.params['var_factor']
-    w = model.params['weight']
-
-    # Re-build per-tech segment lists (mirrors AddHeatRateConstraints
-    # __init__; cheap relative to the LP build cost).
-    segs_by_tech = {}
-    for tech, grp in df.groupby('tech'):
-        segs_by_tech[tech] = list(
-            grp.sort_values('frac_max')[
-                ['frac_max', 'multiplier']
-            ].itertuples(index=False, name=None)
-        )
-
-    tech_set = set(model.tech)
-    for te, segs in segs_by_tech.items():
-        if te not in tech_set:
-            continue
-        # Iterate only the zones where this tech actually exists --
-        # gen_segment[..., te, s] only has variables at those zones
-        # (sparse creation in __init__).
-        zones_for_te = model.tech_zones.get(te, [])
-        if not zones_for_te:
-            continue
-        for s, (_, mult) in enumerate(segs, start=1):
-            for y in model.year:
-                fp = float(fuel_price.get((te, y), 0.0))
-                if fp == 0.0:
-                    continue
-                for z in zones_for_te:
-                    factor = vf[y, z] / w
-                    cost += (
-                        fp * float(mult) * factor
-                        * poi.quicksum(
-                            model.gen_segment[h, m, y, z, te, s]
-                            for h in model.hour
-                            for m in model.month
-                        )
-                    )
+    for expr in build_heat_rate_fuel_breakdown(model).values():
+        cost += expr
     return cost
 
 
