@@ -829,12 +829,36 @@ spinning, not both at the same instant):</p>
 \[\sum_{p \in \text{products}_d} \text{reserve}_{h,m,y,z,t,p}
   + \text{gen}_{h,m,y,z,t}
 \le \text{cap}_{y,z,t} \cdot p^{\max}_{t,z,y,m,h} \cdot \Delta h
-\quad (d = \text{up})\]</div>
+\quad (d = \text{up},\ t \notin \mathcal{STOR})\]</div>
 <div class="math notranslate nohighlight">
 \[\sum_{p \in \text{products}_d} \text{reserve}_{h,m,y,z,t,p}
 \le \text{gen}_{h,m,y,z,t}
   - \text{cap}_{y,z,t} \cdot p^{\min}_{t,z,y,m,h} \cdot \Delta h
-\quad (d = \text{down})\]</div>
+\quad (d = \text{down},\ t \notin \mathcal{STOR})\]</div>
+<p>For symmetric storage technologies (<span class="math notranslate nohighlight">\(t \in \mathcal{STOR}\)</span>),
+reserves can be supplied bidirectionally by adjusting both charging and
+discharging (reducing charge / increasing discharge for upward reserve,
+and reducing discharge / increasing charge for downward reserve), and
+must remain energy-feasible within the available state of charge
+(<span class="math notranslate nohighlight">\(S_{h-1} \in [0, \text{cap} \cdot \text{EP}]\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\sum_{p \in \text{products}_{\text{up}}} \text{reserve}_{h,m,y,z,t,p}
+  + \text{gen}_{h,m,y,z,t} - \text{charge}_{h,m,y,z,t}
+\le \text{cap}_{y,z,t} \cdot p^{\max}_{t,z,y,m,h} \cdot \Delta h\]</div>
+<div class="math notranslate nohighlight">
+\[\sum_{p \in \text{products}_{\text{down}}} \text{reserve}_{h,m,y,z,t,p}
+  + \text{charge}_{h,m,y,z,t} - \text{gen}_{h,m,y,z,t}
+\le \text{cap}_{y,z,t} \cdot p^{\max}_{t,z,y,m,h} \cdot \Delta h\]</div>
+<div class="math notranslate nohighlight">
+\[\sum_{p \in \text{products}_{\text{up}}} \text{reserve}_{h,m,y,z,t,p}
+  + \text{gen}_{h,m,y,z,t} - \text{charge}_{h,m,y,z,t}
+\le \eta^{\text{out}}_{y,t} \cdot S_{h-1,m,y,z,t}\]</div>
+<div class="math notranslate nohighlight">
+\[\eta^{\text{in}}_{y,t} \left(
+  \sum_{p \in \text{products}_{\text{down}}} \text{reserve}_{h,m,y,z,t,p}
+  + \text{charge}_{h,m,y,z,t} - \text{gen}_{h,m,y,z,t}
+\right)
+\le \text{cap}_{y,z,t} \cdot \text{EP}_t - S_{h-1,m,y,z,t}\]</div>
 <p>Per <code class="docutils literal notranslate"><span class="pre">(h,</span> <span class="pre">m,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">p)</span></code> zonal requirement:</p>
 <div class="math notranslate nohighlight">
 \[\sum_{t} \text{reserve}_{h,m,y,z,t,p}
@@ -877,13 +901,21 @@ when off, no variables / constraints are built.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.headroom_down_rule">
 <span class="sig-name descname"><span class="pre">headroom_down_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.headroom_down_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.headroom_down_rule" title="永久链接至目标">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">&lt;=</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_min</span> <span class="pre">*</span> <span class="pre">dt</span></code>.</p>
+<dd><p>Power headroom for downward reserves.</p>
+<p>Generators: <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">&lt;=</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_min</span> <span class="pre">*</span> <span class="pre">dt</span></code>.
+Storage (bidirectional): <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">charge</span>
+<span class="pre">-</span> <span class="pre">gen</span> <span class="pre">&lt;=</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_max</span> <span class="pre">*</span> <span class="pre">dt</span></code> (reducing scheduled discharging and/or
+increasing charging up to the inverter limit).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.headroom_up_rule">
 <span class="sig-name descname"><span class="pre">headroom_up_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.headroom_up_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.headroom_up_rule" title="永久链接至目标">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">up}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">gen</span> <span class="pre">&lt;=</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_max</span> <span class="pre">*</span> <span class="pre">dt</span></code>.</p>
+<dd><p>Power headroom for upward reserves.</p>
+<p>Generators: <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">up}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">gen</span> <span class="pre">&lt;=</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_max</span> <span class="pre">*</span> <span class="pre">dt</span></code>.
+Storage (bidirectional): <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">up}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">charge</span>
+<span class="pre">&lt;=</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_max</span> <span class="pre">*</span> <span class="pre">dt</span></code> (reducing scheduled charging also frees upward
+net-injection headroom).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -901,6 +933,27 @@ or <code class="docutils literal notranslate"><span class="pre">te</span></code>
 <code class="docutils literal notranslate"><span class="pre">zone,</span> <span class="pre">year,</span> <span class="pre">product,</span> <span class="pre">unit,</span> <span class="pre">value</span></code>. Missing rows -&gt; 0 (the
 constraint becomes <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> and is skipped here for solver
 cleanliness).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.storage_soc_down_rule">
+<span class="sig-name descname"><span class="pre">storage_soc_down_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.storage_soc_down_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.storage_soc_down_rule" title="永久链接至目标">¶</a></dt>
+<dd><p>SOC energy feasibility for downward storage reserves.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ce</span> <span class="pre">*</span> <span class="pre">(sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">charge</span> <span class="pre">-</span> <span class="pre">gen)</span>
+<span class="pre">&lt;=</span> <span class="pre">cap_existing</span> <span class="pre">*</span> <span class="pre">epr</span> <span class="pre">-</span> <span class="pre">storage[h-1]</span></code>:
+if downward reserve is deployed over the step, the unit first
+curtails scheduled discharging (up to <code class="docutils literal notranslate"><span class="pre">gen</span></code>) and charges any
+remainder without exceeding <code class="docutils literal notranslate"><span class="pre">cap_existing</span> <span class="pre">*</span> <span class="pre">epr</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.storage_soc_up_rule">
+<span class="sig-name descname"><span class="pre">storage_soc_up_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.storage_soc_up_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.storage_soc_up_rule" title="永久链接至目标">¶</a></dt>
+<dd><p>SOC energy feasibility for upward storage reserves.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">up}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">charge</span> <span class="pre">&lt;=</span> <span class="pre">de</span> <span class="pre">*</span> <span class="pre">storage[h-1]</span></code>:
+if upward reserve is deployed over the step, the unit first curtails
+scheduled charging (up to <code class="docutils literal notranslate"><span class="pre">charge</span></code>) and discharges any remainder
+from <code class="docutils literal notranslate"><span class="pre">storage[h-1]</span></code> without dropping below zero.</p>
 </dd></dl>
 
 </dd></dl>
