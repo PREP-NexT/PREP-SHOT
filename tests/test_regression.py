@@ -92,7 +92,13 @@ class TestRegressionDefaultInput(unittest.TestCase):
     #                                 distance; 0.5 factor removed
     #                                 from line variable O&M
     #                                 (~+0.17 %).
-    EXPECTED_OBJECTIVE = 1.9039779201e11
+    #   v1.22.x : 2.0166502730e11  -- align calc_inv_cost_factor to
+    #                                 the same per-year discount grid
+    #                                 as calc_cost_factor (removes
+    #                                 the 1-year extra discounting on
+    #                                 capital annuities, ~+5.92 % on
+    #                                 three_zone at r=7 %).
+    EXPECTED_OBJECTIVE = 2.0166502730e11
     # 1 % tolerance — head iteration is non-trivial; this absorbs minor
     # numerical differences across HiGHS minor versions and platforms
     # without being so loose it stops catching real regressions.

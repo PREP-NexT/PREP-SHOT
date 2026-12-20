@@ -36,12 +36,31 @@ class TestUtils(unittest.TestCase):
         """
         self.assertAlmostEqual(
             calc_inv_cost_factor(20, 0.05, 2025, 0.05, 2020, 2050),
-            0.783526, places=6
+            0.822702, places=6
         )
         self.assertAlmostEqual(
             calc_inv_cost_factor(100, 0.05, 2025, 0.05, 2020, 2050),
-            0.567482, places=6
+            0.595856, places=6
         )
+        # Alignment invariant with calc_cost_factor: for any active horizon
+        # H = min(dep_period, year_max - year_built + 1), inv_factor must
+        # equal CRF(i, L) * calc_cost_factor(r, year_built, year_min,
+        # year_built + H) so investment annuities and OPEX share the exact
+        # same per-year discount weights (and single-year CEM equals CRF).
+        for dep, i, r, yb, ymin, ymax in [
+            (20, 0.07, 0.07, 2020, 2020, 2020),  # single-year overnight CEM
+            (40, 0.10, 0.07, 2030, 2020, 2030),  # final-year truncated, i != r
+            (20, 0.08, 0.05, 2025, 2020, 2050),  # full lifetime, i != r
+            (70, 0.04, 0.07, 2030, 2030, 2050),  # multi-decade truncated
+        ]:
+            crf = i / (1 - (1 + i) ** (-dep))
+            h = min(dep, ymax - yb + 1)
+            expected = crf * calc_cost_factor(r, yb, ymin, yb + h)
+            self.assertAlmostEqual(
+                calc_inv_cost_factor(dep, i, yb, r, ymin, ymax),
+                expected,
+                places=12,
+            )
 
     def test_calc_period_lengths(self):
         """Test per-year stage lengths for uniform and non-uniform grids."""

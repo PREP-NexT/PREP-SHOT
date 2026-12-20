@@ -35,17 +35,17 @@ The total present value can be calculated as follows:
     
     \\begin{align}
     \\text{total present value} &= \\frac{B}{(1+r)^m} + \\frac{B}{(1+r)^{m+1}}
-    + \\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\
-    &= B(1+r)^{(1-m)}\\frac{1-(1+r)^k}{r}
+    + \\cdots + \\frac{B}{(1+r)^{m+k-1}} \\\\
+    &= B(1+r)^{1-m}\\frac{1-(1+r)^{-k}}{r}
     \\end{align}
 
 And we can calculate the variable factor as follows:
 
 .. math::
     :nowrap:
-    
+
     \\begin{align}
-    \\text{factor}_{y}^{var} &= (1+r)^{1-m_y}\\frac{1-(1+r)^{k_y}}{r} \\\\
+    \\text{factor}_{y}^{\\text{var}} &= (1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r} \\\\
     m_{y} &= y - y_\\text{min} \\\\
     k_{y} &= y_\\text{periods}
     \\end{align}
@@ -54,7 +54,7 @@ And we can calculate the variable factor as follows:
 
 We can equate the fixed factor with the variable factor as follows:
 
-.. math:: \\text{factor}_{y}^\\text{fix} = factor_{y}^\\text{var}
+.. math:: \\text{factor}_{y}^\\text{fix} = \\text{factor}_{y}^\\text{var}
 
 **Investment Factor**
 
@@ -69,60 +69,35 @@ Given the following:
   (WACC, or otherwise known as the interest rate): :math:`i`
 * Discount rate: :math:`r`
 * :math:`m`-th modeled year: :math:`m = y - y_\\text{min}`
-* Length of :math:`m`-th planning periods: :math:`k`
+* Depreciation period (asset lifetime): :math:`n`
+* Remaining horizon length from :math:`y` through :math:`y_\\text{max}`:
+  :math:`k = y_\\text{max} - y + 1`
 
-The total present value can be calculated as follows:
+An upfront capital outlay :math:`P` is amortized over its lifetime
+:math:`n` at rate :math:`i` into an equal annual payment :math:`A`
+using the capital recovery factor (CRF):
+
+.. math::
+
+    A = P \\cdot \\text{CRF}(i, n) = P \\frac{i}{1 - (1 + i)^{-n}}
+
+To keep investment annuities on the exact same discounting grid as
+annual operational and fixed costs (where year :math:`\\tau` carries
+discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the first
+modeled year :math:`y_\\text{min}` has weight 1), only the
+:math:`H = \\min(n, k)` annual payments falling within the planning
+horizon are summed:
 
 .. math::
     :nowrap:
-    
+
     \\begin{align}
-    \\text{total present value} &= \\frac{P}{(1+r)^m} \\\\
-    &= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} + \\cdots
-    + \\frac{A}{(1+i)^n}}{(1+r)^m} \\\\
-    &= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}
+    \\text{present value} &= \\sum_{\\tau = y}^{y + H - 1}
+      \\frac{A}{(1 + r)^{\\tau - y_\\text{min}}}
+      = A (1 + r)^{1 - m} \\frac{1 - (1 + r)^{-H}}{r} \\\\
+    \\text{factor}_{y}^{\\text{inv}} &= \\frac{i}{1 - (1 + i)^{-n}}
+      \\times \\frac{1 - (1 + r)^{-\\min(n, k)}}{r (1 + r)^{m - 1}}
     \\end{align}
-
-From the above, we can solve for the annualized cost of depreciation periods,
-:math:`A`, as:
-
-.. math::
-
-    A = P\\frac{i}{1-(1+i)^{-n}}
-
-The capital recovery factor is then calculated as:
-
-.. math::
-
-    \\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}
-
-Let's focus on the time periods that fall within the modelled time horizon
-(indicated in black colour).
-We can calculate the length of time periods, :math:`k`, as follows:
-
-.. math::
-
-    k = y_{max} - y
-
-Using :math:`k`, we can calculate the net present value as follows:
-
-.. math::
-
-    \\text{net present value} =
-    \\begin{cases} 
-    \\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} + \\cdots 
-    + \\frac{A}{(1+r)^{min(n, k)}}}{(1+r)^m} \\text{if} \\quad n \\le k \\\\
-    \\text{total present value}\\quad \\text{if }n > k \\\\
-    \\frac{A\\frac{1-(1+r)^{-k}}{r}}{(1+r)^m} = P\\frac{i}{1-(1+i)^{-n}}\\times
-    \\frac{1-(1+r)^{-k}}{r(1+r)^m} & \\text{otherwise}
-    \\end{cases}
-
-And we can calculate the investment factor as follows:
-
-.. math::
-
-    factor_{y}^{inv} = \\frac{i}{1-(1+i)^{-n}}\\times
-    \\frac{1-(1+r)^{-min(n,k)}}{r(1+r)^m}
 """
 from typing import Union, Tuple, List
 from itertools import product
@@ -242,13 +217,13 @@ def calc_inv_cost_factor(
     2050, compute the investment cost factor:
 
     >>> calc_inv_cost_factor(20, 0.05, 2025, 0.05, 2020, 2050)
-    0.783526
+    0.822702
     
-    If the depreciation perios is 100 years, compute the investment cost factor
+    If the depreciation period is 100 years, compute the investment cost factor
     for the same scenario:
     
     >>> calc_inv_cost_factor(100, 0.05, 2025, 0.05, 2020, 2050)
-    0.567482
+    0.595856
 
     """
     check_positive(dep_period, interest_rate, year_built, year_min, year_max)
@@ -260,7 +235,7 @@ def calc_inv_cost_factor(
     years_to_max = year_max - year_built + 1
     return (interest_rate / (1 - (1 + interest_rate) ** (-dep_period))
              * (1 - (1 + discount_rate) ** (-min(dep_period, years_to_max)))
-             / (discount_rate * (1 + discount_rate) ** years_since_min))
+             / (discount_rate * (1 + discount_rate) ** (years_since_min - 1)))
 
 def calc_cost_factor(
     discount_rate : float,
