@@ -423,6 +423,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -1102,9 +1103,12 @@ project-level WACC that discounts construction outlays.</p></td>
 finance_cost_of_private_debt,
 finance_cost_of_private_equity</p></td>
 </tr>
-<tr class="row-odd"><td><p>finance public debt max system / zone [dollar]</p></td>
-<td><p>System-wide and per-zone caps on public debt taken in each year.
-<code class="docutils literal notranslate"><span class="pre">inf</span></code> (or a missing entry) disables the cap.</p></td>
+<tr class="row-odd"><td><p>finance public debt max system / zone [dollar/year]</p></td>
+<td><p>Annual system-wide and per-zone caps on upfront public-debt
+principal taken on for new-tech investments. Automatically scaled
+by each modeled stage's duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code> (supporting uniform
+and non-uniform planning-year grids). <code class="docutils literal notranslate"><span class="pre">inf</span></code> (or a missing entry)
+disables the cap.</p></td>
 <td><p>finance_public_debt_max_system,
 finance_public_debt_max_zone</p></td>
 </tr>
@@ -1201,9 +1205,9 @@ duals (e.g. MIP).</p></td>
 </tr>
 <tr class="row-odd"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id1">1</a></p></td>
 <td><p>dollar</p></td>
-<td><p>Discounted public-debt obligation incurred by new-tech
-investments. Emitted only when the v1.9.0 finance module is
-active.</p></td>
+<td><p>Undiscounted upfront public-debt principal incurred by new-tech
+investments (<code class="docutils literal notranslate"><span class="pre">tic</span> <span class="pre">*</span> <span class="pre">cap_newtech</span> <span class="pre">*</span> <span class="pre">public_debt_ratio</span></code>). Emitted
+only when the v1.9.0 finance module is active.</p></td>
 </tr>
 <tr class="row-even"><td><p>income</p></td>
 <td><p>dollar</p></td>

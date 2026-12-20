@@ -415,6 +415,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -766,22 +767,36 @@
 
 <span class="sd">&quot;&quot;&quot;Public-debt accounting and caps for new-build investment.</span>
 
-<span class="sd">Each new-tech investment carries a public-debt obligation equal to</span>
-<span class="sd">``public_debt_ratio[te]`` times its discounted investment cost. The</span>
-<span class="sd">module exposes that obligation as an indexed expression</span>
-<span class="sd">``public_debt_newtech[y, z, te]`` and (optionally) caps the public</span>
-<span class="sd">debt taken on each year, system-wide and per-zone:</span>
+<span class="sd">Each new-tech investment carries an upfront (undiscounted, non-truncated)</span>
+<span class="sd">public-debt principal equal to ``public_debt_ratio[te]`` times its</span>
+<span class="sd">overnight capital outlay ``technology_investment_cost[te, y] *</span>
+<span class="sd">cap_newtech[y, z, te]``. Unlike ``cost_newtech_breakdown`` in the NPV</span>
+<span class="sd">objective, public-debt budgets are NOT multiplied by ``inv_factor``:</span>
+<span class="sd">borrowing limits constrain actual principal disbursed in stage ``y``</span>
+<span class="sd">without horizon-end salvage truncation, base-year discounting, or</span>
+<span class="sd">project-WACC interest premiums.</span>
+
+<span class="sd">Because ``cap_newtech[y, z, te]`` represents total capacity added over</span>
+<span class="sd">the modeled stage ``[y, next_modeled_year)`` of length</span>
+<span class="sd">:math:`\\Delta Y_y` (computed per modeled year to support both uniform</span>
+<span class="sd">and non-uniform planning-year grids, with :math:`\\Delta Y_{y_{\\max}} = 1`),</span>
+<span class="sd">annual system-wide and per-zone public-debt limits are scaled by</span>
+<span class="sd">:math:`\\Delta Y_y`:</span>
 
 <span class="sd">.. math::</span>
 
 <span class="sd">    {\\rm{public\\_debt}}_{y,z,te}</span>
-<span class="sd">    = {\\rm{cost\\_newtech}}_{y,z,te} \\times r^{\\rm{public}}_{te}</span>
+<span class="sd">    = C_{te,y}^{\\rm{tech-inv}}</span>
+<span class="sd">      \\times {\\rm{cap}}_{y,z,te}^{\\rm{newtech}}</span>
+<span class="sd">      \\times r^{\\rm{public}}_{te}</span>
 
 <span class="sd">    \\sum_{z, te} {\\rm{public\\_debt}}_{y,z,te}</span>
-<span class="sd">    \\le \\overline{D^{\\rm{sys}}_{y}}\\quad\\forall y</span>
+<span class="sd">    \\le \\overline{D^{\\rm{sys}}_{y}} \\times \\Delta Y_y</span>
+<span class="sd">    \\quad\\forall y</span>
 
 <span class="sd">    \\sum_{te} {\\rm{public\\_debt}}_{y,z,te}</span>
-<span class="sd">    \\le \\overline{D^{\\rm{zone}}_{y, z}}\\quad\\forall y, z</span>
+<span class="sd">    \\le \\overline{D^{\\rm{zone}}_{y, z}} \\times \\Delta Y_y</span>
+<span class="sd">    \\quad\\forall y, z</span>
 
 <span class="sd">This module is OFF unless the user provides ``public_debt_ratio``;</span>
 <span class="sd">the optional caps default to ``+inf`` (no constraint added).</span>
@@ -790,7 +805,7 @@
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
 
-<span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
+<span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">calc_period_lengths</span><span class="p">,</span> <span class="n">sparse_tupledict</span>
 
 
 <div class="viewcode-block" id="AddFinanceConstraints"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints">[docs]</a><span class="k">class</span> <span class="nc">AddFinanceConstraints</span><span class="p">:</span>
@@ -799,16 +814,15 @@
 <div class="viewcode-block" id="AddFinanceConstraints.__init__"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.__init__">[docs]</a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the class and add expressions / constraints.</span>
 
-<span class="sd">        Reads ``model.cost_newtech_breakdown`` (built by</span>
-<span class="sd">        :class:`AddCostObjective`), so this must run AFTER</span>
-<span class="sd">        ``AddCostObjective``.</span>
-
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        model : object</span>
 <span class="sd">            Model object depending on the solver.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="c1"># Per-year stage duration delta_y = next_modeled_year - y (1 for</span>
+        <span class="c1"># the final modeled year), handling non-uniform year grids.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_period_length</span> <span class="o">=</span> <span class="n">calc_period_lengths</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">)</span>
         <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
                       <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
@@ -826,7 +840,7 @@
 <div class="viewcode-block" id="AddFinanceConstraints.public_debt_newtech_rule"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.public_debt_newtech_rule">[docs]</a>    <span class="k">def</span> <span class="nf">public_debt_newtech_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">te</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Public-debt obligation incurred by a new-tech investment.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Upfront public-debt principal incurred by a new-tech investment.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -840,18 +854,22 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        poi.ExprBuilder</span>
-<span class="sd">            Discounted public-debt obligation for ``(y, z, te)``.</span>
+<span class="sd">            Undiscounted upfront public-debt principal for ``(y, z, te)``.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">tic</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;technology_investment_cost&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
         <span class="n">ratio</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;public_debt_ratio&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_newtech_breakdown</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">ratio</span></div>
+        <span class="k">return</span> <span class="n">tic</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_newtech</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">ratio</span></div>
 
 <div class="viewcode-block" id="AddFinanceConstraints.public_debt_max_system_rule"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.public_debt_max_system_rule">[docs]</a>    <span class="k">def</span> <span class="nf">public_debt_max_system_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;System-wide upper bound on public debt taken in year ``y``.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;System-wide upper bound on public debt taken in stage ``y``.</span>
 
-<span class="sd">        Missing entry or ``+inf`` skips the constraint.</span>
+<span class="sd">        Annual cap ``public_debt_max_system[y]`` is multiplied by the</span>
+<span class="sd">        stage duration ``delta_y`` so consecutive, multi-year, and</span>
+<span class="sd">        non-uniform planning-year grids share the same annual budget</span>
+<span class="sd">        interpretation. Missing entry or ``+inf`` skips the constraint.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -870,13 +888,17 @@
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">lhs</span> <span class="o">+=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
-        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span>
+        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_period_length</span><span class="p">[</span><span class="n">y</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddFinanceConstraints.public_debt_max_zone_rule"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule">[docs]</a>    <span class="k">def</span> <span class="nf">public_debt_max_zone_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Per-zone upper bound on public debt taken in year ``y``.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Per-zone upper bound on public debt taken in stage ``y``.</span>
+
+<span class="sd">        Annual cap ``public_debt_max_zone[z, y]`` is multiplied by the</span>
+<span class="sd">        stage duration ``delta_y``. Missing entry or ``+inf`` skips the</span>
+<span class="sd">        constraint.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -897,7 +919,7 @@
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">lhs</span> <span class="o">+=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
-        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span>
+        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_period_length</span><span class="p">[</span><span class="n">y</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div></div>
 </pre></div>
 

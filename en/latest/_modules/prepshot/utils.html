@@ -415,6 +415,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -1078,6 +1079,38 @@
     <span class="n">years_to_next</span> <span class="o">=</span> <span class="n">next_modeled_year</span> <span class="o">-</span> <span class="n">modeled_year</span>
     <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">years_to_next</span><span class="p">))</span>                      \
         <span class="o">/</span> <span class="p">(</span><span class="n">discount_rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">years_since_min</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="calc_period_lengths"><a class="viewcode-back" href="../../api/prepshot.utils.html#prepshot.utils.calc_period_lengths">[docs]</a><span class="k">def</span> <span class="nf">calc_period_lengths</span><span class="p">(</span><span class="n">years</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the length (in years) represented by each modeled year.</span>
+
+<span class="sd">    Each modeled year ``y`` represents the forward interval</span>
+<span class="sd">    ``[y, next_modeled_year)``, matching ``calc_cost_factor``; the final</span>
+<span class="sd">    modeled year represents 1 year. Supports both uniform (e.g., 1-year</span>
+<span class="sd">    or 5-year) and non-uniform planning-year grids (e.g.,</span>
+<span class="sd">    ``[2020, 2022, 2025, 2030, 2040]``).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    years : iterable of int</span>
+<span class="sd">        Modeled planning years.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict[int, int]</span>
+<span class="sd">        Mapping ``year -&gt; delta_y`` in years.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">sorted_years</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">years</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sorted_years</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">y</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">sorted_years</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span>
+            <span class="k">if</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sorted_years</span><span class="p">)</span>
+            <span class="k">else</span> <span class="mi">1</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sorted_years</span><span class="p">)</span>
+    <span class="p">}</span></div>
 
 <div class="viewcode-block" id="interpolate_z_by_q_or_s"><a class="viewcode-back" href="../../api/prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s">[docs]</a><span class="k">def</span> <span class="nf">interpolate_z_by_q_or_s</span><span class="p">(</span>
     <span class="n">name</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>

@@ -263,9 +263,12 @@ Optional inputs (skipped when absent)
     - finance_cost_of_public_debt,
       finance_cost_of_private_debt,
       finance_cost_of_private_equity
-  * - finance public debt max system / zone [dollar]
-    - System-wide and per-zone caps on public debt taken in each year.
-      ``inf`` (or a missing entry) disables the cap.
+  * - finance public debt max system / zone [dollar/year]
+    - Annual system-wide and per-zone caps on upfront public-debt
+      principal taken on for new-tech investments. Automatically scaled
+      by each modeled stage's duration ``delta_y`` (supporting uniform
+      and non-uniform planning-year grids). ``inf`` (or a missing entry)
+      disables the cap.
     - finance_public_debt_max_system,
       finance_public_debt_max_zone
 
@@ -343,9 +346,9 @@ is a good entry point.
       duals (e.g. MIP).
   * - public_debt_newtech [#opt]_
     - dollar
-    - Discounted public-debt obligation incurred by new-tech
-      investments. Emitted only when the v1.9.0 finance module is
-      active.
+    - Undiscounted upfront public-debt principal incurred by new-tech
+      investments (``tic * cap_newtech * public_debt_ratio``). Emitted
+      only when the v1.9.0 finance module is active.
   * - income
     - dollar
     - Discounted income from water-withdrawal services (only when
