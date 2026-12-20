@@ -368,7 +368,7 @@ def create_model(params : dict) -> object:
     AddCostObjective(model)
     # Optional public-debt accounting: only wired up when the user
     # supplies a finance dataset (public_debt_ratio + cost-of-capital
-    # tables). Reads cost_newtech_breakdown built by AddCostObjective.
+    # tables).
     if params.get('public_debt_ratio'):
         AddFinanceConstraints(model)
 

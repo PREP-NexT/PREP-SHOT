@@ -316,6 +316,38 @@ def calc_cost_factor(
     return (1 - (1 + discount_rate) ** (-years_to_next))                      \
         / (discount_rate * (1 + discount_rate) ** (years_since_min - 1))
 
+
+def calc_period_lengths(years) -> dict:
+    """Compute the length (in years) represented by each modeled year.
+
+    Each modeled year ``y`` represents the forward interval
+    ``[y, next_modeled_year)``, matching ``calc_cost_factor``; the final
+    modeled year represents 1 year. Supports both uniform (e.g., 1-year
+    or 5-year) and non-uniform planning-year grids (e.g.,
+    ``[2020, 2022, 2025, 2030, 2040]``).
+
+    Parameters
+    ----------
+    years : iterable of int
+        Modeled planning years.
+
+    Returns
+    -------
+    dict[int, int]
+        Mapping ``year -> delta_y`` in years.
+    """
+    sorted_years = sorted(set(years))
+    if not sorted_years:
+        return {}
+    return {
+        y: (
+            sorted_years[idx + 1] - y
+            if idx + 1 < len(sorted_years)
+            else 1
+        )
+        for idx, y in enumerate(sorted_years)
+    }
+
 def interpolate_z_by_q_or_s(
     name : str,
     qs : Union[np.ndarray, float],
