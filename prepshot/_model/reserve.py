@@ -37,14 +37,47 @@ spinning, not both at the same instant):
     \\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}
       + \\text{gen}_{h,m,y,z,t}
     \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h
-    \\quad (d = \\text{up})
+    \\quad (d = \\text{up},\\ t \\notin \\mathcal{STOR})
 
 .. math::
 
     \\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}
     \\le \\text{gen}_{h,m,y,z,t}
       - \\text{cap}_{y,z,t} \\cdot p^{\\min}_{t,z,y,m,h} \\cdot \\Delta h
-    \\quad (d = \\text{down})
+    \\quad (d = \\text{down},\\ t \\notin \\mathcal{STOR})
+
+For symmetric storage technologies (:math:`t \\in \\mathcal{STOR}`),
+reserves can be supplied bidirectionally by adjusting both charging and
+discharging (reducing charge / increasing discharge for upward reserve,
+and reducing discharge / increasing charge for downward reserve), and
+must remain energy-feasible within the available state of charge
+(:math:`S_{h-1} \\in [0, \\text{cap} \\cdot \\text{EP}]`):
+
+.. math::
+
+    \\sum_{p \\in \\text{products}_{\\text{up}}} \\text{reserve}_{h,m,y,z,t,p}
+      + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}
+    \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h
+
+.. math::
+
+    \\sum_{p \\in \\text{products}_{\\text{down}}} \\text{reserve}_{h,m,y,z,t,p}
+      + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}
+    \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h
+
+.. math::
+
+    \\sum_{p \\in \\text{products}_{\\text{up}}} \\text{reserve}_{h,m,y,z,t,p}
+      + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}
+    \\le \\eta^{\\text{out}}_{y,t} \\cdot S_{h-1,m,y,z,t}
+
+.. math::
+
+    \\eta^{\\text{in}}_{y,t} \\left(
+      \\sum_{p \\in \\text{products}_{\\text{down}}} \\text{reserve}_{h,m,y,z,t,p}
+      + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}
+    \\right)
+    \\le \\text{cap}_{y,z,t} \\cdot \\text{EP}_t - S_{h-1,m,y,z,t}
 
 Per ``(h, m, y, z, p)`` zonal requirement:
 
@@ -120,6 +153,7 @@ class AddReserveConstraints:
         }
 
         self._active_zt = set(model.active_zt)
+        self._storage_set = set(getattr(model, 'storage_tech', []) or [])
 
         # Same p_max_pu / p_min_pu sources as gen_up_bound_rule.
         self._p_max_pu = dict(model.params.get('max_gen_profile') or {})
@@ -156,6 +190,15 @@ class AddReserveConstraints:
         model.reserve_headroom_down_cons = sparse_tupledict(
             model.active_hmyzte, self.headroom_down_rule
         )
+        # SOC energy feasibility for storage reserves: upward reserve
+        # cannot drain storage below 0; downward reserve cannot overfill
+        # storage above cap_existing * epr.
+        model.reserve_storage_soc_up_cons = sparse_tupledict(
+            model.active_hmyzte_storage, self.storage_soc_up_rule
+        )
+        model.reserve_storage_soc_down_cons = sparse_tupledict(
+            model.active_hmyzte_storage, self.storage_soc_down_rule
+        )
 
         # Per-(h, m, y, z, product) zonal requirement.
         model.reserve_requirement_cons = poi.make_tupledict(
@@ -176,7 +219,13 @@ class AddReserveConstraints:
         )
 
     def headroom_up_rule(self, h, m, y, z, te):
-        """``sum_{p in up} reserve[..., p] + gen <= cap * p_max * dt``."""
+        """Power headroom for upward reserves.
+
+        Generators: ``sum_{p in up} reserve[..., p] + gen <= cap * p_max * dt``.
+        Storage (bidirectional): ``sum_{p in up} reserve[..., p] + gen - charge
+        <= cap * p_max * dt`` (reducing scheduled charging also frees upward
+        net-injection headroom).
+        """
         if not self.products_up:
             return None
         # Skip when no (te, p) in up direction is eligible -- the sum
@@ -194,17 +243,37 @@ class AddReserveConstraints:
             + model.gen[h, m, y, z, te]
             - model.cap_existing[y, z, te] * p_max_pu * dt
         )
+        if te in self._storage_set:
+            lhs -= model.charge[h, m, y, z, te]
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def headroom_down_rule(self, h, m, y, z, te):
-        """``sum_{p in down} reserve[..., p] <= gen - cap * p_min * dt``."""
+        """Power headroom for downward reserves.
+
+        Generators: ``sum_{p in down} reserve[..., p] <= gen - cap * p_min * dt``.
+        Storage (bidirectional): ``sum_{p in down} reserve[..., p] + charge
+        - gen <= cap * p_max * dt`` (reducing scheduled discharging and/or
+        increasing charging up to the inverter limit).
+        """
         if not self.products_down:
             return None
         if not any(self.is_eligible[(te, p)] for p in self.products_down):
             return None
         model = self.model
-        p_min_pu = self._p_min_pu.get((te, z, y, m, h), 0)
         dt = model.params['dt']
+        if te in self._storage_set:
+            p_max_pu = self._p_max_pu.get((te, z, y, m, h), 1)
+            lhs = (
+                poi.quicksum(
+                    model.reserve[h, m, y, z, te, p]
+                    for p in self.products_down
+                )
+                + model.charge[h, m, y, z, te]
+                - model.gen[h, m, y, z, te]
+                - model.cap_existing[y, z, te] * p_max_pu * dt
+            )
+            return model.add_linear_constraint(lhs, poi.Leq, 0)
+        p_min_pu = self._p_min_pu.get((te, z, y, m, h), 0)
         lhs = (
             poi.quicksum(
                 model.reserve[h, m, y, z, te, p]
@@ -212,6 +281,60 @@ class AddReserveConstraints:
             )
             - model.gen[h, m, y, z, te]
             + model.cap_existing[y, z, te] * p_min_pu * dt
+        )
+        return model.add_linear_constraint(lhs, poi.Leq, 0)
+
+    def storage_soc_up_rule(self, h, m, y, z, te):
+        """SOC energy feasibility for upward storage reserves.
+
+        ``sum_{p in up} reserve[..., p] + gen - charge <= de * storage[h-1]``:
+        if upward reserve is deployed over the step, the unit first curtails
+        scheduled charging (up to ``charge``) and discharges any remainder
+        from ``storage[h-1]`` without dropping below zero.
+        """
+        if not self.products_up:
+            return None
+        if not any(self.is_eligible[(te, p)] for p in self.products_up):
+            return None
+        model = self.model
+        de = model.params['discharge_efficiency'][te, y]
+        lhs = (
+            poi.quicksum(
+                model.reserve[h, m, y, z, te, p] for p in self.products_up
+            )
+            + model.gen[h, m, y, z, te]
+            - model.charge[h, m, y, z, te]
+            - de * model.storage[h - 1, m, y, z, te]
+        )
+        return model.add_linear_constraint(lhs, poi.Leq, 0)
+
+    def storage_soc_down_rule(self, h, m, y, z, te):
+        """SOC energy feasibility for downward storage reserves.
+
+        ``ce * (sum_{p in down} reserve[..., p] + charge - gen)
+        <= cap_existing * epr - storage[h-1]``:
+        if downward reserve is deployed over the step, the unit first
+        curtails scheduled discharging (up to ``gen``) and charges any
+        remainder without exceeding ``cap_existing * epr``.
+        """
+        if not self.products_down:
+            return None
+        if not any(self.is_eligible[(te, p)] for p in self.products_down):
+            return None
+        model = self.model
+        ce = model.params['charge_efficiency'][te, y]
+        epr = model.params['energy_to_power_ratio'][te]
+        lhs = (
+            ce * (
+                poi.quicksum(
+                    model.reserve[h, m, y, z, te, p]
+                    for p in self.products_down
+                )
+                + model.charge[h, m, y, z, te]
+                - model.gen[h, m, y, z, te]
+            )
+            + model.storage[h - 1, m, y, z, te]
+            - model.cap_existing[y, z, te] * epr
         )
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
