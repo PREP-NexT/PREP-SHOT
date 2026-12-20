@@ -162,6 +162,19 @@ def extract_config_data(config_data : dict) -> dict:
         rel_params_cfg.get('allow_load_shedding', False)
     )
     voll = float(rel_params_cfg.get('voll', 10000.0))
+    # Soft terminal storage shortfall penalty ($/MWh) for PCM rolling
+    # windows (Issue #55). None defers to PCM's default; 0 disables it.
+    pcm_params_cfg = config_data.get('pcm_parameters') or {}
+    raw_tsp = pcm_params_cfg.get('terminal_storage_penalty')
+    if raw_tsp is not None:
+        terminal_storage_penalty = float(raw_tsp)
+        if terminal_storage_penalty < 0:
+            raise ValueError(
+                "pcm_parameters.terminal_storage_penalty must be "
+                f"non-negative, got {terminal_storage_penalty}"
+            )
+    else:
+        terminal_storage_penalty = None
 
     # Create dictionary with necessary configuration data.
     required_config_data = {
@@ -182,6 +195,7 @@ def extract_config_data(config_data : dict) -> dict:
         'is_piecewise_heat_rate': is_piecewise_heat_rate,
         'allow_load_shedding': allow_load_shedding,
         'voll': voll,
+        'terminal_storage_penalty': terminal_storage_penalty,
     }
 
     return required_config_data

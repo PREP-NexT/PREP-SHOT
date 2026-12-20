@@ -62,6 +62,7 @@ The instantaneous storage energy level
     \\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}
 """
 
+from collections import defaultdict
 from typing import Union
 
 import pyoptinterface as poi
@@ -91,6 +92,29 @@ class AddStorageConstraints:
             for y in model.year
             for (z, te) in model.active_zt_storage
         ]
+        # Soft terminal storage shortfall (PCM rolling windows, Issue #55):
+        # active only when the hard cyclical end-storage equality is
+        # skipped and ``terminal_storage_penalty > 0``.
+        penalty = float(model.params.get('terminal_storage_penalty') or 0.0)
+        if penalty < 0:
+            raise ValueError(
+                "terminal_storage_penalty must be non-negative, "
+                f"got {penalty}"
+            )
+        self._soft_terminal_penalty = (
+            penalty if model.params.get('skip_end_storage', False) else 0.0
+        )
+        self._terminal_targets = self._resolve_terminal_targets()
+        if self._soft_terminal_penalty > 0 and active_myzte_storage:
+            soft_keys = [
+                (m, y, z, te) for (m, y, z, te) in active_myzte_storage
+                if (self._get_terminal_target(te, z) or 0.0) > 0.0
+            ]
+            if soft_keys:
+                model.storage_shortfall = sparse_tupledict(
+                    soft_keys,
+                    lambda *_: model.add_variable(lb=0),
+                )
         model.energy_storage_balance_cons = sparse_tupledict(
             model.active_hmyzte_storage, self.energy_storage_balance_rule
         )
@@ -181,10 +205,43 @@ class AddStorageConstraints:
         )
         return model.add_linear_constraint(lhs, poi.Eq, 0)
 
+    def _resolve_terminal_targets(self) -> dict:
+        """Return the ``(tech, zone) -> fraction`` target map for soft
+        terminal storage constraints.
+
+        Uses ``params['terminal_storage_target']`` when provided (set by
+        PCM to the dataset's original ``initial_energy_storage_level``
+        before carried-over window SOC overwrites it), falling back to
+        ``params['initial_energy_storage_level']``.
+        """
+        params = self.model.params
+        if params.get('terminal_storage_target') is not None:
+            return params['terminal_storage_target']
+        return params.get('initial_energy_storage_level') or {}
+
+    def _get_terminal_target(self, te : str, z : str):
+        """Look up the target SOC fraction for ``(te, z)``."""
+        targets = self._terminal_targets
+        if isinstance(targets, defaultdict):
+            return targets[te, z]
+        return targets.get((te, z))
+
     def end_energy_storage_rule(
         self, m : int, y : int, z : str, te : str
     ) -> poi.ConstraintIndex:
         """End energy storage.
+
+        In CEM mode (``skip_end_storage`` false), enforces a cyclical
+        equality returning storage at the final hour to the prior-hour
+        anchor ``hour_p[0]``.
+
+        In PCM mode (``skip_end_storage`` true):
+        * when ``terminal_storage_penalty > 0``, adds a soft target
+          ``storage[h_end] + storage_shortfall >= target * cap * epr``
+          whose shortfall is priced in ``cost.py`` (never infeasible,
+          prevents end-of-window drawdown);
+        * when ``terminal_storage_penalty == 0``, leaves terminal SOC
+          unconstrained.
 
         Parameters
         ----------
@@ -200,17 +257,25 @@ class AddStorageConstraints:
         Returns
         -------
         poi.ConstraintIndex
-            The constraint of the model.
+            The constraint of the model, or ``None`` when unconstrained.
         """
         model = self.model
-        # PCM windows want SOC to flow into the next window, so skip
-        # the cyclical close-the-loop equality. Storage upper / lower
-        # bounds keep the trajectory inside [0, cap].
+        h_end = model.hour[-1]
         if model.params.get('skip_end_storage', False):
-            return None
-        h_init = model.params['hour'][-1]
+            if self._soft_terminal_penalty <= 0:
+                return None
+            target_esl = self._get_terminal_target(te, z)
+            if target_esl is None or target_esl <= 0:
+                return None
+            epr = model.params['energy_to_power_ratio'][te]
+            lhs = (
+                model.storage[h_end, m, y, z, te]
+                + model.storage_shortfall[m, y, z, te]
+                - target_esl * model.cap_existing[y, z, te] * epr
+            )
+            return model.add_linear_constraint(lhs, poi.Geq, 0)
         lhs = (
-            model.storage[h_init, m, y, z, te]
+            model.storage[h_end, m, y, z, te]
             - model.storage[model.hour_p[0], m, y, z, te]
         )
         return model.add_linear_constraint(lhs, poi.Eq, 0)
