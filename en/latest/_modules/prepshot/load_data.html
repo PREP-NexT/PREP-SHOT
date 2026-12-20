@@ -925,6 +925,19 @@
         <span class="n">rel_params_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;allow_load_shedding&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">voll</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rel_params_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;voll&#39;</span><span class="p">,</span> <span class="mf">10000.0</span><span class="p">))</span>
+    <span class="c1"># Soft terminal storage shortfall penalty ($/MWh) for PCM rolling</span>
+    <span class="c1"># windows (Issue #55). None defers to PCM&#39;s default; 0 disables it.</span>
+    <span class="n">pcm_params_cfg</span> <span class="o">=</span> <span class="n">config_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;pcm_parameters&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">raw_tsp</span> <span class="o">=</span> <span class="n">pcm_params_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;terminal_storage_penalty&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">raw_tsp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">terminal_storage_penalty</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw_tsp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">terminal_storage_penalty</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;pcm_parameters.terminal_storage_penalty must be &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;non-negative, got </span><span class="si">{</span><span class="n">terminal_storage_penalty</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">terminal_storage_penalty</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Create dictionary with necessary configuration data.</span>
     <span class="n">required_config_data</span> <span class="o">=</span> <span class="p">{</span>
@@ -945,6 +958,7 @@
         <span class="s1">&#39;is_piecewise_heat_rate&#39;</span><span class="p">:</span> <span class="n">is_piecewise_heat_rate</span><span class="p">,</span>
         <span class="s1">&#39;allow_load_shedding&#39;</span><span class="p">:</span> <span class="n">allow_load_shedding</span><span class="p">,</span>
         <span class="s1">&#39;voll&#39;</span><span class="p">:</span> <span class="n">voll</span><span class="p">,</span>
+        <span class="s1">&#39;terminal_storage_penalty&#39;</span><span class="p">:</span> <span class="n">terminal_storage_penalty</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="k">return</span> <span class="n">required_config_data</span></div>

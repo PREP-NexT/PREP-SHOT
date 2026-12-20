@@ -825,6 +825,7 @@
 <span class="sd">    \\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
+<span class="kn">from</span> <span class="nn">collections</span> <span class="kn">import</span> <span class="n">defaultdict</span>
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span>
 
 <span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
@@ -854,6 +855,29 @@
             <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt_storage</span>
         <span class="p">]</span>
+        <span class="c1"># Soft terminal storage shortfall (PCM rolling windows, Issue #55):</span>
+        <span class="c1"># active only when the hard cyclical end-storage equality is</span>
+        <span class="c1"># skipped and ``terminal_storage_penalty &gt; 0``.</span>
+        <span class="n">penalty</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;terminal_storage_penalty&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">penalty</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;terminal_storage_penalty must be non-negative, &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">penalty</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_soft_terminal_penalty</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">penalty</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;skip_end_storage&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_terminal_targets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_terminal_targets</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_soft_terminal_penalty</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">active_myzte_storage</span><span class="p">:</span>
+            <span class="n">soft_keys</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">active_myzte_storage</span>
+                <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_terminal_target</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">soft_keys</span><span class="p">:</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">storage_shortfall</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
+                    <span class="n">soft_keys</span><span class="p">,</span>
+                    <span class="k">lambda</span> <span class="o">*</span><span class="n">_</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+                <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">energy_storage_balance_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte_storage</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_storage_balance_rule</span>
         <span class="p">)</span>
@@ -944,10 +968,43 @@
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
+    <span class="k">def</span> <span class="nf">_resolve_terminal_targets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the ``(tech, zone) -&gt; fraction`` target map for soft</span>
+<span class="sd">        terminal storage constraints.</span>
+
+<span class="sd">        Uses ``params[&#39;terminal_storage_target&#39;]`` when provided (set by</span>
+<span class="sd">        PCM to the dataset&#39;s original ``initial_energy_storage_level``</span>
+<span class="sd">        before carried-over window SOC overwrites it), falling back to</span>
+<span class="sd">        ``params[&#39;initial_energy_storage_level&#39;]``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">params</span>
+        <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;terminal_storage_target&#39;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;terminal_storage_target&#39;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;initial_energy_storage_level&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+
+    <span class="k">def</span> <span class="nf">_get_terminal_target</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">te</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Look up the target SOC fraction for ``(te, z)``.&quot;&quot;&quot;</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terminal_targets</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">defaultdict</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">targets</span><span class="p">[</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">targets</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+
 <div class="viewcode-block" id="AddStorageConstraints.end_energy_storage_rule"><a class="viewcode-back" href="../../../api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule">[docs]</a>    <span class="k">def</span> <span class="nf">end_energy_storage_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">m</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">te</span> <span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;End energy storage.</span>
+
+<span class="sd">        In CEM mode (``skip_end_storage`` false), enforces a cyclical</span>
+<span class="sd">        equality returning storage at the final hour to the prior-hour</span>
+<span class="sd">        anchor ``hour_p[0]``.</span>
+
+<span class="sd">        In PCM mode (``skip_end_storage`` true):</span>
+<span class="sd">        * when ``terminal_storage_penalty &gt; 0``, adds a soft target</span>
+<span class="sd">          ``storage[h_end] + storage_shortfall &gt;= target * cap * epr``</span>
+<span class="sd">          whose shortfall is priced in ``cost.py`` (never infeasible,</span>
+<span class="sd">          prevents end-of-window drawdown);</span>
+<span class="sd">        * when ``terminal_storage_penalty == 0``, leaves terminal SOC</span>
+<span class="sd">          unconstrained.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -963,17 +1020,25 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        poi.ConstraintIndex</span>
-<span class="sd">            The constraint of the model.</span>
+<span class="sd">            The constraint of the model, or ``None`` when unconstrained.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="c1"># PCM windows want SOC to flow into the next window, so skip</span>
-        <span class="c1"># the cyclical close-the-loop equality. Storage upper / lower</span>
-        <span class="c1"># bounds keep the trajectory inside [0, cap].</span>
+        <span class="n">h_end</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;skip_end_storage&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">h_init</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;hour&#39;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_soft_terminal_penalty</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="n">target_esl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_terminal_target</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">target_esl</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">target_esl</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="n">epr</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;energy_to_power_ratio&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">]</span>
+            <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">h_end</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">storage_shortfall</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="o">-</span> <span class="n">target_esl</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">epr</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Geq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">h_init</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">h_end</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
             <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">hour_p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>

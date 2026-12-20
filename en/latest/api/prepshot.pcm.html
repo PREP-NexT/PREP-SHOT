@@ -872,11 +872,18 @@ for the chosen year.</p></li>
     <span class="s2">&quot;horizon_h&quot;</span><span class="p">:</span> <span class="mi">48</span><span class="p">,</span>
     <span class="s2">&quot;step_h&quot;</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span>
     <span class="s2">&quot;year&quot;</span><span class="p">:</span> <span class="mi">2030</span><span class="p">,</span>
-    <span class="s2">&quot;total_h&quot;</span><span class="p">:</span> <span class="mi">168</span>
+    <span class="s2">&quot;total_h&quot;</span><span class="p">:</span> <span class="mi">168</span><span class="p">,</span>
+    <span class="s2">&quot;terminal_storage_penalty&quot;</span><span class="p">:</span> <span class="mf">50.0</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>Or pass as CLI flags. CLI overrides config.</p>
+<p><code class="docutils literal notranslate"><span class="pre">terminal_storage_penalty</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">50.0</span></code> $/MWh; set to
+<code class="docutils literal notranslate"><span class="pre">0</span></code> to disable) prices any terminal storage shortfall below the
+dataset's initial storage level (<code class="docutils literal notranslate"><span class="pre">storage[h_last]</span> <span class="pre">+</span> <span class="pre">short</span> <span class="pre">&gt;=</span> <span class="pre">target</span></code>)
+so storage is not drawn down for free at the end of a window. The
+penalty is kept separate and excluded when window objectives are summed
+into the annual cost.</p>
 <p><code class="docutils literal notranslate"><span class="pre">total_h</span></code> (optional) caps how many hours from <code class="docutils literal notranslate"><span class="pre">hour[0]</span></code> are
 simulated -- useful as a smoke test on large nodal models, where a
 single 48 h window can take tens of minutes to build. Omit (or set
@@ -945,7 +952,7 @@ indexed by <code class="docutils literal notranslate"><span class="pre">year</sp
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.pcm.run_pcm">
-<span class="sig-prename descclassname"><span class="pre">prepshot.pcm.</span></span><span class="sig-name descname"><span class="pre">run_pcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario_dir</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizon_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">48</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_load_shedding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voll</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/pcm.html#run_pcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.pcm.run_pcm" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.pcm.</span></span><span class="sig-name descname"><span class="pre">run_pcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario_dir</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizon_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">48</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_load_shedding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voll</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_storage_penalty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/pcm.html#run_pcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.pcm.run_pcm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Solve PCM dispatch over one year with rolling horizon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
@@ -969,6 +976,11 @@ demand at some (hour, zone). Overrides
 <li><p><strong>voll</strong> (<em>float</em><em>, </em><em>optional</em>) -- Value of lost load (USD/MWh) for the load-shedding penalty.
 Overrides <code class="docutils literal notranslate"><span class="pre">reliability_parameters.voll</span></code> from
 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> when set. Defaults to 10000.</p></li>
+<li><p><strong>terminal_storage_penalty</strong> (<em>float</em><em>, </em><em>optional</em>) -- Soft penalty (USD/MWh) applied to terminal storage shortfall
+below the dataset's initial level at the last step of each
+window. Overrides <code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code>
+from <code class="docutils literal notranslate"><span class="pre">config.json</span></code> when set. Defaults to <code class="docutils literal notranslate"><span class="pre">50.0</span></code>; set to
+<code class="docutils literal notranslate"><span class="pre">0</span></code> to disable.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type</dt>

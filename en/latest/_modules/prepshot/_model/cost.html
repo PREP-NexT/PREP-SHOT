@@ -858,10 +858,15 @@
         <span class="c1"># match the variable-cost convention. Zero when load</span>
         <span class="c1"># shedding is disabled.</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_lns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lns_cost_rule</span><span class="p">()</span>
+        <span class="c1"># Soft terminal-storage shortfall penalty (PCM Option 1,</span>
+        <span class="c1"># Issue #55). Kept separate from real operating cost so PCM</span>
+        <span class="c1"># runners can exclude it when summing window objectives.</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">cost_terminal_storage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">terminal_storage_penalty_rule</span><span class="p">()</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_var</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_newtech</span>                     \
             <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_fix</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_newline</span>                            \
             <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_carbon</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_carbon_offset</span>                   \
             <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_uc</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_lns</span>                                 \
+            <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cost_terminal_storage</span>                                    \
             <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">income</span>
         <span class="n">model</span><span class="o">.</span><span class="n">set_objective</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="n">poi</span><span class="o">.</span><span class="n">ObjectiveSense</span><span class="o">.</span><span class="n">Minimize</span><span class="p">)</span></div>
 
@@ -887,6 +892,29 @@
                             <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">lns</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
                         <span class="p">)</span>
         <span class="k">return</span> <span class="n">cost</span></div>
+
+<div class="viewcode-block" id="AddCostObjective.terminal_storage_penalty_rule"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule">[docs]</a>    <span class="k">def</span> <span class="nf">terminal_storage_penalty_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;poi.ExprBuilder&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Soft penalty on terminal storage shortfall below target.</span>
+
+<span class="sd">        Prices each MWh of ``model.storage_shortfall`` at</span>
+<span class="sd">        ``terminal_storage_penalty`` ($/MWh), discounted by</span>
+<span class="sd">        ``var_factor[y, z] / weight`` to match ``cost_var`` and</span>
+<span class="sd">        ``cost_lns``. Returns a zero ExprBuilder when disabled or in</span>
+<span class="sd">        CEM mode.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;storage_shortfall&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">penalty</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;terminal_storage_penalty&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">penalty</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">vf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;var_factor&#39;</span><span class="p">]</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">),</span> <span class="n">short_var</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">storage_shortfall</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">cost</span> <span class="o">+=</span> <span class="n">penalty</span> <span class="o">/</span> <span class="n">w</span> <span class="o">*</span> <span class="n">vf</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="o">*</span> <span class="n">short_var</span>
+        <span class="k">return</span> <span class="n">cost</span></div>
+
 <div class="viewcode-block" id="AddCostObjective.fuel_cost_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.fuel_cost_breakdown">[docs]</a>    <span class="k">def</span> <span class="nf">fuel_cost_breakdown</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">te</span> <span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">:</span>
