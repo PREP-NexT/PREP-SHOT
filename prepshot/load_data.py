@@ -15,6 +15,7 @@ import pandas as pd
 
 from prepshot.utils import (
     calc_inv_cost_factor, calc_cost_factor, calc_interest_rate,
+    calc_period_lengths,
 )
 
 
@@ -402,6 +403,7 @@ def compute_cost_factors(data_store : dict) -> None:
     trans_line_lifetime = max(data_store["transmission_line_lifetime"].values())
     lifetime = data_store["lifetime"]
     y_min, y_max = min(data_store["year"]), max(data_store["year"])
+    period_lengths = calc_period_lengths(data_store["year"])
 
     # Optional WACC: when the user supplies a finance model
     # (public_debt_ratio + cost-of-capital tables), inv_factor
@@ -414,8 +416,7 @@ def compute_cost_factors(data_store : dict) -> None:
         for tech in data_store["tech"]:
             for year in data_store["year"]:
                 discount_rate = data_store["discount_factor"][zone, year]
-                next_year = year + 1 if year == y_max                          \
-                    else data_store["year"][data_store["year"].index(year) + 1]
+                next_year = year + period_lengths[year]
                 if have_finance:
                     interest_rate = calc_interest_rate(
                         data_store["public_debt_ratio"][tech],

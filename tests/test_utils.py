@@ -8,6 +8,7 @@ import pandas as pd
 
 from prepshot.utils import calc_cost_factor
 from prepshot.utils import calc_inv_cost_factor
+from prepshot.utils import calc_period_lengths
 from prepshot.utils import check_positive
 from prepshot.utils import interpolate_z_by_q_or_s
 from prepshot.utils import cartesian_product
@@ -40,6 +41,19 @@ class TestUtils(unittest.TestCase):
         self.assertAlmostEqual(
             calc_inv_cost_factor(100, 0.05, 2025, 0.05, 2020, 2050),
             0.567482, places=6
+        )
+
+    def test_calc_period_lengths(self):
+        """Test per-year stage lengths for uniform and non-uniform grids."""
+        self.assertEqual(calc_period_lengths([]), {})
+        self.assertEqual(calc_period_lengths([2030]), {2030: 1})
+        self.assertEqual(
+            calc_period_lengths([2020, 2021, 2022]),
+            {2020: 1, 2021: 1, 2022: 1},
+        )
+        self.assertEqual(
+            calc_period_lengths([2040, 2020, 2025, 2022, 2030]),
+            {2020: 2, 2022: 3, 2025: 5, 2030: 10, 2040: 1},
         )
 
     def test_check_positive(self):
