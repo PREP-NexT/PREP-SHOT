@@ -800,14 +800,47 @@
 <span class="sd">    \\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}</span>
 <span class="sd">      + \\text{gen}_{h,m,y,z,t}</span>
 <span class="sd">    \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h</span>
-<span class="sd">    \\quad (d = \\text{up})</span>
+<span class="sd">    \\quad (d = \\text{up},\\ t \\notin \\mathcal{STOR})</span>
 
 <span class="sd">.. math::</span>
 
 <span class="sd">    \\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}</span>
 <span class="sd">    \\le \\text{gen}_{h,m,y,z,t}</span>
 <span class="sd">      - \\text{cap}_{y,z,t} \\cdot p^{\\min}_{t,z,y,m,h} \\cdot \\Delta h</span>
-<span class="sd">    \\quad (d = \\text{down})</span>
+<span class="sd">    \\quad (d = \\text{down},\\ t \\notin \\mathcal{STOR})</span>
+
+<span class="sd">For symmetric storage technologies (:math:`t \\in \\mathcal{STOR}`),</span>
+<span class="sd">reserves can be supplied bidirectionally by adjusting both charging and</span>
+<span class="sd">discharging (reducing charge / increasing discharge for upward reserve,</span>
+<span class="sd">and reducing discharge / increasing charge for downward reserve), and</span>
+<span class="sd">must remain energy-feasible within the available state of charge</span>
+<span class="sd">(:math:`S_{h-1} \\in [0, \\text{cap} \\cdot \\text{EP}]`):</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \\sum_{p \\in \\text{products}_{\\text{up}}} \\text{reserve}_{h,m,y,z,t,p}</span>
+<span class="sd">      + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}</span>
+<span class="sd">    \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \\sum_{p \\in \\text{products}_{\\text{down}}} \\text{reserve}_{h,m,y,z,t,p}</span>
+<span class="sd">      + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}</span>
+<span class="sd">    \\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \\sum_{p \\in \\text{products}_{\\text{up}}} \\text{reserve}_{h,m,y,z,t,p}</span>
+<span class="sd">      + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}</span>
+<span class="sd">    \\le \\eta^{\\text{out}}_{y,t} \\cdot S_{h-1,m,y,z,t}</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \\eta^{\\text{in}}_{y,t} \\left(</span>
+<span class="sd">      \\sum_{p \\in \\text{products}_{\\text{down}}} \\text{reserve}_{h,m,y,z,t,p}</span>
+<span class="sd">      + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}</span>
+<span class="sd">    \\right)</span>
+<span class="sd">    \\le \\text{cap}_{y,z,t} \\cdot \\text{EP}_t - S_{h-1,m,y,z,t}</span>
 
 <span class="sd">Per ``(h, m, y, z, p)`` zonal requirement:</span>
 
@@ -883,6 +916,7 @@
         <span class="p">}</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_zt</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_storage_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;storage_tech&#39;</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[])</span>
 
         <span class="c1"># Same p_max_pu / p_min_pu sources as gen_up_bound_rule.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_p_max_pu</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;max_gen_profile&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
@@ -919,6 +953,15 @@
         <span class="n">model</span><span class="o">.</span><span class="n">reserve_headroom_down_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">headroom_down_rule</span>
         <span class="p">)</span>
+        <span class="c1"># SOC energy feasibility for storage reserves: upward reserve</span>
+        <span class="c1"># cannot drain storage below 0; downward reserve cannot overfill</span>
+        <span class="c1"># storage above cap_existing * epr.</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">reserve_storage_soc_up_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte_storage</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage_soc_up_rule</span>
+        <span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">reserve_storage_soc_down_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte_storage</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage_soc_down_rule</span>
+        <span class="p">)</span>
 
         <span class="c1"># Per-(h, m, y, z, product) zonal requirement.</span>
         <span class="n">model</span><span class="o">.</span><span class="n">reserve_requirement_cons</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">make_tupledict</span><span class="p">(</span>
@@ -939,7 +982,13 @@
         <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddReserveConstraints.headroom_up_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.headroom_up_rule">[docs]</a>    <span class="k">def</span> <span class="nf">headroom_up_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;``sum_{p in up} reserve[..., p] + gen &lt;= cap * p_max * dt``.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Power headroom for upward reserves.</span>
+
+<span class="sd">        Generators: ``sum_{p in up} reserve[..., p] + gen &lt;= cap * p_max * dt``.</span>
+<span class="sd">        Storage (bidirectional): ``sum_{p in up} reserve[..., p] + gen - charge</span>
+<span class="sd">        &lt;= cap * p_max * dt`` (reducing scheduled charging also frees upward</span>
+<span class="sd">        net-injection headroom).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="c1"># Skip when no (te, p) in up direction is eligible -- the sum</span>
@@ -957,17 +1006,37 @@
             <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
             <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">p_max_pu</span> <span class="o">*</span> <span class="n">dt</span>
         <span class="p">)</span>
+        <span class="k">if</span> <span class="n">te</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_storage_set</span><span class="p">:</span>
+            <span class="n">lhs</span> <span class="o">-=</span> <span class="n">model</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddReserveConstraints.headroom_down_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.headroom_down_rule">[docs]</a>    <span class="k">def</span> <span class="nf">headroom_down_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;``sum_{p in down} reserve[..., p] &lt;= gen - cap * p_min * dt``.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Power headroom for downward reserves.</span>
+
+<span class="sd">        Generators: ``sum_{p in down} reserve[..., p] &lt;= gen - cap * p_min * dt``.</span>
+<span class="sd">        Storage (bidirectional): ``sum_{p in down} reserve[..., p] + charge</span>
+<span class="sd">        - gen &lt;= cap * p_max * dt`` (reducing scheduled discharging and/or</span>
+<span class="sd">        increasing charging up to the inverter limit).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">)]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="n">p_min_pu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_min_pu</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">dt</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;dt&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">te</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_storage_set</span><span class="p">:</span>
+            <span class="n">p_max_pu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_max_pu</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                    <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span>
+                <span class="p">)</span>
+                <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">p_max_pu</span> <span class="o">*</span> <span class="n">dt</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">p_min_pu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_min_pu</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
                 <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span>
@@ -975,6 +1044,60 @@
             <span class="p">)</span>
             <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
             <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">p_min_pu</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="AddReserveConstraints.storage_soc_up_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.storage_soc_up_rule">[docs]</a>    <span class="k">def</span> <span class="nf">storage_soc_up_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;SOC energy feasibility for upward storage reserves.</span>
+
+<span class="sd">        ``sum_{p in up} reserve[..., p] + gen - charge &lt;= de * storage[h-1]``:</span>
+<span class="sd">        if upward reserve is deployed over the step, the unit first curtails</span>
+<span class="sd">        scheduled charging (up to ``charge``) and discharges any remainder</span>
+<span class="sd">        from ``storage[h-1]`` without dropping below zero.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">)]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">de</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;discharge_efficiency&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span>
+            <span class="p">)</span>
+            <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="o">-</span> <span class="n">de</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="AddReserveConstraints.storage_soc_down_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.storage_soc_down_rule">[docs]</a>    <span class="k">def</span> <span class="nf">storage_soc_down_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;SOC energy feasibility for downward storage reserves.</span>
+
+<span class="sd">        ``ce * (sum_{p in down} reserve[..., p] + charge - gen)</span>
+<span class="sd">        &lt;= cap_existing * epr - storage[h-1]``:</span>
+<span class="sd">        if downward reserve is deployed over the step, the unit first</span>
+<span class="sd">        curtails scheduled discharging (up to ``gen``) and charges any</span>
+<span class="sd">        remainder without exceeding ``cap_existing * epr``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">)]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">ce</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;charge_efficiency&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="n">epr</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;energy_to_power_ratio&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">]</span>
+        <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ce</span> <span class="o">*</span> <span class="p">(</span>
+                <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                    <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span>
+                <span class="p">)</span>
+                <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">storage</span><span class="p">[</span><span class="n">h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">epr</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
