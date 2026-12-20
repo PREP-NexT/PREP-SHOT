@@ -801,17 +801,17 @@
 <span class="sd">    </span>
 <span class="sd">    \\begin{align}</span>
 <span class="sd">    \\text{total present value} &amp;= \\frac{B}{(1+r)^m} + \\frac{B}{(1+r)^{m+1}}</span>
-<span class="sd">    + \\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\</span>
-<span class="sd">    &amp;= B(1+r)^{(1-m)}\\frac{1-(1+r)^k}{r}</span>
+<span class="sd">    + \\cdots + \\frac{B}{(1+r)^{m+k-1}} \\\\</span>
+<span class="sd">    &amp;= B(1+r)^{1-m}\\frac{1-(1+r)^{-k}}{r}</span>
 <span class="sd">    \\end{align}</span>
 
 <span class="sd">And we can calculate the variable factor as follows:</span>
 
 <span class="sd">.. math::</span>
 <span class="sd">    :nowrap:</span>
-<span class="sd">    </span>
+
 <span class="sd">    \\begin{align}</span>
-<span class="sd">    \\text{factor}_{y}^{var} &amp;= (1+r)^{1-m_y}\\frac{1-(1+r)^{k_y}}{r} \\\\</span>
+<span class="sd">    \\text{factor}_{y}^{\\text{var}} &amp;= (1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r} \\\\</span>
 <span class="sd">    m_{y} &amp;= y - y_\\text{min} \\\\</span>
 <span class="sd">    k_{y} &amp;= y_\\text{periods}</span>
 <span class="sd">    \\end{align}</span>
@@ -820,7 +820,7 @@
 
 <span class="sd">We can equate the fixed factor with the variable factor as follows:</span>
 
-<span class="sd">.. math:: \\text{factor}_{y}^\\text{fix} = factor_{y}^\\text{var}</span>
+<span class="sd">.. math:: \\text{factor}_{y}^\\text{fix} = \\text{factor}_{y}^\\text{var}</span>
 
 <span class="sd">**Investment Factor**</span>
 
@@ -835,60 +835,35 @@
 <span class="sd">  (WACC, or otherwise known as the interest rate): :math:`i`</span>
 <span class="sd">* Discount rate: :math:`r`</span>
 <span class="sd">* :math:`m`-th modeled year: :math:`m = y - y_\\text{min}`</span>
-<span class="sd">* Length of :math:`m`-th planning periods: :math:`k`</span>
+<span class="sd">* Depreciation period (asset lifetime): :math:`n`</span>
+<span class="sd">* Remaining horizon length from :math:`y` through :math:`y_\\text{max}`:</span>
+<span class="sd">  :math:`k = y_\\text{max} - y + 1`</span>
 
-<span class="sd">The total present value can be calculated as follows:</span>
+<span class="sd">An upfront capital outlay :math:`P` is amortized over its lifetime</span>
+<span class="sd">:math:`n` at rate :math:`i` into an equal annual payment :math:`A`</span>
+<span class="sd">using the capital recovery factor (CRF):</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    A = P \\cdot \\text{CRF}(i, n) = P \\frac{i}{1 - (1 + i)^{-n}}</span>
+
+<span class="sd">To keep investment annuities on the exact same discounting grid as</span>
+<span class="sd">annual operational and fixed costs (where year :math:`\\tau` carries</span>
+<span class="sd">discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the first</span>
+<span class="sd">modeled year :math:`y_\\text{min}` has weight 1), only the</span>
+<span class="sd">:math:`H = \\min(n, k)` annual payments falling within the planning</span>
+<span class="sd">horizon are summed:</span>
 
 <span class="sd">.. math::</span>
 <span class="sd">    :nowrap:</span>
-<span class="sd">    </span>
+
 <span class="sd">    \\begin{align}</span>
-<span class="sd">    \\text{total present value} &amp;= \\frac{P}{(1+r)^m} \\\\</span>
-<span class="sd">    &amp;= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} + \\cdots</span>
-<span class="sd">    + \\frac{A}{(1+i)^n}}{(1+r)^m} \\\\</span>
-<span class="sd">    &amp;= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}</span>
+<span class="sd">    \\text{present value} &amp;= \\sum_{\\tau = y}^{y + H - 1}</span>
+<span class="sd">      \\frac{A}{(1 + r)^{\\tau - y_\\text{min}}}</span>
+<span class="sd">      = A (1 + r)^{1 - m} \\frac{1 - (1 + r)^{-H}}{r} \\\\</span>
+<span class="sd">    \\text{factor}_{y}^{\\text{inv}} &amp;= \\frac{i}{1 - (1 + i)^{-n}}</span>
+<span class="sd">      \\times \\frac{1 - (1 + r)^{-\\min(n, k)}}{r (1 + r)^{m - 1}}</span>
 <span class="sd">    \\end{align}</span>
-
-<span class="sd">From the above, we can solve for the annualized cost of depreciation periods,</span>
-<span class="sd">:math:`A`, as:</span>
-
-<span class="sd">.. math::</span>
-
-<span class="sd">    A = P\\frac{i}{1-(1+i)^{-n}}</span>
-
-<span class="sd">The capital recovery factor is then calculated as:</span>
-
-<span class="sd">.. math::</span>
-
-<span class="sd">    \\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}</span>
-
-<span class="sd">Let&#39;s focus on the time periods that fall within the modelled time horizon</span>
-<span class="sd">(indicated in black colour).</span>
-<span class="sd">We can calculate the length of time periods, :math:`k`, as follows:</span>
-
-<span class="sd">.. math::</span>
-
-<span class="sd">    k = y_{max} - y</span>
-
-<span class="sd">Using :math:`k`, we can calculate the net present value as follows:</span>
-
-<span class="sd">.. math::</span>
-
-<span class="sd">    \\text{net present value} =</span>
-<span class="sd">    \\begin{cases} </span>
-<span class="sd">    \\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} + \\cdots </span>
-<span class="sd">    + \\frac{A}{(1+r)^{min(n, k)}}}{(1+r)^m} \\text{if} \\quad n \\le k \\\\</span>
-<span class="sd">    \\text{total present value}\\quad \\text{if }n &gt; k \\\\</span>
-<span class="sd">    \\frac{A\\frac{1-(1+r)^{-k}}{r}}{(1+r)^m} = P\\frac{i}{1-(1+i)^{-n}}\\times</span>
-<span class="sd">    \\frac{1-(1+r)^{-k}}{r(1+r)^m} &amp; \\text{otherwise}</span>
-<span class="sd">    \\end{cases}</span>
-
-<span class="sd">And we can calculate the investment factor as follows:</span>
-
-<span class="sd">.. math::</span>
-
-<span class="sd">    factor_{y}^{inv} = \\frac{i}{1-(1+i)^{-n}}\\times</span>
-<span class="sd">    \\frac{1-(1+r)^{-min(n,k)}}{r(1+r)^m}</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">List</span>
 <span class="kn">from</span> <span class="nn">itertools</span> <span class="kn">import</span> <span class="n">product</span>
@@ -1008,13 +983,13 @@
 <span class="sd">    2050, compute the investment cost factor:</span>
 
 <span class="sd">    &gt;&gt;&gt; calc_inv_cost_factor(20, 0.05, 2025, 0.05, 2020, 2050)</span>
-<span class="sd">    0.783526</span>
+<span class="sd">    0.822702</span>
 <span class="sd">    </span>
-<span class="sd">    If the depreciation perios is 100 years, compute the investment cost factor</span>
+<span class="sd">    If the depreciation period is 100 years, compute the investment cost factor</span>
 <span class="sd">    for the same scenario:</span>
 <span class="sd">    </span>
 <span class="sd">    &gt;&gt;&gt; calc_inv_cost_factor(100, 0.05, 2025, 0.05, 2020, 2050)</span>
-<span class="sd">    0.567482</span>
+<span class="sd">    0.595856</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">check_positive</span><span class="p">(</span><span class="n">dep_period</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">,</span> <span class="n">year_built</span><span class="p">,</span> <span class="n">year_min</span><span class="p">,</span> <span class="n">year_max</span><span class="p">)</span>
@@ -1026,7 +1001,7 @@
     <span class="n">years_to_max</span> <span class="o">=</span> <span class="n">year_max</span> <span class="o">-</span> <span class="n">year_built</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">interest_rate</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">interest_rate</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dep_period</span><span class="p">))</span>
              <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">dep_period</span><span class="p">,</span> <span class="n">years_to_max</span><span class="p">)))</span>
-             <span class="o">/</span> <span class="p">(</span><span class="n">discount_rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">years_since_min</span><span class="p">))</span></div>
+             <span class="o">/</span> <span class="p">(</span><span class="n">discount_rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">years_since_min</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span></div>
 
 <div class="viewcode-block" id="calc_cost_factor"><a class="viewcode-back" href="../../api/prepshot.utils.html#prepshot.utils.calc_cost_factor">[文档]</a><span class="k">def</span> <span class="nf">calc_cost_factor</span><span class="p">(</span>
     <span class="n">discount_rate</span> <span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
