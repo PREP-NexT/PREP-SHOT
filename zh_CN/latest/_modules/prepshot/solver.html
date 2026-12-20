@@ -366,6 +366,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#config">Config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -810,7 +811,7 @@
             <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> library failed to load automatically.&quot;</span> 
             <span class="o">+</span> <span class="s2">&quot;Attempting to load manually.&quot;</span><span class="p">,</span> <span class="n">solver</span>
         <span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;solver_path&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;solver_path&#39;</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">&quot;Solver path for </span><span class="si">{</span><span class="n">solver</span><span class="si">}</span><span class="s2"> not found in the configuration.&quot;</span>
             <span class="p">)</span>

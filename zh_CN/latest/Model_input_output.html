@@ -374,6 +374,7 @@
 <li class="toctree-l4"><a class="reference internal" href="api/prepshot._model.heat_rate.html#config">Config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1122,9 +1123,11 @@ finance_public_debt_max_zone</p></td>
 <td><p>美元</p></td>
 <td><p>整个规划期内系统总成本的净现值。</p></td>
 </tr>
-<tr class="row-even"><td><p>cost_var, cost_var_breakdown</p></td>
+<tr class="row-even"><td><p>cost_var, cost_var_breakdown, cost_fuel_breakdown</p></td>
 <td><p>美元</p></td>
-<td><p>可变 O&amp;M + 燃料成本 (总值与按 <code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 的明细)。</p></td>
+<td><p>Variable O&amp;M + fuel cost (total and per-(year, zone, tech)),
+plus the per-(year, zone, tech) fuel cost component on its own
+(including piecewise heat-rate fuel costs when enabled).</p></td>
 </tr>
 <tr class="row-odd"><td><p>cost_fix, cost_fix_breakdown</p></td>
 <td><p>美元</p></td>

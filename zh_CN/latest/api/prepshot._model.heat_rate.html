@@ -374,6 +374,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#config">Config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -906,6 +907,20 @@ loop when <code class="docutils literal notranslate"><span class="pre">hasattr(m
 <dl class="field-list simple">
 <dt class="field-odd">返回类型</dt>
 <dd class="field-odd"><p><em>ExprBuilder</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prepshot._model.heat_rate.build_heat_rate_fuel_breakdown">
+<span class="sig-prename descclassname"><span class="pre">prepshot._model.heat_rate.</span></span><span class="sig-name descname"><span class="pre">build_heat_rate_fuel_breakdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/heat_rate.html#build_heat_rate_fuel_breakdown"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown" title="永久链接至目标">¶</a></dt>
+<dd><p>Return per-<code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> NPV fuel cost expressions for
+technologies using a piecewise-linear heat-rate curve.</p>
+<p>Returns an empty dict when piecewise heat rates are disabled or no
+curves are loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型</dt>
+<dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
 </dd></dl>
