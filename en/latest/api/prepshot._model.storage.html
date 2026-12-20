@@ -801,13 +801,15 @@
 <p>This module contains energy storage related functions. Symmetrical energy
 storage system is considered in this module. It means that the energy storage
 system has the same power capacity for charging and discharging.</p>
-<p>Similar to the power discharging process, the charging energy drawn from
-the grid by storage technology <span class="math notranslate nohighlight">\(e\)</span> in each time step
-(<span class="math notranslate nohighlight">\({\rm{charge}}_{h,m,y,z,e}\)</span>) is limited by the existing installed
-capacity:</p>
+<p>For a symmetric energy storage system sharing a single power-conversion
+interface, the combined grid-side charging
+(<span class="math notranslate nohighlight">\({\rm{charge}}_{h,m,y,z,e}\)</span>) and discharging
+(<span class="math notranslate nohighlight">\({\rm{gen}}_{h,m,y,z,e}\)</span>) energy in each time step cannot exceed
+the available installed power capacity:</p>
 <div class="math notranslate nohighlight">
-\[{\rm{charge}}_{h,m,y,z,e}\le
-{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h
+\[{\rm{charge}}_{h,m,y,z,e}+{\rm{gen}}_{h,m,y,z,e}\le
+{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times
+p^{\max}_{e,z,y,m,h}\times\Delta h
 \quad\forall h,m,y,z,e\in {\mathcal{STOR}}\]</div>
 <p>Changes in stored electricity
 (<span class="math notranslate nohighlight">\({\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\)</span>) in two successive periods
@@ -870,13 +872,13 @@ based on the proportion of the maximum storage capacity, as follows:</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule">
 <span class="sig-name descname"><span class="pre">charge_up_bound_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/storage.html#AddStorageConstraints.charge_up_bound_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule" title="Permalink to this definition">¶</a></dt>
-<dd><p>charge[h,m,y,z,te] &lt;= cap_existing * dt.</p>
-<p>Symmetric to gen_up_bound_rule on the discharge side. Bounds
-grid-side charging energy per timestep by the installed power
-capacity (storage is assumed symmetric: same power rating for
-charge and discharge, per the module docstring). Without this
-rule, charge is implicitly capped only by the SOC ceiling --
-letting a 1 MW / 10 MWh battery draw 10 MW for one hour.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">charge[h]</span> <span class="pre">+</span> <span class="pre">gen[h]</span> <span class="pre">&lt;=</span> <span class="pre">cap_existing</span> <span class="pre">*</span> <span class="pre">p_max_pu</span> <span class="pre">*</span> <span class="pre">dt</span></code>.</p>
+<p>For symmetric storage sharing one bidirectional inverter /
+power-conversion unit, total grid-side throughput (charging plus
+discharging) in a single timestep cannot exceed the available
+installed power capacity. Tightens the previous charge-only
+bound and applies the same time-varying <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code>
+availability profile as <code class="docutils literal notranslate"><span class="pre">gen_up_bound_rule</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
 <dd class="field-odd"><ul class="simple">
