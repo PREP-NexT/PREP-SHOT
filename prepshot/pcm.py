@@ -80,10 +80,18 @@ Add a ``pcm_parameters`` block to ``config.json``::
         "horizon_h": 48,
         "step_h": 24,
         "year": 2030,
-        "total_h": 168
+        "total_h": 168,
+        "terminal_storage_penalty": 50.0
     }
 
 Or pass as CLI flags. CLI overrides config.
+
+``terminal_storage_penalty`` (optional, default ``50.0`` $/MWh; set to
+``0`` to disable) prices any terminal storage shortfall below the
+dataset's initial storage level (``storage[h_last] + short >= target``)
+so storage is not drawn down for free at the end of a window. The
+penalty is kept separate and excluded when window objectives are summed
+into the annual cost.
 
 ``total_h`` (optional) caps how many hours from ``hour[0]`` are
 simulated -- useful as a smoke test on large nodal models, where a
@@ -130,6 +138,12 @@ from prepshot.set_up import initialize_environment
 from prepshot.solver import solve_model
 from prepshot.model import create_model
 from prepshot.logs import setup_logging, timer
+
+
+# Default soft terminal storage shortfall penalty ($/MWh) in PCM mode.
+# Keeps storage from draining to zero at window ends without risking
+# infeasibility; set to 0 to disable.
+DEFAULT_TERMINAL_STORAGE_PENALTY = 50.0
 
 
 # ---------- capacity loaders ---------------------------------------------
@@ -269,7 +283,23 @@ def _build_window_params(
     p = dict(full_params)  # shallow copy
     p['hour'] = list(window_hours)
     p['year'] = [int(year)]
-    p['skip_end_storage'] = True  # interior windows: terminal SOC is free
+    p['skip_end_storage'] = True  # use soft terminal target instead of hard cycle
+    tsp = p.get('terminal_storage_penalty')
+    if tsp is None:
+        tsp = DEFAULT_TERMINAL_STORAGE_PENALTY
+    tsp = float(tsp)
+    if tsp < 0:
+        raise ValueError(
+            f"terminal_storage_penalty must be non-negative, got {tsp}"
+        )
+    p['terminal_storage_penalty'] = tsp
+    # Anchor the soft terminal target to the dataset's initial storage
+    # level (not the carried-over SOC from the previous window).
+    if 'terminal_storage_target' not in p:
+        init_esl = full_params.get('initial_energy_storage_level')
+        p['terminal_storage_target'] = (
+            init_esl.copy() if init_esl is not None else {}
+        )
     # Switch hydro from cyclic-wrap to non-cyclic-rolling. With cyclic
     # off, the cascade upstream's outflow at hours before the window
     # start is dropped from the downstream's inflow expression -- the
@@ -668,7 +698,28 @@ def _aggregate(window_outs: list) -> dict:
     return merged
 
 
-def _save_pcm_netcdf(merged: dict, out_path: Path) -> None:
+def _window_objective_excl_penalty(model) -> tuple:
+    """Return ``(objective_excl_penalty, terminal_storage_penalty)``
+    for a solved PCM window.
+
+    The soft terminal-storage shortfall penalty guides end-of-window
+    SOC but is not a real operating cost, so it must be excluded when
+    window objectives are summed into an annual cost.
+    """
+    total = float(model.get_value(model.cost))
+    penalty = (
+        float(model.get_value(model.cost_terminal_storage))
+        if hasattr(model, 'cost_terminal_storage')
+        else 0.0
+    )
+    return total - penalty, penalty
+
+
+def _save_pcm_netcdf(
+    merged: dict,
+    out_path: Path,
+    cost_summary: Optional[dict] = None,
+) -> None:
     """Save per-variable result tables.
 
     For sparse-by-construction outputs (``gen`` / ``charge`` /
@@ -693,8 +744,11 @@ def _save_pcm_netcdf(merged: dict, out_path: Path) -> None:
         df = pd.DataFrame(rows)
         df.to_parquet(out_dir / f'{key}.parquet', compression='zstd')
         schema[key] = list(df.columns)
+    manifest = {'variables': schema, 'format': 'parquet'}
+    if cost_summary is not None:
+        manifest['cost_summary'] = cost_summary
     (out_dir / 'manifest.json').write_text(
-        json.dumps({'variables': schema, 'format': 'parquet'}, indent=2)
+        json.dumps(manifest, indent=2)
     )
     logging.info(
         'PCM dispatch written to %s/ (%d Parquet variables)',
@@ -716,6 +770,7 @@ def run_pcm(
     total_h: Optional[int] = None,
     allow_load_shedding: Optional[bool] = None,
     voll: Optional[float] = None,
+    terminal_storage_penalty: Optional[float] = None,
 ) -> None:
     """Solve PCM dispatch over one year with rolling horizon.
 
@@ -748,6 +803,12 @@ def run_pcm(
         Value of lost load (USD/MWh) for the load-shedding penalty.
         Overrides ``reliability_parameters.voll`` from
         ``config.json`` when set. Defaults to 10000.
+    terminal_storage_penalty : float, optional
+        Soft penalty (USD/MWh) applied to terminal storage shortfall
+        below the dataset's initial level at the last step of each
+        window. Overrides ``pcm_parameters.terminal_storage_penalty``
+        from ``config.json`` when set. Defaults to ``50.0``; set to
+        ``0`` to disable.
     """
     setup_logging()
     scenario_dir = Path(scenario_dir).resolve()
@@ -795,6 +856,26 @@ def run_pcm(
             full_params.get('voll', 10000.0),
         )
 
+    # Terminal storage penalty: CLI / kwarg wins over config; config
+    # wins over DEFAULT_TERMINAL_STORAGE_PENALTY. Explicit 0 disables.
+    if terminal_storage_penalty is not None:
+        tsp = float(terminal_storage_penalty)
+    elif pcm_block.get('terminal_storage_penalty') is not None:
+        tsp = float(pcm_block['terminal_storage_penalty'])
+    else:
+        tsp = DEFAULT_TERMINAL_STORAGE_PENALTY
+    if tsp < 0:
+        raise ValueError(
+            f"terminal_storage_penalty must be non-negative, got {tsp}"
+        )
+    full_params['terminal_storage_penalty'] = tsp
+    if tsp > 0:
+        logging.info(
+            'PCM: soft terminal storage penalty = %.2f $/MWh', tsp
+        )
+    else:
+        logging.info('PCM: soft terminal storage penalty disabled (0 $/MWh)')
+
     if cap_source:
         cap_lookup = load_fixed_capacity(
             Path(cap_source), int(year), scenario_dir
@@ -828,6 +909,7 @@ def run_pcm(
             len(full_hours),
         )
     window_outs = []
+    window_costs = []
     t = 0
     while t < n_hours:
         wh_end_idx = min(t + horizon_h, n_hours)
@@ -849,6 +931,15 @@ def run_pcm(
                 f'failed to solve to optimality.'
             )
 
+        obj_excl_penalty, term_penalty = _window_objective_excl_penalty(m)
+        window_costs.append({
+            'window_start': int(window_hours[0]),
+            'window_end': int(window_hours[-1]),
+            'commit_start': int(commit_hours[0]),
+            'commit_end': int(commit_hours[-1]),
+            'objective_excl_penalty': obj_excl_penalty,
+            'terminal_storage_penalty': term_penalty,
+        })
         window_outs.append(
             _extract_window_dispatch(m, commit_hours, int(year))
         )
@@ -862,8 +953,24 @@ def run_pcm(
         t += step_h
 
     merged = _aggregate(window_outs)
+    cost_summary = {
+        'terminal_storage_penalty_rate': tsp,
+        'total_objective_excl_penalty': sum(
+            w['objective_excl_penalty'] for w in window_costs
+        ),
+        'total_terminal_storage_penalty': sum(
+            w['terminal_storage_penalty'] for w in window_costs
+        ),
+        'windows': window_costs,
+    }
+    logging.info(
+        'PCM total window objective (excl. terminal storage penalty): '
+        '%.2f (excluded penalty: %.2f)',
+        cost_summary['total_objective_excl_penalty'],
+        cost_summary['total_terminal_storage_penalty'],
+    )
     out_path = scenario_dir / 'output' / 'baseline_pcm.nc'
-    _save_pcm_netcdf(merged, out_path)
+    _save_pcm_netcdf(merged, out_path, cost_summary=cost_summary)
 
 
 def main() -> None:
@@ -889,6 +996,10 @@ def main() -> None:
                         'every (h, m, y, z) priced at VOLL.')
     p.add_argument('--voll', type=float, default=None,
                    help='Value of lost load in $/MWh (default 10000).')
+    p.add_argument('--terminal-storage-penalty', type=float, default=None,
+                   help='Soft penalty ($/MWh) for terminal storage '
+                        'shortfall below initial level (default 50; '
+                        'set 0 to disable).')
     args = p.parse_args()
     run_pcm(
         args.scenario,
@@ -899,6 +1010,7 @@ def main() -> None:
         total_h=args.total_h,
         allow_load_shedding=args.allow_load_shedding,
         voll=args.voll,
+        terminal_storage_penalty=args.terminal_storage_penalty,
     )
 
 

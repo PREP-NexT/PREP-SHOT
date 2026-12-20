@@ -95,10 +95,15 @@ class AddCostObjective:
         # match the variable-cost convention. Zero when load
         # shedding is disabled.
         model.cost_lns = self.lns_cost_rule()
+        # Soft terminal-storage shortfall penalty (PCM Option 1,
+        # Issue #55). Kept separate from real operating cost so PCM
+        # runners can exclude it when summing window objectives.
+        model.cost_terminal_storage = self.terminal_storage_penalty_rule()
         model.cost = model.cost_var + model.cost_newtech                     \
             + model.cost_fix + model.cost_newline                            \
             + model.cost_carbon + model.cost_carbon_offset                   \
             + model.cost_uc + model.cost_lns                                 \
+            + model.cost_terminal_storage                                    \
             - model.income
         model.set_objective(model.cost, sense=poi.ObjectiveSense.Minimize)
 
@@ -124,6 +129,29 @@ class AddCostObjective:
                             * model.lns[h, m, y, z]
                         )
         return cost
+
+    def terminal_storage_penalty_rule(self) -> "poi.ExprBuilder":
+        """Soft penalty on terminal storage shortfall below target.
+
+        Prices each MWh of ``model.storage_shortfall`` at
+        ``terminal_storage_penalty`` ($/MWh), discounted by
+        ``var_factor[y, z] / weight`` to match ``cost_var`` and
+        ``cost_lns``. Returns a zero ExprBuilder when disabled or in
+        CEM mode.
+        """
+        model = self.model
+        if not hasattr(model, 'storage_shortfall'):
+            return poi.ExprBuilder(0)
+        penalty = float(model.params.get('terminal_storage_penalty') or 0.0)
+        if penalty <= 0.0:
+            return poi.ExprBuilder(0)
+        vf = model.params['var_factor']
+        w = model.params['weight']
+        cost = poi.ExprBuilder()
+        for (m, y, z, te), short_var in model.storage_shortfall.items():
+            cost += penalty / w * vf[y, z] * short_var
+        return cost
+
     def fuel_cost_breakdown(
         self, y : int, z : str, te : str
     ) -> poi.ExprBuilder:
