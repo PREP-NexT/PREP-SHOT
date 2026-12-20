@@ -136,7 +136,9 @@ class AddTransmissionConstraints:
         )
         cap_lines_existing = poi.ExprBuilder()
         new_capacity_line = poi.quicksum(
-            model.cap_newline[yy, z, z1] for yy in year[:year.index(y) + 1]
+            model.cap_newline[yy, z, z1]
+            for yy in year[:year.index(y) + 1]
+            if y - yy < lifetime[z, z1, yy]
         )
         cap_lines_existing += new_capacity_line
         cap_lines_existing += remaining_capacity_line

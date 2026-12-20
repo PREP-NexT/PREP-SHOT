@@ -51,7 +51,7 @@ def create_data_array(
         index_tuple = [i[0] for i in index_tuple]
     data_values = data.map(extractor)
     data = np.array(
-        [data_values[tuple_] for tuple_ in index_tuple]
+        [data_values.get(tuple_, 0.0) for tuple_ in index_tuple]
     ).reshape([len(coord) for coord in coords.values()])
     return xr.DataArray(data=data,
                         dims=dims,
@@ -79,10 +79,10 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
     data_vars = {}
     data_vars['trans_export'] = create_data_array(
         model.trans_export, ['hour', 'month', 'year', 'zone1', 'zone2'],
-        'TWh', 
+        'MWh',
         model)
     data_vars['gen'] = create_data_array(
-        model.gen, ['hour', 'month', 'year', 'zone', 'tech'], 'TWh', model)
+        model.gen, ['hour', 'month', 'year', 'zone', 'tech'], 'MWh', model)
     data_vars['install'] = create_data_array(
         model.cap_existing, ['year', 'zone', 'tech'], 'MW', model
     )
@@ -92,10 +92,26 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
     data_vars['charge'] = create_data_array(
         model.charge, ['hour', 'month', 'year', 'zone', 'tech'], 'MWh', model
     )
-    data_vars['cost_var_breakdown'] = create_data_array(
+    cost_var_tech_da = create_data_array(
         model.cost_var_tech_breakdown, ['year', 'zone', 'tech'],
         'dollar', model
     )
+    cost_fuel_da = create_data_array(
+        model.cost_fuel_breakdown, ['year', 'zone', 'tech'],
+        'dollar', model
+    )
+    seg_breakdown = getattr(model, 'cost_fuel_segment_breakdown', None)
+    if seg_breakdown:
+        from pyoptinterface._src.tupledict import tupledict
+        seg_da = create_data_array(
+            tupledict(seg_breakdown), ['year', 'zone', 'tech'],
+            'dollar', model
+        )
+        cost_fuel_da = (cost_fuel_da + seg_da).assign_attrs(unit='dollar')
+    data_vars['cost_fuel_breakdown'] = cost_fuel_da
+    data_vars['cost_var_breakdown'] = (
+        cost_var_tech_da + cost_fuel_da
+    ).assign_attrs(unit='dollar')
     data_vars['cost_fix_breakdown'] = create_data_array(
         model.cost_fix_tech_breakdown, ['year', 'zone', 'tech'],
         'dollar', model
@@ -277,8 +293,10 @@ def update_output_filename(
     str
         The updated output filename.
     """
-    output_filename = output_filename + '_'.join(
-        f'{key}_{value}' for key, value in vars(args).items() 
+    suffix = '_'.join(
+        f'{key}_{value}' for key, value in vars(args).items()
         if value is not None
     )
+    if suffix:
+        return f'{output_filename}_{suffix}'
     return output_filename
