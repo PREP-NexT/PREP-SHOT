@@ -51,6 +51,7 @@ jobs:
           python -m unittest discover -s tests -p "test_long_format.py" -v
           python -m unittest discover -s tests -p "test_sparse_zone_tech.py" -v
           python -m unittest discover -s tests -p "test_pcm_terminal_storage.py" -v
+          python -m unittest discover -s tests -p "test_storage_power_bound.py" -v
           python -m unittest discover -s tests -p "test_pjm5_benchmark.py" -v
 
       - name: Run end-to-end regression test

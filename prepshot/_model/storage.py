@@ -5,15 +5,17 @@
 storage system is considered in this module. It means that the energy storage
 system has the same power capacity for charging and discharging.
 
-Similar to the power discharging process, the charging energy drawn from
-the grid by storage technology :math:`e` in each time step
-(:math:`{\\rm{charge}}_{h,m,y,z,e}`) is limited by the existing installed
-capacity:
+For a symmetric energy storage system sharing a single power-conversion
+interface, the combined grid-side charging
+(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging
+(:math:`{\\rm{gen}}_{h,m,y,z,e}`) energy in each time step cannot exceed
+the available installed power capacity:
 
 .. math::
 
-    {\\rm{charge}}_{h,m,y,z,e}\\le
-    {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\\Delta h
+    {\\rm{charge}}_{h,m,y,z,e}+{\\rm{gen}}_{h,m,y,z,e}\\le
+    {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times
+    p^{\\max}_{e,z,y,m,h}\\times\\Delta h
     \\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}
 
 Changes in stored electricity
@@ -81,6 +83,7 @@ class AddStorageConstraints:
             Model object depending on the solver.
         """
         self.model = model
+        self._p_max_pu = dict(model.params.get('max_gen_profile') or {})
         # Iterate sparsely over (z, te) pairs in ``model.active_zt_storage``.
         # Matches the sparse creation of ``model.storage`` / ``model.gen`` /
         # ``model.charge`` in model.py: a storage tech that is not
@@ -314,19 +317,21 @@ class AddStorageConstraints:
     def charge_up_bound_rule(
         self, h : int, m : int, y : int, z : str, te : str
     ) -> poi.ConstraintIndex:
-        """charge[h,m,y,z,te] <= cap_existing * dt.
+        """``charge[h] + gen[h] <= cap_existing * p_max_pu * dt``.
 
-        Symmetric to gen_up_bound_rule on the discharge side. Bounds
-        grid-side charging energy per timestep by the installed power
-        capacity (storage is assumed symmetric: same power rating for
-        charge and discharge, per the module docstring). Without this
-        rule, charge is implicitly capped only by the SOC ceiling --
-        letting a 1 MW / 10 MWh battery draw 10 MW for one hour.
+        For symmetric storage sharing one bidirectional inverter /
+        power-conversion unit, total grid-side throughput (charging plus
+        discharging) in a single timestep cannot exceed the available
+        installed power capacity. Tightens the previous charge-only
+        bound and applies the same time-varying ``p_max_pu``
+        availability profile as ``gen_up_bound_rule``.
         """
         model = self.model
+        p_max_pu = self._p_max_pu.get((te, z, y, m, h), 1)
         lhs = (
             model.charge[h, m, y, z, te]
-            - model.cap_existing[y, z, te] * model.params['dt']
+            + model.gen[h, m, y, z, te]
+            - model.cap_existing[y, z, te] * p_max_pu * model.params['dt']
         )
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
