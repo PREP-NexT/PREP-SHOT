@@ -6,8 +6,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="api/prepshot._model.finance.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="Public-debt accounting and caps for new-build investment. Each new-tech investment carries a public-debt obligation equal to public_debt_ratio[te] times its discounted investment cost. The module e..." />
-<meta name="description" content="Public-debt accounting and caps for new-build investment. Each new-tech investment carries a public-debt obligation equal to public_debt_ratio[te] times its discounted investment cost. The module e..." />
+<meta property="og:description" content="Public-debt accounting and caps for new-build investment. Each new-tech investment carries an upfront (undiscounted, non-truncated) public-debt principal equal to public_debt_ratio[te] times its ov..." />
+<meta name="description" content="Public-debt accounting and caps for new-build investment. Each new-tech investment carries an upfront (undiscounted, non-truncated) public-debt principal equal to public_debt_ratio[te] times its ov..." />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>finance &mdash; PREP-SHOT (latest) 简体中文文档</title>
 
@@ -426,6 +426,7 @@
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -800,16 +801,29 @@
 <section id="module-prepshot._model.finance">
 <span id="finance"></span><h1>finance<a class="headerlink" href="#module-prepshot._model.finance" title="此标题的永久链接">¶</a></h1>
 <p>Public-debt accounting and caps for new-build investment.</p>
-<p>Each new-tech investment carries a public-debt obligation equal to
-<code class="docutils literal notranslate"><span class="pre">public_debt_ratio[te]</span></code> times its discounted investment cost. The
-module exposes that obligation as an indexed expression
-<code class="docutils literal notranslate"><span class="pre">public_debt_newtech[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code> and (optionally) caps the public
-debt taken on each year, system-wide and per-zone:</p>
+<p>Each new-tech investment carries an upfront (undiscounted, non-truncated)
+public-debt principal equal to <code class="docutils literal notranslate"><span class="pre">public_debt_ratio[te]</span></code> times its
+overnight capital outlay <code class="docutils literal notranslate"><span class="pre">technology_investment_cost[te,</span> <span class="pre">y]</span> <span class="pre">*</span>
+<span class="pre">cap_newtech[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code>. Unlike <code class="docutils literal notranslate"><span class="pre">cost_newtech_breakdown</span></code> in the NPV
+objective, public-debt budgets are NOT multiplied by <code class="docutils literal notranslate"><span class="pre">inv_factor</span></code>:
+borrowing limits constrain actual principal disbursed in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>
+without horizon-end salvage truncation, base-year discounting, or
+project-WACC interest premiums.</p>
+<p>Because <code class="docutils literal notranslate"><span class="pre">cap_newtech[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code> represents total capacity added over
+the modeled stage <code class="docutils literal notranslate"><span class="pre">[y,</span> <span class="pre">next_modeled_year)</span></code> of length
+<span class="math notranslate nohighlight">\(\Delta Y_y\)</span> (computed per modeled year to support both uniform
+and non-uniform planning-year grids, with <span class="math notranslate nohighlight">\(\Delta Y_{y_{\max}} = 1\)</span>),
+annual system-wide and per-zone public-debt limits are scaled by
+<span class="math notranslate nohighlight">\(\Delta Y_y\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}{\rm{public\_debt}}_{y,z,te}
-= {\rm{cost\_newtech}}_{y,z,te} \times r^{\rm{public}}_{te}\\\sum_{z, te} {\rm{public\_debt}}_{y,z,te}
-\le \overline{D^{\rm{sys}}_{y}}\quad\forall y\\\sum_{te} {\rm{public\_debt}}_{y,z,te}
-\le \overline{D^{\rm{zone}}_{y, z}}\quad\forall y, z\end{aligned}\end{align} \]</div>
+= C_{te,y}^{\rm{tech-inv}}
+  \times {\rm{cap}}_{y,z,te}^{\rm{newtech}}
+  \times r^{\rm{public}}_{te}\\\sum_{z, te} {\rm{public\_debt}}_{y,z,te}
+\le \overline{D^{\rm{sys}}_{y}} \times \Delta Y_y
+\quad\forall y\\\sum_{te} {\rm{public\_debt}}_{y,z,te}
+\le \overline{D^{\rm{zone}}_{y, z}} \times \Delta Y_y
+\quad\forall y, z\end{aligned}\end{align} \]</div>
 <p>This module is OFF unless the user provides <code class="docutils literal notranslate"><span class="pre">public_debt_ratio</span></code>;
 the optional caps default to <code class="docutils literal notranslate"><span class="pre">+inf</span></code> (no constraint added).</p>
 <dl class="py class">
@@ -826,9 +840,6 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.__init__" title="永久链接至目标">¶</a></dt>
 <dd><p>Initialize the class and add expressions / constraints.</p>
-<p>Reads <code class="docutils literal notranslate"><span class="pre">model.cost_newtech_breakdown</span></code> (built by
-<code class="xref py py-class docutils literal notranslate"><span class="pre">AddCostObjective</span></code>), so this must run AFTER
-<code class="docutils literal notranslate"><span class="pre">AddCostObjective</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><p><strong>model</strong> (<em>object</em>) -- Model object depending on the solver.</p>
@@ -842,8 +853,11 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.public_debt_max_system_rule">
 <span class="sig-name descname"><span class="pre">public_debt_max_system_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.public_debt_max_system_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.public_debt_max_system_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>System-wide upper bound on public debt taken in year <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
-<p>Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
+<dd><p>System-wide upper bound on public debt taken in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p>Annual cap <code class="docutils literal notranslate"><span class="pre">public_debt_max_system[y]</span></code> is multiplied by the
+stage duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code> so consecutive, multi-year, and
+non-uniform planning-year grids share the same annual budget
+interpretation. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><p><strong>y</strong> (<em>int</em>) -- Year.</p>
@@ -860,7 +874,10 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule">
 <span class="sig-name descname"><span class="pre">public_debt_max_zone_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.public_debt_max_zone_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>Per-zone upper bound on public debt taken in year <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<dd><p>Per-zone upper bound on public debt taken in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p>Annual cap <code class="docutils literal notranslate"><span class="pre">public_debt_max_zone[z,</span> <span class="pre">y]</span></code> is multiplied by the
+stage duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code>. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the
+constraint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">
@@ -880,7 +897,7 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.public_debt_newtech_rule">
 <span class="sig-name descname"><span class="pre">public_debt_newtech_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.public_debt_newtech_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.public_debt_newtech_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>Public-debt obligation incurred by a new-tech investment.</p>
+<dd><p>Upfront public-debt principal incurred by a new-tech investment.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">
@@ -890,7 +907,7 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 </ul>
 </dd>
 <dt class="field-even">返回</dt>
-<dd class="field-even"><p>Discounted public-debt obligation for <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">z,</span> <span class="pre">te)</span></code>.</p>
+<dd class="field-even"><p>Undiscounted upfront public-debt principal for <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">z,</span> <span class="pre">te)</span></code>.</p>
 </dd>
 <dt class="field-odd">返回类型</dt>
 <dd class="field-odd"><p>poi.ExprBuilder</p>

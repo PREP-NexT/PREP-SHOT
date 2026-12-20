@@ -416,6 +416,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -1132,7 +1133,7 @@
     <span class="n">AddCostObjective</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="c1"># Optional public-debt accounting: only wired up when the user</span>
     <span class="c1"># supplies a finance dataset (public_debt_ratio + cost-of-capital</span>
-    <span class="c1"># tables). Reads cost_newtech_breakdown built by AddCostObjective.</span>
+    <span class="c1"># tables).</span>
     <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;public_debt_ratio&#39;</span><span class="p">):</span>
         <span class="n">AddFinanceConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 

@@ -426,6 +426,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
@@ -984,6 +985,28 @@ for the same scenario:</p>
 <span class="go">0.567482</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prepshot.utils.calc_period_lengths">
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_period_lengths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">years</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_period_lengths"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_period_lengths" title="永久链接至目标">¶</a></dt>
+<dd><p>Compute the length (in years) represented by each modeled year.</p>
+<p>Each modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code> represents the forward interval
+<code class="docutils literal notranslate"><span class="pre">[y,</span> <span class="pre">next_modeled_year)</span></code>, matching <code class="docutils literal notranslate"><span class="pre">calc_cost_factor</span></code>; the final
+modeled year represents 1 year. Supports both uniform (e.g., 1-year
+or 5-year) and non-uniform planning-year grids (e.g.,
+<code class="docutils literal notranslate"><span class="pre">[2020,</span> <span class="pre">2022,</span> <span class="pre">2025,</span> <span class="pre">2030,</span> <span class="pre">2040]</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数</dt>
+<dd class="field-odd"><p><strong>years</strong> (<em>iterable</em><em> of </em><em>int</em>) -- Modeled planning years.</p>
+</dd>
+<dt class="field-even">返回</dt>
+<dd class="field-even"><p>Mapping <code class="docutils literal notranslate"><span class="pre">year</span> <span class="pre">-&gt;</span> <span class="pre">delta_y</span></code> in years.</p>
+</dd>
+<dt class="field-odd">返回类型</dt>
+<dd class="field-odd"><p>dict[int, int]</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
