@@ -365,6 +365,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#config">Config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1165,8 +1166,12 @@
         <span class="p">)</span>
         <span class="c1"># Per-segment fuel cost for techs with a piecewise-linear heat</span>
         <span class="c1"># rate curve; zero ExprBuilder when the module is disabled.</span>
-        <span class="kn">from</span> <span class="nn">prepshot._model.heat_rate</span> <span class="kn">import</span> <span class="n">add_heat_rate_fuel_cost</span>
-        <span class="n">model</span><span class="o">.</span><span class="n">cost_fuel_segment</span> <span class="o">=</span> <span class="n">add_heat_rate_fuel_cost</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="kn">from</span> <span class="nn">prepshot._model.heat_rate</span> <span class="kn">import</span> <span class="n">build_heat_rate_fuel_breakdown</span>
+        <span class="n">seg_breakdown</span> <span class="o">=</span> <span class="n">build_heat_rate_fuel_breakdown</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">cost_fuel_segment_breakdown</span> <span class="o">=</span> <span class="n">seg_breakdown</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">cost_fuel_segment</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">expr</span> <span class="ow">in</span> <span class="n">seg_breakdown</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">cost_fuel_segment</span> <span class="o">+=</span> <span class="n">expr</span>
 
         <span class="n">cost_var</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
         <span class="n">cost_var</span> <span class="o">+=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost_var_tech_breakdown</span><span class="p">)</span>
