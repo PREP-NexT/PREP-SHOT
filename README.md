@@ -21,7 +21,7 @@
   <a href="#getting-started">Quick Start</a> |
   <a href="#how-to-contribute">Contribute</a> |
   <a href="#roadmap">Roadmap</a> |
-  <a href="#citation">Citation</a>
+  <a href="#citing-prep-shot">Citation</a>
 </p>
 
 ## Overview
@@ -38,10 +38,10 @@ The clean energy transition is our new moonshot to combat climate change – an 
 
 ## Key Features
 
-- Optimization model based on linear programming for multi-zone energy systems.
-- Cost minimization while meeting given demand time series.
+- Multi-zone, multi-year capacity expansion (CEM) and rolling-horizon production cost modeling (PCM), supporting both LP and optional clustered MILP unit commitment.
+- Cost minimization while meeting demand, operating reserve, carbon policy, DC optimal power flow (DC-OPF with optional N-1 security), piecewise heat-rate, project finance, and cascading hydropower constraints.
 - Adjustable operation on hourly-spaced time steps.
-- Input data in Excel format and output data in ``NetCDF`` format using [Xarray](https://docs.xarray.dev/en/stable/).
+- Input data in long-format ("tidy") CSV format and output data in ``NetCDF`` (via [Xarray](https://docs.xarray.dev/en/stable/)) and Excel formats.
 - Support for multiple CPU and GPU solvers — including [HiGHS](https://highs.dev/), [Gurobi](https://www.gurobi.com/), [COPT](https://www.copt.de/), and [MOSEK](https://www.mosek.com/) via [PyOptInterface](https://github.com/metab0t/PyOptInterface), plus GPU-accelerated [NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) and custom matrix solver plugins (`prepshot.solvers`).
 - Allows input of multiple scenarios for specific parameters.
 - A pure Python program, leveraging [pandas](https://pandas.pydata.org/) and [Xarray](https://docs.xarray.dev/en/stable/) for simplified complex data analysis and extensibility.
@@ -64,16 +64,12 @@ For a local setup follow the steps below.
 
     ```bash
     cd PREP-SHOT
-    conda create -n prep-shot python=3.9
+    conda create -n prep-shot python=3.11 -y
     conda activate prep-shot
-    pip install -r requirements.txt
-    ```
-
-    Alternatively, install PREP-SHOT itself as an editable package (this also pulls in the dependencies declared in `pyproject.toml`):
-
-    ```bash
     pip install -e .
     ```
+
+    Requires Python 3.10–3.12 (`pip install -e .` installs PREP-SHOT in editable mode together with all runtime dependencies from `pyproject.toml`; you can also install dependencies directly via `pip install -r requirements.txt`).
 
     A PyPI release is planned with v2.0; until then, use `pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>` to pin a specific version.
 
@@ -82,7 +78,7 @@ For a local setup follow the steps below.
     Each subdirectory of `examples/` is a self-contained scenario (`config.json` + `params.json` + `input/`). Pick one and run from inside it:
 
     ```bash
-    cd examples/three_zone     # or southeast_asia, thailand
+    cd examples/three_zone     # or southeast_asia, thailand, thailand_pcm, pjm5, rts79, ...
     python -m prepshot
     ```
 
@@ -111,7 +107,7 @@ For example, to solve a scenario on an NVIDIA GPU with cuOpt:
 
 ## 🤝 How to Contribute
 
-To contribute to this project, please read our [Contributing Guidelines](https://prep-next.github.io/PREP-SHOT/en/latest/Changelog.html#contributing-to-prep-shot).
+To contribute to this project, please read our [Contributing Guidelines](https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html).
 
 ## Versioning
 
@@ -148,10 +144,11 @@ Please use the GitHub Issues for public discussions related to bugs, enhancement
 
 ## Roadmap
 
-- [x] `Benders` decomposition-based fast solution framework
 - [x] [`PyOptInterface`](https://github.com/metab0t/PyOptInterface)-based low-memory and fast modelling engine
 - [x] Pluggable direct-CSR matrix solver backends ([NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) GPU support and `prepshot.solvers` plugin discovery)
+- [x] DC optimal power flow (DC-OPF with optional N-1 security), multi-product operating reserves, clustered unit commitment (MILP), piecewise-linear heat rates, project finance/WACC, and rolling-horizon PCM
 - [x] Support for input of cost–supply curves of technologies
+- [ ] `Benders` decomposition-based fast solution framework
 - [ ] Support for expanding conventional hydropower plants
 - [ ] Support for refurbishing conventional hydropower plants to pumped-storage schemes
 - [ ] Support for refurbishing carbon-emission plants to carbon capture and storage (CCS) schemes

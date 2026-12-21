@@ -26,7 +26,7 @@ Given the following:
 * Variable cost of modeled year: :math:`B`
 * Discount rate: :math:`r`
 * :math:`m`-th modeled year: :math:`m = y - y_\\text{min}`
-* Depreciation periods: :math:`n`
+* Stage length: :math:`k = \\Delta Y_y`
 
 The total present value can be calculated as follows:
 

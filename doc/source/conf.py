@@ -8,6 +8,7 @@ import sphinx_rtd_theme
 
 # Tell Sphinx the Location of prep-shot Python Package
 sys.path.insert(0, os.path.abspath('../../'))
+from prepshot import __version__ as prepshot_version
 
 ######################## references ##########################################
 from dataclasses import dataclass, field
@@ -96,20 +97,21 @@ notfound_context = {
             in the version of the documentation you're currently browsing.
         </p>
         <p>
-            If you're currently browsing the
-            <em>latest</em> version of the documentation, try browsing the
-            <a href="/en/stable/"><em>stable</em> version of the documentation</a>.
+            If you're looking for the current documentation, try browsing the
+            <a href="/PREP-SHOT/en/latest/"><em>latest</em> version of the documentation</a>.
         </p>
         <p>
             Alternatively, use the
             <a href="#" onclick="$('#rtd-search-form [name=\\'q\\']').focus()">Search docs</a>
-            box on the left or <a href="/">go to the homepage</a>.
+            box on the left or <a href="/PREP-SHOT/en/latest/">go to the homepage</a>.
         </p>
     """,
 }
 
-# on_rtd is whether we are on readthedocs.org, this line of code grabbed from docs.readthedocs.org
+# Detect production builds (GitHub Pages CI or Read the Docs).
 on_rtd = os.environ.get("READTHEDOCS", None) == "True"
+on_gh_pages = os.environ.get("GITHUB_ACTIONS", None) == "true"
+is_production = on_rtd or on_gh_pages
 
 # Don't add `/en/latest` prefix during local development.
 # This makes it easier to test the custom 404 page by loading `/404.html`
@@ -119,16 +121,6 @@ if not on_rtd:
 
 # Specify the site name for the Open Graph extension.
 ogp_site_name = "PREP-SHOT documentation"
-
-# RTD theme: render an "Edit on GitHub" link in the top-right of every
-# page so readers can fix typos / reword paragraphs without cloning.
-html_context = {
-    "display_github": True,
-    "github_user": "PREP-NexT",
-    "github_repo": "PREP-SHOT",
-    "github_version": "main",
-    "conf_py_path": "/doc/source/",
-}
 
 if not os.getenv("SPHINX_NO_GDSCRIPT"):
     extensions.append("gdscript")
@@ -148,15 +140,18 @@ master_doc = "index"
 # General information about the project
 project = "PREP-SHOT"
 copyright = (
-    "2023-2025, Zhanwei Liu and Xiaogang He (GPL-3.0)"
+    "2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)"
 )
 author = "Zhanwei Liu and Xiaogang He"
 
 # Version info for the project, acts as replacement for |version| and |release|
-# The short X.Y version
-version = os.getenv("READTHEDOCS_VERSION", "latest")
-# The full version, including alpha/beta/rc tags
-release = version
+# The short X.Y version or deployment slug
+version = os.getenv(
+    "DOCS_VERSION_SLUG",
+    os.getenv("READTHEDOCS_VERSION", prepshot_version),
+)
+# The full package version
+release = prepshot_version
 
 # Parse Sphinx tags passed from RTD via environment
 env_tags = os.getenv("SPHINX_TAGS")
@@ -218,7 +213,7 @@ smartquotes = False
 
 # Pygments (syntax highlighting) style to use
 pygments_style = "sphinx"
-highlight_language = "gdscript"
+highlight_language = "python"
 
 # -- Options for HTML output ----------------------------------------------
 
@@ -262,10 +257,10 @@ html_context = {
     "prepshot_docs_basepath": "https://prep-next.github.io/PREP-SHOT/",
     "prepshot_docs_suffix": ".html",
     "prepshot_default_lang": "en",
-    "prepshot_canonical_version": "stable",
+    "prepshot_canonical_version": "latest",
     # Distinguish local development website from production website.
     # This prevents people from looking for changes on the production website after making local changes :)
-    "prepshot_title_prefix": "" if on_rtd else "(DEV) ",
+    "prepshot_title_prefix": "" if is_production else "(DEV) ",
     # Identifies which version subdir this build lives under
     # (`/en/<current_slug>/`), consumed by _templates/versions.html.
     "current_slug": os.getenv("DOCS_VERSION_SLUG", "latest"),
@@ -286,7 +281,7 @@ html_css_files = [
     "css/custom.css?6", # Increment the number at the end when the file changes to bust the cache.
 ]
 
-if not on_rtd:
+if not is_production:
     html_css_files.append("css/dev.css")
 
 html_js_files = [

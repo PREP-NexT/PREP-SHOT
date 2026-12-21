@@ -7,8 +7,8 @@ name = "prepshot"
 dynamic = ["version"]
 description = "Pathways for Renewable Energy Planning coupling Short-term Hydropower OperaTion (PREP-SHOT)"
 readme = "README.md"
-requires-python = ">=3.9"
-license = {text = "MIT"}
+requires-python = ">=3.10"
+license = {text = "GPL-3.0"}
 authors = [
     {name = "Zhanwei Liu", email = "liuzhanwei@u.nus.edu"},
 ]
@@ -16,12 +16,12 @@ keywords = ["energy-systems", "optimization", "hydropower", "linear-programming"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
@@ -45,6 +45,15 @@ dev = [
 docs = [
     "sphinx>=5",
     "sphinx-rtd-theme",
+    "sphinx-tabs",
+    "sphinx-notfound-page",
+    "sphinxext-opengraph",
+    "sphinxcontrib-bibtex",
+    "sphinx-copybutton",
+    "sphinxcontrib-video",
+    "nbsphinx",
+    "ipykernel>=6.0",
+    "sphinx-intl>=2.1",
 ]
 notebook = [
     "jupyterlab>=4",
@@ -54,7 +63,7 @@ notebook = [
 
 [project.urls]
 Homepage = "https://github.com/PREP-NexT/PREP-SHOT"
-Documentation = "https://prep-shot.readthedocs.io"
+Documentation = "https://prep-next.github.io/PREP-SHOT/en/latest/"
 Issues = "https://github.com/PREP-NexT/PREP-SHOT/issues"
 Changelog = "https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/Changelog.rst"
 

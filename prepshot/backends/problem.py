@@ -37,7 +37,7 @@ class TerminationStatus(str, Enum):
 class MatrixProblem:
     """Canonical two-sided LP/MILP in CSR format.
 
-    Formulation (for ``sense == "min"``; negate ``c``/``obj_offset`` for max):
+    Formulation (for ``sense == "min"``; negate ``c``/``obj_offset`` for max)::
 
         min   c^T x + obj_offset
         s.t.  c_l <= A x <= c_u

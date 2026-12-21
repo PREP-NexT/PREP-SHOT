@@ -94,7 +94,7 @@ Inputs
 
 * ``tech_reserve_eligible.csv`` -- columns ``tech, product, eligible``.
   Missing rows default to ``eligible=0``. v1.12 files (cols ``tech,
-  eligible``) are NOT readable by this module; migrate by:
+  eligible``) are NOT readable by this module; migrate by::
 
       old:  Coal,1
       new:  Coal,regulation_up,1

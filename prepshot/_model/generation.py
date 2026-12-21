@@ -77,10 +77,9 @@ we can constrain the maximum ramping up and down respectively, as follows:
     \\Delta h\\times {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}
     \\quad\\forall h,m,y,z,e\\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}}
 
-where :math:`{{R}}_e^{\\rm{up}}$/${{R}}_e^{\\rm{down}}` is the allowed
-maximum/minimum ramping up/down capacity of technology :math:`e` in two
-successive periods, expressed as a percentage of the existing capacity
-of storage technology :math:`e`.
+where :math:`R_e^{\\rm{up}}` and :math:`R_e^{\\rm{down}}` are the allowed
+maximum ramping up and down rates of technology :math:`e` per hour,
+expressed as a fraction of the existing capacity of technology :math:`e`.
 
 """
 import pyoptinterface as poi

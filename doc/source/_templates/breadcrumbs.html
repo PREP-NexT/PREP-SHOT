@@ -2,9 +2,6 @@
 
 {% block breadcrumbs %}
 <li>
-	<div style="font-size: 105%;font-weight: 600;">
-		{{ godot_docs_title | replace("%s", godot_version) }}
-	</div>
 	<ul class="wy-breadcrumbs">
 		{{ super() }}
 	</ul>
@@ -19,7 +16,7 @@
 	</ul>
 
 	<style>
-		.godot-edit-guidelines {
+		.prepshot-edit-guidelines {
 			font-size: 14px;
 			float: right;
 			clear: both;
@@ -27,12 +24,12 @@
 		}
 
 		@media screen and (max-width: 480px) {
-			.godot-edit-guidelines {
+			.prepshot-edit-guidelines {
 				display: none;
 			}
 		}
 	</style>
-	<a class="godot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/Changelog.html#contributing-to-prep-shot">
+	<a class="prepshot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html">
 		Learn how to contribute!
 	</a>
 </li>

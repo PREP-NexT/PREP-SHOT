@@ -153,7 +153,7 @@ Variable List
      - dollar
 
    * - :math:`\rm{cost}^{\rm{annualfuel}}_{\it{y}}`
-     - Fuel cost of technologies in the modelled year:math:`y` (the present value of modelled year :math:`y`).
+     - Fuel cost of technologies in the modelled year :math:`y` (the present value of modelled year :math:`y`).
      - dollar
 
    * - :math:`\rm{cost}^{\rm{fuel}}_{\it{y}}`
@@ -304,8 +304,8 @@ Parameter List
      - dollar/MW-km-yr
 
    * - :math:`{{C}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}`
-     - Capital cost per unit expansion of transmission line from zone :math:`z_{\rm{from}}` to zone :math:`z_{\rm{to}}` in year :math:`y`.
-     - dollar/MW
+     - Capital cost per unit capacity per unit length of transmission line from zone :math:`z_{\rm{from}}` to zone :math:`z_{\rm{to}}` in year :math:`y`.
+     - dollar/MW-km
 
    * - :math:`{\rm{CARBON}}_{\it{y,z,e}}`
      - Carbon dioxide equivalent emission per unit power generation from technology :math:`e` in year :math:`y` in zone :math:`z`.
@@ -319,12 +319,12 @@ Parameter List
      - Average power demand in hour :math:`h` in month :math:`m` of year :math:`y` in zone :math:`z`.
      - MW
 
-   * - :math:`{{\rm{CAP}}}_{\rm{age},{\it{z,e}}}^{{\rm{inittech}}}`
-     - Initial installed capacity of technology :math:`e` with the operation time of :math:`\rm{age}` years in zone :math:`z`.
-     - N/A
+   * - :math:`{{\rm{CAP}}}_{{\it{cy}},{\it{z,e}}}^{{\rm{inittech}}}`
+     - Existing installed capacity of technology :math:`e` commissioned in year :math:`cy` in zone :math:`z`.
+     - MW
 
-   * - :math:`{{\rm{CAP}}}_{\rm{age},{\it{z}}_{\rm{from}},{\it{z}}_{\rm{to}}}^{\rm{initline}}`
-     - Initial installed capacity of transmission lines with the operation time of :math:`\rm{age}` years from zone :math:`z_{\rm{from}}` to zone :math:`{\it{z}}_{\rm{to}}`.
+   * - :math:`{{\rm{CAP}}}_{{\it{cy}},{\it{z}}_{\rm{from}},{\it{z}}_{\rm{to}}}^{\rm{initline}}`
+     - Existing installed capacity of transmission lines commissioned in year :math:`cy` from zone :math:`z_{\rm{from}}` to zone :math:`{\it{z}}_{\rm{to}}`.
      - MW
 
    * - :math:`{{\rm{CAP}}}_s^{\rm{hydro}}`
@@ -333,7 +333,7 @@ Parameter List
 
    * - :math:`{\underline{{\rm{POWER}}}}_s^{\rm{hydro}}`
      - Guaranteed minimum power output of hydropower station :math:`s`.
-     - N/A
+     - MW
 
    * - :math:`{\underline{{\rm{POWER}}}}_{\it{h,m,y,z,e}}^{\it{c}}`
      - Minimum charge power of storage technology :math:`e` in hour :math:`h` in month :math:`m` of year :math:`y` in zone :math:`z`, expressed as a percentage of the existing capacity of storage technology :math:`e`.
@@ -344,11 +344,11 @@ Parameter List
      - N/A
 
    * - :math:`{R}_e^{\rm{up}}`
-     - Allowed maximum ramping up capacity of technology :math:`e` in two successive periods, expressed as a percentage of the existing capacity of storage technology :math:`e`.
+     - Allowed maximum ramping up capacity of technology :math:`e` in two successive periods, expressed as a fraction of the existing capacity of technology :math:`e`.
      - 1/hr
 
    * - :math:`{R}_e^{\rm{down}}`
-     - Allowed maximum ramping down capacity of technology :math:`e` in two successive periods, expressed as a percentage of the existing capacity of storage technology :math:`e`.
+     - Allowed maximum ramping down capacity of technology :math:`e` in two successive periods, expressed as a fraction of the existing capacity of technology :math:`e`.
      - 1/hr
 
    * - :math:`{{\rm{STORAGE}}}_{s,m,y}^{\rm{initreservoir}}`
@@ -432,7 +432,7 @@ Parameter List
      - yr
 
    * - :math:`{\rm{EP}}_e`
-     -  Power to energy ratio of storage technology :math:`e`.
+     - Energy-to-power ratio of storage technology :math:`e` (MWh of storage capacity per MW of power capacity).
      - hr
 
 Objective Functions
@@ -455,7 +455,7 @@ The cost equations are defined as follows:
   \rm{cost}_{\rm{tech}}^{\rm{var}} &= \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
   \\
   \\
-  \rm{cost}_{\rm{line}}^{\rm{var}} &= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
+  \rm{cost}_{\rm{line}}^{\rm{var}} &= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
   \\
   \\
   \rm{cost}^{\rm{fuel}} & = \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
@@ -490,16 +490,16 @@ Given the following:
 
 * Variable cost of modeled year: :math:`B`
 * Discount rate: :math:`r`
-* :math:`m`-th modeled year: :math:`m = y - y_\text{min}`
-* Depreciation periods: :math:`n`
+* Offset from the first modeled year: :math:`m_y = y - y_\text{min}`
+* Stage length represented by modeled year :math:`y`: :math:`k_y = \Delta Y_y` (the interval :math:`[y, y_\text{next})` to the next modeled year, supporting both uniform and non-uniform planning-year grids, with :math:`\Delta Y_{y_\text{max}} = 1`)
 
 The total present value can be calculated as follows:
 
 .. math::
 
-  \text{total present value} &= \frac{B}{(1+r)^m} + \frac{B}{(1+r)^{m+1}} + \cdots + \frac{B}{(1+r)^{(m+k-1)}} \\
+  \text{total present value} &= \frac{B}{(1+r)^{m_y}} + \frac{B}{(1+r)^{m_y+1}} + \cdots + \frac{B}{(1+r)^{m_y+k_y-1}} \\
   \\
-  &= B(1+r)^{(1-m)}\frac{1-(1+r)^{-k}}{r}
+  &= B(1+r)^{1-m_y}\frac{1-(1+r)^{-k_y}}{r}
 
 And we can calculate the variable factor as follows:
 
@@ -509,7 +509,7 @@ And we can calculate the variable factor as follows:
   \\
   m_{y} &= y - y_\text{min} \\
   \\
-  k_{y} &= y_\text{periods}
+  k_{y} &= \Delta Y_y
 
 **Fixed Factor**
 
@@ -528,49 +528,27 @@ Given the following:
 
 * Weighted Average Cost of Capital (WACC, or otherwise known as the interest rate): :math:`i`
 * Discount rate: :math:`r`
-* :math:`m`-th modeled year: :math:`m = y - y_\text{min}`
-* Length of :math:`m`-th planning periods: :math:`k`
+* Offset from the first modeled year: :math:`m = y - y_\text{min}`
+* Depreciation period (asset lifetime): :math:`n`
+* Remaining horizon length from :math:`y` through :math:`y_\text{max}` (inclusive): :math:`k = y_\text{max} - y + 1`
 
-The total present value can be calculated as follows:
-
-.. math::
-
-  \text{total present value} &= \frac{P}{(1+r)^m} \\
-  \\
-  &= \frac{\frac{A}{(1+i)} + \frac{A}{(1+i)^2} + \cdots + \frac{A}{(1+i)^n}}{(1+r)^m} \\
-  \\
-  &= A\frac{1-(1+i)^{-n}}{i}\times\frac{1}{(1+r)^m}
-
-From the above, we can solve for the annualized cost of depreciation periods, :math:`A`, as:
+An upfront capital outlay :math:`P` is amortized over its lifetime :math:`n` at rate :math:`i` into an equal annual payment :math:`A` using the capital recovery factor (CRF):
 
 .. math::
 
-  A = P\frac{i}{1-(1+i)^{-n}}
+  A = P \cdot \text{CRF}(i, n) = P\frac{i}{1-(1+i)^{-n}}
 
-The capital recovery factor is then calculated as:
-
-.. math::
-
-  \text{capital recovery factor} = \frac{i}{1-(1+i)^{-n}}
-
-Let's focus on the time periods that fall within the modelled time horizon (indicated in black colour). We can calculate the length of time periods, :math:`k`, as follows:
-
-.. math::
-  
-  k = y_\text{max} - y
-
-Using :math:`k`, we can calculate the net present value as follows:
+To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year :math:`\tau` carries discount weight :math:`(1+r)^{-(\tau - y_\text{min})}` and the first modeled year :math:`y_\text{min}` has weight 1), only the :math:`H = \min(n, k)` annual payments falling within the planning horizon :math:`[y, y_\text{max}]` are summed:
 
 .. math::
 
-  \text{net present value} = \frac{\frac{A}{(1+r)} + \frac{A}{(1+r)^2} + \cdots + \frac{A}{(1+r)^{\text{min}(n, k)}}}{(1+r)^m} = A \times \frac{1-(1+r)^{-\text{min}(n,k)}}{r(1+r)^m}
-
+  \text{net present value} = \sum_{\tau = y}^{y + H - 1} \frac{A}{(1+r)^{\tau - y_\text{min}}} = A (1+r)^{1-m} \frac{1-(1+r)^{-H}}{r}
 
 And we can calculate the investment factor as follows:
 
 .. math::
 
-  \text{factor}_{y}^\text{inv} = \frac{i}{1-(1+i)^{-n}}\times\frac{1-(1+r)^{-\text{min}(n,k)}}{r(1+r)^m} \\
+  \text{factor}_{y}^\text{inv} = \frac{i}{1-(1+i)^{-n}}\times\frac{1-(1+r)^{-\min(n,k)}}{r(1+r)^{m-1}} \\
   \\
 
 Constraints
@@ -579,23 +557,20 @@ Constraints
 Retirement
 ++++++++++
 
-The model computes the retirement of each technology and transmission line with these considerations:
-
-* The historical capacity of the technology and transmission line is based on its capacity ratio.
-* Each planning and scheduling period is based on the existing capacity.
+Existing capacity blocks are indexed by commissioning year :math:`cy` (in ``tech_existing.csv`` and ``transmission_existing.csv``) and retire once :math:`y \ge cy + T_{e,cy}` (or :math:`y \ge cy + T_{\rm{line}}`). Newly built capacity added in modeled year :math:`y_{\rm{pre}}` remains in service while :math:`y_{\rm{pre}} \le y < y_{\rm{pre}} + T`.
 
 The existing capacity for each year, in each zone, for each technology, is as follows:
 
 .. math::
 
-  {\rm{cap}}_{y,z,e}^{\rm{existingtech}}=\sum_{{\rm{age}}=1}^{{{T}}_e-(y-y_{\rm{start}})}{{\rm{CAP}}}_{{\rm{age}},z,e}^{\rm{inittech}}+\sum_{y_{\rm{pre}}={\max}(y_{\rm{start}}, y-{{T}}_e)}^{y}{{\rm{cap}}_{y_{\rm{pre}},z,e}^{\rm{invtech}}}\quad\forall y,z,e \\
+  {\rm{cap}}_{y,z,e}^{\rm{existingtech}}=\sum_{cy:\, cy \le y < cy + T_{e,cy}}{{\rm{CAP}}}_{cy,z,e}^{\rm{inittech}}+\sum_{y_{\rm{pre}} \le y:\, y < y_{\rm{pre}} + T_{e,y_{\rm{pre}}}}{{\rm{cap}}_{y_{\rm{pre}},z,e}^{\rm{invtech}}}\quad\forall y,z,e \\
   \\
 
-The existing capacity of the transmission lines for each year, from :math:`z_{\rm{from}}` zone to :math:`z_{\rm{to}}`-th zone, is as follows:
+The existing capacity of the transmission lines for each year, from :math:`z_{\rm{from}}` zone to :math:`z_{\rm{to}}` zone, is as follows:
 
 .. math::
 
-  {\rm{cap}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{existingline}}=\sum_{{\rm{age}}=1}^{{T}_{\rm{line}}-(y-y_{\rm{start}})}{{\rm{CAP}}}_{{\rm{age}},z_{\rm{from}},z_{\rm{to}}}^{\rm{initline}}+\sum_{y_{\rm{pre}}={\max}(y_{\rm{start}}, y-{{T}}_{\rm{line}})}^{y}{{\rm{cap}}_{y_{\rm{pre}},z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}}\quad\forall y,z_{\rm{from}}\neq z_{\rm{to}}\\
+  {\rm{cap}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{existingline}}=\sum_{cy:\, cy \le y < cy + T_{\rm{line}}}{{\rm{CAP}}}_{cy,z_{\rm{from}},z_{\rm{to}}}^{\rm{initline}}+\sum_{y_{\rm{pre}} \le y:\, y < y_{\rm{pre}} + T_{\rm{line}}}{{\rm{cap}}_{y_{\rm{pre}},z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}}\quad\forall y,z_{\rm{from}}\neq z_{\rm{to}}\\
   \\
 
 Carbon Emission
@@ -650,104 +625,63 @@ This model assumes that the transmitted power of each transmission line is only 
 Power Output
 ++++++++++++++
 
-The power output of storage and each dispatchable (exclude hydropower) technology (:math:`{\rm{power}}_{h,m,y,z,e}`) is limited by the existing installed capacity (:math:`{\rm{cap}}_{y,z,e}^{\rm{existingtech}}`) and minimum technical output, as follows:
+For non-hydropower technologies, per-timestep generation (:math:`{\rm{gen}}_{h,m,y,z,e}`, in MWh) is bounded uniformly by the per-unit availability profiles :math:`p_{e,z,y,m,h}^{\min}` (``tech_min_gen_profile.csv``, default 0) and :math:`p_{e,z,y,m,h}^{\max}` (``tech_max_gen_profile.csv``, default 1; capacity factor for VRE):
 
 .. math::
 
-  {\underline{{\rm{POWER}}}}_{h,m,y,z,e}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\le{\rm{power}}_{h,m,y,z,e}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}}\ \&\ {\mathcal{DISP}} \\
+  p_{e,z,y,m,h}^{\min}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\le{\rm{gen}}_{h,m,y,z,e}\le p_{e,z,y,m,h}^{\max}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h,m,y,z,e\notin {\mathcal{HYDRO}} \\
   \\
 
-Since hydropower processes are explicitly modelled at the plant level in PREP-SHOT, total hydropower output in zone :math:`z` (:math:`{\rm{power}}_{h,m,y,z,e={\rm{hydro}}}`) is the sum of the plant-level hydropower output (:math:`{\rm{power}}_{\it{s,h,m,y}}^{\rm{hydro}}`):
+For hydropower stations (``carrier='hydro'`` with ``isinflow=true``), plant-level hydropower generation is determined through the reservoir physics and iterative water-head update, bounded between guaranteed minimum output (:math:`{\underline{{\rm{POWER}}}}_s^{\rm{hydro}}`) and nameplate capacity (:math:`{{\rm{CAP}}}_s^{\rm{hydro}}`):
 
 .. math::
 
-  {\rm{power}}_{h,m,y,z,e={\rm{hydro}}}=\sum_{s\ \in{\mathcal{SZ}}_z}{\rm{power}}_{s,h,m,y}^{\rm{hydro}}\quad\forall h,m,y,z \\
+  {\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\times\Delta h\le{\rm{gen}}_{h,m,y,z,s}\le{{\rm{CAP}}}_s^{\rm{hydro}}\times\Delta h\quad\forall s,h,m,y \\
   \\
-
-Here, calculation of :math:`{\rm{power}}^{\rm{hydro}}_{s,h,m,y}` is obtained by external net water head simulation procedure. In addition, :math:`{\rm{power}}^{\rm{hydro}}_{s,h,m,y}` is bounded between the guaranteed minimum output (:math:`{\underline{{\rm{POWER}}}}_s^{\rm{hydro}}`) and the nameplate capacity (:math:`{{\rm{CAP}}}_s^{\rm{hydro}}`), as follows:
-
-.. math::
-
-  {\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\le{\rm{power}}_{s,h,m,y}^{\rm{hydro}}\le{{\rm{CAP}}}_s^{\rm{hydro}}\quad\forall s,h,m,y \\
-  \\
-
-For VRE, their power output is constrained by the capacity factors as follows:
-
-.. math::
-
-  {\rm{power}}_{h,m,y,z,e}\le{{\rm{CF}}}_{h,m,y,z,e}\times{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{NDISP}} \\
-  \\
-
-Regardless of the technology type,  actual power generation (:math:`{\rm{gen}}_{h,m,y,z,e}`) in a corresponding period :math:`\Delta h` can be calculated based on the power output (:math:`{\rm{power}}_{h,m,y,z,e}`) and the generation efficiency (:math:`\eta_{y,e}^{\rm{out}}`):
-
-.. math::
-
-  {\rm{gen}}_{h,m,y,z,e} = {\rm{power}}_{h,m,y,z,e}\times\Delta h\times\eta_{y,e}^{\rm{out}}\quad \forall h,m,y,z,e\in {\mathcal{E}}
-  \\
-
-Note that :math:`\eta_{y,e}^{\rm{out}}=1` when :math:`e\in {\mathcal{E}}\backslash {\mathcal{STOR}}`.
 
 Power output variation
 ++++++++++++++++++++++++++
 
-All technologies apart from non-dispatchable technology are limited by the so-called ramping capability, meaning that the variation of their power output in two successive periods is limited.  We introduce two non-negative auxiliary variables: increment (:math:`{\rm{power}}_{h,m,y,z,e}^{\rm{up}}`) and decrement (:math:`{\rm{power}}_{h,m,y,z,e}^{\rm{down}}`) to describe changes in power output in two successive periods (from :math:`h`-1 to :math:`h`) as follows:
+Generation changes across successive timesteps are constrained by per-technology ramp-up (:math:`{R}_e^{\rm{up}}`) and ramp-down (:math:`{R}_e^{\rm{down}}`) limits:
 
 .. math::
 
-  {\rm{power}}_{h,m,y,z,e}^{\rm{up}}-{\rm{power}}_{h,m,y,z,e}^{\rm{down}}={\rm{power}}_{h,m,y,z,e}-{\rm{power}}_{h-1,m,y,z,e}\quad\forall h,m,y,z,e\ \in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
+  {\rm{gen}}_{h,m,y,z,e}-{\rm{gen}}_{h-1,m,y,z,e}&\le{{R}}_e^{\rm{up}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h>h_{\rm{start}},m,y,z,e \\
+  \\
+  {\rm{gen}}_{h-1,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e}&\le{{R}}_e^{\rm{down}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h>h_{\rm{start}},m,y,z,e \\
   \\
 
-When the power plant ramps up from :math:`h`-1 to :math:`h`, the minimum of :math:`{\rm{power}}_{h,m,y,z,e}^{\rm{up}}` is obtained when :math:`{\rm{power}}_{h,m,y,z,e}^{\rm{down}}` becomes zero. Similarly, when the power plant ramps down from :math:`h`-1 to :math:`h`, the minimum of :math:`{\rm{power}}_{h,m,y,z,e}^{\rm{down}}` is obtained when :math:`{\rm{power}}_{h,m,y,z,e}^{\rm{up}}` becomes zero. Therefore, we can constrain the maximum ramping up and down respectively, as follows:
-
-.. math::
-
-  {\rm{power}}_{h,m,y,z,e}^{\rm{up}}&\le{{R}}_e^{\rm{up}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
-  \\
-
-.. math::
-
-  {\rm{power}}_{h,m,y,z,e}^{\rm{down}}&\le{{R}}_e^{\rm{down}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
-  \\
-
-where :math:`{{R}}_e^{\rm{up}}$/${{R}}_e^{\rm{down}}` is the allowed maximum/minimum ramping up/down capacity of technology :math:`e` in two successive periods, expressed as a percentage of the existing capacity of storage technology :math:`e`.
+where :math:`R_e^{\rm{up}}` and :math:`R_e^{\rm{down}}` are the allowed maximum ramping up and down rates of technology :math:`e` per hour, expressed as a fraction of the existing installed capacity of technology :math:`e`.
 
 Energy storage
 +++++++++++++++
 
-Similar to the power discharging process, the charging power of storage technology :math:`e` (:math:`{\rm{power}}_{h,m,y,z,e}^{{c}}`) is also limited by the existing installed capacity and technical minimum charging power (:math:`{\underline{{\rm{POWER}}}}_{h,m,y,z,e}^{{c}}`) as follows:
+For a symmetric energy storage technology :math:`e\in{\mathcal{STOR}}` sharing a single bidirectional inverter / power-conversion interface, the combined grid-side charging (:math:`{\rm{charge}}_{h,m,y,z,e}`) and discharging (:math:`{\rm{gen}}_{h,m,y,z,e}`) throughput in each timestep cannot exceed the available installed power capacity:
 
 .. math::
 
-  {\underline{{\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\le{\rm{power}}_{h,m,y,z,e}^{{c}}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+  {\rm{charge}}_{h,m,y,z,e}+{\rm{gen}}_{h,m,y,z,e}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times p_{e,z,y,m,h}^{\max}\times\Delta h\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
   \\
 
-The charging generation (:math:`{\rm{charge}}_{h,m,y,z,e}`) and :math:`{\rm{power}}_{h,m,y,z,e}^{c}` need to meet the following formula:
+Changes in stored electricity (:math:`{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}`) across successive periods are balanced by grid-side charging and discharging, accounting for charging efficiency (:math:`\eta_{y,e}^{\rm{in}}`) and discharging efficiency (:math:`\eta_{y,e}^{\rm{out}}`), and discharging cannot exceed the energy stored at the end of the previous timestep:
 
 .. math::
 
-  {\rm{charge}}_{h,m,y,z,e}={\rm{power}}_{h,m,y,z,e}^{\rm{c}}\times\Delta h{\times\eta}_{y,e}^{{\rm{in}}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+  {\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}-{\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}&={\rm{charge}}_{h,m,y,z,e}\times\eta_{y,e}^{\rm{in}}-{\rm{gen}}_{h,m,y,z,e}/\eta_{y,e}^{\rm{out}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+  \\
+  {\rm{gen}}_{h,m,y,z,e}/\eta_{y,e}^{\rm{out}}&\le {\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
   \\
 
-Changes in stored electricity (:math:`{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}`)\  in two successive periods should be balanced by the charging (:math:`{\rm{charge}}_{h,m,y,z,e}`) and discharging (:math:`{\rm{gen}}_{h,m,y,z,e}`) processes:
+The initial stored electricity at the prior-hour anchor (:math:`h=h_0`) is set as a fraction (:math:`{{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}`) of maximum energy capacity, and instantaneous storage cannot exceed maximum energy capacity:
 
 .. math::
 
-  {\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}-\ {\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}={\rm{charge}}_{h,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e} \\
+  {\rm{storage}}_{h_0,m,y,z,e}^{\rm{energy}}&={{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}\times{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall m,y,z,e\in {\mathcal{STOR}} \\
+  \\
+  {\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}&\le{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
   \\
 
-In addition, the initial (when :math:`h=h_{\rm{start}}`) stored electricity  (:math:`{\rm{storage}}_{h=h_{\rm{start}},m,y,z,e}^{\rm{energy}}`) of storage technology :math:`e` in each month of each year can be calculated based on the proportion of the maximum storage capacity, as follows:
-
-.. math::
-
-  {\rm{storage}}_{h=h_{\rm{start}},m,y,z,e}^{\rm{energy}}={{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}\times{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall m,y,z,e\in {\mathcal{STOR}} \\
-  \\
-
-The instantaneous storage energy level (:math:`{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}`) of storage technology :math:`e` should not exceed the maximum energy storage capacity, as follows:
-
-.. math::
-
-  {\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\le{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
-  \\
+In capacity-expansion mode (CEM), cyclical terminal storage enforces :math:`{\rm{storage}}_{h_{\rm{end}},m,y,z,e}^{\rm{energy}} = {\rm{storage}}_{h_0,m,y,z,e}^{\rm{energy}}`. In rolling-horizon production cost modeling (PCM), when ``pcm_parameters.terminal_storage_penalty`` :math:`> 0`, a non-negative shortfall slack :math:`{\rm{shortfall}}_{m,y,z,e}` enforces the soft terminal target :math:`{\rm{storage}}_{h_{\rm{end}},m,y,z,e}^{\rm{energy}} + {\rm{shortfall}}_{m,y,z,e} \ge {{\rm{STORAGE}}}^{\rm{target}}_{z,e}\times{{\rm{EP}}}_e\times{\rm{cap}}_{y,z,e}^{\rm{existingtech}}` priced in the objective to prevent artificial end-of-window drawdown.
 
 Water balance
 +++++++++++++++
@@ -805,3 +739,65 @@ The reservoir storage is bounded between the maximum (:math:`{\overline{{\rm{STO
 
   {\underline{{\rm{STORAGE}}}}_s^{\rm{reservoir}}\le {\rm{storage}}_{s,h,m,y}^{\rm{reservoir}}\le{\overline{{\rm{STORAGE}}}}_s^{\rm{reservoir}}\quad\forall s,h,m,y
   \\
+
+Optional Modeling Extensions
+----------------------------
+
+The modules below are opt-in via ``config.json`` or optional CSV files. See :doc:`api/prepshot._model` for implementation details.
+
+DC Optimal Power Flow and Preventive N-1 Security
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+When ``dc_parameters.is_dc_flow=true``, net inter-zone flows are coupled to nodal phase angles :math:`\theta_{h,m,y,z}\in[-\pi,\pi]` (with :math:`\theta_{h,m,y,z_{\rm{ref}}}=0`) via line susceptance :math:`b_{z_1,z_2}`:
+
+.. math::
+
+  {\rm{export}}_{h,m,y,z_1,z_2}-{\rm{export}}_{h,m,y,z_2,z_1}=b_{z_1,z_2}\left(\theta_{h,m,y,z_1}-\theta_{h,m,y,z_2}\right)\Delta h
+
+When ``dc_parameters.is_n1_secure=true``, each contingency :math:`c` listed in ``transmission_contingencies.csv`` adds post-contingency phase angles :math:`\theta^{(c)}` and line flows :math:`{\rm{export}}^{(c)}` (with the outaged line forced to zero) that must satisfy DC power flow, thermal limits, and nodal power balance under the same base-case dispatch :math:`{\rm{gen}}` and :math:`{\rm{charge}}`.
+
+Multi-Product Operating Reserves
+++++++++++++++++++++++++++++++++
+
+When ``reserve_parameters.is_reserve=true``, eligible technologies provide named reserve products :math:`p` (upward products and ``*_down`` downward products) meeting zonal requirements :math:`\sum_e {\rm{reserve}}_{h,m,y,z,e,p} \ge {\rm{REQ}}_{z,y,p}\Delta h`. For non-storage technologies, headroom is shared per direction:
+
+.. math::
+
+  \sum_{p\in{\mathcal{P}}_{\rm{up}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{gen}}_{h,m,y,z,e}&\le{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p_{e,z,y,m,h}^{\max}\cdot\Delta h \\
+  \sum_{p\in{\mathcal{P}}_{\rm{down}}}{\rm{reserve}}_{h,m,y,z,e,p}&\le{\rm{gen}}_{h,m,y,z,e}-{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p_{e,z,y,m,h}^{\min}\cdot\Delta h
+
+For symmetric storage (:math:`e\in{\mathcal{STOR}}`), reserves account for bidirectional power headroom (adjusting both charging and discharging) and state-of-charge energy feasibility against :math:`S_{h-1}={\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}`:
+
+.. math::
+
+  \sum_{p\in{\mathcal{P}}_{\rm{up}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{gen}}_{h,m,y,z,e}-{\rm{charge}}_{h,m,y,z,e}&\le\min\!\left({\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p^{\max}\cdot\Delta h,\;\eta_{y,e}^{\rm{out}} S_{h-1}\right) \\
+  \sum_{p\in{\mathcal{P}}_{\rm{down}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{charge}}_{h,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e}&\le\min\!\left({\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p^{\max}\cdot\Delta h,\;\frac{{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot{\rm{EP}}_e - S_{h-1}}{\eta_{y,e}^{\rm{in}}}\right)
+
+Clustered Unit Commitment (MILP)
+++++++++++++++++++++++++++++++++
+
+When ``uc_parameters.is_uc=true``, each UC-eligible technology is modeled as a cluster of units of size :math:`U_e` MW with online, startup, and shutdown counts (:math:`u, v, w`; integer when ``uc_relaxation="integer"``, continuous when ``"continuous"``):
+
+.. math::
+
+  u_h - u_{h-1} &= v_h - w_h \\
+  u_h U_e p^{\min}\Delta h \le {\rm{gen}}_h &\le u_h U_e p^{\max}\Delta h \\
+  u_h \ge \sum_{i=0}^{T_e^{\rm{up}}-1} v_{h-i}, \qquad N^{\rm{units}} - u_h &\ge \sum_{i=0}^{T_e^{\rm{down}}-1} w_{h-i}
+
+Startup and no-load costs (:math:`C_e^{\rm{su}} U_e v_h + C_e^{\rm{nl}} U_e u_h \Delta h`) are discounted by :math:`{\rm{factor}}_y^{\rm{var}} / \omega` in the objective.
+
+Piecewise-Linear Heat Rates and Load Shedding
++++++++++++++++++++++++++++++++++++++++++++++
+
+* **Heat rates** (``cost_parameters.is_piecewise_heat_rate=true``): generation is partitioned across convex segments :math:`{\rm{gen}} = \sum_k {\rm{gen}}^{(k)}` with :math:`{\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h` and non-decreasing fuel-cost multipliers :math:`\mu_k`.
+* **Load shedding** (``reliability_parameters.allow_load_shedding=true``): a non-negative unserved-load variable :math:`{\rm{lns}}_{h,m,y,z} \le {\rm{DEMAND}}_{h,m,y,z}\Delta h` enters the nodal power balance and is penalized at :math:`{\rm{VOLL}}` (discounted by :math:`{\rm{factor}}_y^{\rm{var}} / \omega`).
+
+Project Finance (WACC) and Upfront Public-Debt Caps
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+When ``finance_public_debt_ratio.csv`` is supplied, each technology's capital-recovery interest rate :math:`i` is computed as the tranche-weighted average of public debt, private debt, and residual private equity (:math:`1 - r^{\rm{pub}} - r^{\rm{priv}}`). Annual public-debt borrowing caps constrain undiscounted upfront public-debt principal scaled by stage duration :math:`\Delta Y_y`:
+
+.. math::
+
+  {\rm{public\_debt}}_{y,z,e} &= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
+  \sum_{z,e}{\rm{public\_debt}}_{y,z,e} &\le \overline{D_y^{\rm{sys}}}\times \Delta Y_y, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\times \Delta Y_y

@@ -7,14 +7,18 @@ version makes a different promise about what is allowed to break.
 v1.x -- research / evolving (current)
 -------------------------------------
 
-Use v1.x for active research; pin to a specific tag (e.g. ``v1.1.0``) for
+Use v1.x for active research; pin to a specific git tag or commit for
 any reproducible study.
 
-* The Python entry point ``prepshot.create_model(params)`` is **stable**;
-  arguments and return type will not change in v1.x.
+* The Python entry point ``prepshot.model.create_model(params)`` (also
+  re-exported at the top level as ``prepshot.create_model(params)``) is
+  **stable**; arguments and return type will not change in v1.x.
 * The ``params.json`` input schema is **evolving** and tracked by
-  ``_schema_version`` (currently ``1``). Breaking changes can land on
+  ``_schema_version`` (currently ``2``). Breaking changes can land on
   minor version bumps within v1.x. See the Changelog page for each bump.
+* The pluggable matrix-solver extension surface
+  (``prepshot.backends`` and the ``prepshot.solvers`` entry-point group)
+  is **evolving** within v1.x.
 * The ``prepshot/_model/`` sub-package internals (constraint classes, rule
   methods) are **internal**; they may change without notice.
 

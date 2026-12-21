@@ -239,6 +239,7 @@ class AddStorageConstraints:
         anchor ``hour_p[0]``.
 
         In PCM mode (``skip_end_storage`` true):
+
         * when ``terminal_storage_penalty > 0``, adds a soft target
           ``storage[h_end] + storage_shortfall >= target * cap * epr``
           whose shortfall is priced in ``cost.py`` (never infeasible,

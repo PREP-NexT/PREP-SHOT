@@ -4,7 +4,7 @@ Welcome to the PREP-SHOT Documentation
 =======================================
 
 :Authors: `Zhanwei Liu <https://scholar.google.com/citations?user=Zub5y2IAAAAJ>`_ (liuzhanwei@u.nus.edu), `Xiaogang He <http://hydro.iis.u-tokyo.ac.jp/~hexg/>`_ (hexg@nus.edu.sg)
-:Contributors: `Bo Xu <http://faculty.dlut.edu.cn/xubo12/zh_CN/index.htm>`_ (xubo_water@dlut.edu.cn), `Jingkai Xie <http://null>`_ (jingkai@nus.edu.sg), `Shuyue Yan <http://null>`_ (shuyue.yan@u.nus.edu) , `Zhouyan Li <http://null>`_ (zhouyan@nus.edu.sg), `Quan Yuan <http://null>`_ (quanyuan@nus.edu.sg), `Kewei Zhang <http://null>`_ (kewei_zhang@u.nus.edu), `Yaozhong Cui <http://null>`_ (cuiyaozhong@u.nus.edu), `Ruiqi Li <http://null>`_ (li.ruiqi@u.nus.edu), `Haixing Gou <http://null>`_ (gouhaixing@u.nus.edu)
+:Contributors: `Bo Xu <http://faculty.dlut.edu.cn/xubo12/zh_CN/index.htm>`_ (xubo_water@dlut.edu.cn), Jingkai Xie (jingkai@nus.edu.sg), Shuyue Yan (shuyue.yan@u.nus.edu), Zhouyan Li (zhouyan@nus.edu.sg), Quan Yuan (quanyuan@nus.edu.sg), Kewei Zhang (kewei_zhang@u.nus.edu), Yaozhong Cui (cuiyaozhong@u.nus.edu), Ruiqi Li (li.ruiqi@u.nus.edu), Haixing Gou (gouhaixing@u.nus.edu)
 :Organization: `National University of Singapore <https://nus.edu.sg/>`_
 :Version: |release|
 :Date: |today|
@@ -39,8 +39,8 @@ Source: :cite:t:`liu2023`.
 
 Key Features
 ------------
-* PREP-SHOT is an optimization model based on linear programming for energy systems with multiple zones.
-* It aims to minimize costs while meeting the given demand time series.
+* PREP-SHOT is a multi-zone energy-system optimization model supporting both capacity expansion (CEM) and rolling-horizon production cost modeling (PCM), formulated as an LP by default with optional clustered MILP unit commitment.
+* It minimizes discounted total system cost while meeting demand, operating reserve, carbon policy, DC optimal power flow (DC-OPF with optional N-1 security), piecewise heat-rate, project finance, and cascading hydropower constraints.
 * By default, it operates on hourly-spaced time steps, but this can be adjusted.
 * The input data is in long-format ("tidy") CSV, while output data is generated in a NetCDF format using `Xarray <https://docs.xarray.dev/en/stable/>`_.
 * It supports multiple CPU and GPU solvers such as `HiGHS <https://highs.dev/>`_, `Gurobi <https://www.gurobi.com/>`_, `COPT <https://www.copt.de/>`_, and `MOSEK <https://www.mosek.com/>`_ via `PyOptInterface <https://github.com/metab0t/PyOptInterface>`_, as well as GPU-accelerated `NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ and custom ``prepshot.solvers`` matrix plugins.
@@ -58,7 +58,7 @@ Four free primers we recommend reading alongside PREP-SHOT:
 
 Validation benchmarks
 ---------------------
-PREP-SHOT ships three independent benchmarks that compare the
+PREP-SHOT ships six independent benchmarks that compare the
 model's output against externally-published reference numbers.
 Each benchmark stands alone, with its own input data, notebook
 walking through the validation, and pytest regression:
@@ -74,7 +74,8 @@ walking through the validation, and pytest regression:
   oil 476 MW).
 * `IEEE RTS-96 <RTS96.html>`_ -- 3-area extension of RTS-79
   (73 buses, 96 gens, 5 inter-area ties).  Validates the multi-
-  area DC OPF: each area's dispatch is exactly 3 x RTS-79.
+  area DC OPF: each area's dispatch matches RTS-79 (system total
+  is 3 x RTS-79).
 * `Cambodia <Cambodia.html>`_ -- must-take port of the Cambodia
   case from PowNet (Chowdhury et al. 2020): 18 thermals + 6
   hydros + 3 imports, 8 760 hours.  PREP-SHOT thermal+import
@@ -90,7 +91,7 @@ walking through the validation, and pytest regression:
 
 Offline documentation
 ----------------------
-To browse the documentation offline, download a `zipped HTML copy <https://prep-shot.readthedocs.io/_/downloads/en/stable/htmlzip/>`_ from Read the Docs (also accessible via the version-switcher at the bottom-left of every page).
+To browse the documentation offline, clone the repository and build the HTML documentation locally with Sphinx (``pip install -r doc/requirements.txt`` then ``cd doc && make html``); see :doc:`Contribution` for full instructions.
 
 .. toctree::
    :hidden:

@@ -150,8 +150,9 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
     # each (hour, month, year, zone). The constraint is posed as
     # 'demand - supply == 0', so the raw dual is negative-of-LMP; we
     # flip the sign here to follow the standard convention (positive
-    # marginal cost of one more MWh of demand). Discounted to NPV:
-    # divide by var_factor[y, z] to get undiscounted real-year LMPs.
+    # marginal cost of one more MWh of demand). Discounted to NPV and
+    # scaled by 1/weight: multiply by weight and divide by
+    # var_factor[y, z] to get undiscounted real-year LMPs.
     # Skipped silently if the solver did not return duals (e.g. MIP,
     # infeasible).
     try:
