@@ -18,7 +18,6 @@
       <link rel="stylesheet" href="../_static/css/algolia.css" type="text/css" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
       <link rel="stylesheet" href="../_static/css/custom.css?6" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/dev.css" type="text/css" />
     <link rel="shortcut icon" href="../_static/logo.png"/>
   <!--[if lt IE 9]>
     <script src="../_static/js/html5shiv.min.js"></script>
@@ -38,13 +37,17 @@
         <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
         <script defer="defer" src="../_static/js/algolia.js"></script>
     <script src="../_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
+  <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.logs.html" />
+  <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/api/prepshot.logs.html" />
+  <link rel="alternate" hreflang="x-default" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.logs.html" />
+
+  <link rel="canonical" href="https://prep-next.github.io/PREP-SHOT/zh-CN/latest/api/prepshot.logs.html" />
   
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="load_data" href="prepshot.load_data.html" />
     <link rel="prev" title="set_up" href="prepshot.set_up.html" />
 <meta name="doc_version" content="latest">
-<meta name="doc_is_latest" content="">
 
 </head>
 
@@ -243,6 +246,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#reservoir-storage">Reservoir storage</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#optional-modeling-extensions">Optional Modeling Extensions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#dc-optimal-power-flow-and-preventive-n-1-security">DC Optimal Power Flow and Preventive N-1 Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#multi-product-operating-reserves">Multi-Product Operating Reserves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#clustered-unit-commitment-milp">Clustered Unit Commitment (MILP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#piecewise-linear-heat-rates-and-load-shedding">Piecewise-Linear Heat Rates and Load Shedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#project-finance-wacc-and-upfront-public-debt-caps">Project Finance (WACC) and Upfront Public-Debt Caps</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Glossary.html">术语表</a><ul>
@@ -322,6 +333,158 @@
 <li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.get_solver"><code class="docutils literal notranslate"><span class="pre">get_solver()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.set_solver_parameters"><code class="docutils literal notranslate"><span class="pre">set_solver_parameters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.solve_model"><code class="docutils literal notranslate"><span class="pre">solve_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.backends.html">backends</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixConstraintIndex.index"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex.index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_linear_constraint"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_linear_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_variable"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_variables"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_dual"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_dual()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_raw_attribute_double"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_raw_attribute_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_value"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.last_result"><code class="docutils literal notranslate"><span class="pre">MatrixModel.last_result</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.optimize"><code class="docutils literal notranslate"><span class="pre">MatrixModel.optimize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_normalized_coefficient"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_normalized_coefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_objective"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_objective()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_raw_parameter"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_raw_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.to_matrix_problem"><code class="docutils literal notranslate"><span class="pre">MatrixModel.to_matrix_problem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.A"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c_l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c_u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_u</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.is_integer"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_integer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.is_mip"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_mip</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.m"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.n"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.name"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.nnz"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.nnz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.obj_offset"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.obj_offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.sense"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.sense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.u</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixSolverFactory"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixSolverFactory.Model"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory.Model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.info"><code class="docutils literal notranslate"><span class="pre">SolveResult.info</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.objective"><code class="docutils literal notranslate"><span class="pre">SolveResult.objective</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.raw_status"><code class="docutils literal notranslate"><span class="pre">SolveResult.raw_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.status"><code class="docutils literal notranslate"><span class="pre">SolveResult.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.wall_time"><code class="docutils literal notranslate"><span class="pre">SolveResult.wall_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.x"><code class="docutils literal notranslate"><span class="pre">SolveResult.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.y"><code class="docutils literal notranslate"><span class="pre">SolveResult.y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ALMOST_OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ALMOST_OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.DUAL_INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.DUAL_INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE_OR_UNBOUNDED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE_OR_UNBOUNDED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ITERATION_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ITERATION_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.NOT_CALLED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NOT_CALLED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.NUMERICAL_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NUMERICAL_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.OTHER_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OTHER_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.TIME_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.TIME_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.capitalize"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.capitalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.casefold"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.casefold()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.center"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.center()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.count"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.count()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.encode"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.encode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.endswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.endswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.expandtabs"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.expandtabs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.find"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.find()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.format"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.format_map"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.index"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalnum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalpha()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isascii"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isdecimal"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdecimal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isdigit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdigit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isidentifier"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isidentifier()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.islower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.islower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isnumeric"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isnumeric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isprintable"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isprintable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isspace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.istitle"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.istitle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isupper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isupper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.join"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.join()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ljust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ljust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.lower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.lstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.maketrans"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.maketrans()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.partition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.partition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.removeprefix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removeprefix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.removesuffix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removesuffix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.replace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.replace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rfind"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rfind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rindex"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rindex()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rjust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rjust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rpartition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rpartition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rsplit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rsplit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.split"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.splitlines"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.splitlines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.startswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.startswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.strip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.strip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.swapcase"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.swapcase()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.title"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.title()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.translate"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.translate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.upper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.upper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.zfill"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.zfill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.create_solver_model"><code class="docutils literal notranslate"><span class="pre">create_solver_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.get_solver_backend"><code class="docutils literal notranslate"><span class="pre">get_solver_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.resolve_backend"><code class="docutils literal notranslate"><span class="pre">resolve_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.matrix_model.html">matrix_model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.poi_backend.html">poi_backend</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.poi_backend.html#prepshot.backends.poi_backend.load_poi_solver"><code class="docutils literal notranslate"><span class="pre">load_poi_solver()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.problem.html">problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.problem.html#prepshot.backends.problem.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.drivers.html">drivers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver"><code class="docutils literal notranslate"><span class="pre">SolverDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.has_driver"><code class="docutils literal notranslate"><span class="pre">has_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.normalize_driver_name"><code class="docutils literal notranslate"><span class="pre">normalize_driver_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.refresh_entry_points"><code class="docutils literal notranslate"><span class="pre">refresh_entry_points()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver"><code class="docutils literal notranslate"><span class="pre">CuOptDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver"><code class="docutils literal notranslate"><span class="pre">HighsMatrixDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver"><code class="docutils literal notranslate"><span class="pre">ScipyDriver</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prepshot.model.html">model</a><ul>
@@ -449,81 +612,86 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id5">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id5">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id6">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -534,91 +702,91 @@
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -628,60 +796,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -724,9 +892,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
 <li>
-	<div style="font-size: 105%;font-weight: 600;">
-		
-	</div>
 	<ul class="wy-breadcrumbs">
 		
       <li><a href="../index.html" class="icon icon-home"></a></li>
@@ -745,7 +910,7 @@
 	</ul>
 
 	<style>
-		.godot-edit-guidelines {
+		.prepshot-edit-guidelines {
 			font-size: 14px;
 			float: right;
 			clear: both;
@@ -753,12 +918,12 @@
 		}
 
 		@media screen and (max-width: 480px) {
-			.godot-edit-guidelines {
+			.prepshot-edit-guidelines {
 				display: none;
 			}
 		}
 	</style>
-	<a class="godot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/Changelog.html#contributing-to-prep-shot">
+	<a class="prepshot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html">
 		Learn how to contribute!
 	</a>
 </li>
@@ -769,8 +934,6 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
-  
-
   
   
 <style>
@@ -855,7 +1018,7 @@ the start and end of functions.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2023-2025, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

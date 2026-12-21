@@ -4,9 +4,10 @@ Model Inputs/Outputs
 =====================
 
 PREP-SHOT loads its inputs from a folder of CSV files and writes its
-results to a NetCDF file. ``params.json`` (in the repo root) maps each
-model parameter to its CSV file name, declares whether the file is
-required, and supplies a default value when an optional file is absent.
+results to a NetCDF file (plus an Excel workbook). ``params.json`` (in
+the scenario directory, e.g. ``examples/three_zone/``) maps each model
+parameter to its CSV file name, declares whether the file is required,
+and supplies a default value when an optional file is absent.
 
 Input file format
 -----------------
@@ -23,10 +24,12 @@ like::
     BA1,2025,USD/tonneCO2,5
     BA2,2020,USD/tonneCO2,0
 
-Four "Group 3" lookups (carbon emission limits, expansion candidates,
-piecewise reservoir functions, water delay matrix, technology registry)
-remain wide tables loaded as DataFrames -- they have multiple value
-columns and the model code slices them by name.
+Table-format ("Group 3") lookups (such as carbon emission limits,
+generation and transmission expansion candidates, piecewise reservoir
+functions, water delay matrix, technology registry, piecewise heat-rate
+curves, and N-1 transmission contingencies) remain wide tables loaded as
+DataFrames -- they have multiple value columns and the model code slices
+them by name.
 
 The current input-file schema version is stamped at the top of
 ``params.json`` as ``"_schema_version": 2``. See ``Stability.rst`` and
@@ -38,6 +41,7 @@ File-name prefixes group inputs by domain:
 * ``economic_`` -- discount factors
 * ``finance_`` -- (optional) WACC and public-debt accounting
 * ``policy_`` -- carbon limits, taxes, offsets
+* ``reserve_`` -- operating-reserve requirements
 * ``reservoir_`` -- per-station reservoir parameters
 * ``storage_`` -- storage-tech parameters
 * ``tech_`` -- technology registry, costs, capacity, profiles
@@ -152,7 +156,8 @@ Required inputs
     - transmission_fixed_OM_cost,
       transmission_variable_OM_cost
   * - transmission lifetime [yr]
-    - Per-line lifetime; controls retirements of the existing fleet.
+    - Per-line lifetime; controls retirements of both existing and
+      newly built transmission lines.
     - transmission_lifetime
 
 Hydropower inputs (active when ``isinflow=true`` in ``config.json``)
@@ -176,7 +181,7 @@ the rest of the model.
   * - reservoir inflow [m**3/s]
     - Hourly inflow per station.
     - reservoir_inflow
-  * - reservoir water delay time [N/A]
+  * - reservoir water delay time [hr]
     - Travel time matrix between connected reservoirs (table format).
     - reservoir_water_delay_time
   * - reservoir coefficient
@@ -272,6 +277,57 @@ Optional inputs (skipped when absent)
     - finance_public_debt_max_system,
       finance_public_debt_max_zone
 
+  * - transmission susceptance [MW/rad]
+    - Line electrical susceptance per unordered ``(zone1, zone2)`` pair
+      for linearised DC optimal power flow (active when
+      ``dc_parameters.is_dc_flow=true``). Default: ``0`` (no DC line
+      constraint).
+    - transmission_susceptance
+  * - transmission contingencies [N/A]
+    - List of ``(zone1, zone2)`` lines protected under preventive N-1
+      security (table format; active when ``dc_parameters.is_dc_flow``
+      and ``is_n1_secure`` are ``true``).
+    - transmission_contingencies
+
+  * - tech reserve eligible [N/A]
+    - Boolean eligibility per ``(tech, product)`` for multi-product
+      operating reserves (e.g. ``regulation_up``, ``regulation_down``,
+      ``spinning``, ``non_spinning``; active when
+      ``reserve_parameters.is_reserve=true``). Default: ``0``.
+    - tech_reserve_eligible
+  * - reserve requirement [MW]
+    - Zonal operating-reserve requirement per ``(zone, year, product)``
+      (active when ``reserve_parameters.is_reserve=true``). Default:
+      ``0``.
+    - reserve_requirement
+
+  * - tech UC eligible [N/A]
+    - Boolean flag marking technologies included in the clustered
+      unit-commitment overlay (active when ``uc_parameters.is_uc=true``).
+      Default: ``0``.
+    - tech_uc_eligible
+  * - tech unit size [MW]
+    - Individual unit nameplate size for clustered unit commitment.
+      Default: ``1``.
+    - tech_unit_size
+  * - tech min up / down time [hr]
+    - Minimum online and offline durations for UC-eligible technologies.
+      Default: ``1``.
+    - tech_min_up_time,
+      tech_min_down_time
+  * - tech startup / no-load cost [dollar/MW, dollar/MW/hr]
+    - Startup cost per MW started and no-load cost per online MW-hour
+      for UC-eligible technologies. Default: ``0``.
+    - tech_startup_cost,
+      tech_no_load_cost
+
+  * - tech heat rate [N/A]
+    - Convex piecewise-linear heat-rate curve per ``(tech, segment)``
+      with columns ``frac_max`` and non-decreasing ``multiplier``
+      (table format; active when
+      ``cost_parameters.is_piecewise_heat_rate=true``).
+    - tech_heat_rate
+
 .. note::
 
   * ``inf`` in a value cell means "no upper bound" -- the model skips
@@ -287,8 +343,10 @@ Outputs
 -------
 
 Results are written to a NetCDF file (``year.nc`` by default; see
-``output_filename`` in ``config.json``). Use `xarray
-<https://docs.xarray.dev/en/stable/>`_ to read it; this `tutorial
+``output_filename`` in ``config.json``) alongside an Excel workbook
+(``year.xlsx``). Use `xarray
+<https://docs.xarray.dev/en/stable/>`_ to read the NetCDF file; this
+`tutorial
 <https://xiaoganghe.github.io/python-climate-visuals/chapters/data-analytics/xarray-basic.html>`_
 is a good entry point.
 
@@ -302,18 +360,23 @@ is a good entry point.
 
   * - trans_export
     - MWh per timestep
-    - Power dispatched from ``zone1`` toward ``zone2`` in each
-      ``(hour, month, year)``, before transmission losses.
+    - Power dispatched from ``zone1`` toward ``zone2`` per
+      ``(hour, month, year, zone1, zone2)``, before transmission losses.
   * - gen
     - MWh per timestep
-    - Generation per ``(tech, zone, hour, month, year)``.
+    - Generation per ``(hour, month, year, zone, tech)``.
   * - install
     - MW
     - Total installed capacity per ``(year, zone, tech)`` after
       additions and retirements.
   * - charge
     - MWh per timestep
-    - Storage charging energy per ``(tech, zone, hour, month, year)``.
+    - Storage charging energy per ``(hour, month, year, zone, tech)``.
+  * - reserve [#res]_
+    - MWh per timestep
+    - Operating-reserve allocation per
+      ``(hour, month, year, zone, tech, product)``. Emitted only when
+      ``reserve_parameters.is_reserve=true``.
   * - carbon, carbon_breakdown
     - tCO2
     - Total emissions per year, and the per-(year, zone, tech)
@@ -341,11 +404,14 @@ is a good entry point.
     - dollar/MWh (NPV)
     - Locational marginal price -- the marginal cost of meeting one
       extra MWh of demand at each ``(hour, month, year, zone)``.
-      Discounted to NPV; divide by ``var_factor[year, zone]`` to
-      recover undiscounted real-year prices. Sign flipped from the raw
-      dual so positive means "more expensive to serve more demand".
-      Skipped (with a warning logged) if the solver does not return
-      duals (e.g. MIP).
+      Because operational costs in the objective are scaled by
+      ``var_factor[year, zone] / weight`` (where
+      ``weight = hour * month * dt / hours_in_year``), recover
+      undiscounted real-year prices via
+      ``shadow_price_demand * weight / var_factor[year, zone]``.
+      Sign flipped from the raw dual so positive means "more expensive
+      to serve more demand". Skipped (with a warning logged) if the
+      solver does not return duals (e.g. MIP).
   * - public_debt_newtech [#opt]_
     - dollar
     - Undiscounted upfront public-debt principal incurred by new-tech
@@ -362,70 +428,123 @@ is a good entry point.
 
 .. [#opt] Optional output -- present in the NetCDF file only when
    ``finance_public_debt_ratio.csv`` is provided.
+.. [#res] Optional output -- present in the NetCDF file only when
+   ``reserve_parameters.is_reserve=true``.
 
 Running scenarios
 -----------------
 
 You can swap any single input file at the command line via
-``--<param_key> <suffix>``. PREP-SHOT appends the suffix to the
-parameter's ``file_name`` and loads the resulting CSV instead. For
-example, to run a "low demand" scenario, prepare a
-``demand_low.csv`` file in the input folder and invoke::
+``--<param_key>=<suffix>`` (or ``--<param_key> <suffix>``). PREP-SHOT
+appends ``_<suffix>`` to the parameter's ``file_name`` and loads the
+resulting CSV instead. Output filenames receive ``_<param_key>_<suffix>``
+so baseline results are never overwritten. For example, to run a "low
+demand" scenario, prepare ``input/demand_low.csv`` inside the scenario
+directory and invoke::
 
-  python run.py --demand=low
+  cd examples/three_zone
+  python -m prepshot --demand=low
+  # or from anywhere: python /path/to/run.py examples/three_zone --demand=low
 
-CLI flags are registered by **param key** (the dict key in
-``params.json``), not by file name -- the two can diverge after a
-file rename.
+This writes ``output/year_demand_low.nc`` (and ``.xlsx``). CLI flags are
+registered by **param key** (the dict key in ``params.json``), not by
+file name -- the two can diverge after a file rename.
 
 Setting global parameters
 -------------------------
 
-``config.json`` (in the repo root) holds the model-wide settings:
+``config.json`` (in each scenario directory) holds the model-wide
+settings, grouped into top-level parameter blocks:
 
 .. list-table::
-   :widths: 30 70
+   :widths: 32 68
    :header-rows: 1
    :align: left
 
-   * - Setting
+   * - Setting (section.key)
      - Description
 
-   * - input_folder
-     - Folder containing the input CSVs (relative to the repo root).
-   * - output_filename
-     - Name of the NetCDF results file written under ``output/``.
-   * - hour
+   * - ``general_parameters.input_folder``
+     - Folder containing the input CSVs (relative to the scenario
+       directory).
+   * - ``general_parameters.output_folder``
+     - Folder where NetCDF and Excel outputs are written (relative to
+       the current working directory, default ``output``).
+   * - ``general_parameters.output_filename``
+     - Base name (without extension) of the result files written under
+       ``output_folder``.
+   * - ``general_parameters.hour``
      - Number of representative hours per period.
-   * - month
+   * - ``general_parameters.month``
      - Number of representative months per period.
-   * - dt
+   * - ``general_parameters.dt``
      - Hours per timestep. ``demand`` is in MW; the balance constraint
        multiplies by ``dt`` to convert to MWh per timestep.
-   * - hours_in_year
-     - Hours-per-year scalar used for cost rollups (typically 8760).
-   * - isinflow
+   * - ``general_parameters.hours_in_year``
+     - Hours-per-year scalar used for representative-period scaling
+       (``weight = hour * month * dt / hours_in_year``, typically 8760).
+   * - ``general_parameters.price``
+     - Unit price (``dollar/m**3``) for reservoir water-withdrawal
+       income when ``isinflow=true``.
+   * - ``hydro_parameters.isinflow``
      - Toggles the hydropower / reservoir constraints. With ``false``,
        the model skips all reservoir math.
-   * - error_threshold
+   * - ``hydro_parameters.error_threshold``
      - Convergence threshold for the hydropower head-iteration loop.
-   * - iteration_number
+   * - ``hydro_parameters.iteration_number``
      - Maximum head-iteration count.
-   * - solver
+   * - ``dc_parameters.is_dc_flow``
+     - Enables linearised DC optimal power flow (Kirchhoff phase-angle
+       constraints; default ``false``).
+   * - ``dc_parameters.reference_zone``
+     - Slack bus whose phase angle is fixed to ``0`` (defaults to the
+       first zone).
+   * - ``dc_parameters.is_n1_secure``
+     - Adds preventive N-1 security constraints for every line listed in
+       ``transmission_contingencies.csv`` (requires ``is_dc_flow=true``,
+       default ``false``).
+   * - ``reserve_parameters.is_reserve``
+     - Enables multi-product operating-reserve constraints (default
+       ``false``).
+   * - ``uc_parameters.is_uc``
+     - Enables clustered unit commitment (default ``false``).
+   * - ``uc_parameters.uc_relaxation``
+     - ``"integer"`` (true MILP, default) or ``"continuous"`` (LP
+       relaxation).
+   * - ``cost_parameters.is_piecewise_heat_rate``
+     - Enables convex piecewise-linear fuel heat-rate curves from
+       ``tech_heat_rate.csv`` (default ``false``).
+   * - ``reliability_parameters.allow_load_shedding``
+     - Adds a non-negative unserved-load slack variable (``lns``) to
+       nodal power balance (default ``false``).
+   * - ``reliability_parameters.voll``
+     - Value of lost load penalty (``dollar/MWh``, default ``10000``)
+       applied to ``lns`` when load shedding is enabled.
+   * - ``pcm_parameters.year`` / ``horizon_h`` / ``step_h`` / ``cap_source``
+     - Rolling-horizon Production Cost Modeling settings consumed by
+       :mod:`prepshot.pcm` (modeled year, look-ahead window length in
+       hours, commit step in hours, and optional capacity source).
+   * - ``pcm_parameters.terminal_storage_penalty``
+     - Soft penalty (``dollar/MWh``, default ``0``) on end-of-window
+       storage shortfall below the target state of charge in rolling
+       PCM mode, preventing artificial window-end drawdown without
+       risking infeasibility.
+   * - ``solver_parameters.solver``
      - Optimization solver: PyOptInterface solvers (``highs``, ``gurobi``,
        ``copt``, ``mosek``, ``xpress``), built-in direct-CSR matrix drivers
        (``cuopt``, ``highs_matrix``, ``scipy``), or any installed
        ``prepshot.solvers`` entry-point plugin.
-   * - backend
+   * - ``solver_parameters.backend``
      - Optional backend routing override inside ``solver_parameters``:
        ``"auto"`` (default), ``"poi"`` (PyOptInterface), or ``"matrix"``
        (direct-CSR ``MatrixModel``).
-   * - solver_path
+   * - ``solver_parameters.solver_path``
      - Path to the solver's dynamic library or runtime; only needed when
        auto-detection fails. See the
        `PyOptInterface setup notes <https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers>`_.
-   * - solver_parameters
-     - Solver-specific options for `mosek
+   * - ``solver_parameters.*``
+     - Any additional keys inside ``solver_parameters`` are forwarded as
+       solver-specific options for `mosek
        <https://docs.mosek.com/latest/capi/parameters.html>`_, `gurobi
        <https://www.gurobi.com/documentation/11.0/refman/parameters.html>`_,
        `highs <https://ergo-code.github.io/HiGHS/dev/options/definitions/>`_,
@@ -434,5 +553,5 @@ Setting global parameters
        ``tol``, ``time_limit``, ``mip_rel_gap``).
 
 After tuning ``config.json``, run the model as described in
-:ref:`installation`. The shipped ``input/`` folder is a working
-self-contained example.
+:ref:`installation`. Each shipped scenario under ``examples/`` (such as
+``examples/three_zone/``) is a working self-contained example.

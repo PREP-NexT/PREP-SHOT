@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+<meta property="og:title" content="problem" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="api/prepshot.backends.problem.html" />
+<meta property="og:site_name" content="PREP-SHOT documentation" />
+<meta property="og:description" content="Canonical matrix-form LP/MILP intermediate representation. This module intentionally depends only on numpy and scipy so that solver drivers ( cuopt, highs_matrix, scipy, or external plugins) remain..." />
+<meta name="description" content="Canonical matrix-form LP/MILP intermediate representation. This module intentionally depends only on numpy and scipy so that solver drivers ( cuopt, highs_matrix, scipy, or external plugins) remain..." />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>problem &mdash; PREP-SHOT (latest) 简体中文文档</title>
+
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/tabs.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/algolia.css" type="text/css" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/custom.css?6" type="text/css" />
+    <link rel="shortcut icon" href="../_static/logo.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="../_static/translations.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="../_static/js/custom.js?3"></script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
+        <script defer="defer" src="../_static/js/algolia.js"></script>
+    <script src="../_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
+  <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.backends.problem.html" />
+  <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/api/prepshot.backends.problem.html" />
+  <link rel="alternate" hreflang="x-default" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.backends.problem.html" />
+
+  <link rel="canonical" href="https://prep-next.github.io/PREP-SHOT/zh-CN/latest/api/prepshot.backends.problem.html" />
+  
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="drivers" href="prepshot.backends.drivers.html" />
+    <link rel="prev" title="poi_backend" href="prepshot.backends.poi_backend.html" />
+<meta name="doc_version" content="latest">
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html">
+            <img src="../_static/SVG-03.svg" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                latest
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">快速入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">概述</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Installation.html#step-1-download">第 1 步:下载</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Installation.html#step-2-install">第 2 步:安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Installation.html#step-3-run-a-scenario">第 3 步:运行算例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Installation.html#step-4-use-prep-shot-as-a-python-library">第 4 步:作为 Python 库使用 PREP-SHOT</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Quickstart.html">Quickstart (30 minutes)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Scenario-background">Scenario background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-1-–-Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-2-–-Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-3-–-Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-4-–-Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-5-–-Where-to-next">Step 5 – Where to next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Daily-dispatch-profile">Daily dispatch profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Cost-breakdown">Cost breakdown</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Where-to-next">Where to next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../SoutheastAsia.html">Southeast Asia (Lower Mekong, 5 zones, CEM)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#1.-The-scenario">1. The scenario</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#2.-Demand-profiles-by-country">2. Demand profiles by country</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#3.-The-existing-fleet-(2020)">3. The existing fleet (2020)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#4.-Per-station-hydropower">4. Per-station hydropower</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#5.-Inter-country-transmission">5. Inter-country transmission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#6.-Running-a-full-capacity-expansion-solve">6. Running a full capacity-expansion solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#7.-Post-solve-diagnostics:-common-plots-from-a-solved-baseline">7. Post-solve diagnostics: common plots from a solved baseline</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SoutheastAsia.html#7.1-Capacity-buildout">7.1 Capacity buildout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SoutheastAsia.html#7.2-Generation-mix">7.2 Generation mix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SoutheastAsia.html#7.3-Emissions-vs-the-carbon-cap">7.3 Emissions vs the carbon cap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SoutheastAsia.html#7.4-Cost-breakdown">7.4 Cost breakdown</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#8.-What-this-case-study-shows-that-aggregated-models-miss">8. What this case study shows that aggregated models miss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SoutheastAsia.html#Where-to-next">Where to next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ThailandPCM.html">Thailand (full-nodal, PCM)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#1.-Source-data">1. Source data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#2.-Conversion:-zones,-techs,-fleet">2. Conversion: zones, techs, fleet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#3.-Load-+-VRE-capacity-factors-+-hydro-inflow">3. Load + VRE capacity factors + hydro inflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#4.-Transmission-topology">4. Transmission topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#5.-Per-station-hydropower">5. Per-station hydropower</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#6.-Input-visualisations">6. Input visualisations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#6.1-Bus-locations-and-demand">6.1 Bus locations and demand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#6.2-Transmission-network">6.2 Transmission network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#6.3-Fleet-composition-by-carrier">6.3 Fleet composition by carrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#6.4-Annual-demand-profile">6.4 Annual demand profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#6.5-Resource-samples:-a-VRE-plant-and-a-hydro-station">6.5 Resource samples: a VRE plant and a hydro station</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#7.-Running-the-PCM-rolling-horizon-driver">7. Running the PCM rolling-horizon driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#8.-Knobs-to-flip-on-for-higher-fidelity">8. Knobs to flip on for higher fidelity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#9.-Status">9. Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ThailandPCM.html#10.-Result-analysis">10. Result analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.1-Annual-generation-by-carrier">10.1 Annual generation by carrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.2-Peak-week-hourly-dispatch">10.2 Peak-week hourly dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.3-Load-shedding-hotspots">10.3 Load-shedding hotspots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.4-Top-transmission-corridors">10.4 Top transmission corridors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.5-Hydro:-per-station-discharge-profiles">10.5 Hydro: per-station discharge profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ThailandPCM.html#10.6-Locational-marginal-prices-(LMP)">10.6 Locational marginal prices (LMP)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PJM5.html">PJM 5-bus benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#2.-Topology-and-merit-order">2. Topology and merit order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#3.-Run-PCM">3. Run PCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#4.-Validation">4. Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#5.-Notes">5. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PJM5.html#See-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../RTS79.html">IEEE RTS-79 benchmark (24-bus, full-year)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#2.-Topology-and-merit-order">2. Topology and merit order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#3.-Annual-load-profile">3. Annual load profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#4.-Run-full-year-PCM">4. Run full-year PCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#5.-Validation">5. Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#6.-Notes">6. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS79.html#See-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../RTS96.html">IEEE RTS-96 benchmark (3-area, 73-bus, full-year)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#2.-Topology-and-inventory">2. Topology and inventory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#3.-Run-full-year-PCM-(3-areas)">3. Run full-year PCM (3 areas)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#4.-Validation:-dispatch-is-exactly-3-x-RTS-79">4. Validation: dispatch is exactly 3 x RTS-79</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#5.-Notes">5. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RTS96.html#See-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Cambodia.html">Cambodia (must-take port)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#4.-Validation-against-PowNet’s-published-output">4. Validation against PowNet’s published output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#5.-Notes-and-caveats">5. Notes and caveats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#See-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Laos.html">Laos (must-take port)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#4.-Validation">4. Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#5.-Notes">5. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Laos.html#See-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Germany.html">Germany single-day dispatch (PyPSA scigrid-de)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#2.-Inventory-and-load">2. Inventory and load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#3.-Run-24-hour-PCM">3. Run 24-hour PCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#4.-Validation">4. Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#5.-Notes">5. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Germany.html#See-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">用户指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_input_output.html">模型输入与输出</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Model_input_output.html#input-file-format">输入文件格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Model_input_output.html#inputs">输入</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Model_input_output.html#required-inputs">必备输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Model_input_output.html#hydropower-inputs-active-when-isinflow-true-in-config-json">水电输入 (在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code> 时启用)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Model_input_output.html#optional-inputs-skipped-when-absent">可选输入 (缺失时跳过)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Model_input_output.html#outputs">输出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Model_input_output.html#running-scenarios">运行情景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Model_input_output.html#setting-global-parameters">设置全局参数</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Mathematical_notations.html">Mathematical Notation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#unit-list">Unit List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#set-list">Set List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#variable-list">Variable List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#parameter-list">Parameter List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#objective-functions">Objective Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#costs">Costs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#factors">Factors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#constraints">Constraints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#retirement">Retirement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#carbon-emission">Carbon Emission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#power-balance">Power Balance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#transmission">Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#power-output">Power Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#power-output-variation">Power output variation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#energy-storage">Energy storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#water-balance">Water balance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#reservoir-outflow">Reservoir outflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#reservoir-storage">Reservoir storage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Mathematical_notations.html#optional-modeling-extensions">Optional Modeling Extensions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#dc-optimal-power-flow-and-preventive-n-1-security">DC Optimal Power Flow and Preventive N-1 Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#multi-product-operating-reserves">Multi-Product Operating Reserves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#clustered-unit-commitment-milp">Clustered Unit Commitment (MILP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#piecewise-linear-heat-rates-and-load-shedding">Piecewise-Linear Heat Rates and Load Shedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mathematical_notations.html#project-finance-wacc-and-upfront-public-debt-caps">Project Finance (WACC) and Upfront Public-Debt Caps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">术语表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">Terminology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">Further reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">如何做(How-To)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/add_a_technology.html">新增一个技术</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_technology.html#steps">步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_technology.html#verify">验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_technology.html#common-pitfalls">常见陷阱</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tighten_a_carbon_cap.html">收紧碳排放上限</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/tighten_a_carbon_cap.html#steps">步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/tighten_a_carbon_cap.html#verify">验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/tighten_a_carbon_cap.html#custom-cap-regions">自定义上限区域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/tighten_a_carbon_cap.html#common-pitfalls">常见陷阱</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/compare_two_scenarios.html">对比两个情景</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/compare_two_scenarios.html#setup">准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/compare_two_scenarios.html#recipe">做法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/compare_two_scenarios.html#plot-the-capacity-reshuffle">绘制装机重组</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/compare_two_scenarios.html#common-pitfalls">常见陷阱</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/inspect_lmps.html">查看节点边际电价 (LMP)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/inspect_lmps.html#recipe">做法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/inspect_lmps.html#sign-convention">符号约定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/inspect_lmps.html#npv-vs-real-year-prices">净现值 vs 实际年度价格</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/inspect_lmps.html#common-pitfalls">常见陷阱</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/add_a_cascading_hydropower_system.html">新增梯级水电系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_cascading_hydropower_system.html#steps">步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_cascading_hydropower_system.html#verify">验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to/add_a_cascading_hydropower_system.html#common-pitfalls">常见陷阱</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="prepshot.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.set_up.html">set_up</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.set_up.html#prepshot.set_up.initialize_environment"><code class="docutils literal notranslate"><span class="pre">initialize_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.set_up.html#prepshot.set_up.parse_cli_arguments"><code class="docutils literal notranslate"><span class="pre">parse_cli_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.logs.html">logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.logs.html#prepshot.logs.log_parameter_info"><code class="docutils literal notranslate"><span class="pre">log_parameter_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.logs.html#prepshot.logs.setup_logging"><code class="docutils literal notranslate"><span class="pre">setup_logging()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.logs.html#prepshot.logs.timer"><code class="docutils literal notranslate"><span class="pre">timer()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.load_data.html">load_data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.check_schema"><code class="docutils literal notranslate"><span class="pre">check_schema()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.compute_active_lines"><code class="docutils literal notranslate"><span class="pre">compute_active_lines()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.compute_active_zone_tech"><code class="docutils literal notranslate"><span class="pre">compute_active_zone_tech()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.compute_cost_factors"><code class="docutils literal notranslate"><span class="pre">compute_cost_factors()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.extract_config_data"><code class="docutils literal notranslate"><span class="pre">extract_config_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.extract_sets"><code class="docutils literal notranslate"><span class="pre">extract_sets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.load_excel_data"><code class="docutils literal notranslate"><span class="pre">load_excel_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.load_json"><code class="docutils literal notranslate"><span class="pre">load_json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.process_data"><code class="docutils literal notranslate"><span class="pre">process_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.load_data.html#prepshot.load_data.read_long_csv"><code class="docutils literal notranslate"><span class="pre">read_long_csv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.solver.html">solver</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.get_solver"><code class="docutils literal notranslate"><span class="pre">get_solver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.set_solver_parameters"><code class="docutils literal notranslate"><span class="pre">set_solver_parameters()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.solver.html#prepshot.solver.solve_model"><code class="docutils literal notranslate"><span class="pre">solve_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="prepshot.backends.html">backends</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixConstraintIndex.index"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex.index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_linear_constraint"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_linear_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_variable"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.add_variables"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_dual"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_dual()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_raw_attribute_double"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_raw_attribute_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_value"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.get_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.last_result"><code class="docutils literal notranslate"><span class="pre">MatrixModel.last_result</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.optimize"><code class="docutils literal notranslate"><span class="pre">MatrixModel.optimize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_normalized_coefficient"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_normalized_coefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_objective"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_objective()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_raw_parameter"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_raw_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.set_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixModel.to_matrix_problem"><code class="docutils literal notranslate"><span class="pre">MatrixModel.to_matrix_problem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.A"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c_l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.c_u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_u</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.is_integer"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_integer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.is_mip"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_mip</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.m"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.n"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.name"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.nnz"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.nnz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.obj_offset"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.obj_offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.sense"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.sense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixProblem.u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.u</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixSolverFactory"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.MatrixSolverFactory.Model"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory.Model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.info"><code class="docutils literal notranslate"><span class="pre">SolveResult.info</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.objective"><code class="docutils literal notranslate"><span class="pre">SolveResult.objective</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.raw_status"><code class="docutils literal notranslate"><span class="pre">SolveResult.raw_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.status"><code class="docutils literal notranslate"><span class="pre">SolveResult.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.wall_time"><code class="docutils literal notranslate"><span class="pre">SolveResult.wall_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.x"><code class="docutils literal notranslate"><span class="pre">SolveResult.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.SolveResult.y"><code class="docutils literal notranslate"><span class="pre">SolveResult.y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ALMOST_OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ALMOST_OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.DUAL_INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.DUAL_INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE_OR_UNBOUNDED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE_OR_UNBOUNDED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ITERATION_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ITERATION_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.NOT_CALLED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NOT_CALLED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.NUMERICAL_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NUMERICAL_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.OTHER_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OTHER_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.TIME_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.TIME_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.capitalize"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.capitalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.casefold"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.casefold()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.center"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.center()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.count"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.count()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.encode"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.encode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.endswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.endswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.expandtabs"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.expandtabs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.find"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.find()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.format"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.format_map"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.index"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalnum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalpha()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isascii"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isdecimal"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdecimal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isdigit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdigit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isidentifier"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isidentifier()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.islower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.islower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isnumeric"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isnumeric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isprintable"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isprintable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isspace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.istitle"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.istitle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.isupper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isupper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.join"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.join()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.ljust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ljust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.lower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.lstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.maketrans"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.maketrans()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.partition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.partition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.removeprefix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removeprefix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.removesuffix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removesuffix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.replace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.replace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rfind"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rfind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rindex"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rindex()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rjust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rjust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rpartition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rpartition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rsplit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rsplit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.rstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.split"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.splitlines"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.splitlines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.startswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.startswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.strip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.strip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.swapcase"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.swapcase()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.title"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.title()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.translate"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.translate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.upper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.upper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.TerminationStatus.zfill"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.zfill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.create_solver_model"><code class="docutils literal notranslate"><span class="pre">create_solver_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.get_solver_backend"><code class="docutils literal notranslate"><span class="pre">get_solver_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.html#prepshot.backends.resolve_backend"><code class="docutils literal notranslate"><span class="pre">resolve_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.matrix_model.html">matrix_model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.poi_backend.html">poi_backend</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.poi_backend.html#prepshot.backends.poi_backend.load_poi_solver"><code class="docutils literal notranslate"><span class="pre">load_poi_solver()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prepshot.backends.problem.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepshot.backends.problem.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepshot.backends.problem.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.backends.drivers.html">drivers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver"><code class="docutils literal notranslate"><span class="pre">SolverDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.has_driver"><code class="docutils literal notranslate"><span class="pre">has_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.normalize_driver_name"><code class="docutils literal notranslate"><span class="pre">normalize_driver_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.refresh_entry_points"><code class="docutils literal notranslate"><span class="pre">refresh_entry_points()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver"><code class="docutils literal notranslate"><span class="pre">CuOptDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver"><code class="docutils literal notranslate"><span class="pre">HighsMatrixDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver"><code class="docutils literal notranslate"><span class="pre">ScipyDriver</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.model.html">model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.check_line_symmetry"><code class="docutils literal notranslate"><span class="pre">check_line_symmetry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.create_model"><code class="docutils literal notranslate"><span class="pre">create_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_active_zone_tech"><code class="docutils literal notranslate"><span class="pre">define_active_zone_tech()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_basic_sets"><code class="docutils literal notranslate"><span class="pre">define_basic_sets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_complex_sets"><code class="docutils literal notranslate"><span class="pre">define_complex_sets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_constraints"><code class="docutils literal notranslate"><span class="pre">define_constraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_model"><code class="docutils literal notranslate"><span class="pre">define_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.model.html#prepshot.model.define_variables"><code class="docutils literal notranslate"><span class="pre">define_variables()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot._model.html">constraints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.co2.html">co2</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints"><code class="docutils literal notranslate"><span class="pre">AddCo2EmissionConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.cost.html">cost</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.cost.html#prepshot._model.cost.AddCostObjective"><code class="docutils literal notranslate"><span class="pre">AddCostObjective</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.dc_flow.html">dc_flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.dc_flow.html#n-1-security-constrained-mode-v1-18">N-1 security-constrained mode (v1.18+)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints"><code class="docutils literal notranslate"><span class="pre">AddDCFlowConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.demand.html">demand</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.demand.html#prepshot._model.demand.AddDemandConstraints"><code class="docutils literal notranslate"><span class="pre">AddDemandConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.finance.html">finance</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints"><code class="docutils literal notranslate"><span class="pre">AddFinanceConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.generation.html">generation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.generation.html#prepshot._model.generation.AddGenerationConstraints"><code class="docutils literal notranslate"><span class="pre">AddGenerationConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.head_iteration.html">head_iteration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.head_iteration.html#prepshot._model.head_iteration.compute_error"><code class="docutils literal notranslate"><span class="pre">compute_error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.head_iteration.html#prepshot._model.head_iteration.initialize_waterhead"><code class="docutils literal notranslate"><span class="pre">initialize_waterhead()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.head_iteration.html#prepshot._model.head_iteration.process_model_solution"><code class="docutils literal notranslate"><span class="pre">process_model_solution()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.head_iteration.html#prepshot._model.head_iteration.run_model_iteration"><code class="docutils literal notranslate"><span class="pre">run_model_iteration()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.heat_rate.html">heat_rate</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#inputs">Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#constraints">Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#config">Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.hydro.html">hydro</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints"><code class="docutils literal notranslate"><span class="pre">AddHydropowerConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.investment.html">investment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.investment.html#prepshot._model.investment.AddInvestmentConstraints"><code class="docutils literal notranslate"><span class="pre">AddInvestmentConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.reserve.html">reserve</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.reserve.html#default-product-set">Default product set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.reserve.html#constraints">Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.reserve.html#inputs">Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints"><code class="docutils literal notranslate"><span class="pre">AddReserveConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.storage.html">storage</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints"><code class="docutils literal notranslate"><span class="pre">AddStorageConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.transmission.html">transmission</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.transmission.html#prepshot._model.transmission.AddTransmissionConstraints"><code class="docutils literal notranslate"><span class="pre">AddTransmissionConstraints</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot._model.unit_commitment.html">unit_commitment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.unit_commitment.html#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.unit_commitment.html#inputs">Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints"><code class="docutils literal notranslate"><span class="pre">AddUnitCommitmentConstraints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.add_uc_cost_terms"><code class="docutils literal notranslate"><span class="pre">add_uc_cost_terms()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.pcm.html">pcm</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#why-rolling-horizon">Why rolling horizon?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#capacity-source">Capacity source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#config">Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#output">Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#cli">CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#prepshot.pcm.load_fixed_capacity"><code class="docutils literal notranslate"><span class="pre">load_fixed_capacity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#prepshot.pcm.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.pcm.html#prepshot.pcm.run_pcm"><code class="docutils literal notranslate"><span class="pre">run_pcm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.utils.html">utils</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_interest_rate"><code class="docutils literal notranslate"><span class="pre">calc_interest_rate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_inv_cost_factor"><code class="docutils literal notranslate"><span class="pre">calc_inv_cost_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.calc_period_lengths"><code class="docutils literal notranslate"><span class="pre">calc_period_lengths()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.cartesian_product"><code class="docutils literal notranslate"><span class="pre">cartesian_product()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.check_positive"><code class="docutils literal notranslate"><span class="pre">check_positive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.interpolate_z_by_q_or_s"><code class="docutils literal notranslate"><span class="pre">interpolate_z_by_q_or_s()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.utils.html#prepshot.utils.sparse_tupledict"><code class="docutils literal notranslate"><span class="pre">sparse_tupledict()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.output_data.html">output_data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.create_data_array"><code class="docutils literal notranslate"><span class="pre">create_data_array()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.extract_results_hydro"><code class="docutils literal notranslate"><span class="pre">extract_results_hydro()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.extract_results_non_hydro"><code class="docutils literal notranslate"><span class="pre">extract_results_non_hydro()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.save_result"><code class="docutils literal notranslate"><span class="pre">save_result()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.save_to_excel"><code class="docutils literal notranslate"><span class="pre">save_to_excel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.output_data.html#prepshot.output_data.update_output_filename"><code class="docutils literal notranslate"><span class="pre">update_output_filename()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Stability.html">Stability policy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id5">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id6">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#caveats">Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance">Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#per-example-wiring">Per-example wiring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#regression">Regression</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#implementation-notes">Implementation notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#verified">Verified</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-16-0-may-6-2026">Version 1.16.0 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-product-set">Default product set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#schema-change-breaking">Schema change (BREAKING)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#constraints">Constraints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#output">Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-requirement-values">Default requirement values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Regression</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-notes">Performance notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#removed">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed-breaking">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#annotation-columns">Annotation columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#group-3-migration">Group 3 migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#migration-notes">Migration notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why-long-format">Why long-format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Migration notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Added</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#tested-with">Tested with</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Migration notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Migration notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Changed (Breaking)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#deprecated">Deprecated</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-0-jun-24-2024">Version 0.1.0 - Jun 24, 2024</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Forum.html">Discussion</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Forum.html#github-discussions">GitHub Discussions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">Private Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Contribution.html">贡献指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#development-process">开发流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#building-documentation">构建文档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#contributing-guidelines">贡献规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">Publications by Topic</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../References.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PREP-SHOT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+<li>
+	<ul class="wy-breadcrumbs">
+		
+      <li><a href="../index.html" class="icon icon-home"></a></li>
+          <li class="breadcrumb-item"><a href="prepshot.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="prepshot.backends.html">backends</a></li>
+      <li class="breadcrumb-item active">problem</li>
+	</ul>
+</li>
+
+
+<li style="float: right; text-align: right;">
+	<ul>
+		
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/api/prepshot.backends.problem.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+	</ul>
+
+	<style>
+		.prepshot-edit-guidelines {
+			font-size: 14px;
+			float: right;
+			clear: both;
+			padding-top: 4px;
+		}
+
+		@media screen and (max-width: 480px) {
+			.prepshot-edit-guidelines {
+				display: none;
+			}
+		}
+	</style>
+	<a class="prepshot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html">
+		Learn how to contribute!
+	</a>
+</li>
+
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div itemprop="articleBody">
+  
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast.container,
+.nboutput.nblast.container {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast.container + .nbinput.container {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<section id="module-prepshot.backends.problem">
+<span id="problem"></span><h1>problem<a class="headerlink" href="#module-prepshot.backends.problem" title="此标题的永久链接">¶</a></h1>
+<p>Canonical matrix-form LP/MILP intermediate representation.</p>
+<p>This module intentionally depends only on <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and <code class="docutils literal notranslate"><span class="pre">scipy</span></code> so that
+solver drivers (<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>, <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, or external plugins)
+remain decoupled from any algebraic modelling layer.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">MatrixProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sense</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_integer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#MatrixProblem"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem" title="永久链接至目标">¶</a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Canonical two-sided LP/MILP in CSR format.</p>
+<p>Formulation (for <code class="docutils literal notranslate"><span class="pre">sense</span> <span class="pre">==</span> <span class="pre">&quot;min&quot;</span></code>; negate <code class="docutils literal notranslate"><span class="pre">c</span></code>/<code class="docutils literal notranslate"><span class="pre">obj_offset</span></code> for max):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">min</span>   <span class="n">c</span><span class="o">^</span><span class="n">T</span> <span class="n">x</span> <span class="o">+</span> <span class="n">obj_offset</span>
+<span class="n">s</span><span class="o">.</span><span class="n">t</span><span class="o">.</span>  <span class="n">c_l</span> <span class="o">&lt;=</span> <span class="n">A</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">c_u</span>
+      <span class="n">l</span>   <span class="o">&lt;=</span>   <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">u</span>
+      <span class="n">x_j</span> <span class="ow">in</span> <span class="n">Z</span>  <span class="k">for</span> <span class="n">j</span> <span class="n">where</span> <span class="n">is_integer</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>Unbounded entries use <code class="docutils literal notranslate"><span class="pre">-np.inf</span></code> and <code class="docutils literal notranslate"><span class="pre">+np.inf</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>c</strong> (<em>ndarray</em>) -- </p></li>
+<li><p><strong>A</strong> (<em>csr_matrix</em>) -- </p></li>
+<li><p><strong>c_l</strong> (<em>ndarray</em>) -- </p></li>
+<li><p><strong>c_u</strong> (<em>ndarray</em>) -- </p></li>
+<li><p><strong>l</strong> (<em>ndarray</em>) -- </p></li>
+<li><p><strong>u</strong> (<em>ndarray</em>) -- </p></li>
+<li><p><strong>obj_offset</strong> (<em>float</em>) -- </p></li>
+<li><p><strong>sense</strong> (<em>str</em>) -- </p></li>
+<li><p><strong>is_integer</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
+<li><p><strong>name</strong> (<em>str</em>) -- </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.A">
+<span class="sig-name descname"><span class="pre">A</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.A" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c">
+<span class="sig-name descname"><span class="pre">c</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c_l">
+<span class="sig-name descname"><span class="pre">c_l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_l" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c_u">
+<span class="sig-name descname"><span class="pre">c_u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_u" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.is_integer">
+<span class="sig-name descname"><span class="pre">is_integer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_integer" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.is_mip">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_mip</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_mip" title="永久链接至目标">¶</a></dt>
+<dd><p>True if at least one variable is constrained to be integer.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.l">
+<span class="sig-name descname"><span class="pre">l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.l" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.m">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">m</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.m" title="永久链接至目标">¶</a></dt>
+<dd><p>Number of linear constraints.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.n">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">n</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.n" title="永久链接至目标">¶</a></dt>
+<dd><p>Number of decision variables.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.name" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.nnz">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nnz</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.nnz" title="永久链接至目标">¶</a></dt>
+<dd><p>Number of structural nonzeros in A.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.obj_offset">
+<span class="sig-name descname"><span class="pre">obj_offset</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.obj_offset" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.sense">
+<span class="sig-name descname"><span class="pre">sense</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'min'</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.sense" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.u">
+<span class="sig-name descname"><span class="pre">u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.u" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">SolveResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_time=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_status=''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#SolveResult"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.SolveResult" title="永久链接至目标">¶</a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Result returned by any matrix solver driver.</p>
+<p>Dual sign convention (for <code class="docutils literal notranslate"><span class="pre">sense</span> <span class="pre">==</span> <span class="pre">&quot;min&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">c_l</span> <span class="pre">&lt;=</span> <span class="pre">A</span> <span class="pre">x</span> <span class="pre">&lt;=</span> <span class="pre">c_u</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">y[i]</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> when the upper constraint bound <code class="docutils literal notranslate"><span class="pre">c_u[i]</span></code> is active.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y[i]</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> when the lower constraint bound <code class="docutils literal notranslate"><span class="pre">c_l[i]</span></code> is active.</p></li>
+<li><p>Reduced costs satisfy <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">c</span> <span class="pre">-</span> <span class="pre">A^T</span> <span class="pre">y</span></code>.</p></li>
+</ul>
+<p>This matches <code class="docutils literal notranslate"><span class="pre">PyOptInterface</span></code> (HiGHS/Gurobi/COPT/MOSEK), <code class="docutils literal notranslate"><span class="pre">highspy</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">cuOpt</span></code> identically so callers can extract shadow prices without
+backend-specific sign flips.</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>status</strong> (<a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><em>TerminationStatus</em></a>) -- </p></li>
+<li><p><strong>x</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
+<li><p><strong>y</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
+<li><p><strong>objective</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em>) -- </p></li>
+<li><p><strong>wall_time</strong> (<em>float</em>) -- </p></li>
+<li><p><strong>raw_status</strong> (<em>str</em>) -- </p></li>
+<li><p><strong>info</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) -- </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.info">
+<span class="sig-name descname"><span class="pre">info</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.info" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.objective">
+<span class="sig-name descname"><span class="pre">objective</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.objective" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.raw_status">
+<span class="sig-name descname"><span class="pre">raw_status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.raw_status" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><span class="pre">TerminationStatus</span></a></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.status" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.wall_time">
+<span class="sig-name descname"><span class="pre">wall_time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.wall_time" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.x">
+<span class="sig-name descname"><span class="pre">x</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.x" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.y">
+<span class="sig-name descname"><span class="pre">y</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.y" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">TerminationStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#TerminationStatus"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus" title="永久链接至目标">¶</a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Normalized solver termination status shared across all drivers.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL">
+<span class="sig-name descname"><span class="pre">ALMOST_OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ALMOST_OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE">
+<span class="sig-name descname"><span class="pre">DUAL_INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DUAL_INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.INFEASIBLE">
+<span class="sig-name descname"><span class="pre">INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED">
+<span class="sig-name descname"><span class="pre">INFEASIBLE_OR_UNBOUNDED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE_OR_UNBOUNDED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT">
+<span class="sig-name descname"><span class="pre">ITERATION_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ITERATION_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.NOT_CALLED">
+<span class="sig-name descname"><span class="pre">NOT_CALLED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NOT_CALLED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NOT_CALLED" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR">
+<span class="sig-name descname"><span class="pre">NUMERICAL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NUMERICAL_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.OPTIMAL">
+<span class="sig-name descname"><span class="pre">OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OPTIMAL" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.OTHER_ERROR">
+<span class="sig-name descname"><span class="pre">OTHER_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OTHER_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OTHER_ERROR" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.TIME_LIMIT">
+<span class="sig-name descname"><span class="pre">TIME_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TIME_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.TIME_LIMIT" title="永久链接至目标">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.capitalize">
+<span class="sig-name descname"><span class="pre">capitalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.capitalize" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a capitalized version of the string.</p>
+<p>More specifically, make the first character have upper case and the rest lower
+case.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.casefold">
+<span class="sig-name descname"><span class="pre">casefold</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.casefold" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a version of the string suitable for caseless comparisons.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.center">
+<span class="sig-name descname"><span class="pre">center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.center" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a centered string of length width.</p>
+<p>Padding is done using the specified fill character (default is a space).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.count">
+<span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.count" title="永久链接至目标">¶</a></dt>
+<dd><p>Return the number of non-overlapping occurrences of substring sub in
+string S[start:end].  Optional arguments start and end are
+interpreted as in slice notation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.encode">
+<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strict'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.encode" title="永久链接至目标">¶</a></dt>
+<dd><p>Encode the string using the codec registered for encoding.</p>
+<dl class="simple">
+<dt>encoding</dt><dd><p>The encoding in which to encode the string.</p>
+</dd>
+<dt>errors</dt><dd><p>The error handling scheme to use for encoding errors.
+The default is 'strict' meaning that encoding errors raise a
+UnicodeEncodeError.  Other possible values are 'ignore', 'replace' and
+'xmlcharrefreplace' as well as any other name registered with
+codecs.register_error that can handle UnicodeEncodeErrors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.endswith">
+<span class="sig-name descname"><span class="pre">endswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.endswith" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if S ends with the specified suffix, False otherwise.
+With optional start, test S beginning at that position.
+With optional end, stop comparing S at that position.
+suffix can also be a tuple of strings to try.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.expandtabs">
+<span class="sig-name descname"><span class="pre">expandtabs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tabsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.expandtabs" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy where all tab characters are expanded using spaces.</p>
+<p>If tabsize is not given, a tab size of 8 characters is assumed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.find">
+<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.find" title="永久链接至目标">¶</a></dt>
+<dd><p>Return the lowest index in S where substring sub is found,
+such that sub is contained within S[start:end].  Optional
+arguments start and end are interpreted as in slice notation.</p>
+<p>Return -1 on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.format">
+<span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a formatted version of S, using substitutions from args and kwargs.
+The substitutions are identified by braces ('{' and '}').</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.format_map">
+<span class="sig-name descname"><span class="pre">format_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format_map" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a formatted version of S, using substitutions from mapping.
+The substitutions are identified by braces ('{' and '}').</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.index">
+<span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.index" title="永久链接至目标">¶</a></dt>
+<dd><p>Return the lowest index in S where substring sub is found,
+such that sub is contained within S[start:end].  Optional
+arguments start and end are interpreted as in slice notation.</p>
+<p>Raises ValueError when the substring is not found.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isalnum">
+<span class="sig-name descname"><span class="pre">isalnum</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalnum" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is an alpha-numeric string, False otherwise.</p>
+<p>A string is alpha-numeric if all characters in the string are alpha-numeric and
+there is at least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isalpha">
+<span class="sig-name descname"><span class="pre">isalpha</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalpha" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is an alphabetic string, False otherwise.</p>
+<p>A string is alphabetic if all characters in the string are alphabetic and there
+is at least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isascii">
+<span class="sig-name descname"><span class="pre">isascii</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isascii" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if all characters in the string are ASCII, False otherwise.</p>
+<p>ASCII characters have code points in the range U+0000-U+007F.
+Empty string is ASCII too.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isdecimal">
+<span class="sig-name descname"><span class="pre">isdecimal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdecimal" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a decimal string, False otherwise.</p>
+<p>A string is a decimal string if all characters in the string are decimal and
+there is at least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isdigit">
+<span class="sig-name descname"><span class="pre">isdigit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdigit" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a digit string, False otherwise.</p>
+<p>A string is a digit string if all characters in the string are digits and there
+is at least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isidentifier">
+<span class="sig-name descname"><span class="pre">isidentifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isidentifier" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a valid Python identifier, False otherwise.</p>
+<p>Call keyword.iskeyword(s) to test whether string s is a reserved identifier,
+such as &quot;def&quot; or &quot;class&quot;.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.islower">
+<span class="sig-name descname"><span class="pre">islower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.islower" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a lowercase string, False otherwise.</p>
+<p>A string is lowercase if all cased characters in the string are lowercase and
+there is at least one cased character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isnumeric">
+<span class="sig-name descname"><span class="pre">isnumeric</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isnumeric" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a numeric string, False otherwise.</p>
+<p>A string is numeric if all characters in the string are numeric and there is at
+least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isprintable">
+<span class="sig-name descname"><span class="pre">isprintable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isprintable" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is printable, False otherwise.</p>
+<p>A string is printable if all of its characters are considered printable in
+repr() or if it is empty.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isspace">
+<span class="sig-name descname"><span class="pre">isspace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isspace" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a whitespace string, False otherwise.</p>
+<p>A string is whitespace if all characters in the string are whitespace and there
+is at least one character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.istitle">
+<span class="sig-name descname"><span class="pre">istitle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.istitle" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is a title-cased string, False otherwise.</p>
+<p>In a title-cased string, upper- and title-case characters may only
+follow uncased characters and lowercase characters only cased ones.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isupper">
+<span class="sig-name descname"><span class="pre">isupper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isupper" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if the string is an uppercase string, False otherwise.</p>
+<p>A string is uppercase if all cased characters in the string are uppercase and
+there is at least one cased character in the string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.join">
+<span class="sig-name descname"><span class="pre">join</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.join" title="永久链接至目标">¶</a></dt>
+<dd><p>Concatenate any number of strings.</p>
+<p>The string whose method is called is inserted in between each given string.
+The result is returned as a new string.</p>
+<p>Example: '.'.join(['ab', 'pq', 'rs']) -&gt; 'ab.pq.rs'</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ljust">
+<span class="sig-name descname"><span class="pre">ljust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ljust" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a left-justified string of length width.</p>
+<p>Padding is done using the specified fill character (default is a space).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.lower">
+<span class="sig-name descname"><span class="pre">lower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lower" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy of the string converted to lowercase.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.lstrip">
+<span class="sig-name descname"><span class="pre">lstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lstrip" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy of the string with leading whitespace removed.</p>
+<p>If chars is given and not None, remove characters in chars instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.maketrans">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maketrans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.maketrans" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a translation table usable for str.translate().</p>
+<p>If there is only one argument, it must be a dictionary mapping Unicode
+ordinals (integers) or characters to Unicode ordinals, strings or None.
+Character keys will be then converted to ordinals.
+If there are two arguments, they must be strings of equal length, and
+in the resulting dictionary, each character in x will be mapped to the
+character at the same position in y. If there is a third argument, it
+must be a string, whose characters will be mapped to None in the result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.partition">
+<span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.partition" title="永久链接至目标">¶</a></dt>
+<dd><p>Partition the string into three parts using the given separator.</p>
+<p>This will search for the separator in the string.  If the separator is found,
+returns a 3-tuple containing the part before the separator, the separator
+itself, and the part after it.</p>
+<p>If the separator is not found, returns a 3-tuple containing the original string
+and two empty strings.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.removeprefix">
+<span class="sig-name descname"><span class="pre">removeprefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removeprefix" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a str with the given prefix string removed if present.</p>
+<p>If the string starts with the prefix string, return string[len(prefix):].
+Otherwise, return a copy of the original string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.removesuffix">
+<span class="sig-name descname"><span class="pre">removesuffix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removesuffix" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a str with the given suffix string removed if present.</p>
+<p>If the string ends with the suffix string and that suffix is not empty,
+return string[:-len(suffix)]. Otherwise, return a copy of the original
+string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.replace">
+<span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.replace" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy with all occurrences of substring old replaced by new.</p>
+<blockquote>
+<div><dl class="simple">
+<dt>count</dt><dd><p>Maximum number of occurrences to replace.
+-1 (the default value) means replace all occurrences.</p>
+</dd>
+</dl>
+</div></blockquote>
+<p>If the optional argument count is given, only the first count occurrences are
+replaced.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rfind">
+<span class="sig-name descname"><span class="pre">rfind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rfind" title="永久链接至目标">¶</a></dt>
+<dd><p>Return the highest index in S where substring sub is found,
+such that sub is contained within S[start:end].  Optional
+arguments start and end are interpreted as in slice notation.</p>
+<p>Return -1 on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rindex">
+<span class="sig-name descname"><span class="pre">rindex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rindex" title="永久链接至目标">¶</a></dt>
+<dd><p>Return the highest index in S where substring sub is found,
+such that sub is contained within S[start:end].  Optional
+arguments start and end are interpreted as in slice notation.</p>
+<p>Raises ValueError when the substring is not found.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rjust">
+<span class="sig-name descname"><span class="pre">rjust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rjust" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a right-justified string of length width.</p>
+<p>Padding is done using the specified fill character (default is a space).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rpartition">
+<span class="sig-name descname"><span class="pre">rpartition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rpartition" title="永久链接至目标">¶</a></dt>
+<dd><p>Partition the string into three parts using the given separator.</p>
+<p>This will search for the separator in the string, starting at the end. If
+the separator is found, returns a 3-tuple containing the part before the
+separator, the separator itself, and the part after it.</p>
+<p>If the separator is not found, returns a 3-tuple containing two empty strings
+and the original string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rsplit">
+<span class="sig-name descname"><span class="pre">rsplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rsplit" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a list of the substrings in the string, using sep as the separator string.</p>
+<blockquote>
+<div><dl>
+<dt>sep</dt><dd><p>The separator used to split the string.</p>
+<p>When set to None (the default value), will split on any whitespace
+character (including n r t f and spaces) and will discard
+empty strings from the result.</p>
+</dd>
+<dt>maxsplit</dt><dd><p>Maximum number of splits.
+-1 (the default value) means no limit.</p>
+</dd>
+</dl>
+</div></blockquote>
+<p>Splitting starts at the end of the string and works to the front.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rstrip">
+<span class="sig-name descname"><span class="pre">rstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rstrip" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy of the string with trailing whitespace removed.</p>
+<p>If chars is given and not None, remove characters in chars instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.split">
+<span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.split" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a list of the substrings in the string, using sep as the separator string.</p>
+<blockquote>
+<div><dl>
+<dt>sep</dt><dd><p>The separator used to split the string.</p>
+<p>When set to None (the default value), will split on any whitespace
+character (including n r t f and spaces) and will discard
+empty strings from the result.</p>
+</dd>
+<dt>maxsplit</dt><dd><p>Maximum number of splits.
+-1 (the default value) means no limit.</p>
+</dd>
+</dl>
+</div></blockquote>
+<p>Splitting starts at the front of the string and works to the end.</p>
+<p>Note, str.split() is mainly useful for data that has been intentionally
+delimited.  With natural text that includes punctuation, consider using
+the regular expression module.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.splitlines">
+<span class="sig-name descname"><span class="pre">splitlines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keepends</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.splitlines" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a list of the lines in the string, breaking at line boundaries.</p>
+<p>Line breaks are not included in the resulting list unless keepends is given and
+true.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.startswith">
+<span class="sig-name descname"><span class="pre">startswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.startswith" title="永久链接至目标">¶</a></dt>
+<dd><p>Return True if S starts with the specified prefix, False otherwise.
+With optional start, test S beginning at that position.
+With optional end, stop comparing S at that position.
+prefix can also be a tuple of strings to try.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.strip">
+<span class="sig-name descname"><span class="pre">strip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.strip" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy of the string with leading and trailing whitespace removed.</p>
+<p>If chars is given and not None, remove characters in chars instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.swapcase">
+<span class="sig-name descname"><span class="pre">swapcase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.swapcase" title="永久链接至目标">¶</a></dt>
+<dd><p>Convert uppercase characters to lowercase and lowercase characters to uppercase.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.title" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a version of the string where each word is titlecased.</p>
+<p>More specifically, words start with uppercased characters and all remaining
+cased characters have lower case.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.translate">
+<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.translate" title="永久链接至目标">¶</a></dt>
+<dd><p>Replace each character in the string using the given translation table.</p>
+<blockquote>
+<div><dl class="simple">
+<dt>table</dt><dd><p>Translation table, which must be a mapping of Unicode ordinals to
+Unicode ordinals, strings, or None.</p>
+</dd>
+</dl>
+</div></blockquote>
+<p>The table must implement lookup/indexing via __getitem__, for instance a
+dictionary or list.  If this operation raises LookupError, the character is
+left untouched.  Characters mapped to None are deleted.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.upper">
+<span class="sig-name descname"><span class="pre">upper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.upper" title="永久链接至目标">¶</a></dt>
+<dd><p>Return a copy of the string converted to uppercase.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.zfill">
+<span class="sig-name descname"><span class="pre">zfill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.zfill" title="永久链接至目标">¶</a></dt>
+<dd><p>Pad a numeric string with zeros on the left, to fill a field of the given width.</p>
+<p>The string is never truncated.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+</div>
+</div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="prepshot.backends.poi_backend.html" class="btn btn-neutral float-left" title="poi_backend" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="prepshot.backends.drivers.html" class="btn btn-neutral float-right" title="drivers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> v: latest (zh-CN)</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>Versions</dt>
+      
+        <dd class="rtd-current-item">
+          <a href="/PREP-SHOT/zh-CN/latest/">latest</a>
+        </dd>
+      
+        <dd>
+          <a href="/PREP-SHOT/en/v1.0/">v1.0</a>
+        </dd>
+      
+    </dl>
+    <dl>
+      <dt>Languages</dt>
+      
+        <dd>
+          <a href="/PREP-SHOT/en/latest/">English</a>
+        </dd>
+      
+        <dd>
+          <a href="/PREP-SHOT/zh_CN/latest/">简体中文</a>
+        </dd>
+      
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/PREP-NexT/PREP-SHOT">Project home</a></dd>
+      <dd><a href="https://github.com/PREP-NexT/PREP-SHOT/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
