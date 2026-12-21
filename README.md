@@ -42,7 +42,7 @@ The clean energy transition is our new moonshot to combat climate change – an 
 - Cost minimization while meeting given demand time series.
 - Adjustable operation on hourly-spaced time steps.
 - Input data in Excel format and output data in ``NetCDF`` format using [Xarray](https://docs.xarray.dev/en/stable/).
-- Support for multiple solvers like [HiGHS](https://github.com/jump-dev/HiGHS.jl) , [GUROBI](https://www.gurobi.com/), [COPT](https://www.copt.de/), and [MOSEK](https://www.mosek.com/) via [PyOptInterface](https://github.com/metab0t/PyOptInterface).
+- Support for multiple CPU and GPU solvers — including [HiGHS](https://highs.dev/), [Gurobi](https://www.gurobi.com/), [COPT](https://www.copt.de/), and [MOSEK](https://www.mosek.com/) via [PyOptInterface](https://github.com/metab0t/PyOptInterface), plus GPU-accelerated [NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) and custom matrix solver plugins (`prepshot.solvers`).
 - Allows input of multiple scenarios for specific parameters.
 - A pure Python program, leveraging [pandas](https://pandas.pydata.org/) and [Xarray](https://docs.xarray.dev/en/stable/) for simplified complex data analysis and extensibility.
 
@@ -90,11 +90,24 @@ For a local setup follow the steps below.
 
 This example is inspired by real-world data. For a hands-on walkthrough, see the [Quickstart](https://prep-next.github.io/PREP-SHOT/en/latest/Quickstart.html) in our documentation.
 
-By default, PREP-SHOT uses the open-source [HiGHS](https://github.com/jump-dev/HiGHS.jl) solver. Solver-specific parameters are specified in the scenario's ``config.json``. We also support the following commercial solvers:
+By default, PREP-SHOT uses the open-source [HiGHS](https://highs.dev/) solver. Solver-specific parameters are configured under `solver_parameters` in the scenario's `config.json`. Supported backends include:
 
-+ [Gurobi](https://www.gurobi.com/)
-+ [COPT](https://www.copt.de/)
-+ [MOSEK](https://www.mosek.com/)
++ **PyOptInterface (CPU)**: [HiGHS](https://highs.dev/) (default), [Gurobi](https://www.gurobi.com/), [COPT](https://www.copt.de/), [MOSEK](https://www.mosek.com/), and Xpress
++ **Direct-CSR Matrix Backends (GPU / CPU)**:
+  + [NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) (GPU-accelerated LP via `PDLP` / `Barrier` / `DualSimplex` / `Concurrent`, and MILP)
+  + `highs_matrix` (`highspy` direct CSR via `pip install -e .[highs-matrix]`) and `scipy`
+  + **External solver plugins** auto-discovered via the `prepshot.solvers` Python entry-point group (or `prepshot.backends.register_driver()`)
+
+For example, to solve a scenario on an NVIDIA GPU with cuOpt:
+
+```json
+"solver_parameters": {
+    "solver": "cuopt",
+    "method": "PDLP",
+    "tol": 1e-6,
+    "time_limit": 300
+}
+```
 
 ## 🤝 How to Contribute
 
@@ -137,6 +150,7 @@ Please use the GitHub Issues for public discussions related to bugs, enhancement
 
 - [x] `Benders` decomposition-based fast solution framework
 - [x] [`PyOptInterface`](https://github.com/metab0t/PyOptInterface)-based low-memory and fast modelling engine
+- [x] Pluggable direct-CSR matrix solver backends ([NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) GPU support and `prepshot.solvers` plugin discovery)
 - [x] Support for input of cost–supply curves of technologies
 - [ ] Support for expanding conventional hydropower plants
 - [ ] Support for refurbishing conventional hydropower plants to pumped-storage schemes
