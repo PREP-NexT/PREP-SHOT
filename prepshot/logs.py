@@ -64,6 +64,12 @@ def log_parameter_info(config_data : dict) -> None:
         "Set parameter time_length to value %s",
         config_data['general_parameters']['hour']
     )
+    base_year = config_data['general_parameters'].get('base_year')
+    if base_year is not None:
+        logging.info(
+            "Set parameter base_year to value %s",
+            base_year
+        )
 
 def timer(func : object) -> Any:
     """Decorator to log the start and end of a function and its runtime.

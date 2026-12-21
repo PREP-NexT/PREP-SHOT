@@ -1,14 +1,19 @@
-"""Analytical tests for upfront public-debt accounting and non-uniform stage caps.
+"""Analytical tests for upfront public-debt budgets and ``base_year`` discounting.
 
-Verifies ``prepshot/_model/finance.py`` and ``prepshot.utils.calc_period_lengths``:
+Verifies ``prepshot/_model/finance.py`` and ``general_parameters.base_year``:
 1. ``public_debt_newtech`` measures undiscounted upfront principal
    ``tic * cap_newtech * public_debt_ratio`` with no horizon-end cutoff,
-   base-year discounting, or WACC interest-premium distortion.
-2. Both ``public_debt_max_system`` and ``public_debt_max_zone`` are annual
-   caps scaled by each stage's duration ``delta_y = next_modeled_year - y``
-   (1 for the final modeled year), handling arbitrary non-uniform year grids.
+   time-value-of-money discounting, or WACC interest-premium distortion.
+2. Both ``public_debt_max_system`` and ``public_debt_max_zone`` directly cap
+   the total upfront public debt incurred for each modeled year/stage (in
+   constant real dollars matching ``tech_investment_cost.csv``, with no
+   automatic stage-length scaling).
 3. Project WACC still enters ``inv_factor`` in the NPV objective while
    leaving upfront ``public_debt_newtech`` unchanged.
+4. ``general_parameters.base_year`` shifts the NPV discounting reference year
+   ``y_min`` uniformly across ``inv_factor``, ``trans_inv_factor``,
+   ``fix_factor``, and ``var_factor`` without altering upfront public-debt
+   accounting or (under uniform discount rates) the optimal physical solution.
 """
 import json
 import os
@@ -23,7 +28,7 @@ import pandas as pd
 
 try:
     import pyoptinterface as poi
-    from prepshot.load_data import compute_cost_factors
+    from prepshot.load_data import compute_cost_factors, extract_config_data
     from prepshot.model import create_model
     from prepshot.set_up import initialize_environment
     from prepshot.solver import solve_model
@@ -59,6 +64,7 @@ def _build_finance_model(
     discount_rate: float = 0.07,
     system_caps: dict = None,
     zone_caps: dict = None,
+    base_year: int = None,
 ):
     """Build a minimal multi-stage CEM scenario with only Coal buildable."""
     sc = tmp_dir / 'sc'
@@ -137,6 +143,9 @@ def _build_finance_model(
     params['fuel_price'] = {
         (te, y): 0.0 for te in techs for y in years
     }
+    params['emission_factor'] = {
+        (te, y): 0.0 for te in techs for y in years
+    }
     params['carbon_tax'] = {(z, y): 0.0 for z in zones for y in years}
     params['carbon_offset_price'] = {(z, y): 0.0 for z in zones for y in years}
     params['carbon_offset_limit'] = {(z, y): 0.0 for z in zones for y in years}
@@ -167,6 +176,7 @@ def _build_finance_model(
     params['public_debt_max_zone'] = dict(zone_caps or {})
 
     # Recompute cost factors and sparse active sets for the synthetic years.
+    params['base_year'] = base_year
     compute_cost_factors(params)
     for k in (
         'active_zt', 'tech_zones', 'zone_techs', 'active_zt_storage',
@@ -215,15 +225,22 @@ class TestFinancePublicDebt(unittest.TestCase):
             )
             self.assertFalse(_solve_status(m_bad, p_bad))
 
-    def test_non_uniform_period_lengths_scale_zone_caps(self):
-        """Non-uniform years [2020, 2022, 2025, 2030] scale caps by [2, 3, 5, 1]."""
-        # Annual zone cap = 50e6 USD/yr; upfront debt = 1e6 USD/MW -> max MW/stage:
-        #   2020 (delta=2): 100 MW  -> cum 100 MW
-        #   2022 (delta=3): 150 MW  -> cum 250 MW
-        #   2025 (delta=5): 250 MW  -> cum 500 MW
-        #   2030 (delta=1):  50 MW  -> cum 550 MW
+    def test_zone_caps_apply_direct_stage_total_budgets(self):
+        """Zone caps directly constrain total upfront debt per modeled year."""
+        # Non-uniform years [2020, 2022, 2025, 2030]; upfront debt = 1e6 USD/MW.
+        # User supplies each modeled stage's total budget directly (no delta_y
+        # multiplication/division):
+        #   2020: 100e6 -> 100 MW (cum 100 MW)
+        #   2022: 150e6 -> 150 MW (cum 250 MW)
+        #   2025: 250e6 -> 250 MW (cum 500 MW)
+        #   2030:  50e6 ->  50 MW (cum 550 MW)
         years = [2020, 2022, 2025, 2030]
-        zone_caps = {('BA1', y): 50e6 for y in years}
+        zone_caps = {
+            ('BA1', 2020): 100e6,
+            ('BA1', 2022): 150e6,
+            ('BA1', 2025): 250e6,
+            ('BA1', 2030): 50e6,
+        }
         base_demand = {
             ('BA1', 2020): 100.0,
             ('BA1', 2022): 250.0,
@@ -245,7 +262,7 @@ class TestFinancePublicDebt(unittest.TestCase):
                 ))
                 self.assertAlmostEqual(debt, expected_mw * 1e6, delta=1e2)
 
-            # Exceeding 2022 stage budget (delta_y = 3 -> 150 MW) -> infeasible.
+            # Exceeding 2022 stage budget (150e6 -> 150 MW) -> infeasible.
             d_2022 = {**base_demand, ('BA1', 2022): 255.0}
             m_2022, p_2022 = _build_finance_model(
                 Path(tmp) / 'over_2022',
@@ -255,7 +272,7 @@ class TestFinancePublicDebt(unittest.TestCase):
             )
             self.assertFalse(_solve_status(m_2022, p_2022))
 
-            # Exceeding 2025 stage budget (delta_y = 5 -> 250 MW) -> infeasible.
+            # Exceeding 2025 stage budget (250e6 -> 250 MW) -> infeasible.
             d_2025 = {**base_demand, ('BA1', 2025): 505.0}
             m_2025, p_2025 = _build_finance_model(
                 Path(tmp) / 'over_2025',
@@ -265,13 +282,12 @@ class TestFinancePublicDebt(unittest.TestCase):
             )
             self.assertFalse(_solve_status(m_2025, p_2025))
 
-    def test_non_uniform_period_lengths_scale_system_caps(self):
-        """System-wide annual cap scales by non-uniform stage length across zones."""
-        # years = [2020, 2023, 2028] -> delta_y = {2020: 3, 2023: 5, 2028: 1}.
-        # System cap = 60e6 USD/yr in 2023 -> 300e6 USD stage budget (= 300 MW
-        # across BA1 + BA2 + BA3). Pin 2020 cap = 0 so all builds happen in 2023.
+    def test_system_caps_apply_direct_stage_total_budgets(self):
+        """System-wide cap directly constrains total stage debt across zones."""
+        # years = [2020, 2023, 2028]; system stage budget in 2023 = 300e6 USD
+        # (= 300 MW across BA1 + BA2 + BA3, no delta_y scaling).
         years = [2020, 2023, 2028]
-        sys_caps = {2020: 0.0, 2023: 60e6, 2028: 0.0}
+        sys_caps = {2020: 0.0, 2023: 300e6, 2028: 0.0}
         with tempfile.TemporaryDirectory() as tmp:
             demand_ok = {
                 (z, 2023): 100.0 for z in ('BA1', 'BA2', 'BA3')
@@ -299,6 +315,150 @@ class TestFinancePublicDebt(unittest.TestCase):
                 system_caps=sys_caps,
             )
             self.assertFalse(_solve_status(m_bad, p_bad))
+
+    def test_base_year_scales_npv_uniformly_without_changing_upfront_debt(self):
+        """Setting base_year=2025 on [2030, 2040, 2050] scales NPV by (1+d)^-5."""
+        d = 0.07
+        years = [2030, 2040, 2050]
+        demand = {
+            ('BA1', 2030): 100.0,
+            ('BA1', 2040): 180.0,
+            ('BA1', 2050): 250.0,
+        }
+        zone_caps = {
+            ('BA1', 2030): 120e6,
+            ('BA1', 2040): 100e6,
+            ('BA1', 2050): 100e6,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            m_default, p_default = _build_finance_model(
+                Path(tmp) / 'default',
+                years=years,
+                demand_by_zy=demand,
+                discount_rate=d,
+                zone_caps=zone_caps,
+                base_year=None,
+            )
+            self.assertTrue(_solve_status(m_default, p_default))
+
+            m_base, p_base = _build_finance_model(
+                Path(tmp) / 'base_2025',
+                years=years,
+                demand_by_zy=demand,
+                discount_rate=d,
+                zone_caps=zone_caps,
+                base_year=2025,
+            )
+            self.assertTrue(_solve_status(m_base, p_base))
+
+            scale = (1.0 + d) ** (-5)
+            for y in years:
+                for z in p_default['zone']:
+                    self.assertAlmostEqual(
+                        p_base['var_factor'][y, z],
+                        p_default['var_factor'][y, z] * scale,
+                        places=10,
+                    )
+                    self.assertAlmostEqual(
+                        p_base['fix_factor'][y, z],
+                        p_default['fix_factor'][y, z] * scale,
+                        places=10,
+                    )
+                    self.assertAlmostEqual(
+                        p_base['trans_inv_factor'][y, z],
+                        p_default['trans_inv_factor'][y, z] * scale,
+                        places=10,
+                    )
+                    self.assertAlmostEqual(
+                        p_base['inv_factor']['Coal', y, z],
+                        p_default['inv_factor']['Coal', y, z] * scale,
+                        places=10,
+                    )
+
+            # Under uniform discount rate, physical buildouts and upfront debt
+            # are unchanged while the NPV objective scales by exact (1+d)^-5.
+            obj_default = float(m_default.get_value(m_default.cost))
+            obj_base = float(m_base.get_value(m_base.cost))
+            self.assertAlmostEqual(
+                obj_base, obj_default * scale, delta=obj_default * 1e-6
+            )
+            for y in years:
+                self.assertAlmostEqual(
+                    float(m_base.get_value(m_base.cap_newtech[y, 'BA1', 'Coal'])),
+                    float(m_default.get_value(m_default.cap_newtech[y, 'BA1', 'Coal'])),
+                    places=5,
+                )
+                self.assertAlmostEqual(
+                    float(m_base.get_value(m_base.public_debt_newtech[y, 'BA1', 'Coal'])),
+                    float(m_default.get_value(m_default.public_debt_newtech[y, 'BA1', 'Coal'])),
+                    delta=1e2,
+                )
+
+    def test_base_year_initialize_environment_and_validation(self):
+        """End-to-end config.json loading and invalid base_year rejection."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sc = Path(tmp) / 'sc'
+            shutil.copytree(
+                THREE_ZONE_DIR, sc,
+                ignore=shutil.ignore_patterns('output', 'log'),
+            )
+            cfg_path = sc / 'config.json'
+            cfg_base = json.loads(cfg_path.read_text(encoding='utf-8'))
+
+            # Invalid base_year values rejected in extract_config_data.
+            for bad in (True, False, 2015.5, "2015", 0, -2015):
+                bad_cfg = json.loads(json.dumps(cfg_base))
+                bad_cfg['general_parameters']['base_year'] = bad
+                with self.assertRaises(ValueError):
+                    extract_config_data(bad_cfg)
+
+            # Default (no base_year) -> base_year is None.
+            argv_before = sys.argv
+            cwd_before = os.getcwd()
+            sys.argv = [argv_before[0]]
+            os.chdir(sc)
+            try:
+                p_none = initialize_environment({
+                    'filepath': str(sc),
+                    'config_filename': str(cfg_path),
+                    'params_filename': str(sc / 'params.json'),
+                })
+                self.assertIsNone(p_none['base_year'])
+
+                # base_year = 2015 (< min modeled year 2020) propagates through
+                # initialize_environment -> process_data -> compute_cost_factors.
+                cfg_2015 = json.loads(json.dumps(cfg_base))
+                cfg_2015['general_parameters']['base_year'] = 2015
+                cfg_path.write_text(json.dumps(cfg_2015), encoding='utf-8')
+                p_2015 = initialize_environment({
+                    'filepath': str(sc),
+                    'config_filename': str(cfg_path),
+                    'params_filename': str(sc / 'params.json'),
+                })
+                self.assertEqual(p_2015['base_year'], 2015)
+                y0 = min(p_2015['year'])
+                z0 = p_2015['zone'][0]
+                r0 = p_2015['discount_factor'][z0, y0]
+                expected_scale = (1.0 + r0) ** (-(y0 - 2015))
+                self.assertAlmostEqual(
+                    p_2015['var_factor'][y0, z0],
+                    p_none['var_factor'][y0, z0] * expected_scale,
+                    places=10,
+                )
+
+                # base_year > first modeled year raises ValueError.
+                cfg_future = json.loads(json.dumps(cfg_base))
+                cfg_future['general_parameters']['base_year'] = y0 + 1
+                cfg_path.write_text(json.dumps(cfg_future), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    initialize_environment({
+                        'filepath': str(sc),
+                        'config_filename': str(cfg_path),
+                        'params_filename': str(sc / 'params.json'),
+                    })
+            finally:
+                sys.argv = argv_before
+                os.chdir(cwd_before)
 
     def test_wacc_affects_npv_objective_without_distorting_public_debt(self):
         """Higher WACC raises NPV investment cost but leaves upfront debt fixed."""

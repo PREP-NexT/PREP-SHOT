@@ -103,6 +103,20 @@ def load_json(file_path : str) -> dict:
         return json.load(f)
 
 
+def _validate_base_year(raw_base_year) -> int:
+    """Validate that ``base_year`` is a positive integer (excluding ``bool``)."""
+    if (
+        isinstance(raw_base_year, bool)
+        or not isinstance(raw_base_year, int)
+        or raw_base_year <= 0
+    ):
+        raise ValueError(
+            "general_parameters.base_year must be a positive integer, "
+            f"got {raw_base_year!r}"
+        )
+    return raw_base_year
+
+
 def extract_config_data(config_data : dict) -> dict:
     """Extract necessary data from configuration settings.
 
@@ -122,6 +136,11 @@ def extract_config_data(config_data : dict) -> dict:
     dt = int(config_data['general_parameters']['dt'])
     hours_in_year = int(config_data['general_parameters']['hours_in_year'])
     price = float(config_data['general_parameters']['price'])
+    raw_base_year = config_data['general_parameters'].get('base_year')
+    base_year = (
+        _validate_base_year(raw_base_year)
+        if raw_base_year is not None else None
+    )
     includes_hydrological_constraints =                                       \
         config_data['hydro_parameters']['isinflow']
     error_threshold = float(
@@ -182,6 +201,7 @@ def extract_config_data(config_data : dict) -> dict:
         'dt': dt,
         'price': price,
         'hours_in_year': hours_in_year,
+        'base_year': base_year,
         'weight': (month * hour * dt) / hours_in_year,
         'solver': config_data['solver_parameters'],
         'isinflow': includes_hydrological_constraints,
@@ -402,7 +422,18 @@ def compute_cost_factors(data_store : dict) -> None:
 
     trans_line_lifetime = max(data_store["transmission_line_lifetime"].values())
     lifetime = data_store["lifetime"]
-    y_min, y_max = min(data_store["year"]), max(data_store["year"])
+    y_first, y_max = min(data_store["year"]), max(data_store["year"])
+    raw_base_year = data_store.get("base_year")
+    if raw_base_year is not None:
+        base_year = _validate_base_year(raw_base_year)
+        if base_year > y_first:
+            raise ValueError(
+                f"base_year ({base_year}) must be less than or equal to "
+                f"the first modeled year ({y_first})."
+            )
+        y_min = base_year
+    else:
+        y_min = y_first
     period_lengths = calc_period_lengths(data_store["year"])
 
     # Optional WACC: when the user supplies a finance model
@@ -562,7 +593,7 @@ def compute_active_lines(data_store : dict) -> None:
 
 
 def process_data(
-    params_info : dict, input_folder : str
+    params_info : dict, input_folder : str, base_year : int = None
 ) -> dict:
     """Load and process data from input folder based on parameters settings.
 
@@ -572,6 +603,10 @@ def process_data(
         Dictionary containing parameters information.
     input_folder : str
         Path to the input folder.
+    base_year : int, optional
+        Optional NPV discounting reference year (``<= min(year)``). When
+        ``None`` (default), ``compute_cost_factors`` discounts to the first
+        modeled year.
 
     Returns
     -------
@@ -583,6 +618,8 @@ def process_data(
         k: v for k, v in params_info.items() if not k.startswith("_")
     }
     data_store = {}
+    if base_year is not None:
+        data_store["base_year"] = _validate_base_year(base_year)
     load_excel_data(input_folder, file_params, data_store)
     extract_sets(data_store)
     compute_cost_factors(data_store)

@@ -68,7 +68,9 @@ Given the following:
 * Weighted Average Cost of Capital
   (WACC, or otherwise known as the interest rate): :math:`i`
 * Discount rate: :math:`r`
-* :math:`m`-th modeled year: :math:`m = y - y_\\text{min}`
+* Offset from the NPV discounting base year (:math:`y_\\text{min}` =
+  ``general_parameters.base_year`` if set, else the first modeled year):
+  :math:`m = y - y_\\text{min}`
 * Depreciation period (asset lifetime): :math:`n`
 * Remaining horizon length from :math:`y` through :math:`y_\\text{max}`:
   :math:`k = y_\\text{max} - y + 1`
@@ -83,8 +85,8 @@ using the capital recovery factor (CRF):
 
 To keep investment annuities on the exact same discounting grid as
 annual operational and fixed costs (where year :math:`\\tau` carries
-discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the first
-modeled year :math:`y_\\text{min}` has weight 1), only the
+discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the
+discounting base year :math:`y_\\text{min}` has weight 1), only the
 :math:`H = \\min(n, k)` annual payments falling within the planning
 horizon are summed:
 
@@ -195,7 +197,8 @@ def calc_inv_cost_factor(
     discount_rate : float
         Discount rate.
     year_min : int
-        Minimum year, i.e., the first year of the planning horizon.
+        NPV discounting reference year (``general_parameters.base_year`` if
+        configured, otherwise the first modeled year).
     year_max : int
         Maximum year, i.e., the last year of the planning horizon.
 
@@ -207,8 +210,8 @@ def calc_inv_cost_factor(
     Raises
     ------
     ValueError
-        If year_max <= year_min, year_max < year_built, or 
-        year_built < year_min.
+        If ``year_max < year_min``, ``year_max < year_built``, or
+        ``year_built < year_min``.
 
     Examples
     --------
@@ -253,8 +256,9 @@ def calc_cost_factor(
     modeled_year : int
         The year in which the cost occurs.
     year_min : int
-        The first year of the planning horizon. All costs are discounted to 
-        this year.
+        NPV discounting reference year (``general_parameters.base_year`` if
+        configured, otherwise the first modeled year). All costs are
+        discounted to this year.
     next_modeled_year : int
         The subsequent modeled year. The cost incurred bewteen modeled_year
         and modeled_year and next_modeled_year is calculated.
@@ -267,7 +271,8 @@ def calc_cost_factor(
     Raises
     ------
     ValueError
-        if next_modeled_year < modeled_year.
+        If ``next_modeled_year <= modeled_year`` or
+        ``modeled_year < year_min``.
         
     Examples
     --------
@@ -282,8 +287,13 @@ def calc_cost_factor(
     check_positive(discount_rate, modeled_year, year_min, next_modeled_year)
     if next_modeled_year <= modeled_year:
         raise ValueError(
-            "Next modeled year must be greater than or" 
-            + "equal to the current modeled year."
+            "Next modeled year must be greater than "
+            "the current modeled year."
+        )
+    if modeled_year < year_min:
+        raise ValueError(
+            f"Modeled year ({modeled_year}) must be greater than or "
+            f"equal to year_min ({year_min})."
         )
 
     years_since_min = modeled_year - year_min

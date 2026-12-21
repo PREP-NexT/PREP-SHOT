@@ -8,16 +8,16 @@ public-debt principal equal to ``public_debt_ratio[te]`` times its
 overnight capital outlay ``technology_investment_cost[te, y] *
 cap_newtech[y, z, te]``. Unlike ``cost_newtech_breakdown`` in the NPV
 objective, public-debt budgets are NOT multiplied by ``inv_factor``:
-borrowing limits constrain actual principal disbursed in stage ``y``
-without horizon-end salvage truncation, base-year discounting, or
-project-WACC interest premiums.
+borrowing limits constrain actual principal disbursed for modeled year
+``y`` (in the same constant real-dollar currency basis as
+``tech_investment_cost.csv``), without horizon-end salvage truncation,
+time-value-of-money discounting, or project-WACC interest premiums.
 
-Because ``cap_newtech[y, z, te]`` represents total capacity added over
-the modeled stage ``[y, next_modeled_year)`` of length
-:math:`\\Delta Y_y` (computed per modeled year to support both uniform
-and non-uniform planning-year grids, with :math:`\\Delta Y_{y_{\\max}} = 1`),
-annual system-wide and per-zone public-debt limits are scaled by
-:math:`\\Delta Y_y`:
+Consistent with ``tech_candidates.csv`` (where users supply total
+buildable capacity for each modeled year/stage), the system-wide and
+per-zone public-debt caps represent the **total** upfront public-debt
+budget for modeled year ``y`` (in ``dollar``, with no automatic stage-
+length scaling):
 
 .. math::
 
@@ -27,11 +27,11 @@ annual system-wide and per-zone public-debt limits are scaled by
       \\times r^{\\rm{public}}_{te}
 
     \\sum_{z, te} {\\rm{public\\_debt}}_{y,z,te}
-    \\le \\overline{D^{\\rm{sys}}_{y}} \\times \\Delta Y_y
+    \\le \\overline{D^{\\rm{sys}}_{y}}
     \\quad\\forall y
 
     \\sum_{te} {\\rm{public\\_debt}}_{y,z,te}
-    \\le \\overline{D^{\\rm{zone}}_{y, z}} \\times \\Delta Y_y
+    \\le \\overline{D^{\\rm{zone}}_{y, z}}
     \\quad\\forall y, z
 
 This module is OFF unless the user provides ``public_debt_ratio``;
@@ -41,7 +41,7 @@ the optional caps default to ``+inf`` (no constraint added).
 import numpy as np
 import pyoptinterface as poi
 
-from prepshot.utils import calc_period_lengths, sparse_tupledict
+from prepshot.utils import sparse_tupledict
 
 
 class AddFinanceConstraints:
@@ -56,9 +56,6 @@ class AddFinanceConstraints:
             Model object depending on the solver.
         """
         self.model = model
-        # Per-year stage duration delta_y = next_modeled_year - y (1 for
-        # the final modeled year), handling non-uniform year grids.
-        self._period_length = calc_period_lengths(model.year)
         active_yzt = [(y, z, te) for y in model.year
                       for (z, te) in model.active_zt]
         model.public_debt_newtech = sparse_tupledict(
@@ -100,12 +97,11 @@ class AddFinanceConstraints:
     def public_debt_max_system_rule(
         self, y : int,
     ) -> poi.ConstraintIndex:
-        """System-wide upper bound on public debt taken in stage ``y``.
+        """System-wide upper bound on upfront public debt in modeled year ``y``.
 
-        Annual cap ``public_debt_max_system[y]`` is multiplied by the
-        stage duration ``delta_y`` so consecutive, multi-year, and
-        non-uniform planning-year grids share the same annual budget
-        interpretation. Missing entry or ``+inf`` skips the constraint.
+        ``public_debt_max_system[y]`` is the total upfront public-debt
+        budget (in constant real dollars, undiscounted) for modeled year
+        ``y``. Missing entry or ``+inf`` skips the constraint.
 
         Parameters
         ----------
@@ -124,17 +120,17 @@ class AddFinanceConstraints:
             return None
         lhs = poi.ExprBuilder(0)
         lhs += poi.quicksum(model.public_debt_newtech.select(y, '*', '*'))
-        lhs -= cap * self._period_length[y]
+        lhs -= cap
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def public_debt_max_zone_rule(
         self, y : int, z : str,
     ) -> poi.ConstraintIndex:
-        """Per-zone upper bound on public debt taken in stage ``y``.
+        """Per-zone upper bound on upfront public debt in modeled year ``y``.
 
-        Annual cap ``public_debt_max_zone[z, y]`` is multiplied by the
-        stage duration ``delta_y``. Missing entry or ``+inf`` skips the
-        constraint.
+        ``public_debt_max_zone[z, y]`` is the total upfront public-debt
+        budget (in constant real dollars, undiscounted) for zone ``z`` in
+        modeled year ``y``. Missing entry or ``+inf`` skips the constraint.
 
         Parameters
         ----------
@@ -155,5 +151,5 @@ class AddFinanceConstraints:
             return None
         lhs = poi.ExprBuilder(0)
         lhs += poi.quicksum(model.public_debt_newtech.select(y, z, '*'))
-        lhs -= cap * self._period_length[y]
+        lhs -= cap
         return model.add_linear_constraint(lhs, poi.Leq, 0)

@@ -29,6 +29,8 @@ class TestUtils(unittest.TestCase):
         with self.assertRaises(ValueError):
             calc_cost_factor(0.05, 2025, 2026, 2025)
         with self.assertRaises(ValueError):
+            calc_cost_factor(0.05, 2025, 2026, 2030)
+        with self.assertRaises(ValueError):
             calc_cost_factor(-0.05, 2025, 2020, 2030)
 
     def test_calc_inv_cost_factor(self):

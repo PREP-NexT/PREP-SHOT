@@ -82,8 +82,12 @@ def initialize_environment(config_files : Dict[str, str]) -> Dict[str, Any]:
             params[param]["file_name"] = params[param]["file_name"] \
                 + f"_{getattr(args, param)}"
 
-    # Load and process params data
-    params = process_data(params, input_filepath)
+    # Load and process params data (pass base_year before compute_cost_factors)
+    params = process_data(
+        params,
+        input_filepath,
+        base_year=required_config_data.get('base_year'),
+    )
     params['command_line_args'] = args
 
     # Combine the configuration data with processed parameter data.
