@@ -11,7 +11,6 @@
       <link rel="stylesheet" href="_static/css/algolia.css" type="text/css" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/custom.css?6" type="text/css" />
-      <link rel="stylesheet" href="_static/css/dev.css" type="text/css" />
     <link rel="shortcut icon" href="_static/logo.png"/>
   <!--[if lt IE 9]>
     <script src="_static/js/html5shiv.min.js"></script>
@@ -31,11 +30,15 @@
         <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
         <script defer="defer" src="_static/js/algolia.js"></script>
     <script src="_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
+  <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/genindex.html" />
+  <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/genindex.html" />
+  <link rel="alternate" hreflang="x-default" href="https://prep-next.github.io/PREP-SHOT/en/latest/genindex.html" />
+
+  <link rel="canonical" href="https://prep-next.github.io/PREP-SHOT/en/latest/genindex.html" />
   
     <link rel="index" title="Index" href="#" />
     <link rel="search" title="Search" href="search.html" />
 <meta name="doc_version" content="latest">
-<meta name="doc_is_latest" content="">
 
 </head>
 
@@ -234,6 +237,14 @@
 <li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#reservoir-storage">Reservoir storage</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="Mathematical_notations.html#optional-modeling-extensions">Optional Modeling Extensions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#dc-optimal-power-flow-and-preventive-n-1-security">DC Optimal Power Flow and Preventive N-1 Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#multi-product-operating-reserves">Multi-Product Operating Reserves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#clustered-unit-commitment-milp">Clustered Unit Commitment (MILP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#piecewise-linear-heat-rates-and-load-shedding">Piecewise-Linear Heat Rates and Load Shedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Mathematical_notations.html#project-finance-wacc-and-upfront-public-debt-caps">Project Finance (WACC) and Upfront Public-Debt Caps</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Glossary.html">Glossary</a><ul>
@@ -313,6 +324,158 @@
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.get_solver"><code class="docutils literal notranslate"><span class="pre">get_solver()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.set_solver_parameters"><code class="docutils literal notranslate"><span class="pre">set_solver_parameters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.solve_model"><code class="docutils literal notranslate"><span class="pre">solve_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.backends.html">backends</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex.index"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex.index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_linear_constraint"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_linear_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variable"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variables"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_dual"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_dual()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_raw_attribute_double"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_raw_attribute_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_value"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.last_result"><code class="docutils literal notranslate"><span class="pre">MatrixModel.last_result</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.optimize"><code class="docutils literal notranslate"><span class="pre">MatrixModel.optimize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_normalized_coefficient"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_normalized_coefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_objective"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_objective()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_raw_parameter"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_raw_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.to_matrix_problem"><code class="docutils literal notranslate"><span class="pre">MatrixModel.to_matrix_problem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.A"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_u</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_integer"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_integer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_mip"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_mip</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.m"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.n"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.name"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.nnz"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.nnz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.obj_offset"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.obj_offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.sense"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.sense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.u</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory.Model"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory.Model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.info"><code class="docutils literal notranslate"><span class="pre">SolveResult.info</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.objective"><code class="docutils literal notranslate"><span class="pre">SolveResult.objective</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.raw_status"><code class="docutils literal notranslate"><span class="pre">SolveResult.raw_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.status"><code class="docutils literal notranslate"><span class="pre">SolveResult.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.wall_time"><code class="docutils literal notranslate"><span class="pre">SolveResult.wall_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.x"><code class="docutils literal notranslate"><span class="pre">SolveResult.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.y"><code class="docutils literal notranslate"><span class="pre">SolveResult.y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ALMOST_OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ALMOST_OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.DUAL_INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.DUAL_INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE_OR_UNBOUNDED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE_OR_UNBOUNDED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ITERATION_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ITERATION_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NOT_CALLED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NOT_CALLED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NUMERICAL_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NUMERICAL_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OTHER_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OTHER_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.TIME_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.TIME_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.capitalize"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.capitalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.casefold"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.casefold()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.center"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.center()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.count"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.count()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.encode"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.encode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.endswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.endswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.expandtabs"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.expandtabs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.find"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.find()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format_map"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.index"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalnum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalpha()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isascii"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdecimal"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdecimal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdigit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdigit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isidentifier"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isidentifier()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.islower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.islower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isnumeric"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isnumeric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isprintable"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isprintable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isspace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.istitle"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.istitle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isupper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isupper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.join"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.join()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ljust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ljust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.maketrans"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.maketrans()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.partition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.partition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removeprefix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removeprefix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removesuffix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removesuffix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.replace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.replace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rfind"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rfind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rindex"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rindex()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rjust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rjust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rpartition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rpartition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rsplit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rsplit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.split"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.splitlines"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.splitlines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.startswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.startswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.strip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.strip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.swapcase"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.swapcase()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.title"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.title()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.translate"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.translate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.upper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.upper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.zfill"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.zfill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.create_solver_model"><code class="docutils literal notranslate"><span class="pre">create_solver_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.get_solver_backend"><code class="docutils literal notranslate"><span class="pre">get_solver_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.resolve_backend"><code class="docutils literal notranslate"><span class="pre">resolve_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.matrix_model.html">matrix_model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.poi_backend.html">poi_backend</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.poi_backend.html#prepshot.backends.poi_backend.load_poi_solver"><code class="docutils literal notranslate"><span class="pre">load_poi_solver()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.problem.html">problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.drivers.html">drivers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver"><code class="docutils literal notranslate"><span class="pre">SolverDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.has_driver"><code class="docutils literal notranslate"><span class="pre">has_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.normalize_driver_name"><code class="docutils literal notranslate"><span class="pre">normalize_driver_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.refresh_entry_points"><code class="docutils literal notranslate"><span class="pre">refresh_entry_points()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver"><code class="docutils literal notranslate"><span class="pre">CuOptDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver"><code class="docutils literal notranslate"><span class="pre">HighsMatrixDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver"><code class="docutils literal notranslate"><span class="pre">ScipyDriver</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.model.html">model</a><ul>
@@ -440,81 +603,86 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id5">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id5">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id6">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -525,91 +693,91 @@
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -619,60 +787,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id92">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id93">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -715,9 +883,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
 <li>
-	<div style="font-size: 105%;font-weight: 600;">
-		
-	</div>
 	<ul class="wy-breadcrumbs">
 		
       <li><a href="index.html" class="icon icon-home"></a></li>
@@ -735,7 +900,7 @@
 	</ul>
 
 	<style>
-		.godot-edit-guidelines {
+		.prepshot-edit-guidelines {
 			font-size: 14px;
 			float: right;
 			clear: both;
@@ -743,12 +908,12 @@
 		}
 
 		@media screen and (max-width: 480px) {
-			.godot-edit-guidelines {
+			.prepshot-edit-guidelines {
 				display: none;
 			}
 		}
 	</style>
-	<a class="godot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/Changelog.html#contributing-to-prep-shot">
+	<a class="prepshot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html">
 		Learn how to contribute!
 	</a>
 </li>
@@ -759,8 +924,6 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
-  
-
   
 
 <h1 id="index">Index</h1>
@@ -776,6 +939,7 @@
  | <a href="#G"><strong>G</strong></a>
  | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
@@ -787,6 +951,8 @@
  | <a href="#U"><strong>U</strong></a>
  | <a href="#V"><strong>V</strong></a>
  | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
  | <a href="#Z"><strong>Z</strong></a>
  
 </div>
@@ -819,22 +985,46 @@
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.A">A (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.A">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost">add_heat_rate_fuel_cost() (in module prepshot._model.heat_rate)</a>
 </li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.add_linear_constraint">add_linear_constraint() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_linear_constraint">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.add_uc_cost_terms">add_uc_cost_terms() (in module prepshot._model.unit_commitment)</a>
 </li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.add_variable">add_variable() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variable">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.add_variables">add_variables() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variables">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints">AddCo2EmissionConstraints (class in prepshot._model.co2)</a>
 </li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective">AddCostObjective (class in prepshot._model.cost)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints">AddDCFlowConstraints (class in prepshot._model.dc_flow)</a>
 </li>
       <li><a href="api/prepshot._model.demand.html#prepshot._model.demand.AddDemandConstraints">AddDemandConstraints (class in prepshot._model.demand)</a>
 </li>
       <li><a href="api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints">AddFinanceConstraints (class in prepshot._model.finance)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.generation.html#prepshot._model.generation.AddGenerationConstraints">AddGenerationConstraints (class in prepshot._model.generation)</a>
 </li>
       <li><a href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints">AddHeatRateConstraints (class in prepshot._model.heat_rate)</a>
@@ -851,6 +1041,12 @@
 </li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints">AddUnitCommitmentConstraints (class in prepshot._model.unit_commitment)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL">ALMOST_OPTIMAL (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ALMOST_OPTIMAL">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -865,6 +1061,24 @@
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c">c (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.c">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_l">c_l (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.c_l">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_u">c_u (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.c_u">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.utils.html#prepshot.utils.calc_cost_factor">calc_cost_factor() (in module prepshot.utils)</a>
 </li>
       <li><a href="api/prepshot.utils.html#prepshot.utils.calc_interest_rate">calc_interest_rate() (in module prepshot.utils)</a>
@@ -875,10 +1089,26 @@
 </li>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.cap_c_rule">cap_c_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver.capabilities">capabilities (prepshot.backends.drivers.cuopt.CuOptDriver attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver.capabilities">(prepshot.backends.drivers.highs_matrix.HighsMatrixDriver attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver.capabilities">(prepshot.backends.drivers.scipy_driver.ScipyDriver attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver.capabilities">(prepshot.backends.drivers.SolverDriver attribute)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-capacity-expansion"><strong>capacity expansion</strong></a>
 </li>
       <li><a href="Glossary.html#term-capacity-factor"><strong>capacity factor</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.capitalize">capitalize() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.capitalize">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-carbon-cap"><strong>carbon cap</strong></a>
 </li>
       <li><a href="Glossary.html#term-carbon-offset"><strong>carbon offset</strong></a>
@@ -895,14 +1125,26 @@
 </li>
       <li><a href="api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule">carbon_offset_limit_rule() (prepshot._model.co2.AddCo2EmissionConstraints method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-carrier"><strong>carrier</strong></a>
 </li>
       <li><a href="api/prepshot.utils.html#prepshot.utils.cartesian_product">cartesian_product() (in module prepshot.utils)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-cascading-hydropower"><strong>cascading hydropower</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.casefold">casefold() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.casefold">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.center">center() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.center">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule">charge_up_bound_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
       <li><a href="api/prepshot.model.html#prepshot.model.check_line_symmetry">check_line_symmetry() (in module prepshot.model)</a>
@@ -933,9 +1175,19 @@
 </li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.cost_var_tech_breakdown">cost_var_tech_breakdown() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.count">count() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.count">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.output_data.html#prepshot.output_data.create_data_array">create_data_array() (in module prepshot.output_data)</a>
 </li>
       <li><a href="api/prepshot.model.html#prepshot.model.create_model">create_model() (in module prepshot.model)</a>
+</li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.create_solver_model">create_solver_model() (in module prepshot.backends)</a>
+</li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver">CuOptDriver (class in prepshot.backends.drivers.cuopt)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -955,10 +1207,10 @@
 </li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.define_objective">define_objective() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.model.html#prepshot.model.define_variables">define_variables() (in module prepshot.model)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-demand"><strong>demand</strong></a>
 </li>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.demand_balance_c_rule">demand_balance_c_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
@@ -969,6 +1221,12 @@
 </li>
       <li><a href="Glossary.html#term-dispatchable-technology"><strong>dispatchable technology</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE">DUAL_INFEASIBLE (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.DUAL_INFEASIBLE">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -979,18 +1237,36 @@
 </li>
       <li><a href="api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule">emission_calc_rule() (prepshot._model.co2.AddCo2EmissionConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.encode">encode() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.encode">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule">end_energy_storage_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.end_storage_rule">end_storage_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
-      <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule">energy_storage_balance_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.endswith">endswith() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.endswith">(prepshot.backends.TerminationStatus method)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule">energy_storage_balance_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
+</li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule">energy_storage_gen_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule">energy_storage_up_bound_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.expandtabs">expandtabs() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.expandtabs">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.extract_config_data">extract_config_data() (in module prepshot.load_data)</a>
 </li>
       <li><a href="api/prepshot.output_data.html#prepshot.output_data.extract_results_hydro">extract_results_hydro() (in module prepshot.output_data)</a>
@@ -1005,16 +1281,34 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.find">find() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.find">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.fix_cost_rule">fix_cost_rule() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.flow_c_rule">flow_c_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.flow_rule">flow_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-forebay-level"><strong>forebay level</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.format">format() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.format_map">format_map() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format_map">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.fuel_cost_breakdown">fuel_cost_breakdown() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
   </ul></td>
@@ -1031,16 +1325,60 @@
 </li>
       <li><a href="api/prepshot._model.generation.html#prepshot._model.generation.AddGenerationConstraints.gen_up_bound_rule">gen_up_bound_rule() (prepshot._model.generation.AddGenerationConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.gen_up_uc_rule">gen_up_uc_rule() (prepshot._model.unit_commitment.AddUnitCommitmentConstraints method)</a>
 </li>
       <li><a href="Glossary.html#term-generation-flow"><strong>generation flow</strong></a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.genflow_up_bound_rule">genflow_up_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_constraint_attribute">get_constraint_attribute() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_attribute">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_constraint_dual">get_constraint_dual() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_dual">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_constraint_raw_attribute_double">get_constraint_raw_attribute_double() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_raw_attribute_double">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.get_driver">get_driver() (in module prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.get_driver">(in module prepshot.backends.drivers)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_model_attribute">get_model_attribute() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_model_attribute">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.solver.html#prepshot.solver.get_solver">get_solver() (in module prepshot.solver)</a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.get_solver_backend">get_solver_backend() (in module prepshot.backends)</a>
+</li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_value">get_value() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_value">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.get_variable_attribute">get_variable_attribute() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_variable_attribute">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-gross-head"><strong>gross head</strong></a>
 </li>
   </ul></td>
@@ -1049,6 +1387,8 @@
 <h2 id="H">H</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.has_driver">has_driver() (in module prepshot.backends.drivers)</a>
+</li>
       <li><a href="Glossary.html#term-head-iteration"><strong>head iteration</strong></a>
 </li>
       <li><a href="api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.headroom_down_rule">headroom_down_rule() (prepshot._model.reserve.AddReserveConstraints method)</a>
@@ -1058,6 +1398,8 @@
       <li><a href="api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.headroom_up_rule">headroom_up_rule() (prepshot._model.reserve.AddReserveConstraints method)</a>
 </li>
       <li><a href="Glossary.html#term-HiGHS"><strong>HiGHS</strong></a>
+</li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver">HighsMatrixDriver (class in prepshot.backends.drivers.highs_matrix)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.hydro_output_rule">hydro_output_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
@@ -1069,14 +1411,42 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.income_rule">income_rule() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex.index">index (prepshot.backends.matrix_model.MatrixConstraintIndex attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex.index">(prepshot.backends.MatrixConstraintIndex attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.index">index() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.index">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.INFEASIBLE">INFEASIBLE (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED">INFEASIBLE_OR_UNBOUNDED (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE_OR_UNBOUNDED">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.inflow_rule">inflow_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.info">info (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.info">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule">init_energy_storage_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.init_storage_rule">init_storage_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.set_up.html#prepshot.set_up.initialize_environment">initialize_environment() (in module prepshot.set_up)</a>
 </li>
       <li><a href="api/prepshot._model.head_iteration.html#prepshot._model.head_iteration.initialize_waterhead">initialize_waterhead() (in module prepshot._model.head_iteration)</a>
@@ -1085,47 +1455,223 @@
 </li>
       <li><a href="Glossary.html#term-investment-cost"><strong>investment cost</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_integer">is_integer (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.is_integer">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_mip">is_mip (prepshot.backends.MatrixProblem property)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.is_mip">(prepshot.backends.problem.MatrixProblem property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isalnum">isalnum() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isalpha">isalpha() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isascii">isascii() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isascii">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isdecimal">isdecimal() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdecimal">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isdigit">isdigit() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdigit">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isidentifier">isidentifier() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isidentifier">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-isinflow"><strong>isinflow</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.islower">islower() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.islower">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isnumeric">isnumeric() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isnumeric">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isprintable">isprintable() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isprintable">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isspace">isspace() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isspace">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.istitle">istitle() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.istitle">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isupper">isupper() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isupper">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT">ITERATION_LIMIT (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ITERATION_LIMIT">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.join">join() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.join">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.l">l (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.l">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.last_result">last_result (prepshot.backends.matrix_model.MatrixModel property)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.last_result">(prepshot.backends.MatrixModel property)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-linear-programming"><strong>linear programming</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.list_drivers">list_drivers() (in module prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.list_drivers">(in module prepshot.backends.drivers)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.ljust">ljust() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ljust">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-LMP"><strong>LMP</strong></a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.lns_cost_rule">lns_cost_rule() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.load_excel_data">load_excel_data() (in module prepshot.load_data)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.pcm.html#prepshot.pcm.load_fixed_capacity">load_fixed_capacity() (in module prepshot.pcm)</a>
 </li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.load_json">load_json() (in module prepshot.load_data)</a>
+</li>
+      <li><a href="api/prepshot.backends.poi_backend.html#prepshot.backends.poi_backend.load_poi_solver">load_poi_solver() (in module prepshot.backends.poi_backend)</a>
 </li>
       <li><a href="api/prepshot.logs.html#prepshot.logs.log_parameter_info">log_parameter_info() (in module prepshot.logs)</a>
 </li>
       <li><a href="Glossary.html#term-long-format-CSV"><strong>long-format CSV</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.lower">lower() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lower">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.lstrip">lstrip() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lstrip">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.m">m (prepshot.backends.MatrixProblem property)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.m">(prepshot.backends.problem.MatrixProblem property)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.cli.html#prepshot.cli.main">main() (in module prepshot.cli)</a>
 
       <ul>
         <li><a href="api/prepshot.pcm.html#prepshot.pcm.main">(in module prepshot.pcm)</a>
 </li>
       </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.maketrans">maketrans() (prepshot.backends.problem.TerminationStatus static method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.maketrans">(prepshot.backends.TerminationStatus static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex">MatrixConstraintIndex (class in prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex">(class in prepshot.backends.matrix_model)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel">MatrixModel (class in prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel">(class in prepshot.backends.matrix_model)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem">MatrixProblem (class in prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem">(class in prepshot.backends.problem)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory">MatrixSolverFactory (class in prepshot.backends)</a>
+</li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_down_rule">min_down_rule() (prepshot._model.unit_commitment.AddUnitCommitmentConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_up_rule">min_up_rule() (prepshot._model.unit_commitment.AddUnitCommitmentConstraints method)</a>
+</li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory.Model">Model() (prepshot.backends.MatrixSolverFactory method)</a>
 </li>
       <li>
     module
@@ -1165,6 +1711,22 @@
 </li>
         <li><a href="api/prepshot._model.unit_commitment.html#module-prepshot._model.unit_commitment">prepshot._model.unit_commitment</a>
 </li>
+        <li><a href="api/prepshot.backends.html#module-prepshot.backends">prepshot.backends</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers">prepshot.backends.drivers</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.cuopt">prepshot.backends.drivers.cuopt</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.highs_matrix">prepshot.backends.drivers.highs_matrix</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.scipy_driver">prepshot.backends.drivers.scipy_driver</a>
+</li>
+        <li><a href="api/prepshot.backends.matrix_model.html#module-prepshot.backends.matrix_model">prepshot.backends.matrix_model</a>
+</li>
+        <li><a href="api/prepshot.backends.poi_backend.html#module-prepshot.backends.poi_backend">prepshot.backends.poi_backend</a>
+</li>
+        <li><a href="api/prepshot.backends.problem.html#module-prepshot.backends.problem">prepshot.backends.problem</a>
+</li>
         <li><a href="api/prepshot.cli.html#module-prepshot.cli">prepshot.cli</a>
 </li>
         <li><a href="api/prepshot.load_data.html#module-prepshot.load_data">prepshot.load_data</a>
@@ -1190,8 +1752,28 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.n">n (prepshot.backends.MatrixProblem property)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.n">(prepshot.backends.problem.MatrixProblem property)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.n_unit_bound_rule">n_unit_bound_rule() (prepshot._model.unit_commitment.AddUnitCommitmentConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver.name">name (prepshot.backends.drivers.cuopt.CuOptDriver attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver.name">(prepshot.backends.drivers.highs_matrix.HighsMatrixDriver attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver.name">(prepshot.backends.drivers.scipy_driver.ScipyDriver attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver.name">(prepshot.backends.drivers.SolverDriver attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.name">(prepshot.backends.MatrixProblem attribute)</a>
+</li>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.name">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-net-present-value"><strong>net present value</strong></a>
 </li>
       <li><a href="api/prepshot._model.transmission.html#prepshot._model.transmission.AddTransmissionConstraints.new_line_low_bound_rule">new_line_low_bound_rule() (prepshot._model.transmission.AddTransmissionConstraints method)</a>
@@ -1208,26 +1790,76 @@
 </li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.newtech_cost_rule">newtech_cost_rule() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.nnz">nnz (prepshot.backends.MatrixProblem property)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.nnz">(prepshot.backends.problem.MatrixProblem property)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-nominal-capacity"><strong>nominal capacity</strong></a>
 </li>
       <li><a href="api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.non_eligible_zero_rule">non_eligible_zero_rule() (prepshot._model.reserve.AddReserveConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.normalize_driver_name">normalize_driver_name() (in module prepshot.backends.drivers)</a>
+</li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.NOT_CALLED">NOT_CALLED (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NOT_CALLED">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-NPV"><strong>NPV</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR">NUMERICAL_ERROR (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NUMERICAL_ERROR">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.obj_offset">obj_offset (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.obj_offset">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.objective">objective (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.objective">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.OPTIMAL">OPTIMAL (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OPTIMAL">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.optimize">optimize() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.optimize">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.OTHER_ERROR">OTHER_ERROR (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OTHER_ERROR">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.outflow_low_bound_rule">outflow_low_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.outflow_rule">outflow_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.outflow_up_bound_rule">outflow_up_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.output_calc_rule">output_calc_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.output_low_bound_rule">output_low_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
@@ -1246,6 +1878,12 @@
 </li>
       <li><a href="api/prepshot.set_up.html#prepshot.set_up.parse_cli_arguments">parse_cli_arguments() (in module prepshot.set_up)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.partition">partition() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.partition">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.demand.html#prepshot._model.demand.AddDemandConstraints.power_balance_rule">power_balance_rule() (prepshot._model.demand.AddDemandConstraints method)</a>
 </li>
       <li>
@@ -1346,8 +1984,6 @@
         <li><a href="api/prepshot._model.reserve.html#module-prepshot._model.reserve">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     prepshot._model.storage
 
@@ -1367,6 +2003,64 @@
 
       <ul>
         <li><a href="api/prepshot._model.unit_commitment.html#module-prepshot._model.unit_commitment">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    prepshot.backends
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#module-prepshot.backends">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.drivers
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.drivers.cuopt
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.cuopt">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.drivers.highs_matrix
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.highs_matrix">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.drivers.scipy_driver
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#module-prepshot.backends.drivers.scipy_driver">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.matrix_model
+
+      <ul>
+        <li><a href="api/prepshot.backends.matrix_model.html#module-prepshot.backends.matrix_model">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.poi_backend
+
+      <ul>
+        <li><a href="api/prepshot.backends.poi_backend.html#module-prepshot.backends.poi_backend">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.backends.problem
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#module-prepshot.backends.problem">module</a>
 </li>
       </ul></li>
       <li>
@@ -1456,20 +2150,90 @@
 </li>
       <li><a href="api/prepshot._model.generation.html#prepshot._model.generation.AddGenerationConstraints.ramping_up_rule">ramping_up_rule() (prepshot._model.generation.AddGenerationConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.raw_status">raw_status (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.raw_status">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.read_long_csv">read_long_csv() (in module prepshot.load_data)</a>
 </li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.refresh_entry_points">refresh_entry_points() (in module prepshot.backends.drivers)</a>
+</li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.register_driver">register_driver() (in module prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.register_driver">(in module prepshot.backends.drivers)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.investment.html#prepshot._model.investment.AddInvestmentConstraints.remaining_capacity_rule">remaining_capacity_rule() (prepshot._model.investment.AddInvestmentConstraints method)</a>
+</li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.removeprefix">removeprefix() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removeprefix">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.removesuffix">removesuffix() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removesuffix">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.replace">replace() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.replace">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="Glossary.html#term-representative-period"><strong>representative period</strong></a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="Glossary.html#term-representative-period"><strong>representative period</strong></a>
-</li>
       <li><a href="api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.requirement_rule">requirement_rule() (prepshot._model.reserve.AddReserveConstraints method)</a>
 </li>
       <li><a href="Glossary.html#term-reserve-margin"><strong>reserve margin</strong></a>
 </li>
       <li><a href="Glossary.html#term-reservoir"><strong>reservoir</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.resolve_backend">resolve_backend() (in module prepshot.backends)</a>
+</li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rfind">rfind() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rfind">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rindex">rindex() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rindex">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rjust">rjust() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rjust">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rpartition">rpartition() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rpartition">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rsplit">rsplit() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rsplit">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.rstrip">rstrip() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rstrip">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.head_iteration.html#prepshot._model.head_iteration.run_model_iteration">run_model_iteration() (in module prepshot._model.head_iteration)</a>
 </li>
       <li><a href="api/prepshot.pcm.html#prepshot.pcm.run_pcm">run_pcm() (in module prepshot.pcm)</a>
@@ -1484,24 +2248,104 @@
 </li>
       <li><a href="api/prepshot.output_data.html#prepshot.output_data.save_to_excel">save_to_excel() (in module prepshot.output_data)</a>
 </li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver">ScipyDriver (class in prepshot.backends.drivers.scipy_driver)</a>
+</li>
       <li><a href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints.segment_width_rule">segment_width_rule() (prepshot._model.heat_rate.AddHeatRateConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints.segment_zero_rule">segment_zero_rule() (prepshot._model.heat_rate.AddHeatRateConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.sense">sense (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.sense">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.set_model_attribute">set_model_attribute() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_model_attribute">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.set_normalized_coefficient">set_normalized_coefficient() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_normalized_coefficient">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.set_objective">set_objective() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_objective">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.set_raw_parameter">set_raw_parameter() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_raw_parameter">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.solver.html#prepshot.solver.set_solver_parameters">set_solver_parameters() (in module prepshot.solver)</a>
 </li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.set_variable_attribute">set_variable_attribute() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_variable_attribute">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.logs.html#prepshot.logs.setup_logging">setup_logging() (in module prepshot.logs)</a>
 </li>
       <li><a href="Glossary.html#term-shadow-price"><strong>shadow price</strong></a>
 </li>
-      <li><a href="api/prepshot.solver.html#prepshot.solver.solve_model">solve_model() (in module prepshot.solver)</a>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver.solve">solve() (prepshot.backends.drivers.cuopt.CuOptDriver method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver.solve">(prepshot.backends.drivers.highs_matrix.HighsMatrixDriver method)</a>
 </li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver.solve">(prepshot.backends.drivers.scipy_driver.ScipyDriver method)</a>
+</li>
+        <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver.solve">(prepshot.backends.drivers.SolverDriver method)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.solver.html#prepshot.solver.solve_model">solve_model() (in module prepshot.solver)</a>
+</li>
+      <li><a href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver">SolverDriver (class in prepshot.backends.drivers)</a>
+</li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult">SolveResult (class in prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult">(class in prepshot.backends.problem)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot.utils.html#prepshot.utils.sparse_tupledict">sparse_tupledict() (in module prepshot.utils)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.split">split() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.split">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.splitlines">splitlines() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.splitlines">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.startswith">startswith() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.startswith">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.unit_commitment.html#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.state_evolution_rule">state_evolution_rule() (prepshot._model.unit_commitment.AddUnitCommitmentConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.status">status (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.status">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-storage"><strong>storage</strong></a>
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.storage_low_bound_rule">storage_low_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
@@ -1512,8 +2356,20 @@
 </li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.storage_up_bound_rule">storage_up_bound_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.strip">strip() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.strip">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints.sum_to_gen_rule">sum_to_gen_rule() (prepshot._model.heat_rate.AddHeatRateConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.swapcase">swapcase() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.swapcase">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1534,14 +2390,38 @@
 </li>
       <li><a href="api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule">terminal_storage_penalty_rule() (prepshot._model.cost.AddCostObjective method)</a>
 </li>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus">TerminationStatus (class in prepshot.backends)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus">(class in prepshot.backends.problem)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.theta_ref_c_rule">theta_ref_c_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot._model.dc_flow.html#prepshot._model.dc_flow.AddDCFlowConstraints.theta_ref_rule">theta_ref_rule() (prepshot._model.dc_flow.AddDCFlowConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.TIME_LIMIT">TIME_LIMIT (prepshot.backends.problem.TerminationStatus attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.TIME_LIMIT">(prepshot.backends.TerminationStatus attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.logs.html#prepshot.logs.timer">timer() (in module prepshot.logs)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.title">title() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.title">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel.to_matrix_problem">to_matrix_problem() (prepshot.backends.matrix_model.MatrixModel method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixModel.to_matrix_problem">(prepshot.backends.MatrixModel method)</a>
+</li>
+      </ul></li>
       <li><a href="api/prepshot._model.transmission.html#prepshot._model.transmission.AddTransmissionConstraints.trans_balance_rule">trans_balance_rule() (prepshot._model.transmission.AddTransmissionConstraints method)</a>
 </li>
       <li><a href="api/prepshot._model.transmission.html#prepshot._model.transmission.AddTransmissionConstraints.trans_capacity_rule">trans_capacity_rule() (prepshot._model.transmission.AddTransmissionConstraints method)</a>
@@ -1550,6 +2430,12 @@
 </li>
       <li><a href="api/prepshot._model.transmission.html#prepshot._model.transmission.AddTransmissionConstraints.trans_up_bound_rule">trans_up_bound_rule() (prepshot._model.transmission.AddTransmissionConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.translate">translate() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.translate">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
       <li><a href="Glossary.html#term-transmission-existing"><strong>transmission existing</strong></a>
 </li>
       <li><a href="Glossary.html#term-transmission-expansion"><strong>transmission expansion</strong></a>
@@ -1560,8 +2446,22 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.u">u (prepshot.backends.MatrixProblem attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem.u">(prepshot.backends.problem.MatrixProblem attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.output_data.html#prepshot.output_data.update_output_filename">update_output_filename() (in module prepshot.output_data)</a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.upper">upper() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.upper">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1584,6 +2484,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-WACC"><strong>WACC</strong></a>
 </li>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.wall_time">wall_time (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.wall_time">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-water-delay-time"><strong>water delay time</strong></a>
@@ -1593,8 +2499,40 @@
   </ul></td>
 </tr></table>
 
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.x">x (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.x">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult.y">y (prepshot.backends.problem.SolveResult attribute)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.SolveResult.y">(prepshot.backends.SolveResult attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
 <h2 id="Z">Z</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.zfill">zfill() (prepshot.backends.problem.TerminationStatus method)</a>
+
+      <ul>
+        <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.zfill">(prepshot.backends.TerminationStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-zone"><strong>zone</strong></a>
 </li>
@@ -1610,7 +2548,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023-2025, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; Copyright 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

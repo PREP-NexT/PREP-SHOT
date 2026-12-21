@@ -139,10 +139,13 @@ Terminology
 
    linear programming
       An optimization problem with a linear objective and linear
-      constraints. PREP-SHOT's capacity-expansion problem is an LP
-      (no integer or quadratic terms), which keeps solve times
-      tractable for multi-year, multi-zone models. The cost of LP
-      vs. MIP is no unit commitment / start-up cost detail.
+      constraints. PREP-SHOT's default capacity-expansion and dispatch
+      formulation is an LP (no integer or quadratic terms), which keeps
+      solve times tractable for multi-year, multi-zone models. When
+      clustered unit commitment is enabled (``uc_parameters.is_uc=true``
+      with ``uc_relaxation="integer"``), PREP-SHOT switches to a
+      mixed-integer linear program (MILP) with integer commitment,
+      startup, and no-load costs.
 
    LMP
       Locational marginal price. The cost of supplying one extra MWh
@@ -183,9 +186,12 @@ Terminology
       reads this from ``tech_min_gen_profile.csv``; default 0.
 
    PyOptInterface
-      The Python wrapper around HiGHS / Gurobi / COPT / MOSEK that
-      PREP-SHOT uses as its modeling layer. Faster and lower-memory
-      than Pyomo for the same problem class.
+      The Python wrapper around HiGHS / Gurobi / COPT / MOSEK / Xpress
+      that PREP-SHOT uses as its default CPU modeling layer. Faster and
+      lower-memory than Pyomo for the same problem class. PREP-SHOT also
+      provides a direct-CSR ``MatrixModel`` layer (``prepshot.backends``)
+      for GPU solvers such as NVIDIA cuOpt and external
+      ``prepshot.solvers`` plugins.
 
    ramp rate
       The hourly fraction of nominal capacity by which a thermal
@@ -208,8 +214,12 @@ Terminology
    reserve margin
       The fraction of peak demand by which installed capacity must
       exceed peak demand to absorb forecast errors and unplanned
-      outages. *Not currently modeled in PREP-SHOT;* legacy v1.4
+      outages (a long-term *planning* adequacy metric). *Planning
+      reserve margin is not currently modeled in PREP-SHOT;* legacy v1.4
       data carried a ``reserve_margin`` file that is no longer read.
+      Short-term *operating reserves* (``regulation_up``,
+      ``regulation_down``, ``spinning``, ``non_spinning``) **are**
+      modeled when ``reserve_parameters.is_reserve=true``.
 
    shadow price
       The dual variable on a constraint, equal to the rate of change
@@ -243,9 +253,12 @@ Terminology
 
    transmission expansion
       Building new transmission capacity between zones, with bounds
-      controlled by ``transmission_candidates.csv``. PREP-SHOT
-      models inter-zone transport at the line level (no DC power
-      flow / line-impedance constraints).
+      controlled by ``transmission_candidates.csv``. By default
+      PREP-SHOT uses a transport ("pipe") representation; when
+      ``dc_parameters.is_dc_flow=true``, it enforces linearised DC
+      optimal power flow (Kirchhoff phase-angle / susceptance
+      constraints) and optional preventive N-1 security constraints
+      (``is_n1_secure=true``).
 
    variable renewable energy
       Generators with output set by uncontrollable resources -- wind
@@ -257,11 +270,12 @@ Terminology
       See :term:`variable renewable energy`.
 
    WACC
-      Weighted-average cost of capital. The blended discount rate
-      across a project's debt and equity tranches. Active when the
-      v1.9 finance module is enabled (``finance_*.csv`` files
-      present); replaces the zonal :term:`discount factor` for
-      investment-cost discounting.
+      Weighted-average cost of capital. The blended financing rate
+      across a project's public-debt, private-debt, and equity tranches.
+      Active when the finance module is enabled (``finance_*.csv`` files
+      present); sets the capital-recovery interest rate used to amortize
+      new-tech capital outlays, while the zonal :term:`discount factor`
+      continues to discount annual payments to NPV.
 
    water delay time
       The travel time of water flowing from one reservoir's outlet to

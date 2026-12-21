@@ -38,8 +38,9 @@ change the cap from ``146000000`` (baseline) to ``80000000`` (about
     cd examples/southeast_asia
     python -m prepshot --carbon_emission_limit=tight
 
-Output goes to ``output/baseline_tight.nc`` (or whatever your
-``output_filename`` is, with ``_tight`` appended).
+Output goes to ``output/baseline_carbon_emission_limit_tight.nc`` (or
+whatever your ``output_filename`` is, with ``_<param_key>_<suffix>``
+appended).
 
 Verify
 ------
@@ -51,7 +52,7 @@ Compare baseline vs tight by total cost and by 2030 emissions:
     import xarray as xr
 
     base = xr.open_dataset("output/baseline.nc")
-    tight = xr.open_dataset("output/baseline_tight.nc")
+    tight = xr.open_dataset("output/baseline_carbon_emission_limit_tight.nc")
 
     print(f"Cost delta:       ${float(tight.cost) - float(base.cost):,.0f}")
     print(f"2030 emissions baseline: {float(base.carbon.sel(year=2030)):,.0f} tCO2")

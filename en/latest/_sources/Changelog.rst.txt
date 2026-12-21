@@ -3,6 +3,54 @@ Changelog
 
 Here, you'll find notable changes for each version of PREP-SHOT.
 
+Version 1.28.0 - December 21, 2026
+----------------------------------
+
+Pluggable direct-CSR matrix solver backend (with GPU-accelerated
+NVIDIA cuOpt and ``prepshot.solvers`` entry-point discovery), modeling
+bug fixes across storage, reserves, finance, discounting, transmission,
+and PCM, plus package/documentation harmonization.
+
+Added
++++++
+
+* **Pluggable matrix solver backend (PR #64):** New ``prepshot.backends``
+  package with a PyOptInterface-compatible ``MatrixModel`` that builds
+  the LP/MILP directly into a CSR matrix and dispatches to pluggable
+  drivers: built-in ``cuopt`` (NVIDIA GPU LP/MILP), ``highs_matrix``,
+  and ``scipy``, plus automatic discovery of external solver plugins via
+  the ``prepshot.solvers`` Python entry-point group.
+* **Soft terminal storage penalty in PCM (PR #57):** Optional
+  ``pcm_parameters.terminal_storage_penalty`` prevents artificial
+  end-of-window storage drawdown in rolling-horizon PCM without risking
+  infeasibility.
+* **Fuel cost breakdown output (PR #62):** Exported
+  ``cost_fuel_breakdown`` (including piecewise heat-rate fuel costs) in
+  result NetCDF/Excel outputs.
+
+Fixed
++++++
+
+* **Storage & reserve physics (PR #56, #59, #60):** Enforced combined
+  charge/discharge power capacity bound with ``p_max_pu`` for symmetric
+  storage, added bidirectional storage reserve headroom and SOC
+  energy-feasibility bounds, and fixed transmission fixed/variable O&M
+  cost scaling.
+* **Finance & discounting (PR #61, #63):** Constrained undiscounted
+  upfront public-debt principal scaled by per-stage length ``delta_y``
+  (supporting non-uniform planning-year grids), and aligned
+  ``calc_inv_cost_factor`` to the exact same per-year discounting grid
+  as ``calc_cost_factor``.
+* **Transmission & solver setup (PR #62):** Enforced
+  ``transmission_lifetime`` retirements on newly built lines and fixed
+  ``solver_path`` handling.
+* **CI, metadata & documentation (PR #58 + docs audit):** Updated CI to
+  Python 3.10--3.12, harmonized package license metadata to GPL-3.0 and
+  ``__version__`` to ``1.28.0``, exposed ``prepshot.create_model``
+  lazily, and updated README, Sphinx configuration, templates, User
+  Guide, Mathematical Notations, How-To recipes, API reference, and
+  citations.
+
 Version 1.27.0 - May 8, 2026
 -------------------------------
 
@@ -83,10 +131,9 @@ Added
 * ``examples/laos/`` -- same structure for Laos 2016
   (5 thermals + 30 hydros + 4 imports).  Source:
   https://github.com/kamal0013/PowNet/tree/v2.1/model_library/laos
-* ``examples/{cambodia,laos}/{PowNetCambodia,
-  PowNetLaos}.ipynb`` -- tutorial notebooks with background,
-  data-source citations, validation cells, and weekly stacked
-  dispatch plots.
+* ``examples/{cambodia,laos}/{Cambodia,Laos}.ipynb`` -- tutorial
+  notebooks with background, data-source citations, validation cells,
+  and weekly stacked dispatch plots.
 * ``tests/test_pownet_benchmark.py`` -- 5 assertions
   (gated by ``PREPSHOT_SKIP_SLOW``):
 

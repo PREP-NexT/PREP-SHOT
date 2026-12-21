@@ -46,17 +46,25 @@ Switch, and GenX. PREP-SHOT internally flips the raw HiGHS dual
 NPV vs real-year prices
 -----------------------
 
-LMPs are written in **NPV-discounted USD per MWh**. To recover
-undiscounted real-year prices, divide by the variable-cost factor
-for that year and zone:
+LMPs in ``shadow_price_demand`` are written in **NPV-discounted USD per
+MWh**, scaled by the representative-period annualization weight
+``1 / weight`` (where ``weight = hour * month * dt / hours_in_year``).
+To recover undiscounted real-year prices, multiply by ``weight`` and
+divide by the variable-cost factor for that year and zone:
 
 .. code-block:: python
 
-    # var_factor[year, zone] = (1 + r)^(year_min - year) * (year_to_next - year)
-    # PREP-SHOT writes it to a sidecar; reconstruct from inputs:
-    discount = pd.read_csv("input/economic_discount_factor.csv")
-    # ... or pull it back from the model's params dict if you ran it
-    # programmatically.
+    from prepshot.utils import calc_cost_factor, calc_period_lengths
+
+    # weight = (hour * month * dt) / hours_in_year
+    # var_factor[year, zone] = calc_cost_factor(r, year, year_min, year + delta_y)
+    #   = (1 + r)^(1 - (year - year_min)) * (1 - (1 + r)^(-delta_y)) / r
+    #
+    # Real-year undiscounted LMP:
+    # lmp_real = ds["shadow_price_demand"] * weight / var_factor[year, zone]
+    #
+    # In rolling-horizon PCM mode (prepshot.pcm), output LMPs are
+    # already unscaled by weight / var_factor[year, zone].
 
 For most analyses (relative-zone comparisons, peak-hour identification,
 trend over the planning horizon), the NPV scaling is harmless and

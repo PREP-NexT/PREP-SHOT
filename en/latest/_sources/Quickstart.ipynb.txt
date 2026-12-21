@@ -82,7 +82,7 @@
    "source": [
     "## Step 1 -- Install (5 minutes)\n",
     "\n",
-    "PREP-SHOT requires Python 3.9 or newer. Conda is recommended so the optimization-solver dependencies stay isolated:\n",
+    "PREP-SHOT requires Python 3.10–3.12. Conda is recommended so the optimization-solver dependencies stay isolated:\n",
     "\n",
     "```bash\n",
     "conda create -n prep-shot python=3.11 -y\n",
@@ -93,7 +93,7 @@
     "pip install -e .\n",
     "```\n",
     "\n",
-    "The default solver is the open-source [HiGHS](https://highs.dev/), installed automatically as a wheel. To use a commercial solver (Gurobi, COPT, MOSEK) instead, set `solver` in the scenario's `config.json` -- see the [Model Inputs/Outputs page](Model_input_output.rst)."
+    "The default solver is the open-source [HiGHS](https://highs.dev/), installed automatically as a wheel. To use a commercial solver (Gurobi, COPT, MOSEK, Xpress), GPU-accelerated NVIDIA cuOpt, or an external `prepshot.solvers` plugin instead, set `solver` in the scenario's `config.json` -- see the [Model Inputs/Outputs page](Model_input_output.rst)."
    ]
   },
   {
@@ -397,7 +397,7 @@
    "id": "28f5d63b",
    "metadata": {},
    "source": [
-    "On commodity hardware the default settings (48 hours, 1 representative month, 3 head iterations) finish in around 2 minutes. The solver log will report `Objective value : 1.8809...e+11`, and a NetCDF file appears under `output/`. Everything in the rest of this notebook reads from that file.\n",
+    "On commodity hardware the default settings (48 hours, 1 representative month, 3 head iterations) finish in around 2 minutes. The solver log will report `Objective value : ~2.02e+11`, and a NetCDF file appears under `output/`. Everything in the rest of this notebook reads from that file.\n",
     "\n",
     "The log lines `Water head error: ...` and the warning `Failed to converge. Maximum iteration exceeded.` are normal for the default settings: PREP-SHOT runs three head-iteration rounds and reports the final residual. Bump `iteration_number` in the scenario's `config.json` if you want a tighter (slower) converged solve."
    ]
@@ -942,7 +942,7 @@
    "id": "e78c212c",
    "metadata": {},
    "source": [
-    "Values in `shadow_price_demand` are **NPV-discounted** dollars per MWh. To recover undiscounted real-year prices, divide by the year's variable-cost factor (computed in `prepshot.load_data.compute_cost_factors`).\n",
+    "Values in `shadow_price_demand` are **NPV-discounted** dollars per MWh, scaled by `1 / weight` (where `weight = hour * month * dt / hours_in_year`). To recover undiscounted real-year prices, multiply by `weight` and divide by the year's `var_factor[year, zone]` (computed in `prepshot.load_data.compute_cost_factors`).\n",
     "\n",
     "A minimal generation-mix chart:"
    ]
@@ -1000,13 +1000,13 @@
    "source": [
     "## Step 4 -- Change one input and re-solve (5 minutes)\n",
     "\n",
-    "Every input is a CSV under `examples/three_zone/`. To see how the model responds to a change, try one of these single-file edits.\n",
+    "Every input is a CSV under `examples/three_zone/input/`. To see how the model responds to a change, try one of these single-file edits.\n",
     "\n",
-    "**Option A -- bump demand 20% in one zone.** Open `examples/three_zone/demand.csv` (long format: `zone, year, month, hour, unit, value`) and multiply the BA1 column by 1.2 in your editor of choice. Then re-run from `examples/three_zone/` (`cd examples/three_zone && python -m prepshot`). The objective will rise -- the model has to build more capacity or import more from neighboring zones to serve the extra load. `shadow_price_demand` at BA1 should also increase in the most constrained hours.\n",
+    "**Option A -- bump demand 20% in one zone.** Open `examples/three_zone/input/demand.csv` (long format: `zone, year, month, hour, unit, value`) and multiply the `value` column by 1.2 for rows where `zone == \"BA1\"`. Then re-run from `examples/three_zone/` (`cd examples/three_zone && python -m prepshot`). The objective will rise -- the model has to build more capacity or import more from neighboring zones to serve the extra load. `shadow_price_demand` at BA1 should also increase in the most constrained hours.\n",
     "\n",
-    "**Option B -- introduce a carbon tax.** Open `examples/three_zone/policy_carbon_tax.csv` and replace the `value` column with a non-zero number (e.g. `50` USD/tonneCO2). Re-run from the scenario directory; the generation mix should shift away from coal and gas toward zero-carbon technologies, raising `cost_carbon` in the breakdown.\n",
+    "**Option B -- introduce a carbon tax.** Open `examples/three_zone/input/policy_carbon_tax.csv` and replace the `value` column with a non-zero number (e.g. `50` USD/tonneCO2). Re-run from the scenario directory; the generation mix should shift away from coal and gas toward zero-carbon technologies, raising the total objective `ds[\"cost\"]`.\n",
     "\n",
-    "**Tip -- run scenarios without overwriting your baseline.** Save your modified file as `examples/three_zone/demand_high.csv` and run `python -m prepshot --demand=high` from inside `examples/three_zone/`. PREP-SHOT appends the suffix to the file name, so the baseline `demand.csv` is left untouched. Output goes to `examples/three_zone/output/year_high.nc`."
+    "**Tip -- run scenarios without overwriting your baseline.** Save your modified file as `examples/three_zone/input/demand_high.csv` and run `python -m prepshot --demand=high` from inside `examples/three_zone/`. PREP-SHOT appends the suffix to the file name, so the baseline `demand.csv` is left untouched. Output goes to `examples/three_zone/output/year_demand_high.nc`."
    ]
   },
   {

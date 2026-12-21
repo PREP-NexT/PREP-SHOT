@@ -22,7 +22,7 @@ Or download a `zip archive <https://github.com/PREP-NexT/PREP-SHOT/archive/refs/
 Step 2: Install
 +++++++++++++++
 
-A dedicated `conda environment
+PREP-SHOT requires Python 3.10--3.12. A dedicated `conda environment
 <https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html>`_
 is recommended so the optimization-solver dependencies stay isolated:
 
@@ -151,7 +151,7 @@ directly from GitHub:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/PREP-NexT/PREP-SHOT@v1.10.0
+    pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>   # e.g. v1.11.1 or main
 
 
 Step 3: Run a scenario
@@ -163,13 +163,19 @@ walkthrough on the ``three_zone`` dataset.
 
 .. code-block:: bash
 
-    cd examples/three_zone   # or southeast_asia, thailand
+    cd examples/three_zone   # or southeast_asia, thailand, thailand_pcm, pjm5, ...
     python -m prepshot
 
-Three scenarios ship with the repo: ``three_zone`` (synthetic 3-zone,
-used by :doc:`Quickstart`), ``southeast_asia`` (Lower Mekong, 5
-countries, 57 reservoirs), and ``thailand`` (single-zone with 13
-Mekong-basin reservoirs).
+Ten scenarios ship with the repo:
+
+* **Case-study & tutorial scenarios (4):** ``three_zone`` (synthetic
+  3-zone, used by :doc:`Quickstart`), ``southeast_asia`` (Lower Mekong,
+  5 countries, 57 reservoirs), ``thailand`` (single-zone CEM with 13
+  Mekong-basin reservoirs), and ``thailand_pcm`` (full-year 472-bus
+  rolling-horizon PCM).
+* **External validation benchmarks (6):** ``pjm5`` (PJM 5-bus DC-OPF),
+  ``rts79`` (IEEE RTS-79), ``rts96`` (IEEE RTS-96), ``cambodia`` and
+  ``laos`` (PowNet ports), and ``pypsa_germany`` (PyPSA SciGRID-DE).
 
 To run your own scenario, copy ``examples/three_zone/`` as a starting
 template and edit ``input/*.csv`` + ``config.json``.

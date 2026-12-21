@@ -18,7 +18,6 @@
       <link rel="stylesheet" href="_static/css/algolia.css" type="text/css" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/custom.css?6" type="text/css" />
-      <link rel="stylesheet" href="_static/css/dev.css" type="text/css" />
     <link rel="shortcut icon" href="_static/logo.png"/>
   <!--[if lt IE 9]>
     <script src="_static/js/html5shiv.min.js"></script>
@@ -39,13 +38,17 @@
         <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
         <script defer="defer" src="_static/js/algolia.js"></script>
     <script src="_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
+  <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/Mathematical_notations.html" />
+  <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/Mathematical_notations.html" />
+  <link rel="alternate" hreflang="x-default" href="https://prep-next.github.io/PREP-SHOT/en/latest/Mathematical_notations.html" />
+
+  <link rel="canonical" href="https://prep-next.github.io/PREP-SHOT/en/latest/Mathematical_notations.html" />
   
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Glossary" href="Glossary.html" />
     <link rel="prev" title="Model Inputs/Outputs" href="Model_input_output.html" />
 <meta name="doc_version" content="latest">
-<meta name="doc_is_latest" content="">
 
 </head>
 
@@ -244,6 +247,14 @@
 <li class="toctree-l3"><a class="reference internal" href="#reservoir-storage">Reservoir storage</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-modeling-extensions">Optional Modeling Extensions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dc-optimal-power-flow-and-preventive-n-1-security">DC Optimal Power Flow and Preventive N-1 Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-product-operating-reserves">Multi-Product Operating Reserves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clustered-unit-commitment-milp">Clustered Unit Commitment (MILP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#piecewise-linear-heat-rates-and-load-shedding">Piecewise-Linear Heat Rates and Load Shedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#project-finance-wacc-and-upfront-public-debt-caps">Project Finance (WACC) and Upfront Public-Debt Caps</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Glossary.html">Glossary</a><ul>
@@ -323,6 +334,158 @@
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.get_solver"><code class="docutils literal notranslate"><span class="pre">get_solver()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.set_solver_parameters"><code class="docutils literal notranslate"><span class="pre">set_solver_parameters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.solver.html#prepshot.solver.solve_model"><code class="docutils literal notranslate"><span class="pre">solve_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.backends.html">backends</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixConstraintIndex.index"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex.index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_linear_constraint"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_linear_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variable"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.add_variables"><code class="docutils literal notranslate"><span class="pre">MatrixModel.add_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_dual"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_dual()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_constraint_raw_attribute_double"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_constraint_raw_attribute_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_value"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.get_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.get_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.last_result"><code class="docutils literal notranslate"><span class="pre">MatrixModel.last_result</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.optimize"><code class="docutils literal notranslate"><span class="pre">MatrixModel.optimize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_model_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_model_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_normalized_coefficient"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_normalized_coefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_objective"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_objective()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_raw_parameter"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_raw_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.set_variable_attribute"><code class="docutils literal notranslate"><span class="pre">MatrixModel.set_variable_attribute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixModel.to_matrix_problem"><code class="docutils literal notranslate"><span class="pre">MatrixModel.to_matrix_problem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.A"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.c_u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.c_u</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_integer"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_integer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.is_mip"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.is_mip</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.l"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.l</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.m"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.n"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.name"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.nnz"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.nnz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.obj_offset"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.obj_offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.sense"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.sense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixProblem.u"><code class="docutils literal notranslate"><span class="pre">MatrixProblem.u</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.MatrixSolverFactory.Model"><code class="docutils literal notranslate"><span class="pre">MatrixSolverFactory.Model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.info"><code class="docutils literal notranslate"><span class="pre">SolveResult.info</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.objective"><code class="docutils literal notranslate"><span class="pre">SolveResult.objective</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.raw_status"><code class="docutils literal notranslate"><span class="pre">SolveResult.raw_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.status"><code class="docutils literal notranslate"><span class="pre">SolveResult.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.wall_time"><code class="docutils literal notranslate"><span class="pre">SolveResult.wall_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.x"><code class="docutils literal notranslate"><span class="pre">SolveResult.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.SolveResult.y"><code class="docutils literal notranslate"><span class="pre">SolveResult.y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ALMOST_OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ALMOST_OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.DUAL_INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.DUAL_INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.INFEASIBLE_OR_UNBOUNDED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.INFEASIBLE_OR_UNBOUNDED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ITERATION_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ITERATION_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NOT_CALLED"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NOT_CALLED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.NUMERICAL_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.NUMERICAL_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OPTIMAL"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OPTIMAL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.OTHER_ERROR"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.OTHER_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.TIME_LIMIT"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.TIME_LIMIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.capitalize"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.capitalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.casefold"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.casefold()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.center"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.center()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.count"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.count()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.encode"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.encode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.endswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.endswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.expandtabs"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.expandtabs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.find"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.find()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.format_map"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.format_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.index"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalnum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isalpha()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isascii"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdecimal"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdecimal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isdigit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isdigit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isidentifier"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isidentifier()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.islower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.islower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isnumeric"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isnumeric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isprintable"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isprintable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isspace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.istitle"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.istitle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isupper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.isupper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.join"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.join()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.ljust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.ljust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lower"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lower()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.lstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.lstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.maketrans"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.maketrans()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.partition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.partition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removeprefix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removeprefix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.removesuffix"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.removesuffix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.replace"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.replace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rfind"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rfind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rindex"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rindex()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rjust"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rjust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rpartition"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rpartition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rsplit"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rsplit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.rstrip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.rstrip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.split"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.splitlines"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.splitlines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.startswith"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.startswith()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.strip"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.strip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.swapcase"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.swapcase()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.title"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.title()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.translate"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.translate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.upper"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.upper()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.zfill"><code class="docutils literal notranslate"><span class="pre">TerminationStatus.zfill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.create_solver_model"><code class="docutils literal notranslate"><span class="pre">create_solver_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.get_solver_backend"><code class="docutils literal notranslate"><span class="pre">get_solver_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.html#prepshot.backends.resolve_backend"><code class="docutils literal notranslate"><span class="pre">resolve_backend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.matrix_model.html">matrix_model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixConstraintIndex"><code class="docutils literal notranslate"><span class="pre">MatrixConstraintIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.matrix_model.html#prepshot.backends.matrix_model.MatrixModel"><code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.poi_backend.html">poi_backend</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.poi_backend.html#prepshot.backends.poi_backend.load_poi_solver"><code class="docutils literal notranslate"><span class="pre">load_poi_solver()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.problem.html">problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.MatrixProblem"><code class="docutils literal notranslate"><span class="pre">MatrixProblem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.SolveResult"><code class="docutils literal notranslate"><span class="pre">SolveResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus"><code class="docutils literal notranslate"><span class="pre">TerminationStatus</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.backends.drivers.html">drivers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.SolverDriver"><code class="docutils literal notranslate"><span class="pre">SolverDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.get_driver"><code class="docutils literal notranslate"><span class="pre">get_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.has_driver"><code class="docutils literal notranslate"><span class="pre">has_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.list_drivers"><code class="docutils literal notranslate"><span class="pre">list_drivers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.normalize_driver_name"><code class="docutils literal notranslate"><span class="pre">normalize_driver_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.refresh_entry_points"><code class="docutils literal notranslate"><span class="pre">refresh_entry_points()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.register_driver"><code class="docutils literal notranslate"><span class="pre">register_driver()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver"><code class="docutils literal notranslate"><span class="pre">CuOptDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.highs_matrix.HighsMatrixDriver"><code class="docutils literal notranslate"><span class="pre">HighsMatrixDriver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/prepshot.backends.drivers.html#prepshot.backends.drivers.scipy_driver.ScipyDriver"><code class="docutils literal notranslate"><span class="pre">ScipyDriver</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.model.html">model</a><ul>
@@ -450,81 +613,86 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id5">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id5">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id6">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -535,91 +703,91 @@
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -629,60 +797,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id92">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id93">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -725,9 +893,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
 <li>
-	<div style="font-size: 105%;font-weight: 600;">
-		
-	</div>
 	<ul class="wy-breadcrumbs">
 		
       <li><a href="index.html" class="icon icon-home"></a></li>
@@ -745,7 +910,7 @@
 	</ul>
 
 	<style>
-		.godot-edit-guidelines {
+		.prepshot-edit-guidelines {
 			font-size: 14px;
 			float: right;
 			clear: both;
@@ -753,12 +918,12 @@
 		}
 
 		@media screen and (max-width: 480px) {
-			.godot-edit-guidelines {
+			.prepshot-edit-guidelines {
 				display: none;
 			}
 		}
 	</style>
-	<a class="godot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/Changelog.html#contributing-to-prep-shot">
+	<a class="prepshot-edit-guidelines" href="https://prep-next.github.io/PREP-SHOT/en/latest/Contribution.html">
 		Learn how to contribute!
 	</a>
 </li>
@@ -769,8 +934,6 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
-  
-
   
   
 <style>
@@ -962,7 +1125,7 @@
 <td><p>dollar</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rm{cost}^{\rm{annualfuel}}_{\it{y}}\)</span></p></td>
-<td><p>Fuel cost of technologies in the modelled year:math:<cite>y</cite> (the present value of modelled year <span class="math notranslate nohighlight">\(y\)</span>).</p></td>
+<td><p>Fuel cost of technologies in the modelled year <span class="math notranslate nohighlight">\(y\)</span> (the present value of modelled year <span class="math notranslate nohighlight">\(y\)</span>).</p></td>
 <td><p>dollar</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rm{cost}^{\rm{fuel}}_{\it{y}}\)</span></p></td>
@@ -1120,8 +1283,8 @@
 <td><p>dollar/MW-km-yr</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}\)</span></p></td>
-<td><p>Capital cost per unit expansion of transmission line from zone <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> to zone <span class="math notranslate nohighlight">\(z_{\rm{to}}\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
-<td><p>dollar/MW</p></td>
+<td><p>Capital cost per unit capacity per unit length of transmission line from zone <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> to zone <span class="math notranslate nohighlight">\(z_{\rm{to}}\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
+<td><p>dollar/MW-km</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\rm{CARBON}}_{\it{y,z,e}}\)</span></p></td>
 <td><p>Carbon dioxide equivalent emission per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
@@ -1135,12 +1298,12 @@
 <td><p>Average power demand in hour <span class="math notranslate nohighlight">\(h\)</span> in month <span class="math notranslate nohighlight">\(m\)</span> of year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
 <td><p>MW</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{\rm{CAP}}}_{\rm{age},{\it{z,e}}}^{{\rm{inittech}}}\)</span></p></td>
-<td><p>Initial installed capacity of technology <span class="math notranslate nohighlight">\(e\)</span> with the operation time of <span class="math notranslate nohighlight">\(\rm{age}\)</span> years in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
-<td><p>N/A</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{\rm{CAP}}}_{{\it{cy}},{\it{z,e}}}^{{\rm{inittech}}}\)</span></p></td>
+<td><p>Existing installed capacity of technology <span class="math notranslate nohighlight">\(e\)</span> commissioned in year <span class="math notranslate nohighlight">\(cy\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<td><p>MW</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{\rm{CAP}}}_{\rm{age},{\it{z}}_{\rm{from}},{\it{z}}_{\rm{to}}}^{\rm{initline}}\)</span></p></td>
-<td><p>Initial installed capacity of transmission lines with the operation time of <span class="math notranslate nohighlight">\(\rm{age}\)</span> years from zone <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> to zone <span class="math notranslate nohighlight">\({\it{z}}_{\rm{to}}\)</span>.</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{\rm{CAP}}}_{{\it{cy}},{\it{z}}_{\rm{from}},{\it{z}}_{\rm{to}}}^{\rm{initline}}\)</span></p></td>
+<td><p>Existing installed capacity of transmission lines commissioned in year <span class="math notranslate nohighlight">\(cy\)</span> from zone <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> to zone <span class="math notranslate nohighlight">\({\it{z}}_{\rm{to}}\)</span>.</p></td>
 <td><p>MW</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{\rm{CAP}}}_s^{\rm{hydro}}\)</span></p></td>
@@ -1149,7 +1312,7 @@
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\)</span></p></td>
 <td><p>Guaranteed minimum power output of hydropower station <span class="math notranslate nohighlight">\(s\)</span>.</p></td>
-<td><p>N/A</p></td>
+<td><p>MW</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\underline{{\rm{POWER}}}}_{\it{h,m,y,z,e}}^{\it{c}}\)</span></p></td>
 <td><p>Minimum charge power of storage technology <span class="math notranslate nohighlight">\(e\)</span> in hour <span class="math notranslate nohighlight">\(h\)</span> in month <span class="math notranslate nohighlight">\(m\)</span> of year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>, expressed as a percentage of the existing capacity of storage technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
@@ -1160,11 +1323,11 @@
 <td><p>N/A</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({R}_e^{\rm{up}}\)</span></p></td>
-<td><p>Allowed maximum ramping up capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in two successive periods, expressed as a percentage of the existing capacity of storage technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
+<td><p>Allowed maximum ramping up capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in two successive periods, expressed as a fraction of the existing capacity of technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
 <td><p>1/hr</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({R}_e^{\rm{down}}\)</span></p></td>
-<td><p>Allowed maximum ramping down capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in two successive periods, expressed as a percentage of the existing capacity of storage technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
+<td><p>Allowed maximum ramping down capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in two successive periods, expressed as a fraction of the existing capacity of technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
 <td><p>1/hr</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{\rm{STORAGE}}}_{s,m,y}^{\rm{initreservoir}}\)</span></p></td>
@@ -1248,7 +1411,7 @@
 <td><p>yr</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\rm{EP}}_e\)</span></p></td>
-<td><p>Power to energy ratio of storage technology <span class="math notranslate nohighlight">\(e\)</span>.</p></td>
+<td><p>Energy-to-power ratio of storage technology <span class="math notranslate nohighlight">\(e\)</span> (MWh of storage capacity per MW of power capacity).</p></td>
 <td><p>hr</p></td>
 </tr>
 </tbody>
@@ -1265,7 +1428,7 @@
 \[\begin{split}\rm{cost}_{\rm{tech}}^{\rm{var}} &amp;= \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
 \\
 \\
-\rm{cost}_{\rm{line}}^{\rm{var}} &amp;= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
+\rm{cost}_{\rm{line}}^{\rm{var}} &amp;= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
 \\
 \\
 \rm{cost}^{\rm{fuel}} &amp; = \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
@@ -1291,21 +1454,21 @@
 <ul class="simple">
 <li><p>Variable cost of modeled year: <span class="math notranslate nohighlight">\(B\)</span></p></li>
 <li><p>Discount rate: <span class="math notranslate nohighlight">\(r\)</span></p></li>
-<li><p><span class="math notranslate nohighlight">\(m\)</span>-th modeled year: <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
-<li><p>Depreciation periods: <span class="math notranslate nohighlight">\(n\)</span></p></li>
+<li><p>Offset from the first modeled year: <span class="math notranslate nohighlight">\(m_y = y - y_\text{min}\)</span></p></li>
+<li><p>Stage length represented by modeled year <span class="math notranslate nohighlight">\(y\)</span>: <span class="math notranslate nohighlight">\(k_y = \Delta Y_y\)</span> (the interval <span class="math notranslate nohighlight">\([y, y_\text{next})\)</span> to the next modeled year, supporting both uniform and non-uniform planning-year grids, with <span class="math notranslate nohighlight">\(\Delta Y_{y_\text{max}} = 1\)</span>)</p></li>
 </ul>
 <p>The total present value can be calculated as follows:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\text{total present value} &amp;= \frac{B}{(1+r)^m} + \frac{B}{(1+r)^{m+1}} + \cdots + \frac{B}{(1+r)^{(m+k-1)}} \\
+\[\begin{split}\text{total present value} &amp;= \frac{B}{(1+r)^{m_y}} + \frac{B}{(1+r)^{m_y+1}} + \cdots + \frac{B}{(1+r)^{m_y+k_y-1}} \\
 \\
-&amp;= B(1+r)^{(1-m)}\frac{1-(1+r)^{-k}}{r}\end{split}\]</div>
+&amp;= B(1+r)^{1-m_y}\frac{1-(1+r)^{-k_y}}{r}\end{split}\]</div>
 <p>And we can calculate the variable factor as follows:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\text{factor}_{y}^\text{var} &amp;= (1+r)^{1-m_y}\frac{1-(1+r)^{-k_y}}{r} \\
 \\
 m_{y} &amp;= y - y_\text{min} \\
 \\
-k_{y} &amp;= y_\text{periods}\end{split}\]</div>
+k_{y} &amp;= \Delta Y_y\end{split}\]</div>
 <p><strong>Fixed Factor</strong></p>
 <p>We can equate the fixed factor with the variable factor as follows:</p>
 <div class="math notranslate nohighlight">
@@ -1316,31 +1479,19 @@ k_{y} &amp;= y_\text{periods}\end{split}\]</div>
 <ul class="simple">
 <li><p>Weighted Average Cost of Capital (WACC, or otherwise known as the interest rate): <span class="math notranslate nohighlight">\(i\)</span></p></li>
 <li><p>Discount rate: <span class="math notranslate nohighlight">\(r\)</span></p></li>
-<li><p><span class="math notranslate nohighlight">\(m\)</span>-th modeled year: <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
-<li><p>Length of <span class="math notranslate nohighlight">\(m\)</span>-th planning periods: <span class="math notranslate nohighlight">\(k\)</span></p></li>
+<li><p>Offset from the first modeled year: <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
+<li><p>Depreciation period (asset lifetime): <span class="math notranslate nohighlight">\(n\)</span></p></li>
+<li><p>Remaining horizon length from <span class="math notranslate nohighlight">\(y\)</span> through <span class="math notranslate nohighlight">\(y_\text{max}\)</span> (inclusive): <span class="math notranslate nohighlight">\(k = y_\text{max} - y + 1\)</span></p></li>
 </ul>
-<p>The total present value can be calculated as follows:</p>
+<p>An upfront capital outlay <span class="math notranslate nohighlight">\(P\)</span> is amortized over its lifetime <span class="math notranslate nohighlight">\(n\)</span> at rate <span class="math notranslate nohighlight">\(i\)</span> into an equal annual payment <span class="math notranslate nohighlight">\(A\)</span> using the capital recovery factor (CRF):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\text{total present value} &amp;= \frac{P}{(1+r)^m} \\
-\\
-&amp;= \frac{\frac{A}{(1+i)} + \frac{A}{(1+i)^2} + \cdots + \frac{A}{(1+i)^n}}{(1+r)^m} \\
-\\
-&amp;= A\frac{1-(1+i)^{-n}}{i}\times\frac{1}{(1+r)^m}\end{split}\]</div>
-<p>From the above, we can solve for the annualized cost of depreciation periods, <span class="math notranslate nohighlight">\(A\)</span>, as:</p>
+\[A = P \cdot \text{CRF}(i, n) = P\frac{i}{1-(1+i)^{-n}}\]</div>
+<p>To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year <span class="math notranslate nohighlight">\(\tau\)</span> carries discount weight <span class="math notranslate nohighlight">\((1+r)^{-(\tau - y_\text{min})}\)</span> and the first modeled year <span class="math notranslate nohighlight">\(y_\text{min}\)</span> has weight 1), only the <span class="math notranslate nohighlight">\(H = \min(n, k)\)</span> annual payments falling within the planning horizon <span class="math notranslate nohighlight">\([y, y_\text{max}]\)</span> are summed:</p>
 <div class="math notranslate nohighlight">
-\[A = P\frac{i}{1-(1+i)^{-n}}\]</div>
-<p>The capital recovery factor is then calculated as:</p>
-<div class="math notranslate nohighlight">
-\[\text{capital recovery factor} = \frac{i}{1-(1+i)^{-n}}\]</div>
-<p>Let's focus on the time periods that fall within the modelled time horizon (indicated in black colour). We can calculate the length of time periods, <span class="math notranslate nohighlight">\(k\)</span>, as follows:</p>
-<div class="math notranslate nohighlight">
-\[k = y_\text{max} - y\]</div>
-<p>Using <span class="math notranslate nohighlight">\(k\)</span>, we can calculate the net present value as follows:</p>
-<div class="math notranslate nohighlight">
-\[\text{net present value} = \frac{\frac{A}{(1+r)} + \frac{A}{(1+r)^2} + \cdots + \frac{A}{(1+r)^{\text{min}(n, k)}}}{(1+r)^m} = A \times \frac{1-(1+r)^{-\text{min}(n,k)}}{r(1+r)^m}\]</div>
+\[\text{net present value} = \sum_{\tau = y}^{y + H - 1} \frac{A}{(1+r)^{\tau - y_\text{min}}} = A (1+r)^{1-m} \frac{1-(1+r)^{-H}}{r}\]</div>
 <p>And we can calculate the investment factor as follows:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\text{factor}_{y}^\text{inv} = \frac{i}{1-(1+i)^{-n}}\times\frac{1-(1+r)^{-\text{min}(n,k)}}{r(1+r)^m} \\
+\[\begin{split}\text{factor}_{y}^\text{inv} = \frac{i}{1-(1+i)^{-n}}\times\frac{1-(1+r)^{-\min(n,k)}}{r(1+r)^{m-1}} \\
 \\\end{split}\]</div>
 </section>
 </section>
@@ -1348,18 +1499,14 @@ k_{y} &amp;= y_\text{periods}\end{split}\]</div>
 <h2>Constraints<a class="headerlink" href="#constraints" title="Permalink to this heading">¶</a></h2>
 <section id="retirement">
 <h3>Retirement<a class="headerlink" href="#retirement" title="Permalink to this heading">¶</a></h3>
-<p>The model computes the retirement of each technology and transmission line with these considerations:</p>
-<ul class="simple">
-<li><p>The historical capacity of the technology and transmission line is based on its capacity ratio.</p></li>
-<li><p>Each planning and scheduling period is based on the existing capacity.</p></li>
-</ul>
+<p>Existing capacity blocks are indexed by commissioning year <span class="math notranslate nohighlight">\(cy\)</span> (in <code class="docutils literal notranslate"><span class="pre">tech_existing.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">transmission_existing.csv</span></code>) and retire once <span class="math notranslate nohighlight">\(y \ge cy + T_{e,cy}\)</span> (or <span class="math notranslate nohighlight">\(y \ge cy + T_{\rm{line}}\)</span>). Newly built capacity added in modeled year <span class="math notranslate nohighlight">\(y_{\rm{pre}}\)</span> remains in service while <span class="math notranslate nohighlight">\(y_{\rm{pre}} \le y &lt; y_{\rm{pre}} + T\)</span>.</p>
 <p>The existing capacity for each year, in each zone, for each technology, is as follows:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{cap}}_{y,z,e}^{\rm{existingtech}}=\sum_{{\rm{age}}=1}^{{{T}}_e-(y-y_{\rm{start}})}{{\rm{CAP}}}_{{\rm{age}},z,e}^{\rm{inittech}}+\sum_{y_{\rm{pre}}={\max}(y_{\rm{start}}, y-{{T}}_e)}^{y}{{\rm{cap}}_{y_{\rm{pre}},z,e}^{\rm{invtech}}}\quad\forall y,z,e \\
+\[\begin{split}{\rm{cap}}_{y,z,e}^{\rm{existingtech}}=\sum_{cy:\, cy \le y &lt; cy + T_{e,cy}}{{\rm{CAP}}}_{cy,z,e}^{\rm{inittech}}+\sum_{y_{\rm{pre}} \le y:\, y &lt; y_{\rm{pre}} + T_{e,y_{\rm{pre}}}}{{\rm{cap}}_{y_{\rm{pre}},z,e}^{\rm{invtech}}}\quad\forall y,z,e \\
 \\\end{split}\]</div>
-<p>The existing capacity of the transmission lines for each year, from <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> zone to <span class="math notranslate nohighlight">\(z_{\rm{to}}\)</span>-th zone, is as follows:</p>
+<p>The existing capacity of the transmission lines for each year, from <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> zone to <span class="math notranslate nohighlight">\(z_{\rm{to}}\)</span> zone, is as follows:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{cap}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{existingline}}=\sum_{{\rm{age}}=1}^{{T}_{\rm{line}}-(y-y_{\rm{start}})}{{\rm{CAP}}}_{{\rm{age}},z_{\rm{from}},z_{\rm{to}}}^{\rm{initline}}+\sum_{y_{\rm{pre}}={\max}(y_{\rm{start}}, y-{{T}}_{\rm{line}})}^{y}{{\rm{cap}}_{y_{\rm{pre}},z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}}\quad\forall y,z_{\rm{from}}\neq z_{\rm{to}}\\
+\[\begin{split}{\rm{cap}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{existingline}}=\sum_{cy:\, cy \le y &lt; cy + T_{\rm{line}}}{{\rm{CAP}}}_{cy,z_{\rm{from}},z_{\rm{to}}}^{\rm{initline}}+\sum_{y_{\rm{pre}} \le y:\, y &lt; y_{\rm{pre}} + T_{\rm{line}}}{{\rm{cap}}_{y_{\rm{pre}},z_{\rm{from}},z_{\rm{to}}}^{\rm{invline}}}\quad\forall y,z_{\rm{from}}\neq z_{\rm{to}}\\
 \\\end{split}\]</div>
 </section>
 <section id="carbon-emission">
@@ -1397,65 +1544,44 @@ k_{y} &amp;= y_\text{periods}\end{split}\]</div>
 </section>
 <section id="power-output">
 <h3>Power Output<a class="headerlink" href="#power-output" title="Permalink to this heading">¶</a></h3>
-<p>The power output of storage and each dispatchable (exclude hydropower) technology (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}\)</span>) is limited by the existing installed capacity (<span class="math notranslate nohighlight">\({\rm{cap}}_{y,z,e}^{\rm{existingtech}}\)</span>) and minimum technical output, as follows:</p>
+<p>For non-hydropower technologies, per-timestep generation (<span class="math notranslate nohighlight">\({\rm{gen}}_{h,m,y,z,e}\)</span>, in MWh) is bounded uniformly by the per-unit availability profiles <span class="math notranslate nohighlight">\(p_{e,z,y,m,h}^{\min}\)</span> (<code class="docutils literal notranslate"><span class="pre">tech_min_gen_profile.csv</span></code>, default 0) and <span class="math notranslate nohighlight">\(p_{e,z,y,m,h}^{\max}\)</span> (<code class="docutils literal notranslate"><span class="pre">tech_max_gen_profile.csv</span></code>, default 1; capacity factor for VRE):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\underline{{\rm{POWER}}}}_{h,m,y,z,e}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\le{\rm{power}}_{h,m,y,z,e}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}}\ \&amp;\ {\mathcal{DISP}} \\
+\[\begin{split}p_{e,z,y,m,h}^{\min}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\le{\rm{gen}}_{h,m,y,z,e}\le p_{e,z,y,m,h}^{\max}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h,m,y,z,e\notin {\mathcal{HYDRO}} \\
 \\\end{split}\]</div>
-<p>Since hydropower processes are explicitly modelled at the plant level in PREP-SHOT, total hydropower output in zone <span class="math notranslate nohighlight">\(z\)</span> (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e={\rm{hydro}}}\)</span>) is the sum of the plant-level hydropower output (<span class="math notranslate nohighlight">\({\rm{power}}_{\it{s,h,m,y}}^{\rm{hydro}}\)</span>):</p>
+<p>For hydropower stations (<code class="docutils literal notranslate"><span class="pre">carrier='hydro'</span></code> with <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>), plant-level hydropower generation is determined through the reservoir physics and iterative water-head update, bounded between guaranteed minimum output (<span class="math notranslate nohighlight">\({\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\)</span>) and nameplate capacity (<span class="math notranslate nohighlight">\({{\rm{CAP}}}_s^{\rm{hydro}}\)</span>):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{power}}_{h,m,y,z,e={\rm{hydro}}}=\sum_{s\ \in{\mathcal{SZ}}_z}{\rm{power}}_{s,h,m,y}^{\rm{hydro}}\quad\forall h,m,y,z \\
+\[\begin{split}{\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\times\Delta h\le{\rm{gen}}_{h,m,y,z,s}\le{{\rm{CAP}}}_s^{\rm{hydro}}\times\Delta h\quad\forall s,h,m,y \\
 \\\end{split}\]</div>
-<p>Here, calculation of <span class="math notranslate nohighlight">\({\rm{power}}^{\rm{hydro}}_{s,h,m,y}\)</span> is obtained by external net water head simulation procedure. In addition, <span class="math notranslate nohighlight">\({\rm{power}}^{\rm{hydro}}_{s,h,m,y}\)</span> is bounded between the guaranteed minimum output (<span class="math notranslate nohighlight">\({\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\)</span>) and the nameplate capacity (<span class="math notranslate nohighlight">\({{\rm{CAP}}}_s^{\rm{hydro}}\)</span>), as follows:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\underline{{\rm{POWER}}}}_s^{\rm{hydro}}\le{\rm{power}}_{s,h,m,y}^{\rm{hydro}}\le{{\rm{CAP}}}_s^{\rm{hydro}}\quad\forall s,h,m,y \\
-\\\end{split}\]</div>
-<p>For VRE, their power output is constrained by the capacity factors as follows:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{power}}_{h,m,y,z,e}\le{{\rm{CF}}}_{h,m,y,z,e}\times{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{NDISP}} \\
-\\\end{split}\]</div>
-<p>Regardless of the technology type,  actual power generation (<span class="math notranslate nohighlight">\({\rm{gen}}_{h,m,y,z,e}\)</span>) in a corresponding period <span class="math notranslate nohighlight">\(\Delta h\)</span> can be calculated based on the power output (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}\)</span>) and the generation efficiency (<span class="math notranslate nohighlight">\(\eta_{y,e}^{\rm{out}}\)</span>):</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{gen}}_{h,m,y,z,e} = {\rm{power}}_{h,m,y,z,e}\times\Delta h\times\eta_{y,e}^{\rm{out}}\quad \forall h,m,y,z,e\in {\mathcal{E}}
-\\\end{split}\]</div>
-<p>Note that <span class="math notranslate nohighlight">\(\eta_{y,e}^{\rm{out}}=1\)</span> when <span class="math notranslate nohighlight">\(e\in {\mathcal{E}}\backslash {\mathcal{STOR}}\)</span>.</p>
 </section>
 <section id="power-output-variation">
 <h3>Power output variation<a class="headerlink" href="#power-output-variation" title="Permalink to this heading">¶</a></h3>
-<p>All technologies apart from non-dispatchable technology are limited by the so-called ramping capability, meaning that the variation of their power output in two successive periods is limited.  We introduce two non-negative auxiliary variables: increment (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{up}}\)</span>) and decrement (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{down}}\)</span>) to describe changes in power output in two successive periods (from <span class="math notranslate nohighlight">\(h\)</span>-1 to <span class="math notranslate nohighlight">\(h\)</span>) as follows:</p>
+<p>Generation changes across successive timesteps are constrained by per-technology ramp-up (<span class="math notranslate nohighlight">\({R}_e^{\rm{up}}\)</span>) and ramp-down (<span class="math notranslate nohighlight">\({R}_e^{\rm{down}}\)</span>) limits:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{power}}_{h,m,y,z,e}^{\rm{up}}-{\rm{power}}_{h,m,y,z,e}^{\rm{down}}={\rm{power}}_{h,m,y,z,e}-{\rm{power}}_{h-1,m,y,z,e}\quad\forall h,m,y,z,e\ \in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
+\[\begin{split}{\rm{gen}}_{h,m,y,z,e}-{\rm{gen}}_{h-1,m,y,z,e}&amp;\le{{R}}_e^{\rm{up}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h&gt;h_{\rm{start}},m,y,z,e \\
+\\
+{\rm{gen}}_{h-1,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e}&amp;\le{{R}}_e^{\rm{down}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times\Delta h\quad\forall h&gt;h_{\rm{start}},m,y,z,e \\
 \\\end{split}\]</div>
-<p>When the power plant ramps up from <span class="math notranslate nohighlight">\(h\)</span>-1 to <span class="math notranslate nohighlight">\(h\)</span>, the minimum of <span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{up}}\)</span> is obtained when <span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{down}}\)</span> becomes zero. Similarly, when the power plant ramps down from <span class="math notranslate nohighlight">\(h\)</span>-1 to <span class="math notranslate nohighlight">\(h\)</span>, the minimum of <span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{down}}\)</span> is obtained when <span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{\rm{up}}\)</span> becomes zero. Therefore, we can constrain the maximum ramping up and down respectively, as follows:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{power}}_{h,m,y,z,e}^{\rm{up}}&amp;\le{{R}}_e^{\rm{up}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
-\\\end{split}\]</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{power}}_{h,m,y,z,e}^{\rm{down}}&amp;\le{{R}}_e^{\rm{down}}\times\Delta h\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{E}}\backslash {\mathcal{NDISP}} \\
-\\\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\({{R}}_e^{\rm{up}}$/${{R}}_e^{\rm{down}}\)</span> is the allowed maximum/minimum ramping up/down capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in two successive periods, expressed as a percentage of the existing capacity of storage technology <span class="math notranslate nohighlight">\(e\)</span>.</p>
+<p>where <span class="math notranslate nohighlight">\(R_e^{\rm{up}}\)</span> and <span class="math notranslate nohighlight">\(R_e^{\rm{down}}\)</span> are the allowed maximum ramping up and down rates of technology <span class="math notranslate nohighlight">\(e\)</span> per hour, expressed as a fraction of the existing installed capacity of technology <span class="math notranslate nohighlight">\(e\)</span>.</p>
 </section>
 <section id="energy-storage">
 <h3>Energy storage<a class="headerlink" href="#energy-storage" title="Permalink to this heading">¶</a></h3>
-<p>Similar to the power discharging process, the charging power of storage technology <span class="math notranslate nohighlight">\(e\)</span> (<span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{{c}}\)</span>) is also limited by the existing installed capacity and technical minimum charging power (<span class="math notranslate nohighlight">\({\underline{{\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\)</span>) as follows:</p>
+<p>For a symmetric energy storage technology <span class="math notranslate nohighlight">\(e\in{\mathcal{STOR}}\)</span> sharing a single bidirectional inverter / power-conversion interface, the combined grid-side charging (<span class="math notranslate nohighlight">\({\rm{charge}}_{h,m,y,z,e}\)</span>) and discharging (<span class="math notranslate nohighlight">\({\rm{gen}}_{h,m,y,z,e}\)</span>) throughput in each timestep cannot exceed the available installed power capacity:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\underline{{\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\le{\rm{power}}_{h,m,y,z,e}^{{c}}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+\[\begin{split}{\rm{charge}}_{h,m,y,z,e}+{\rm{gen}}_{h,m,y,z,e}\le {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\times p_{e,z,y,m,h}^{\max}\times\Delta h\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
 \\\end{split}\]</div>
-<p>The charging generation (<span class="math notranslate nohighlight">\({\rm{charge}}_{h,m,y,z,e}\)</span>) and <span class="math notranslate nohighlight">\({\rm{power}}_{h,m,y,z,e}^{c}\)</span> need to meet the following formula:</p>
+<p>Changes in stored electricity (<span class="math notranslate nohighlight">\({\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\)</span>) across successive periods are balanced by grid-side charging and discharging, accounting for charging efficiency (<span class="math notranslate nohighlight">\(\eta_{y,e}^{\rm{in}}\)</span>) and discharging efficiency (<span class="math notranslate nohighlight">\(\eta_{y,e}^{\rm{out}}\)</span>), and discharging cannot exceed the energy stored at the end of the previous timestep:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{charge}}_{h,m,y,z,e}={\rm{power}}_{h,m,y,z,e}^{\rm{c}}\times\Delta h{\times\eta}_{y,e}^{{\rm{in}}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+\[\begin{split}{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}-{\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}&amp;={\rm{charge}}_{h,m,y,z,e}\times\eta_{y,e}^{\rm{in}}-{\rm{gen}}_{h,m,y,z,e}/\eta_{y,e}^{\rm{out}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
+\\
+{\rm{gen}}_{h,m,y,z,e}/\eta_{y,e}^{\rm{out}}&amp;\le {\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
 \\\end{split}\]</div>
-<p>Changes in stored electricity (<span class="math notranslate nohighlight">\({\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\)</span>) in two successive periods should be balanced by the charging (<span class="math notranslate nohighlight">\({\rm{charge}}_{h,m,y,z,e}\)</span>) and discharging (<span class="math notranslate nohighlight">\({\rm{gen}}_{h,m,y,z,e}\)</span>) processes:</p>
+<p>The initial stored electricity at the prior-hour anchor (<span class="math notranslate nohighlight">\(h=h_0\)</span>) is set as a fraction (<span class="math notranslate nohighlight">\({{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}\)</span>) of maximum energy capacity, and instantaneous storage cannot exceed maximum energy capacity:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}-\ {\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}={\rm{charge}}_{h,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e} \\
+\[\begin{split}{\rm{storage}}_{h_0,m,y,z,e}^{\rm{energy}}&amp;={{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}\times{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall m,y,z,e\in {\mathcal{STOR}} \\
+\\
+{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}&amp;\le{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
 \\\end{split}\]</div>
-<p>In addition, the initial (when <span class="math notranslate nohighlight">\(h=h_{\rm{start}}\)</span>) stored electricity  (<span class="math notranslate nohighlight">\({\rm{storage}}_{h=h_{\rm{start}},m,y,z,e}^{\rm{energy}}\)</span>) of storage technology <span class="math notranslate nohighlight">\(e\)</span> in each month of each year can be calculated based on the proportion of the maximum storage capacity, as follows:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{storage}}_{h=h_{\rm{start}},m,y,z,e}^{\rm{energy}}={{\rm{STORAGE}}}_{m,y,z,e}^{\rm{energy}}\times{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall m,y,z,e\in {\mathcal{STOR}} \\
-\\\end{split}\]</div>
-<p>The instantaneous storage energy level (<span class="math notranslate nohighlight">\({\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\)</span>) of storage technology <span class="math notranslate nohighlight">\(e\)</span> should not exceed the maximum energy storage capacity, as follows:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}{\rm{storage}}_{h,m,y,z,e}^{\rm{energy}}\le{{\rm{EP}}}_e\times {\rm{cap}}_{y,z,e}^{\rm{existingtech}}\quad\forall h,m,y,z,e\in {\mathcal{STOR}} \\
-\\\end{split}\]</div>
+<p>In capacity-expansion mode (CEM), cyclical terminal storage enforces <span class="math notranslate nohighlight">\({\rm{storage}}_{h_{\rm{end}},m,y,z,e}^{\rm{energy}} = {\rm{storage}}_{h_0,m,y,z,e}^{\rm{energy}}\)</span>. In rolling-horizon production cost modeling (PCM), when <code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code> <span class="math notranslate nohighlight">\(&gt; 0\)</span>, a non-negative shortfall slack <span class="math notranslate nohighlight">\({\rm{shortfall}}_{m,y,z,e}\)</span> enforces the soft terminal target <span class="math notranslate nohighlight">\({\rm{storage}}_{h_{\rm{end}},m,y,z,e}^{\rm{energy}} + {\rm{shortfall}}_{m,y,z,e} \ge {{\rm{STORAGE}}}^{\rm{target}}_{z,e}\times{{\rm{EP}}}_e\times{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\)</span> priced in the objective to prevent artificial end-of-window drawdown.</p>
 </section>
 <section id="water-balance">
 <h3>Water balance<a class="headerlink" href="#water-balance" title="Permalink to this heading">¶</a></h3>
@@ -1497,6 +1623,51 @@ k_{y} &amp;= y_\text{periods}\end{split}\]</div>
 \\\end{split}\]</div>
 </section>
 </section>
+<section id="optional-modeling-extensions">
+<h2>Optional Modeling Extensions<a class="headerlink" href="#optional-modeling-extensions" title="Permalink to this heading">¶</a></h2>
+<p>The modules below are opt-in via <code class="docutils literal notranslate"><span class="pre">config.json</span></code> or optional CSV files. See <a class="reference internal" href="api/prepshot._model.html"><span class="doc">constraints</span></a> for implementation details.</p>
+<section id="dc-optimal-power-flow-and-preventive-n-1-security">
+<h3>DC Optimal Power Flow and Preventive N-1 Security<a class="headerlink" href="#dc-optimal-power-flow-and-preventive-n-1-security" title="Permalink to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow=true</span></code>, net inter-zone flows are coupled to nodal phase angles <span class="math notranslate nohighlight">\(\theta_{h,m,y,z}\in[-\pi,\pi]\)</span> (with <span class="math notranslate nohighlight">\(\theta_{h,m,y,z_{\rm{ref}}}=0\)</span>) via line susceptance <span class="math notranslate nohighlight">\(b_{z_1,z_2}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\rm{export}}_{h,m,y,z_1,z_2}-{\rm{export}}_{h,m,y,z_2,z_1}=b_{z_1,z_2}\left(\theta_{h,m,y,z_1}-\theta_{h,m,y,z_2}\right)\Delta h\]</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_n1_secure=true</span></code>, each contingency <span class="math notranslate nohighlight">\(c\)</span> listed in <code class="docutils literal notranslate"><span class="pre">transmission_contingencies.csv</span></code> adds post-contingency phase angles <span class="math notranslate nohighlight">\(\theta^{(c)}\)</span> and line flows <span class="math notranslate nohighlight">\({\rm{export}}^{(c)}\)</span> (with the outaged line forced to zero) that must satisfy DC power flow, thermal limits, and nodal power balance under the same base-case dispatch <span class="math notranslate nohighlight">\({\rm{gen}}\)</span> and <span class="math notranslate nohighlight">\({\rm{charge}}\)</span>.</p>
+</section>
+<section id="multi-product-operating-reserves">
+<h3>Multi-Product Operating Reserves<a class="headerlink" href="#multi-product-operating-reserves" title="Permalink to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>, eligible technologies provide named reserve products <span class="math notranslate nohighlight">\(p\)</span> (upward products and <code class="docutils literal notranslate"><span class="pre">*_down</span></code> downward products) meeting zonal requirements <span class="math notranslate nohighlight">\(\sum_e {\rm{reserve}}_{h,m,y,z,e,p} \ge {\rm{REQ}}_{z,y,p}\Delta h\)</span>. For non-storage technologies, headroom is shared per direction:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\sum_{p\in{\mathcal{P}}_{\rm{up}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{gen}}_{h,m,y,z,e}&amp;\le{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p_{e,z,y,m,h}^{\max}\cdot\Delta h \\
+\sum_{p\in{\mathcal{P}}_{\rm{down}}}{\rm{reserve}}_{h,m,y,z,e,p}&amp;\le{\rm{gen}}_{h,m,y,z,e}-{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p_{e,z,y,m,h}^{\min}\cdot\Delta h\end{split}\]</div>
+<p>For symmetric storage (<span class="math notranslate nohighlight">\(e\in{\mathcal{STOR}}\)</span>), reserves account for bidirectional power headroom (adjusting both charging and discharging) and state-of-charge energy feasibility against <span class="math notranslate nohighlight">\(S_{h-1}={\rm{storage}}_{h-1,m,y,z,e}^{\rm{energy}}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\sum_{p\in{\mathcal{P}}_{\rm{up}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{gen}}_{h,m,y,z,e}-{\rm{charge}}_{h,m,y,z,e}&amp;\le\min\!\left({\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p^{\max}\cdot\Delta h,\;\eta_{y,e}^{\rm{out}} S_{h-1}\right) \\
+\sum_{p\in{\mathcal{P}}_{\rm{down}}}{\rm{reserve}}_{h,m,y,z,e,p}+{\rm{charge}}_{h,m,y,z,e}-{\rm{gen}}_{h,m,y,z,e}&amp;\le\min\!\left({\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot p^{\max}\cdot\Delta h,\;\frac{{\rm{cap}}_{y,z,e}^{\rm{existingtech}}\cdot{\rm{EP}}_e - S_{h-1}}{\eta_{y,e}^{\rm{in}}}\right)\end{split}\]</div>
+</section>
+<section id="clustered-unit-commitment-milp">
+<h3>Clustered Unit Commitment (MILP)<a class="headerlink" href="#clustered-unit-commitment-milp" title="Permalink to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code>, each UC-eligible technology is modeled as a cluster of units of size <span class="math notranslate nohighlight">\(U_e\)</span> MW with online, startup, and shutdown counts (<span class="math notranslate nohighlight">\(u, v, w\)</span>; integer when <code class="docutils literal notranslate"><span class="pre">uc_relaxation=&quot;integer&quot;</span></code>, continuous when <code class="docutils literal notranslate"><span class="pre">&quot;continuous&quot;</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}u_h - u_{h-1} &amp;= v_h - w_h \\
+u_h U_e p^{\min}\Delta h \le {\rm{gen}}_h &amp;\le u_h U_e p^{\max}\Delta h \\
+u_h \ge \sum_{i=0}^{T_e^{\rm{up}}-1} v_{h-i}, \qquad N^{\rm{units}} - u_h &amp;\ge \sum_{i=0}^{T_e^{\rm{down}}-1} w_{h-i}\end{split}\]</div>
+<p>Startup and no-load costs (<span class="math notranslate nohighlight">\(C_e^{\rm{su}} U_e v_h + C_e^{\rm{nl}} U_e u_h \Delta h\)</span>) are discounted by <span class="math notranslate nohighlight">\({\rm{factor}}_y^{\rm{var}} / \omega\)</span> in the objective.</p>
+</section>
+<section id="piecewise-linear-heat-rates-and-load-shedding">
+<h3>Piecewise-Linear Heat Rates and Load Shedding<a class="headerlink" href="#piecewise-linear-heat-rates-and-load-shedding" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Heat rates</strong> (<code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate=true</span></code>): generation is partitioned across convex segments <span class="math notranslate nohighlight">\({\rm{gen}} = \sum_k {\rm{gen}}^{(k)}\)</span> with <span class="math notranslate nohighlight">\({\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h\)</span> and non-decreasing fuel-cost multipliers <span class="math notranslate nohighlight">\(\mu_k\)</span>.</p></li>
+<li><p><strong>Load shedding</strong> (<code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code>): a non-negative unserved-load variable <span class="math notranslate nohighlight">\({\rm{lns}}_{h,m,y,z} \le {\rm{DEMAND}}_{h,m,y,z}\Delta h\)</span> enters the nodal power balance and is penalized at <span class="math notranslate nohighlight">\({\rm{VOLL}}\)</span> (discounted by <span class="math notranslate nohighlight">\({\rm{factor}}_y^{\rm{var}} / \omega\)</span>).</p></li>
+</ul>
+</section>
+<section id="project-finance-wacc-and-upfront-public-debt-caps">
+<h3>Project Finance (WACC) and Upfront Public-Debt Caps<a class="headerlink" href="#project-finance-wacc-and-upfront-public-debt-caps" title="Permalink to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> is supplied, each technology's capital-recovery interest rate <span class="math notranslate nohighlight">\(i\)</span> is computed as the tranche-weighted average of public debt, private debt, and residual private equity (<span class="math notranslate nohighlight">\(1 - r^{\rm{pub}} - r^{\rm{priv}}\)</span>). Annual public-debt borrowing caps constrain undiscounted upfront public-debt principal scaled by stage duration <span class="math notranslate nohighlight">\(\Delta Y_y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\rm{public\_debt}}_{y,z,e} &amp;= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
+\sum_{z,e}{\rm{public\_debt}}_{y,z,e} &amp;\le \overline{D_y^{\rm{sys}}}\times \Delta Y_y, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\times \Delta Y_y\end{split}\]</div>
+</section>
+</section>
 </section>
 
 
@@ -1510,7 +1681,7 @@ k_{y} &amp;= y_\text{periods}\end{split}\]</div>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023-2025, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; Copyright 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

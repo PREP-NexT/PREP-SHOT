@@ -3,7 +3,7 @@
 Contribution
 =================
 
-We welcome and appreciate contributions for the RPEP-SHOT library. Here are the steps to contribute:
+We welcome and appreciate contributions for the PREP-SHOT library. Here are the steps to contribute:
 
 Development Process
 +++++++++++++++++++++++++++++++
@@ -25,7 +25,13 @@ Development Process
    Make changes in your branch. Once you've made improvements or bug fixes to the project, commit the changes with a meaningful commit message.
 
 5. **Run Tests**
-   To execute all tests, navigate to the root directory of PREP-SHOT and run:
+   To run the fast unit-test suite (matching CI), navigate to the root directory of PREP-SHOT and run:
+
+.. code:: bash
+
+    PREPSHOT_SKIP_SLOW=1 python -m unittest discover -s tests
+
+To run the full test suite including slow end-to-end regression and benchmark solves:
 
 .. code:: bash
 
@@ -55,7 +61,8 @@ The documentation is built using Sphinx. To build the documentation, you need to
 
 .. code:: bash
 
-    pip install -r docs/requirements.txt
+    pip install -r doc/requirements.txt
+    # or: pip install -e .[docs]
 
 You can build the documentation using the following command:
 
@@ -79,8 +86,11 @@ Translating the Documentation
 
 Translations live in-tree at ``doc/source/locale/<lang>/LC_MESSAGES/*.po``
 (one ``.po`` file per RST source file). The shipped Chinese (``zh_CN``)
-translation is incomplete; only the :ref:`Glossary` is currently
-translated. Help with the rest is welcome.
+translation is partially complete across core pages (including the
+overview, :ref:`Installation`, :ref:`Model_input_output`,
+:ref:`Glossary`, :ref:`Contribution`, and :doc:`how_to/index`), while
+reference pages and recent additions remain untranslated. Help
+completing and refreshing translations is welcome.
 
 **To translate (or update) a single page:**
 
@@ -106,9 +116,10 @@ translated. Help with the rest is welcome.
 ``de``, ``es``) and uncomment the entry in ``supported_languages``
 in ``doc/source/conf.py``. Then run step 2 above with your locale
 code instead of ``zh_CN``. Once at least one page is meaningfully
-translated, request that a maintainer create the corresponding
-"translation" project on Read the Docs so the language switcher
-picks it up.
+translated, add the build/deploy step in
+``.github/workflows/static.yml`` and list the language in
+``doc/source/_templates/versions.html`` so the GitHub Pages language
+switcher picks it up.
 
 **Reviewing a translation.** Native speakers are very welcome to
 review translated ``.po`` files for tone and accuracy. Open a PR

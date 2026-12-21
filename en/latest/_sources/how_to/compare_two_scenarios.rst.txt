@@ -18,8 +18,8 @@ Run two scenarios using the suffix flag (see
 .. code-block:: bash
 
     cd examples/southeast_asia
-    python -m prepshot                           # -> output/baseline.nc
-    python -m prepshot --carbon_emission_limit=tight  # -> output/baseline_tight.nc
+    python -m prepshot                                # -> output/baseline.nc
+    python -m prepshot --carbon_emission_limit=tight  # -> output/baseline_carbon_emission_limit_tight.nc
 
 Recipe
 ------
@@ -30,7 +30,7 @@ Recipe
     import pandas as pd
 
     base = xr.open_dataset("output/baseline.nc")
-    tight = xr.open_dataset("output/baseline_tight.nc")
+    tight = xr.open_dataset("output/baseline_carbon_emission_limit_tight.nc")
 
     # 1. Headline cost delta
     cost_delta = float(tight.cost) - float(base.cost)
@@ -87,12 +87,13 @@ Common pitfalls
   fail with a broadcast error. Keep configs in lockstep when
   comparing.
 * **NPV-discounted vs nominal.** ``ds.cost`` is NPV; ``ds.gen``
-  is in MWh per timestep. Don't mix without dividing by
-  ``var_factor[year, zone]`` for unit conversion.
+  is in MWh per timestep. To convert ``shadow_price_demand`` to
+  undiscounted real-year prices, multiply by ``weight`` and divide by
+  ``var_factor[year, zone]`` (see :doc:`inspect_lmps`).
 * **One-hot scenarios.** For more than two variants, lift the
   pattern into a dict comprehension over a list of suffixes:
-  ``{s: xr.open_dataset(f"output/baseline_{s}.nc") for s in suffixes}``.
+  ``{s: xr.open_dataset(f"output/baseline_carbon_emission_limit_{s}.nc") for s in suffixes}``.
 
 For a worked end-to-end comparison see
-:doc:`../examples/southeast_asia/SoutheastAsia` (the SoutheastAsia
+:doc:`../SoutheastAsia` (the SoutheastAsia
 notebook walks through this exact pattern in cells 18-20).

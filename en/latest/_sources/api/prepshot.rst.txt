@@ -14,6 +14,7 @@ API Reference
     prepshot.logs.rst
     prepshot.load_data.rst
     prepshot.solver.rst
+    prepshot.backends.rst
     prepshot.model.rst
     prepshot._model.rst
     prepshot.pcm.rst
