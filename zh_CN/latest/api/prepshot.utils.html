@@ -1005,7 +1005,9 @@ k_{y} &amp;= y_\text{periods}
 <li><p>Weighted Average Cost of Capital
 (WACC, or otherwise known as the interest rate): <span class="math notranslate nohighlight">\(i\)</span></p></li>
 <li><p>Discount rate: <span class="math notranslate nohighlight">\(r\)</span></p></li>
-<li><p><span class="math notranslate nohighlight">\(m\)</span>-th modeled year: <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
+<li><p>Offset from the NPV discounting base year (<span class="math notranslate nohighlight">\(y_\text{min}\)</span> =
+<code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code> if set, else the first modeled year):
+<span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
 <li><p>Depreciation period (asset lifetime): <span class="math notranslate nohighlight">\(n\)</span></p></li>
 <li><p>Remaining horizon length from <span class="math notranslate nohighlight">\(y\)</span> through <span class="math notranslate nohighlight">\(y_\text{max}\)</span>:
 <span class="math notranslate nohighlight">\(k = y_\text{max} - y + 1\)</span></p></li>
@@ -1017,8 +1019,8 @@ using the capital recovery factor (CRF):</p>
 \[A = P \cdot \text{CRF}(i, n) = P \frac{i}{1 - (1 + i)^{-n}}\]</div>
 <p>To keep investment annuities on the exact same discounting grid as
 annual operational and fixed costs (where year <span class="math notranslate nohighlight">\(\tau\)</span> carries
-discount weight <span class="math notranslate nohighlight">\((1 + r)^{-(\tau - y_\text{min})}\)</span> and the first
-modeled year <span class="math notranslate nohighlight">\(y_\text{min}\)</span> has weight 1), only the
+discount weight <span class="math notranslate nohighlight">\((1 + r)^{-(\tau - y_\text{min})}\)</span> and the
+discounting base year <span class="math notranslate nohighlight">\(y_\text{min}\)</span> has weight 1), only the
 <span class="math notranslate nohighlight">\(H = \min(n, k)\)</span> annual payments falling within the planning
 horizon are summed:</p>
 <div class="math notranslate nohighlight">
@@ -1038,8 +1040,9 @@ multi-stage planning horizon.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>discount_rate</strong> (<em>float</em>) -- The discount rate to apply.</p></li>
 <li><p><strong>modeled_year</strong> (<em>int</em>) -- The year in which the cost occurs.</p></li>
-<li><p><strong>year_min</strong> (<em>int</em>) -- The first year of the planning horizon. All costs are discounted to
-this year.</p></li>
+<li><p><strong>year_min</strong> (<em>int</em>) -- NPV discounting reference year (<code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code> if
+configured, otherwise the first modeled year). All costs are
+discounted to this year.</p></li>
 <li><p><strong>next_modeled_year</strong> (<em>int</em>) -- The subsequent modeled year. The cost incurred bewteen modeled_year
 and modeled_year and next_modeled_year is calculated.</p></li>
 </ul>
@@ -1051,7 +1054,8 @@ and modeled_year and next_modeled_year is calculated.</p></li>
 <dd class="field-odd"><p>float</p>
 </dd>
 <dt class="field-even">抛出</dt>
-<dd class="field-even"><p><strong>ValueError</strong> -- if next_modeled_year &lt; modeled_year.</p>
+<dd class="field-even"><p><strong>ValueError</strong> -- If <code class="docutils literal notranslate"><span class="pre">next_modeled_year</span> <span class="pre">&lt;=</span> <span class="pre">modeled_year</span></code> or
+    <code class="docutils literal notranslate"><span class="pre">modeled_year</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">示例</p>
@@ -1107,7 +1111,8 @@ by only considering the period within the planning horizon.</p>
 <li><p><strong>interest_rate</strong> (<em>float</em>) -- Interest rate.</p></li>
 <li><p><strong>year_built</strong> (<em>int</em>) -- Year of investment.</p></li>
 <li><p><strong>discount_rate</strong> (<em>float</em>) -- Discount rate.</p></li>
-<li><p><strong>year_min</strong> (<em>int</em>) -- Minimum year, i.e., the first year of the planning horizon.</p></li>
+<li><p><strong>year_min</strong> (<em>int</em>) -- NPV discounting reference year (<code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code> if
+configured, otherwise the first modeled year).</p></li>
 <li><p><strong>year_max</strong> (<em>int</em>) -- Maximum year, i.e., the last year of the planning horizon.</p></li>
 </ul>
 </dd>
@@ -1118,8 +1123,8 @@ by only considering the period within the planning horizon.</p>
 <dd class="field-odd"><p>float</p>
 </dd>
 <dt class="field-even">抛出</dt>
-<dd class="field-even"><p><strong>ValueError</strong> -- If year_max &lt;= year_min, year_max &lt; year_built, or
-    year_built &lt; year_min.</p>
+<dd class="field-even"><p><strong>ValueError</strong> -- If <code class="docutils literal notranslate"><span class="pre">year_max</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>, <code class="docutils literal notranslate"><span class="pre">year_max</span> <span class="pre">&lt;</span> <span class="pre">year_built</span></code>, or
+    <code class="docutils literal notranslate"><span class="pre">year_built</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">示例</p>

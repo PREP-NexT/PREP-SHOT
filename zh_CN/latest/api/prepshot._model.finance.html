@@ -970,23 +970,23 @@ public-debt principal equal to <code class="docutils literal notranslate"><span 
 overnight capital outlay <code class="docutils literal notranslate"><span class="pre">technology_investment_cost[te,</span> <span class="pre">y]</span> <span class="pre">*</span>
 <span class="pre">cap_newtech[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code>. Unlike <code class="docutils literal notranslate"><span class="pre">cost_newtech_breakdown</span></code> in the NPV
 objective, public-debt budgets are NOT multiplied by <code class="docutils literal notranslate"><span class="pre">inv_factor</span></code>:
-borrowing limits constrain actual principal disbursed in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>
-without horizon-end salvage truncation, base-year discounting, or
-project-WACC interest premiums.</p>
-<p>Because <code class="docutils literal notranslate"><span class="pre">cap_newtech[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code> represents total capacity added over
-the modeled stage <code class="docutils literal notranslate"><span class="pre">[y,</span> <span class="pre">next_modeled_year)</span></code> of length
-<span class="math notranslate nohighlight">\(\Delta Y_y\)</span> (computed per modeled year to support both uniform
-and non-uniform planning-year grids, with <span class="math notranslate nohighlight">\(\Delta Y_{y_{\max}} = 1\)</span>),
-annual system-wide and per-zone public-debt limits are scaled by
-<span class="math notranslate nohighlight">\(\Delta Y_y\)</span>:</p>
+borrowing limits constrain actual principal disbursed for modeled year
+<code class="docutils literal notranslate"><span class="pre">y</span></code> (in the same constant real-dollar currency basis as
+<code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code>), without horizon-end salvage truncation,
+time-value-of-money discounting, or project-WACC interest premiums.</p>
+<p>Consistent with <code class="docutils literal notranslate"><span class="pre">tech_candidates.csv</span></code> (where users supply total
+buildable capacity for each modeled year/stage), the system-wide and
+per-zone public-debt caps represent the <strong>total</strong> upfront public-debt
+budget for modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code> (in <code class="docutils literal notranslate"><span class="pre">dollar</span></code>, with no automatic stage-
+length scaling):</p>
 <div class="math notranslate nohighlight">
 \[ \begin{align}\begin{aligned}{\rm{public\_debt}}_{y,z,te}
 = C_{te,y}^{\rm{tech-inv}}
   \times {\rm{cap}}_{y,z,te}^{\rm{newtech}}
   \times r^{\rm{public}}_{te}\\\sum_{z, te} {\rm{public\_debt}}_{y,z,te}
-\le \overline{D^{\rm{sys}}_{y}} \times \Delta Y_y
+\le \overline{D^{\rm{sys}}_{y}}
 \quad\forall y\\\sum_{te} {\rm{public\_debt}}_{y,z,te}
-\le \overline{D^{\rm{zone}}_{y, z}} \times \Delta Y_y
+\le \overline{D^{\rm{zone}}_{y, z}}
 \quad\forall y, z\end{aligned}\end{align} \]</div>
 <p>This module is OFF unless the user provides <code class="docutils literal notranslate"><span class="pre">public_debt_ratio</span></code>;
 the optional caps default to <code class="docutils literal notranslate"><span class="pre">+inf</span></code> (no constraint added).</p>
@@ -1017,11 +1017,10 @@ the optional caps default to <code class="docutils literal notranslate"><span cl
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.public_debt_max_system_rule">
 <span class="sig-name descname"><span class="pre">public_debt_max_system_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.public_debt_max_system_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.public_debt_max_system_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>System-wide upper bound on public debt taken in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
-<p>Annual cap <code class="docutils literal notranslate"><span class="pre">public_debt_max_system[y]</span></code> is multiplied by the
-stage duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code> so consecutive, multi-year, and
-non-uniform planning-year grids share the same annual budget
-interpretation. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
+<dd><p>System-wide upper bound on upfront public debt in modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">public_debt_max_system[y]</span></code> is the total upfront public-debt
+budget (in constant real dollars, undiscounted) for modeled year
+<code class="docutils literal notranslate"><span class="pre">y</span></code>. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><p><strong>y</strong> (<em>int</em>) -- Year.</p>
@@ -1038,10 +1037,10 @@ interpretation. Missing entry or <code class="docutils literal notranslate"><spa
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule">
 <span class="sig-name descname"><span class="pre">public_debt_max_zone_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints.public_debt_max_zone_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>Per-zone upper bound on public debt taken in stage <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
-<p>Annual cap <code class="docutils literal notranslate"><span class="pre">public_debt_max_zone[z,</span> <span class="pre">y]</span></code> is multiplied by the
-stage duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code>. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the
-constraint.</p>
+<dd><p>Per-zone upper bound on upfront public debt in modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">public_debt_max_zone[z,</span> <span class="pre">y]</span></code> is the total upfront public-debt
+budget (in constant real dollars, undiscounted) for zone <code class="docutils literal notranslate"><span class="pre">z</span></code> in
+modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">

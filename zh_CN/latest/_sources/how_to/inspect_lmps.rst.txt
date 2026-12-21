@@ -57,6 +57,7 @@ divide by the variable-cost factor for that year and zone:
     from prepshot.utils import calc_cost_factor, calc_period_lengths
 
     # weight = (hour * month * dt) / hours_in_year
+    # year_min = base_year if general_parameters.base_year is set, else min(years)
     # var_factor[year, zone] = calc_cost_factor(r, year, year_min, year + delta_y)
     #   = (1 + r)^(1 - (year - year_min)) * (1 - (1 + r)^(-delta_y)) / r
     #

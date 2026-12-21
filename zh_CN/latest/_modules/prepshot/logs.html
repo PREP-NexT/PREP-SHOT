@@ -992,7 +992,13 @@
     <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
         <span class="s2">&quot;Set parameter time_length to value </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
         <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;hour&#39;</span><span class="p">]</span>
-    <span class="p">)</span></div>
+    <span class="p">)</span>
+    <span class="n">base_year</span> <span class="o">=</span> <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;base_year&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">base_year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="s2">&quot;Set parameter base_year to value </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">base_year</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="timer"><a class="viewcode-back" href="../../api/prepshot.logs.html#prepshot.logs.timer">[文档]</a><span class="k">def</span> <span class="nf">timer</span><span class="p">(</span><span class="n">func</span> <span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Decorator to log the start and end of a function and its runtime.</span>

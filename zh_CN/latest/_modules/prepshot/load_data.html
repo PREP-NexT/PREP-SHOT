@@ -1032,6 +1032,20 @@
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
+<span class="k">def</span> <span class="nf">_validate_base_year</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate that ``base_year`` is a positive integer (excluding ``bool``).&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">raw_base_year</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;general_parameters.base_year must be a positive integer, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">raw_base_year</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">raw_base_year</span>
+
+
 <div class="viewcode-block" id="extract_config_data"><a class="viewcode-back" href="../../api/prepshot.load_data.html#prepshot.load_data.extract_config_data">[文档]</a><span class="k">def</span> <span class="nf">extract_config_data</span><span class="p">(</span><span class="n">config_data</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract necessary data from configuration settings.</span>
 
@@ -1051,6 +1065,11 @@
     <span class="n">dt</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;dt&#39;</span><span class="p">])</span>
     <span class="n">hours_in_year</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;hours_in_year&#39;</span><span class="p">])</span>
     <span class="n">price</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;price&#39;</span><span class="p">])</span>
+    <span class="n">raw_base_year</span> <span class="o">=</span> <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;base_year&#39;</span><span class="p">)</span>
+    <span class="n">base_year</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_validate_base_year</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">raw_base_year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
     <span class="n">includes_hydrological_constraints</span> <span class="o">=</span>                                       \
         <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;hydro_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;isinflow&#39;</span><span class="p">]</span>
     <span class="n">error_threshold</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
@@ -1111,6 +1130,7 @@
         <span class="s1">&#39;dt&#39;</span><span class="p">:</span> <span class="n">dt</span><span class="p">,</span>
         <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="n">price</span><span class="p">,</span>
         <span class="s1">&#39;hours_in_year&#39;</span><span class="p">:</span> <span class="n">hours_in_year</span><span class="p">,</span>
+        <span class="s1">&#39;base_year&#39;</span><span class="p">:</span> <span class="n">base_year</span><span class="p">,</span>
         <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">month</span> <span class="o">*</span> <span class="n">hour</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span> <span class="o">/</span> <span class="n">hours_in_year</span><span class="p">,</span>
         <span class="s1">&#39;solver&#39;</span><span class="p">:</span> <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;solver_parameters&#39;</span><span class="p">],</span>
         <span class="s1">&#39;isinflow&#39;</span><span class="p">:</span> <span class="n">includes_hydrological_constraints</span><span class="p">,</span>
@@ -1331,7 +1351,18 @@
 
     <span class="n">trans_line_lifetime</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;transmission_line_lifetime&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
     <span class="n">lifetime</span> <span class="o">=</span> <span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;lifetime&quot;</span><span class="p">]</span>
-    <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;year&quot;</span><span class="p">]),</span> <span class="nb">max</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;year&quot;</span><span class="p">])</span>
+    <span class="n">y_first</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;year&quot;</span><span class="p">]),</span> <span class="nb">max</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;year&quot;</span><span class="p">])</span>
+    <span class="n">raw_base_year</span> <span class="o">=</span> <span class="n">data_store</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;base_year&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">raw_base_year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">base_year</span> <span class="o">=</span> <span class="n">_validate_base_year</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">base_year</span> <span class="o">&gt;</span> <span class="n">y_first</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;base_year (</span><span class="si">{</span><span class="n">base_year</span><span class="si">}</span><span class="s2">) must be less than or equal to &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;the first modeled year (</span><span class="si">{</span><span class="n">y_first</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="n">y_min</span> <span class="o">=</span> <span class="n">base_year</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">y_min</span> <span class="o">=</span> <span class="n">y_first</span>
     <span class="n">period_lengths</span> <span class="o">=</span> <span class="n">calc_period_lengths</span><span class="p">(</span><span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;year&quot;</span><span class="p">])</span>
 
     <span class="c1"># Optional WACC: when the user supplies a finance model</span>
@@ -1491,7 +1522,7 @@
 
 
 <div class="viewcode-block" id="process_data"><a class="viewcode-back" href="../../api/prepshot.load_data.html#prepshot.load_data.process_data">[文档]</a><span class="k">def</span> <span class="nf">process_data</span><span class="p">(</span>
-    <span class="n">params_info</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">input_folder</span> <span class="p">:</span> <span class="nb">str</span>
+    <span class="n">params_info</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">input_folder</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">base_year</span> <span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and process data from input folder based on parameters settings.</span>
 
@@ -1501,6 +1532,10 @@
 <span class="sd">        Dictionary containing parameters information.</span>
 <span class="sd">    input_folder : str</span>
 <span class="sd">        Path to the input folder.</span>
+<span class="sd">    base_year : int, optional</span>
+<span class="sd">        Optional NPV discounting reference year (``&lt;= min(year)``). When</span>
+<span class="sd">        ``None`` (default), ``compute_cost_factors`` discounts to the first</span>
+<span class="sd">        modeled year.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1512,6 +1547,8 @@
         <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">params_info</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)</span>
     <span class="p">}</span>
     <span class="n">data_store</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">base_year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data_store</span><span class="p">[</span><span class="s2">&quot;base_year&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_validate_base_year</span><span class="p">(</span><span class="n">base_year</span><span class="p">)</span>
     <span class="n">load_excel_data</span><span class="p">(</span><span class="n">input_folder</span><span class="p">,</span> <span class="n">file_params</span><span class="p">,</span> <span class="n">data_store</span><span class="p">)</span>
     <span class="n">extract_sets</span><span class="p">(</span><span class="n">data_store</span><span class="p">)</span>
     <span class="n">compute_cost_factors</span><span class="p">(</span><span class="n">data_store</span><span class="p">)</span>
