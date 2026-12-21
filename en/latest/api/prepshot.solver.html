@@ -6,8 +6,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="api/prepshot.solver.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="This module contains the definition of the solver class." />
-<meta name="description" content="This module contains the definition of the solver class." />
+<meta property="og:description" content="This module contains solver creation, parameter binding, and solve entrypoints." />
+<meta name="description" content="This module contains solver creation, parameter binding, and solve entrypoints." />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>solver &mdash; PREP-SHOT (latest) documentation in English</title>
 
@@ -797,17 +797,21 @@
 </style>
 <section id="module-prepshot.solver">
 <span id="solver"></span><h1>solver<a class="headerlink" href="#module-prepshot.solver" title="Permalink to this heading">¶</a></h1>
-<p>This module contains the definition of the solver class.</p>
+<p>This module contains solver creation, parameter binding, and solve entrypoints.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.solver.get_solver">
 <span class="sig-prename descclassname"><span class="pre">prepshot.solver.</span></span><span class="sig-name descname"><span class="pre">get_solver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/solver.html#get_solver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.solver.get_solver" title="Permalink to this definition">¶</a></dt>
-<dd><p>Retrieve the solver object based on parameters.</p>
+<dd><p>Retrieve a solver factory (providing <code class="docutils literal notranslate"><span class="pre">.Model()</span></code>) based on parameters.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><p><strong>params</strong> (<em>dict</em>) -- Configuration dictionary with solver details.</p>
+<dd class="field-odd"><p><strong>params</strong> (<em>dict</em>) -- Configuration dictionary with <code class="docutils literal notranslate"><span class="pre">params['solver']</span></code> details. Supports
+<code class="docutils literal notranslate"><span class="pre">PyOptInterface</span></code> solvers (<code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>, <code class="docutils literal notranslate"><span class="pre">copt</span></code>, <code class="docutils literal notranslate"><span class="pre">mosek</span></code>,
+<code class="docutils literal notranslate"><span class="pre">xpress</span></code>) as well as matrix-native solvers (<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, or installed <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code>
+plugins) via <code class="docutils literal notranslate"><span class="pre">backend=&quot;auto&quot;</span> <span class="pre">|</span> <span class="pre">&quot;poi&quot;</span> <span class="pre">|</span> <span class="pre">&quot;matrix&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Returns</dt>
-<dd class="field-even"><p>Solver object based on the configuration.</p>
+<dd class="field-even"><p>Solver factory exposing <code class="docutils literal notranslate"><span class="pre">.Model()</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type</dt>
 <dd class="field-odd"><p>object</p>
@@ -818,10 +822,10 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.solver.set_solver_parameters">
 <span class="sig-prename descclassname"><span class="pre">prepshot.solver.</span></span><span class="sig-name descname"><span class="pre">set_solver_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/solver.html#set_solver_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.solver.set_solver_parameters" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the solver-specific parameters for the model.</p>
+<dd><p>Set solver-specific parameters for the model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><p><strong>model</strong> (<em>object</em>) -- Model to configurable.</p>
+<dd class="field-odd"><p><strong>model</strong> (<em>object</em>) -- Model to configure.</p>
 </dd>
 <dt class="field-even">Return type</dt>
 <dd class="field-even"><p>None</p>

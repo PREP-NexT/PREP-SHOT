@@ -809,7 +809,7 @@
 <dd class="field-even"><p>latest</p>
 </dd>
 <dt class="field-odd">Date</dt>
-<dd class="field-odd"><p>Dec 20, 2026</p>
+<dd class="field-odd"><p>Dec 21, 2026</p>
 </dd>
 <dt class="field-even">Copyright</dt>
 <dd class="field-even"><p>The model code is licensed under the <a class="reference external" href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/LICENSE">GNU General Public License 3.0</a>. This documentation is licensed under a <a class="reference external" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license.</p>
@@ -840,7 +840,7 @@
 <li><p>It aims to minimize costs while meeting the given demand time series.</p></li>
 <li><p>By default, it operates on hourly-spaced time steps, but this can be adjusted.</p></li>
 <li><p>The input data is in long-format (&quot;tidy&quot;) CSV, while output data is generated in a NetCDF format using <a class="reference external" href="https://docs.xarray.dev/en/stable/">Xarray</a>.</p></li>
-<li><p>It supports multiple types of solvers such as <a class="reference external" href="https://github.com/jump-dev/HiGHS.jl">HiGHS</a> , <a class="reference external" href="https://www.gurobi.com/">GUROBI</a>, <a class="reference external" href="https://www.copt.de/">COPT</a>, and <a class="reference external" href="https://www.mosek.com/">MOSEK</a> via <a class="reference external" href="https://github.com/metab0t/PyOptInterface">PyOptInterface</a>.</p></li>
+<li><p>It supports multiple CPU and GPU solvers such as <a class="reference external" href="https://highs.dev/">HiGHS</a>, <a class="reference external" href="https://www.gurobi.com/">Gurobi</a>, <a class="reference external" href="https://www.copt.de/">COPT</a>, and <a class="reference external" href="https://www.mosek.com/">MOSEK</a> via <a class="reference external" href="https://github.com/metab0t/PyOptInterface">PyOptInterface</a>, as well as GPU-accelerated <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> and custom <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> matrix plugins.</p></li>
 <li><p>It allows the input of multiple scenarios for specific parameters.</p></li>
 <li><p>As a pure Python program, it benefits from the use of <a class="reference external" href="https://pandas.pydata.org/">pandas</a> and <a class="reference external" href="https://docs.xarray.dev/en/stable/">Xarray</a>, simplifying complex data analysis and promoting extensibility.</p></li>
 </ul>

@@ -823,7 +823,7 @@ default solver <a class="reference external" href="https://highs.dev/">HiGHS</a>
 automatically as a wheel; commercial solvers need a separate install
 and a <code class="docutils literal notranslate"><span class="pre">solver</span></code> change in the scenario's <code class="docutils literal notranslate"><span class="pre">config.json</span></code>.</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">HiGHS (default)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Gurobi</button><button aria-controls="panel-0-0-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-2" name="0-2" role="tab" tabindex="-1">COPT</button><button aria-controls="panel-0-0-3" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-3" name="0-3" role="tab" tabindex="-1">MOSEK</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p>No extra install needed -- <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> already pulled
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">HiGHS (default)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Gurobi</button><button aria-controls="panel-0-0-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-2" name="0-2" role="tab" tabindex="-1">COPT</button><button aria-controls="panel-0-0-3" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-3" name="0-3" role="tab" tabindex="-1">MOSEK</button><button aria-controls="panel-0-0-4" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-4" name="0-4" role="tab" tabindex="-1">NVIDIA cuOpt (GPU)</button><button aria-controls="panel-0-0-5" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-5" name="0-5" role="tab" tabindex="-1">Custom Plugins</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p>No extra install needed -- <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> already pulled
 in <code class="docutils literal notranslate"><span class="pre">highsbox</span></code>, which ships HiGHS as a wheel. Confirm with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import highsbox; print(&#39;OK&#39;)&quot;</span>
 </pre></div>
@@ -859,10 +859,35 @@ academic license is free. Then:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mosek&quot;</span><span class="p">}</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><p>Requires an NVIDIA GPU with CUDA. Install the matching cuOpt
+wheel from <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> (e.g.
+<code class="docutils literal notranslate"><span class="pre">cuopt-cu12</span></code>).</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">config.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cuopt&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PDLP&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;time_limit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Supported <code class="docutils literal notranslate"><span class="pre">method</span></code> values: <code class="docutils literal notranslate"><span class="pre">&quot;PDLP&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Barrier&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;DualSimplex&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;Concurrent&quot;</span></code> (plus MILP when integer
+unit commitment is enabled).</p>
+</div><div aria-labelledby="tab-0-0-5" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-5" name="0-5" role="tabpanel" tabindex="0"><p>External matrix-based solvers can register themselves via the
+<code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> Python entry-point group in their own
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.&quot;prepshot.solvers&quot;]</span>
+<span class="n">my_solver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my_pkg:make_driver&quot;</span>
+</pre></div>
+</div>
+<p>Once installed, set <code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">&quot;my_solver&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">config.json</span></code>
+and PREP-SHOT discovers it automatically.</p>
 </div></div>
 <p>Optional dependency groups:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>notebook<span class="o">]</span><span class="w">   </span><span class="c1"># jupyterlab, matplotlib, h5netcdf</span>
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,docs<span class="o">]</span><span class="w">   </span><span class="c1"># pytest, sphinx</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>highs-matrix<span class="o">]</span><span class="w">  </span><span class="c1"># highspy direct-CSR matrix driver</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>notebook<span class="o">]</span><span class="w">      </span><span class="c1"># jupyterlab, matplotlib, h5netcdf</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,docs<span class="o">]</span><span class="w">      </span><span class="c1"># pytest, sphinx</span>
 </pre></div>
 </div>
 <p>A PyPI release (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">prepshot</span></code>) is planned alongside the v2.0

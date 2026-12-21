@@ -1289,18 +1289,27 @@ the model skips all reservoir math.</p></td>
 <td><p>Maximum head-iteration count.</p></td>
 </tr>
 <tr class="row-odd"><td><p>solver</p></td>
-<td><p>Optimization solver: <code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>, <code class="docutils literal notranslate"><span class="pre">copt</span></code>, <code class="docutils literal notranslate"><span class="pre">mosek</span></code>,
-etc. (passed through to PyOptInterface).</p></td>
+<td><p>Optimization solver: PyOptInterface solvers (<code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">copt</span></code>, <code class="docutils literal notranslate"><span class="pre">mosek</span></code>, <code class="docutils literal notranslate"><span class="pre">xpress</span></code>), built-in direct-CSR matrix drivers
+(<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>, <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>), or any installed
+<code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> entry-point plugin.</p></td>
 </tr>
-<tr class="row-even"><td><p>solver_path</p></td>
-<td><p>Path to the solver's dynamic library; only needed when auto-
-detection fails. See the
+<tr class="row-even"><td><p>backend</p></td>
+<td><p>Optional backend routing override inside <code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code>:
+<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;poi&quot;</span></code> (PyOptInterface), or <code class="docutils literal notranslate"><span class="pre">&quot;matrix&quot;</span></code>
+(direct-CSR <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>solver_path</p></td>
+<td><p>Path to the solver's dynamic library or runtime; only needed when
+auto-detection fails. See the
 <a class="reference external" href="https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers">PyOptInterface setup notes</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>solver_parameters</p></td>
+<tr class="row-even"><td><p>solver_parameters</p></td>
 <td><p>Solver-specific options for <a class="reference external" href="https://docs.mosek.com/latest/capi/parameters.html">mosek</a>, <a class="reference external" href="https://www.gurobi.com/documentation/11.0/refman/parameters.html">gurobi</a>,
 <a class="reference external" href="https://ergo-code.github.io/HiGHS/dev/options/definitions/">highs</a>,
-and <a class="reference external" href="https://guide.coap.online/copt/en-doc/parameter.html">copt</a>.</p></td>
+<a class="reference external" href="https://guide.coap.online/copt/en-doc/parameter.html">copt</a>, and
+<a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> (e.g., <code class="docutils literal notranslate"><span class="pre">method</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">mip_rel_gap</span></code>).</p></td>
 </tr>
 </tbody>
 </table>
