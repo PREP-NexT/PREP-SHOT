@@ -1010,8 +1010,12 @@
             <span class="n">params</span><span class="p">[</span><span class="n">param</span><span class="p">][</span><span class="s2">&quot;file_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="n">param</span><span class="p">][</span><span class="s2">&quot;file_name&quot;</span><span class="p">]</span> \
                 <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;_</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
 
-    <span class="c1"># Load and process params data</span>
-    <span class="n">params</span> <span class="o">=</span> <span class="n">process_data</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">input_filepath</span><span class="p">)</span>
+    <span class="c1"># Load and process params data (pass base_year before compute_cost_factors)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">process_data</span><span class="p">(</span>
+        <span class="n">params</span><span class="p">,</span>
+        <span class="n">input_filepath</span><span class="p">,</span>
+        <span class="n">base_year</span><span class="o">=</span><span class="n">required_config_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;base_year&#39;</span><span class="p">),</span>
+    <span class="p">)</span>
     <span class="n">params</span><span class="p">[</span><span class="s1">&#39;command_line_args&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
 
     <span class="c1"># Combine the configuration data with processed parameter data.</span>

@@ -1272,12 +1272,13 @@ project-level WACC that discounts construction outlays.</p></td>
 finance_cost_of_private_debt,
 finance_cost_of_private_equity</p></td>
 </tr>
-<tr class="row-odd"><td><p>finance public debt max system / zone [dollar/year]</p></td>
-<td><p>Annual system-wide and per-zone caps on upfront public-debt
-principal taken on for new-tech investments. Automatically scaled
-by each modeled stage's duration <code class="docutils literal notranslate"><span class="pre">delta_y</span></code> (supporting uniform
-and non-uniform planning-year grids). <code class="docutils literal notranslate"><span class="pre">inf</span></code> (or a missing entry)
-disables the cap.</p></td>
+<tr class="row-odd"><td><p>finance public debt max system / zone [dollar]</p></td>
+<td><p>System-wide and per-zone <strong>total</strong> caps on upfront public-debt
+principal taken on for new-tech investments in each modeled year
+(undiscounted, in the same constant real-dollar currency basis as
+<code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code>, with no automatic stage-length
+scaling -- consistent with <code class="docutils literal notranslate"><span class="pre">tech_candidates.csv</span></code>). <code class="docutils literal notranslate"><span class="pre">inf</span></code> (or
+a missing entry) disables the cap.</p></td>
 <td><p>finance_public_debt_max_system,
 finance_public_debt_max_zone</p></td>
 </tr>
@@ -1529,84 +1530,95 @@ multiplies by <code class="docutils literal notranslate"><span class="pre">dt</s
 <td><p>Hours-per-year scalar used for representative-period scaling
 (<code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code>, typically 8760).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.price</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code></p></td>
+<td><p>Optional positive integer (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">min(year)</span></code>) setting the NPV
+discounting reference year <code class="docutils literal notranslate"><span class="pre">y_min</span></code> used across all cost factors
+(<code class="docutils literal notranslate"><span class="pre">inv_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trans_inv_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">fix_factor</span></code>,
+<code class="docutils literal notranslate"><span class="pre">var_factor</span></code>). Defaults to the first modeled year when omitted.
+Under uniform discount rates, shifting <code class="docutils literal notranslate"><span class="pre">base_year</span></code> uniformly
+scales the NPV objective without altering optimal buildouts or
+upfront public-debt accounting; under heterogeneous zonal or
+annual discount rates, shifting <code class="docutils literal notranslate"><span class="pre">base_year</span></code> changes relative
+discount weights across zones/years.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.price</span></code></p></td>
 <td><p>Unit price (<code class="docutils literal notranslate"><span class="pre">dollar/m**3</span></code>) for reservoir water-withdrawal
 income when <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.isinflow</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.isinflow</span></code></p></td>
 <td><p>Toggles the hydropower / reservoir constraints. With <code class="docutils literal notranslate"><span class="pre">false</span></code>,
 the model skips all reservoir math.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.error_threshold</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.error_threshold</span></code></p></td>
 <td><p>Convergence threshold for the hydropower head-iteration loop.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.iteration_number</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.iteration_number</span></code></p></td>
 <td><p>Maximum head-iteration count.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow</span></code></p></td>
 <td><p>Enables linearised DC optimal power flow (Kirchhoff phase-angle
 constraints; default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.reference_zone</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.reference_zone</span></code></p></td>
 <td><p>Slack bus whose phase angle is fixed to <code class="docutils literal notranslate"><span class="pre">0</span></code> (defaults to the
 first zone).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_n1_secure</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_n1_secure</span></code></p></td>
 <td><p>Adds preventive N-1 security constraints for every line listed in
 <code class="docutils literal notranslate"><span class="pre">transmission_contingencies.csv</span></code> (requires <code class="docutils literal notranslate"><span class="pre">is_dc_flow=true</span></code>,
 default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve</span></code></p></td>
 <td><p>Enables multi-product operating-reserve constraints (default
 <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc</span></code></p></td>
 <td><p>Enables clustered unit commitment (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.uc_relaxation</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.uc_relaxation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;integer&quot;</span></code> (true MILP, default) or <code class="docutils literal notranslate"><span class="pre">&quot;continuous&quot;</span></code> (LP
 relaxation).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate</span></code></p></td>
 <td><p>Enables convex piecewise-linear fuel heat-rate curves from
 <code class="docutils literal notranslate"><span class="pre">tech_heat_rate.csv</span></code> (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding</span></code></p></td>
 <td><p>Adds a non-negative unserved-load slack variable (<code class="docutils literal notranslate"><span class="pre">lns</span></code>) to
 nodal power balance (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.voll</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.voll</span></code></p></td>
 <td><p>Value of lost load penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">10000</span></code>)
 applied to <code class="docutils literal notranslate"><span class="pre">lns</span></code> when load shedding is enabled.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.year</span></code> / <code class="docutils literal notranslate"><span class="pre">horizon_h</span></code> / <code class="docutils literal notranslate"><span class="pre">step_h</span></code> / <code class="docutils literal notranslate"><span class="pre">cap_source</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.year</span></code> / <code class="docutils literal notranslate"><span class="pre">horizon_h</span></code> / <code class="docutils literal notranslate"><span class="pre">step_h</span></code> / <code class="docutils literal notranslate"><span class="pre">cap_source</span></code></p></td>
 <td><p>Rolling-horizon Production Cost Modeling settings consumed by
 <a class="reference internal" href="api/prepshot.pcm.html#module-prepshot.pcm" title="prepshot.pcm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">prepshot.pcm</span></code></a> (modeled year, look-ahead window length in
 hours, commit step in hours, and optional capacity source).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code></p></td>
 <td><p>Soft penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">0</span></code>) on end-of-window
 storage shortfall below the target state of charge in rolling
 PCM mode, preventing artificial window-end drawdown without
 risking infeasibility.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver</span></code></p></td>
 <td><p>Optimization solver: PyOptInterface solvers (<code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>,
 <code class="docutils literal notranslate"><span class="pre">copt</span></code>, <code class="docutils literal notranslate"><span class="pre">mosek</span></code>, <code class="docutils literal notranslate"><span class="pre">xpress</span></code>), built-in direct-CSR matrix drivers
 (<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>, <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>), or any installed
 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> entry-point plugin.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.backend</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.backend</span></code></p></td>
 <td><p>Optional backend routing override inside <code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code>:
 <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;poi&quot;</span></code> (PyOptInterface), or <code class="docutils literal notranslate"><span class="pre">&quot;matrix&quot;</span></code>
 (direct-CSR <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver_path</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver_path</span></code></p></td>
 <td><p>Path to the solver's dynamic library or runtime; only needed when
 auto-detection fails. See the
 <a class="reference external" href="https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers">PyOptInterface setup notes</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.*</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.*</span></code></p></td>
 <td><p>Any additional keys inside <code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code> are forwarded as
 solver-specific options for <a class="reference external" href="https://docs.mosek.com/latest/capi/parameters.html">mosek</a>, <a class="reference external" href="https://www.gurobi.com/documentation/11.0/refman/parameters.html">gurobi</a>,
 <a class="reference external" href="https://ergo-code.github.io/HiGHS/dev/options/definitions/">highs</a>,

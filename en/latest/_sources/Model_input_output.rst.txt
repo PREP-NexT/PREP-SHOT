@@ -268,12 +268,13 @@ Optional inputs (skipped when absent)
     - finance_cost_of_public_debt,
       finance_cost_of_private_debt,
       finance_cost_of_private_equity
-  * - finance public debt max system / zone [dollar/year]
-    - Annual system-wide and per-zone caps on upfront public-debt
-      principal taken on for new-tech investments. Automatically scaled
-      by each modeled stage's duration ``delta_y`` (supporting uniform
-      and non-uniform planning-year grids). ``inf`` (or a missing entry)
-      disables the cap.
+  * - finance public debt max system / zone [dollar]
+    - System-wide and per-zone **total** caps on upfront public-debt
+      principal taken on for new-tech investments in each modeled year
+      (undiscounted, in the same constant real-dollar currency basis as
+      ``tech_investment_cost.csv``, with no automatic stage-length
+      scaling -- consistent with ``tech_candidates.csv``). ``inf`` (or
+      a missing entry) disables the cap.
     - finance_public_debt_max_system,
       finance_public_debt_max_zone
 
@@ -483,6 +484,16 @@ settings, grouped into top-level parameter blocks:
    * - ``general_parameters.hours_in_year``
      - Hours-per-year scalar used for representative-period scaling
        (``weight = hour * month * dt / hours_in_year``, typically 8760).
+   * - ``general_parameters.base_year``
+     - Optional positive integer (``<= min(year)``) setting the NPV
+       discounting reference year ``y_min`` used across all cost factors
+       (``inv_factor``, ``trans_inv_factor``, ``fix_factor``,
+       ``var_factor``). Defaults to the first modeled year when omitted.
+       Under uniform discount rates, shifting ``base_year`` uniformly
+       scales the NPV objective without altering optimal buildouts or
+       upfront public-debt accounting; under heterogeneous zonal or
+       annual discount rates, shifting ``base_year`` changes relative
+       discount weights across zones/years.
    * - ``general_parameters.price``
      - Unit price (``dollar/m**3``) for reservoir water-withdrawal
        income when ``isinflow=true``.

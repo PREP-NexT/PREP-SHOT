@@ -996,7 +996,9 @@
 <span class="sd">* Weighted Average Cost of Capital</span>
 <span class="sd">  (WACC, or otherwise known as the interest rate): :math:`i`</span>
 <span class="sd">* Discount rate: :math:`r`</span>
-<span class="sd">* :math:`m`-th modeled year: :math:`m = y - y_\\text{min}`</span>
+<span class="sd">* Offset from the NPV discounting base year (:math:`y_\\text{min}` =</span>
+<span class="sd">  ``general_parameters.base_year`` if set, else the first modeled year):</span>
+<span class="sd">  :math:`m = y - y_\\text{min}`</span>
 <span class="sd">* Depreciation period (asset lifetime): :math:`n`</span>
 <span class="sd">* Remaining horizon length from :math:`y` through :math:`y_\\text{max}`:</span>
 <span class="sd">  :math:`k = y_\\text{max} - y + 1`</span>
@@ -1011,8 +1013,8 @@
 
 <span class="sd">To keep investment annuities on the exact same discounting grid as</span>
 <span class="sd">annual operational and fixed costs (where year :math:`\\tau` carries</span>
-<span class="sd">discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the first</span>
-<span class="sd">modeled year :math:`y_\\text{min}` has weight 1), only the</span>
+<span class="sd">discount weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the</span>
+<span class="sd">discounting base year :math:`y_\\text{min}` has weight 1), only the</span>
 <span class="sd">:math:`H = \\min(n, k)` annual payments falling within the planning</span>
 <span class="sd">horizon are summed:</span>
 
@@ -1123,7 +1125,8 @@
 <span class="sd">    discount_rate : float</span>
 <span class="sd">        Discount rate.</span>
 <span class="sd">    year_min : int</span>
-<span class="sd">        Minimum year, i.e., the first year of the planning horizon.</span>
+<span class="sd">        NPV discounting reference year (``general_parameters.base_year`` if</span>
+<span class="sd">        configured, otherwise the first modeled year).</span>
 <span class="sd">    year_max : int</span>
 <span class="sd">        Maximum year, i.e., the last year of the planning horizon.</span>
 
@@ -1135,8 +1138,8 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If year_max &lt;= year_min, year_max &lt; year_built, or </span>
-<span class="sd">        year_built &lt; year_min.</span>
+<span class="sd">        If ``year_max &lt; year_min``, ``year_max &lt; year_built``, or</span>
+<span class="sd">        ``year_built &lt; year_min``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1181,8 +1184,9 @@
 <span class="sd">    modeled_year : int</span>
 <span class="sd">        The year in which the cost occurs.</span>
 <span class="sd">    year_min : int</span>
-<span class="sd">        The first year of the planning horizon. All costs are discounted to </span>
-<span class="sd">        this year.</span>
+<span class="sd">        NPV discounting reference year (``general_parameters.base_year`` if</span>
+<span class="sd">        configured, otherwise the first modeled year). All costs are</span>
+<span class="sd">        discounted to this year.</span>
 <span class="sd">    next_modeled_year : int</span>
 <span class="sd">        The subsequent modeled year. The cost incurred bewteen modeled_year</span>
 <span class="sd">        and modeled_year and next_modeled_year is calculated.</span>
@@ -1195,7 +1199,8 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        if next_modeled_year &lt; modeled_year.</span>
+<span class="sd">        If ``next_modeled_year &lt;= modeled_year`` or</span>
+<span class="sd">        ``modeled_year &lt; year_min``.</span>
 <span class="sd">        </span>
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1210,8 +1215,13 @@
     <span class="n">check_positive</span><span class="p">(</span><span class="n">discount_rate</span><span class="p">,</span> <span class="n">modeled_year</span><span class="p">,</span> <span class="n">year_min</span><span class="p">,</span> <span class="n">next_modeled_year</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">next_modeled_year</span> <span class="o">&lt;=</span> <span class="n">modeled_year</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Next modeled year must be greater than or&quot;</span> 
-            <span class="o">+</span> <span class="s2">&quot;equal to the current modeled year.&quot;</span>
+            <span class="s2">&quot;Next modeled year must be greater than &quot;</span>
+            <span class="s2">&quot;the current modeled year.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">modeled_year</span> <span class="o">&lt;</span> <span class="n">year_min</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Modeled year (</span><span class="si">{</span><span class="n">modeled_year</span><span class="si">}</span><span class="s2">) must be greater than or &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;equal to year_min (</span><span class="si">{</span><span class="n">year_min</span><span class="si">}</span><span class="s2">).&quot;</span>
         <span class="p">)</span>
 
     <span class="n">years_since_min</span> <span class="o">=</span> <span class="n">modeled_year</span> <span class="o">-</span> <span class="n">year_min</span>

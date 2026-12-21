@@ -1454,7 +1454,7 @@
 <ul class="simple">
 <li><p>Variable cost of modeled year: <span class="math notranslate nohighlight">\(B\)</span></p></li>
 <li><p>Discount rate: <span class="math notranslate nohighlight">\(r\)</span></p></li>
-<li><p>Offset from the first modeled year: <span class="math notranslate nohighlight">\(m_y = y - y_\text{min}\)</span></p></li>
+<li><p>Offset from the NPV discounting base year (<span class="math notranslate nohighlight">\(y_\text{min} = y_\text{base}\)</span> when <code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code> is set, otherwise the first modeled year): <span class="math notranslate nohighlight">\(m_y = y - y_\text{min}\)</span></p></li>
 <li><p>Stage length represented by modeled year <span class="math notranslate nohighlight">\(y\)</span>: <span class="math notranslate nohighlight">\(k_y = \Delta Y_y\)</span> (the interval <span class="math notranslate nohighlight">\([y, y_\text{next})\)</span> to the next modeled year, supporting both uniform and non-uniform planning-year grids, with <span class="math notranslate nohighlight">\(\Delta Y_{y_\text{max}} = 1\)</span>)</p></li>
 </ul>
 <p>The total present value can be calculated as follows:</p>
@@ -1479,14 +1479,14 @@ k_{y} &amp;= \Delta Y_y\end{split}\]</div>
 <ul class="simple">
 <li><p>Weighted Average Cost of Capital (WACC, or otherwise known as the interest rate): <span class="math notranslate nohighlight">\(i\)</span></p></li>
 <li><p>Discount rate: <span class="math notranslate nohighlight">\(r\)</span></p></li>
-<li><p>Offset from the first modeled year: <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
+<li><p>Offset from the NPV discounting base year (<span class="math notranslate nohighlight">\(y_\text{min} = y_\text{base}\)</span> when <code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code> is set, otherwise the first modeled year): <span class="math notranslate nohighlight">\(m = y - y_\text{min}\)</span></p></li>
 <li><p>Depreciation period (asset lifetime): <span class="math notranslate nohighlight">\(n\)</span></p></li>
 <li><p>Remaining horizon length from <span class="math notranslate nohighlight">\(y\)</span> through <span class="math notranslate nohighlight">\(y_\text{max}\)</span> (inclusive): <span class="math notranslate nohighlight">\(k = y_\text{max} - y + 1\)</span></p></li>
 </ul>
 <p>An upfront capital outlay <span class="math notranslate nohighlight">\(P\)</span> is amortized over its lifetime <span class="math notranslate nohighlight">\(n\)</span> at rate <span class="math notranslate nohighlight">\(i\)</span> into an equal annual payment <span class="math notranslate nohighlight">\(A\)</span> using the capital recovery factor (CRF):</p>
 <div class="math notranslate nohighlight">
 \[A = P \cdot \text{CRF}(i, n) = P\frac{i}{1-(1+i)^{-n}}\]</div>
-<p>To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year <span class="math notranslate nohighlight">\(\tau\)</span> carries discount weight <span class="math notranslate nohighlight">\((1+r)^{-(\tau - y_\text{min})}\)</span> and the first modeled year <span class="math notranslate nohighlight">\(y_\text{min}\)</span> has weight 1), only the <span class="math notranslate nohighlight">\(H = \min(n, k)\)</span> annual payments falling within the planning horizon <span class="math notranslate nohighlight">\([y, y_\text{max}]\)</span> are summed:</p>
+<p>To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year <span class="math notranslate nohighlight">\(\tau\)</span> carries discount weight <span class="math notranslate nohighlight">\((1+r)^{-(\tau - y_\text{min})}\)</span> and the base year <span class="math notranslate nohighlight">\(y_\text{min}\)</span> has weight 1), only the <span class="math notranslate nohighlight">\(H = \min(n, k)\)</span> annual payments falling within the planning horizon <span class="math notranslate nohighlight">\([y, y_\text{max}]\)</span> are summed:</p>
 <div class="math notranslate nohighlight">
 \[\text{net present value} = \sum_{\tau = y}^{y + H - 1} \frac{A}{(1+r)^{\tau - y_\text{min}}} = A (1+r)^{1-m} \frac{1-(1+r)^{-H}}{r}\]</div>
 <p>And we can calculate the investment factor as follows:</p>
@@ -1662,10 +1662,10 @@ u_h \ge \sum_{i=0}^{T_e^{\rm{up}}-1} v_{h-i}, \qquad N^{\rm{units}} - u_h &amp;\
 </section>
 <section id="project-finance-wacc-and-upfront-public-debt-caps">
 <h3>Project Finance (WACC) and Upfront Public-Debt Caps<a class="headerlink" href="#project-finance-wacc-and-upfront-public-debt-caps" title="Permalink to this heading">¶</a></h3>
-<p>When <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> is supplied, each technology's capital-recovery interest rate <span class="math notranslate nohighlight">\(i\)</span> is computed as the tranche-weighted average of public debt, private debt, and residual private equity (<span class="math notranslate nohighlight">\(1 - r^{\rm{pub}} - r^{\rm{priv}}\)</span>). Annual public-debt borrowing caps constrain undiscounted upfront public-debt principal scaled by stage duration <span class="math notranslate nohighlight">\(\Delta Y_y\)</span>:</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> is supplied, each technology's capital-recovery interest rate <span class="math notranslate nohighlight">\(i\)</span> is computed as the tranche-weighted average of public debt, private debt, and residual private equity (<span class="math notranslate nohighlight">\(1 - r^{\rm{pub}} - r^{\rm{priv}}\)</span>). System-wide and per-zone borrowing caps directly constrain the total undiscounted upfront public-debt principal incurred in each modeled year <span class="math notranslate nohighlight">\(y\)</span> (in the same constant real-dollar currency basis as <code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}{\rm{public\_debt}}_{y,z,e} &amp;= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
-\sum_{z,e}{\rm{public\_debt}}_{y,z,e} &amp;\le \overline{D_y^{\rm{sys}}}\times \Delta Y_y, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\times \Delta Y_y\end{split}\]</div>
+\sum_{z,e}{\rm{public\_debt}}_{y,z,e} &amp;\le \overline{D_y^{\rm{sys}}}, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\end{split}\]</div>
 </section>
 </section>
 </section>

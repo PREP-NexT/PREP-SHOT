@@ -1141,13 +1141,16 @@ information.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.load_data.process_data">
-<span class="sig-prename descclassname"><span class="pre">prepshot.load_data.</span></span><span class="sig-name descname"><span class="pre">process_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_info</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/load_data.html#process_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.load_data.process_data" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.load_data.</span></span><span class="sig-name descname"><span class="pre">process_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_info</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/load_data.html#process_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.load_data.process_data" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load and process data from input folder based on parameters settings.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>params_info</strong> (<em>dict</em>) -- Dictionary containing parameters information.</p></li>
 <li><p><strong>input_folder</strong> (<em>str</em>) -- Path to the input folder.</p></li>
+<li><p><strong>base_year</strong> (<em>int</em><em>, </em><em>optional</em>) -- Optional NPV discounting reference year (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">min(year)</span></code>). When
+<code class="docutils literal notranslate"><span class="pre">None</span></code> (default), <code class="docutils literal notranslate"><span class="pre">compute_cost_factors</span></code> discounts to the first
+modeled year.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns</dt>

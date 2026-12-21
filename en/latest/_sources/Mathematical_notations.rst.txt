@@ -490,7 +490,7 @@ Given the following:
 
 * Variable cost of modeled year: :math:`B`
 * Discount rate: :math:`r`
-* Offset from the first modeled year: :math:`m_y = y - y_\text{min}`
+* Offset from the NPV discounting base year (:math:`y_\text{min} = y_\text{base}` when ``general_parameters.base_year`` is set, otherwise the first modeled year): :math:`m_y = y - y_\text{min}`
 * Stage length represented by modeled year :math:`y`: :math:`k_y = \Delta Y_y` (the interval :math:`[y, y_\text{next})` to the next modeled year, supporting both uniform and non-uniform planning-year grids, with :math:`\Delta Y_{y_\text{max}} = 1`)
 
 The total present value can be calculated as follows:
@@ -528,7 +528,7 @@ Given the following:
 
 * Weighted Average Cost of Capital (WACC, or otherwise known as the interest rate): :math:`i`
 * Discount rate: :math:`r`
-* Offset from the first modeled year: :math:`m = y - y_\text{min}`
+* Offset from the NPV discounting base year (:math:`y_\text{min} = y_\text{base}` when ``general_parameters.base_year`` is set, otherwise the first modeled year): :math:`m = y - y_\text{min}`
 * Depreciation period (asset lifetime): :math:`n`
 * Remaining horizon length from :math:`y` through :math:`y_\text{max}` (inclusive): :math:`k = y_\text{max} - y + 1`
 
@@ -538,7 +538,7 @@ An upfront capital outlay :math:`P` is amortized over its lifetime :math:`n` at 
 
   A = P \cdot \text{CRF}(i, n) = P\frac{i}{1-(1+i)^{-n}}
 
-To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year :math:`\tau` carries discount weight :math:`(1+r)^{-(\tau - y_\text{min})}` and the first modeled year :math:`y_\text{min}` has weight 1), only the :math:`H = \min(n, k)` annual payments falling within the planning horizon :math:`[y, y_\text{max}]` are summed:
+To keep investment annuities on the exact same discounting grid as annual operational and fixed costs (where calendar year :math:`\tau` carries discount weight :math:`(1+r)^{-(\tau - y_\text{min})}` and the base year :math:`y_\text{min}` has weight 1), only the :math:`H = \min(n, k)` annual payments falling within the planning horizon :math:`[y, y_\text{max}]` are summed:
 
 .. math::
 
@@ -795,9 +795,9 @@ Piecewise-Linear Heat Rates and Load Shedding
 Project Finance (WACC) and Upfront Public-Debt Caps
 +++++++++++++++++++++++++++++++++++++++++++++++++++
 
-When ``finance_public_debt_ratio.csv`` is supplied, each technology's capital-recovery interest rate :math:`i` is computed as the tranche-weighted average of public debt, private debt, and residual private equity (:math:`1 - r^{\rm{pub}} - r^{\rm{priv}}`). Annual public-debt borrowing caps constrain undiscounted upfront public-debt principal scaled by stage duration :math:`\Delta Y_y`:
+When ``finance_public_debt_ratio.csv`` is supplied, each technology's capital-recovery interest rate :math:`i` is computed as the tranche-weighted average of public debt, private debt, and residual private equity (:math:`1 - r^{\rm{pub}} - r^{\rm{priv}}`). System-wide and per-zone borrowing caps directly constrain the total undiscounted upfront public-debt principal incurred in each modeled year :math:`y` (in the same constant real-dollar currency basis as ``tech_investment_cost.csv``):
 
 .. math::
 
   {\rm{public\_debt}}_{y,z,e} &= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
-  \sum_{z,e}{\rm{public\_debt}}_{y,z,e} &\le \overline{D_y^{\rm{sys}}}\times \Delta Y_y, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\times \Delta Y_y
+  \sum_{z,e}{\rm{public\_debt}}_{y,z,e} &\le \overline{D_y^{\rm{sys}}}, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}

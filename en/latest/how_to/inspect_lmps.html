@@ -1008,6 +1008,7 @@ divide by the variable-cost factor for that year and zone:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">calc_cost_factor</span><span class="p">,</span> <span class="n">calc_period_lengths</span>
 
 <span class="c1"># weight = (hour * month * dt) / hours_in_year</span>
+<span class="c1"># year_min = base_year if general_parameters.base_year is set, else min(years)</span>
 <span class="c1"># var_factor[year, zone] = calc_cost_factor(r, year, year_min, year + delta_y)</span>
 <span class="c1">#   = (1 + r)^(1 - (year - year_min)) * (1 - (1 + r)^(-delta_y)) / r</span>
 <span class="c1">#</span>
