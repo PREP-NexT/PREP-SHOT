@@ -43,7 +43,7 @@ Key Features
 * It aims to minimize costs while meeting the given demand time series.
 * By default, it operates on hourly-spaced time steps, but this can be adjusted.
 * The input data is in long-format ("tidy") CSV, while output data is generated in a NetCDF format using `Xarray <https://docs.xarray.dev/en/stable/>`_.
-* It supports multiple types of solvers such as `HiGHS <https://github.com/jump-dev/HiGHS.jl>`_ , `GUROBI <https://www.gurobi.com/>`_, `COPT <https://www.copt.de/>`_, and `MOSEK <https://www.mosek.com/>`_ via `PyOptInterface <https://github.com/metab0t/PyOptInterface>`_.
+* It supports multiple CPU and GPU solvers such as `HiGHS <https://highs.dev/>`_, `Gurobi <https://www.gurobi.com/>`_, `COPT <https://www.copt.de/>`_, and `MOSEK <https://www.mosek.com/>`_ via `PyOptInterface <https://github.com/metab0t/PyOptInterface>`_, as well as GPU-accelerated `NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ and custom ``prepshot.solvers`` matrix plugins.
 * It allows the input of multiple scenarios for specific parameters.
 * As a pure Python program, it benefits from the use of `pandas <https://pandas.pydata.org/>`_ and `Xarray <https://docs.xarray.dev/en/stable/>`_, simplifying complex data analysis and promoting extensibility.
 

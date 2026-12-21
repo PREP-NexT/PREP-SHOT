@@ -102,12 +102,48 @@ and a ``solver`` change in the scenario's ``config.json``.
 
          "solver_parameters": {"solver": "mosek"}
 
+   .. tab:: NVIDIA cuOpt (GPU)
+
+      Requires an NVIDIA GPU with CUDA. Install the matching cuOpt
+      wheel from `NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ (e.g.
+      ``cuopt-cu12``).
+
+      In ``config.json``:
+
+      .. code-block:: json
+
+         "solver_parameters": {
+             "solver": "cuopt",
+             "method": "PDLP",
+             "tol": 1e-6,
+             "time_limit": 300
+         }
+
+      Supported ``method`` values: ``"PDLP"``, ``"Barrier"``,
+      ``"DualSimplex"``, and ``"Concurrent"`` (plus MILP when integer
+      unit commitment is enabled).
+
+   .. tab:: Custom Plugins
+
+      External matrix-based solvers can register themselves via the
+      ``prepshot.solvers`` Python entry-point group in their own
+      ``pyproject.toml``:
+
+      .. code-block:: toml
+
+         [project.entry-points."prepshot.solvers"]
+         my_solver = "my_pkg:make_driver"
+
+      Once installed, set ``"solver": "my_solver"`` in ``config.json``
+      and PREP-SHOT discovers it automatically.
+
 Optional dependency groups:
 
 .. code-block:: bash
 
-    pip install -e .[notebook]   # jupyterlab, matplotlib, h5netcdf
-    pip install -e .[dev,docs]   # pytest, sphinx
+    pip install -e .[highs-matrix]  # highspy direct-CSR matrix driver
+    pip install -e .[notebook]      # jupyterlab, matplotlib, h5netcdf
+    pip install -e .[dev,docs]      # pytest, sphinx
 
 A PyPI release (``pip install prepshot``) is planned alongside the v2.0
 stability promise. To pin a specific version meanwhile, install

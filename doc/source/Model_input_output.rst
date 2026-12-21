@@ -412,18 +412,26 @@ Setting global parameters
    * - iteration_number
      - Maximum head-iteration count.
    * - solver
-     - Optimization solver: ``highs``, ``gurobi``, ``copt``, ``mosek``,
-       etc. (passed through to PyOptInterface).
+     - Optimization solver: PyOptInterface solvers (``highs``, ``gurobi``,
+       ``copt``, ``mosek``, ``xpress``), built-in direct-CSR matrix drivers
+       (``cuopt``, ``highs_matrix``, ``scipy``), or any installed
+       ``prepshot.solvers`` entry-point plugin.
+   * - backend
+     - Optional backend routing override inside ``solver_parameters``:
+       ``"auto"`` (default), ``"poi"`` (PyOptInterface), or ``"matrix"``
+       (direct-CSR ``MatrixModel``).
    * - solver_path
-     - Path to the solver's dynamic library; only needed when auto-
-       detection fails. See the
+     - Path to the solver's dynamic library or runtime; only needed when
+       auto-detection fails. See the
        `PyOptInterface setup notes <https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers>`_.
    * - solver_parameters
      - Solver-specific options for `mosek
        <https://docs.mosek.com/latest/capi/parameters.html>`_, `gurobi
        <https://www.gurobi.com/documentation/11.0/refman/parameters.html>`_,
        `highs <https://ergo-code.github.io/HiGHS/dev/options/definitions/>`_,
-       and `copt <https://guide.coap.online/copt/en-doc/parameter.html>`_.
+       `copt <https://guide.coap.online/copt/en-doc/parameter.html>`_, and
+       `NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ (e.g., ``method``,
+       ``tol``, ``time_limit``, ``mip_rel_gap``).
 
 After tuning ``config.json``, run the model as described in
 :ref:`installation`. The shipped ``input/`` folder is a working
