@@ -55,6 +55,7 @@ jobs:
           python -m unittest discover -s tests -p "test_storage_reserve.py" -v
           python -m unittest discover -s tests -p "test_finance_public_debt.py" -v
           python -m unittest discover -s tests -p "test_output_transmission_solver.py" -v
+          python -m unittest discover -s tests -p "test_solver_backends.py" -v
           python -m unittest discover -s tests -p "test_pjm5_benchmark.py" -v
 
       - name: Run end-to-end regression test

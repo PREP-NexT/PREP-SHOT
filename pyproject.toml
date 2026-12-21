@@ -36,6 +36,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+highs-matrix = [
+    "highspy>=1.7.0",
+]
 dev = [
     "pytest>=7",
 ]
