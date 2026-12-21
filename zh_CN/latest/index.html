@@ -810,7 +810,7 @@
 <dd class="field-even"><p>latest</p>
 </dd>
 <dt class="field-odd">日期</dt>
-<dd class="field-odd"><p>2026 年 12 月 20 日</p>
+<dd class="field-odd"><p>2026 年 12 月 21 日</p>
 </dd>
 <dt class="field-even">版权</dt>
 <dd class="field-even"><p>The model code is licensed under the <a class="reference external" href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/LICENSE">GNU General Public License 3.0</a>. This documentation is licensed under a <a class="reference external" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license.</p>
@@ -841,7 +841,7 @@
 <li><p>在满足给定需求时序的前提下,最小化总成本。</p></li>
 <li><p>默认按小时步长运行,可根据需要调整。</p></li>
 <li><p>输入数据采用长格式 (&quot;整洁&quot;) CSV;输出数据通过 <a class="reference external" href="https://docs.xarray.dev/en/stable/">Xarray</a> 写入 NetCDF 格式。</p></li>
-<li><p>通过 <a class="reference external" href="https://github.com/metab0t/PyOptInterface">PyOptInterface</a> 支持多种求解器,如 <a class="reference external" href="https://github.com/jump-dev/HiGHS.jl">HiGHS</a>、<a class="reference external" href="https://www.gurobi.com/">GUROBI</a>、<a class="reference external" href="https://www.copt.de/">COPT</a>、<a class="reference external" href="https://www.mosek.com/">MOSEK</a>。</p></li>
+<li><p>It supports multiple CPU and GPU solvers such as <a class="reference external" href="https://highs.dev/">HiGHS</a>, <a class="reference external" href="https://www.gurobi.com/">Gurobi</a>, <a class="reference external" href="https://www.copt.de/">COPT</a>, and <a class="reference external" href="https://www.mosek.com/">MOSEK</a> via <a class="reference external" href="https://github.com/metab0t/PyOptInterface">PyOptInterface</a>, as well as GPU-accelerated <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> and custom <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> matrix plugins.</p></li>
 <li><p>支持对特定参数输入多套情景。</p></li>
 <li><p>作为纯 Python 程序,可借助 <a class="reference external" href="https://pandas.pydata.org/">pandas</a> 与 <a class="reference external" href="https://docs.xarray.dev/en/stable/">Xarray</a> 简化复杂的数据分析,提升可扩展性。</p></li>
 </ul>

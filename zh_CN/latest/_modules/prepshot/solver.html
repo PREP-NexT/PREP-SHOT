@@ -767,76 +767,61 @@
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;This module contains the definition of the solver class.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-
-<span class="kn">import</span> <span class="nn">logging</span>
+<span class="sd">&quot;&quot;&quot;This module contains solver creation, parameter binding, and solve entrypoints.&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
-<span class="kn">from</span> <span class="nn">pyoptinterface</span> <span class="kn">import</span> <span class="n">mosek</span>
-<span class="kn">from</span> <span class="nn">pyoptinterface</span> <span class="kn">import</span> <span class="n">gurobi</span>
-<span class="kn">from</span> <span class="nn">pyoptinterface</span> <span class="kn">import</span> <span class="n">highs</span>
-<span class="kn">from</span> <span class="nn">pyoptinterface</span> <span class="kn">import</span> <span class="n">copt</span>
+<span class="kn">from</span> <span class="nn">pyoptinterface</span> <span class="kn">import</span> <span class="n">copt</span><span class="p">,</span> <span class="n">gurobi</span><span class="p">,</span> <span class="n">highs</span><span class="p">,</span> <span class="n">mosek</span>
 
-<span class="kn">from</span> <span class="nn">prepshot.logs</span> <span class="kn">import</span> <span class="n">timer</span>
 <span class="kn">from</span> <span class="nn">prepshot._model.head_iteration</span> <span class="kn">import</span> <span class="n">run_model_iteration</span>
+<span class="kn">from</span> <span class="nn">prepshot.backends</span> <span class="kn">import</span> <span class="n">get_solver_backend</span>
+<span class="kn">from</span> <span class="nn">prepshot.logs</span> <span class="kn">import</span> <span class="n">timer</span>
 
-<div class="viewcode-block" id="get_solver"><a class="viewcode-back" href="../../api/prepshot.solver.html#prepshot.solver.get_solver">[文档]</a><span class="k">def</span> <span class="nf">get_solver</span><span class="p">(</span><span class="n">params</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retrieve the solver object based on parameters.</span>
+<span class="n">_SOLVER_META_KEYS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;solver&quot;</span><span class="p">,</span> <span class="s2">&quot;solver_path&quot;</span><span class="p">,</span> <span class="s2">&quot;backend&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="get_solver"><a class="viewcode-back" href="../../api/prepshot.solver.html#prepshot.solver.get_solver">[文档]</a><span class="k">def</span> <span class="nf">get_solver</span><span class="p">(</span><span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retrieve a solver factory (providing ``.Model()``) based on parameters.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    params : dict</span>
-<span class="sd">        Configuration dictionary with solver details.</span>
+<span class="sd">        Configuration dictionary with ``params[&#39;solver&#39;]`` details. Supports</span>
+<span class="sd">        ``PyOptInterface`` solvers (``highs``, ``gurobi``, ``copt``, ``mosek``,</span>
+<span class="sd">        ``xpress``) as well as matrix-native solvers (``cuopt``,</span>
+<span class="sd">        ``highs_matrix``, ``scipy``, or installed ``prepshot.solvers``</span>
+<span class="sd">        plugins) via ``backend=&quot;auto&quot; | &quot;poi&quot; | &quot;matrix&quot;``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    object</span>
-<span class="sd">        Solver object based on the configuration.    </span>
+<span class="sd">        Solver factory exposing ``.Model()``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">solver_map</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;mosek&#39;</span><span class="p">:</span> <span class="n">mosek</span><span class="p">,</span>
-        <span class="s1">&#39;gurobi&#39;</span><span class="p">:</span> <span class="n">gurobi</span><span class="p">,</span>
-        <span class="s1">&#39;highs&#39;</span><span class="p">:</span> <span class="n">highs</span><span class="p">,</span>
-        <span class="s1">&#39;copt&#39;</span><span class="p">:</span> <span class="n">copt</span>
-    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">get_solver_backend</span><span class="p">(</span>
+        <span class="n">params</span><span class="p">,</span>
+        <span class="n">poi_solver_overrides</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">&quot;mosek&quot;</span><span class="p">:</span> <span class="n">mosek</span><span class="p">,</span>
+            <span class="s2">&quot;gurobi&quot;</span><span class="p">:</span> <span class="n">gurobi</span><span class="p">,</span>
+            <span class="s2">&quot;highs&quot;</span><span class="p">:</span> <span class="n">highs</span><span class="p">,</span>
+            <span class="s2">&quot;copt&quot;</span><span class="p">:</span> <span class="n">copt</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
 
-    <span class="n">solver</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">][</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">solver</span> <span class="ow">in</span> <span class="n">solver_map</span><span class="p">:</span>
-        <span class="n">poi_solver</span> <span class="o">=</span> <span class="n">solver_map</span><span class="p">[</span><span class="n">solver</span><span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported solver: </span><span class="si">{</span><span class="n">solver</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">poi_solver</span><span class="o">.</span><span class="n">autoload_library</span><span class="p">():</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> library failed to load automatically.&quot;</span> 
-            <span class="o">+</span> <span class="s2">&quot;Attempting to load manually.&quot;</span><span class="p">,</span> <span class="n">solver</span>
-        <span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;solver_path&#39;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Solver path for </span><span class="si">{</span><span class="n">solver</span><span class="si">}</span><span class="s2"> not found in the configuration.&quot;</span>
-            <span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">poi_solver</span><span class="o">.</span><span class="n">load_library</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">][</span><span class="s1">&#39;solver_path&#39;</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to load </span><span class="si">{</span><span class="n">solver</span><span class="si">}</span><span class="s2"> library.&quot;</span><span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Loaded </span><span class="si">%s</span><span class="s2"> library manually.&quot;</span><span class="p">,</span> <span class="n">solver</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Loaded </span><span class="si">%s</span><span class="s2"> library automatically.&quot;</span><span class="p">,</span> <span class="n">solver</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">poi_solver</span></div>
-
-<div class="viewcode-block" id="set_solver_parameters"><a class="viewcode-back" href="../../api/prepshot.solver.html#prepshot.solver.set_solver_parameters">[文档]</a><span class="k">def</span> <span class="nf">set_solver_parameters</span><span class="p">(</span><span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set the solver-specific parameters for the model.</span>
+<div class="viewcode-block" id="set_solver_parameters"><a class="viewcode-back" href="../../api/prepshot.solver.html#prepshot.solver.set_solver_parameters">[文档]</a><span class="k">def</span> <span class="nf">set_solver_parameters</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set solver-specific parameters for the model.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    model : object</span>
-<span class="sd">        Model to configurable.</span>
+<span class="sd">        Model to configure.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;solver&#39;</span><span class="p">,</span> <span class="s1">&#39;solver_path&#39;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;solver&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SOLVER_META_KEYS</span><span class="p">:</span>
             <span class="n">model</span><span class="o">.</span><span class="n">set_raw_parameter</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
 
+
 <div class="viewcode-block" id="solve_model"><a class="viewcode-back" href="../../api/prepshot.solver.html#prepshot.solver.solve_model">[文档]</a><span class="nd">@timer</span>
-<span class="k">def</span> <span class="nf">solve_model</span><span class="p">(</span><span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">params</span> <span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="k">def</span> <span class="nf">solve_model</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Solve the model using the provided parameters.</span>
 
 <span class="sd">    Parameters</span>
@@ -851,9 +836,9 @@
 <span class="sd">    bool</span>
 <span class="sd">        True if the model is solved optimally, False otherwise.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;isinflow&#39;</span><span class="p">]:</span>
-        <span class="n">error_threshold</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;error_threshold&#39;</span><span class="p">]</span>
-        <span class="n">iteration_number</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;iteration_number&#39;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;isinflow&quot;</span><span class="p">]:</span>
+        <span class="n">error_threshold</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;error_threshold&quot;</span><span class="p">]</span>
+        <span class="n">iteration_number</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;iteration_number&quot;</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">run_model_iteration</span><span class="p">(</span>
             <span class="n">model</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">error_threshold</span><span class="p">,</span> <span class="n">iteration_number</span>
         <span class="p">)</span>
