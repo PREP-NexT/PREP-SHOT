@@ -975,6 +975,21 @@ as follows:</p>
 <p>The calculated carbon emission for each year lower than its upper bound, as follows:</p>
 <div class="math notranslate nohighlight">
 \[{\rm{carbon}}_y\le{\overline{{\rm{CARBON}}}}_y\quad\forall y\]</div>
+<p>Note on internal numerical scaling and sparsity:
+<code class="docutils literal notranslate"><span class="pre">model.carbon_breakdown</span></code>, <code class="docutils literal notranslate"><span class="pre">model.carbon_capacity</span></code>, <code class="docutils literal notranslate"><span class="pre">model.carbon</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">model.carbon_offset</span></code> remain in physical tonnes of CO2 (<code class="docutils literal notranslate"><span class="pre">tCO2</span></code>), so
+<code class="docutils literal notranslate"><span class="pre">cost.py</span></code> and <code class="docutils literal notranslate"><span class="pre">output_data.py</span></code> require no unit conversion. For numerical
+conditioning, emission-limit and positive-rate carbon-offset constraints are
+internally scaled by <code class="docutils literal notranslate"><span class="pre">model._emission_scale</span> <span class="pre">=</span> <span class="pre">1e3</span></code> (<code class="docutils literal notranslate"><span class="pre">ktCO2</span></code>). When a
+model has more than 48 time steps (<code class="docutils literal notranslate"><span class="pre">len(hour)</span> <span class="pre">*</span> <span class="pre">len(month)</span> <span class="pre">&gt;</span> <span class="pre">48</span></code>), any
+<code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone)</span></code> participating in a finite emission cap or positive offset
+limit is aggregated via a 3-level sparse reduction tree (24-step daily sum
+-&gt; 30-day monthly sum -&gt; annual <code class="docutils literal notranslate"><span class="pre">raw_em_kt</span></code> variable, all in <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code>)
+instead of a single ultra-dense constraint row, preserving sparse Cholesky
+structure for interior-point / barrier solvers.</p>
+<p>Duals of <code class="docutils literal notranslate"><span class="pre">model.emission_limit_cons</span></code> are in <code class="docutils literal notranslate"><span class="pre">USD/ktCO2</span></code> (NPV); divide by
+<code class="docutils literal notranslate"><span class="pre">model._emission_scale</span></code> (<code class="docutils literal notranslate"><span class="pre">1e3</span></code>) to obtain shadow carbon prices in
+<code class="docutils literal notranslate"><span class="pre">USD/tCO2</span></code>.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="prepshot._model.co2.AddCo2EmissionConstraints">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot._model.co2.</span></span><span class="sig-name descname"><span class="pre">AddCo2EmissionConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/co2.html#AddCo2EmissionConstraints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.co2.AddCo2EmissionConstraints" title="Permalink to this definition">¶</a></dt>
@@ -1026,7 +1041,10 @@ as follows:</p>
 <dd><p>Limit purchased carbon offsets to a fraction of raw zonal emissions.</p>
 <p><code class="docutils literal notranslate"><span class="pre">carbon_offset[y,z]</span> <span class="pre">&lt;=</span> <span class="pre">rate</span> <span class="pre">*</span> <span class="pre">raw_emissions[y,z]</span></code></p>
 <p>where <code class="docutils literal notranslate"><span class="pre">raw_emissions</span> <span class="pre">=</span> <span class="pre">carbon_capacity</span> <span class="pre">+</span> <span class="pre">carbon_offset</span></code> (i.e. the
-emissions before offsets are deducted).</p>
+emissions before offsets are deducted). When <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">==</span> <span class="pre">0</span></code>, directly
+constrains <code class="docutils literal notranslate"><span class="pre">carbon_offset[y,</span> <span class="pre">z]</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> without summing emissions.
+When <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, scales the constraint to <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code> (reusing the
+3-level sparse reduction tree when active).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
 <dd class="field-odd"><ul class="simple">

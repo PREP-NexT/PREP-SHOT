@@ -1351,6 +1351,13 @@ the corresponding constraint.</p></li>
 is provided. With finance OFF, <code class="docutils literal notranslate"><span class="pre">inv_factor</span></code> falls back to the
 zonal discount rate -- so a fresh deployment without finance inputs
 matches the v1.8.x objective exactly.</p></li>
+<li><p>Internally, PREP-SHOT normalizes reservoir storage to <code class="docutils literal notranslate"><span class="pre">Mm**3</span></code>
+(<code class="docutils literal notranslate"><span class="pre">model._storage_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>), carbon-cap rows to <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code>
+(<code class="docutils literal notranslate"><span class="pre">model._emission_scale</span> <span class="pre">=</span> <span class="pre">1e3</span></code>, with a 3-level sparse reduction
+tree when <code class="docutils literal notranslate"><span class="pre">len(hour)</span> <span class="pre">*</span> <span class="pre">len(month)</span> <span class="pre">&gt;</span> <span class="pre">48</span></code>), and public-debt cap
+rows to <code class="docutils literal notranslate"><span class="pre">MUSD</span></code> (<code class="docutils literal notranslate"><span class="pre">model._finance_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>) for LP numerical
+conditioning. All input CSVs, NetCDF/Excel outputs, and
+<code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> remain in their documented physical units.</p></li>
 </ul>
 </div>
 </section>

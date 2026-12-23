@@ -989,6 +989,14 @@ length scaling):</p>
 \quad\forall y, z\end{aligned}\end{align} \]</div>
 <p>This module is OFF unless the user provides <code class="docutils literal notranslate"><span class="pre">public_debt_ratio</span></code>;
 the optional caps default to <code class="docutils literal notranslate"><span class="pre">+inf</span></code> (no constraint added).</p>
+<p>Note on internal numerical scaling:
+<code class="docutils literal notranslate"><span class="pre">model.public_debt_newtech</span></code> remains in physical USD so <code class="docutils literal notranslate"><span class="pre">output_data.py</span></code>
+and downstream readers require no conversion. For numerical conditioning,
+<code class="docutils literal notranslate"><span class="pre">public_debt_max_system_cons</span></code> and <code class="docutils literal notranslate"><span class="pre">public_debt_max_zone_cons</span></code> divide both
+sides of each cap constraint by <code class="docutils literal notranslate"><span class="pre">model._finance_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code> (modeling the
+row in million USD, <code class="docutils literal notranslate"><span class="pre">MUSD</span></code>). Constraint duals are therefore in
+<code class="docutils literal notranslate"><span class="pre">USD/MUSD</span></code> (divide by <code class="docutils literal notranslate"><span class="pre">model._finance_scale</span></code> for dimensionless
+<code class="docutils literal notranslate"><span class="pre">USD/USD</span></code>).</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="prepshot._model.finance.AddFinanceConstraints">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot._model.finance.</span></span><span class="sig-name descname"><span class="pre">AddFinanceConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/finance.html#AddFinanceConstraints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.finance.AddFinanceConstraints" title="Permalink to this definition">¶</a></dt>
@@ -1039,7 +1047,9 @@ budget (in constant real dollars, undiscounted) for modeled year
 <dd><p>Per-zone upper bound on upfront public debt in modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">public_debt_max_zone[z,</span> <span class="pre">y]</span></code> is the total upfront public-debt
 budget (in constant real dollars, undiscounted) for zone <code class="docutils literal notranslate"><span class="pre">z</span></code> in
-modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>. Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
+modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code>. Both sides are scaled internally by
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">model._finance_scale</span></code> (<code class="docutils literal notranslate"><span class="pre">MUSD</span></code>); duals are in <code class="docutils literal notranslate"><span class="pre">USD/MUSD</span></code>.
+Missing entry or <code class="docutils literal notranslate"><span class="pre">+inf</span></code> skips the constraint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
 <dd class="field-odd"><ul class="simple">
