@@ -943,7 +943,6 @@
 <span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
 
 <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">interpolate_z_by_q_or_s</span>
-<span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">cartesian_product</span>
 
 <div class="viewcode-block" id="initialize_waterhead"><a class="viewcode-back" href="../../../api/prepshot._model.head_iteration.html#prepshot._model.head_iteration.initialize_waterhead">[文档]</a><span class="k">def</span> <span class="nf">initialize_waterhead</span><span class="p">(</span>
     <span class="n">stations</span> <span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">year</span> <span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
@@ -1040,14 +1039,24 @@
 <span class="sd">    bool</span>
 <span class="sd">        True if the model is solved, False otherwise.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">IndexSlice</span>
-    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">cartesian_product</span><span class="p">(</span><span class="n">stations</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span><span class="p">):</span>
-        <span class="n">efficiency</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;reservoir_coefficient&#39;</span><span class="p">][</span><span class="n">s</span><span class="p">]</span>
-        <span class="n">model</span><span class="o">.</span><span class="n">set_normalized_coefficient</span><span class="p">(</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">output_calc_cons</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">genflow</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
-            <span class="o">-</span> <span class="n">efficiency</span> <span class="o">*</span> <span class="mf">1e-3</span> <span class="o">*</span> <span class="n">old_waterhead</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">idx</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">]]</span>
-        <span class="p">)</span>
+    <span class="n">head_arr</span> <span class="o">=</span> <span class="n">old_waterhead</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">row_pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">old_waterhead</span><span class="o">.</span><span class="n">index</span><span class="p">)}</span>
+    <span class="n">col_pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">col</span><span class="p">:</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">old_waterhead</span><span class="o">.</span><span class="n">columns</span><span class="p">)}</span>
+    <span class="n">eff_map</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">&#39;reservoir_coefficient&#39;</span><span class="p">]</span>
+    <span class="n">output_cons</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">output_calc_cons</span>
+    <span class="n">genflow</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">genflow</span>
+    <span class="n">set_coeff</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">set_normalized_coefficient</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stations</span><span class="p">:</span>
+        <span class="n">head_row</span> <span class="o">=</span> <span class="n">head_arr</span><span class="p">[</span><span class="n">row_pos</span><span class="p">[</span><span class="n">s</span><span class="p">]]</span>
+        <span class="n">neg_eff</span> <span class="o">=</span> <span class="o">-</span><span class="n">eff_map</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e-3</span>
+        <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">year</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">month</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hour</span><span class="p">:</span>
+                    <span class="n">set_coeff</span><span class="p">(</span>
+                        <span class="n">output_cons</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
+                        <span class="n">genflow</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
+                        <span class="n">neg_eff</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">head_row</span><span class="p">[</span><span class="n">col_pos</span><span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">)]]),</span>
+                    <span class="p">)</span>
     <span class="c1"># Solve the model and check the solution status.</span>
     <span class="n">model</span><span class="o">.</span><span class="n">set_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">Silent</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span> <span class="c1"># add log into log file</span>
@@ -1068,6 +1077,7 @@
         <span class="c1"># If fixed head is True, do not update water head.</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="c1"># Iterate over each station (station_id is now a tech name string).</span>
+    <span class="n">storage_scale</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;_storage_scale&#39;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
     <span class="k">for</span> <span class="n">station_id</span> <span class="ow">in</span> <span class="n">stations</span><span class="p">:</span>
         <span class="n">outflow</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span>
             <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">outflow</span><span class="p">[</span><span class="n">station_id</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">])</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hour</span><span class="p">]</span>
@@ -1075,6 +1085,7 @@
         <span class="p">)</span>
         <span class="n">storage</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span>
             <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">storage_reservoir</span><span class="p">[</span><span class="n">station_id</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">])</span>
+             <span class="o">*</span> <span class="n">storage_scale</span>
             <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour_p</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">month</span><span class="p">]</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">year</span><span class="p">]</span>
         <span class="p">)</span>
 

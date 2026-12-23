@@ -1309,6 +1309,13 @@ with columns <code class="docutils literal notranslate"><span class="pre">frac_m
 <li><p>值单元格中的 <code class="docutils literal notranslate"><span class="pre">inf</span></code> 意味着 &quot;无上界&quot;——模型会跳过对应约束。</p></li>
 <li><p>对声明为 <code class="docutils literal notranslate"><span class="pre">&quot;drop_na&quot;:</span> <span class="pre">true</span></code> 的文件,空单元格 (NaN) 会被加载器丢弃。</p></li>
 <li><p>金融模块仅在提供 <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> 时启用。未启用时,``inv_factor`` 退回为区域折现率——所以未提供金融输入的全新部署的目标值与 v1.8.x 完全一致。</p></li>
+<li><p>Internally, PREP-SHOT normalizes reservoir storage to <code class="docutils literal notranslate"><span class="pre">Mm**3</span></code>
+(<code class="docutils literal notranslate"><span class="pre">model._storage_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>), carbon-cap rows to <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code>
+(<code class="docutils literal notranslate"><span class="pre">model._emission_scale</span> <span class="pre">=</span> <span class="pre">1e3</span></code>, with a 3-level sparse reduction
+tree when <code class="docutils literal notranslate"><span class="pre">len(hour)</span> <span class="pre">*</span> <span class="pre">len(month)</span> <span class="pre">&gt;</span> <span class="pre">48</span></code>), and public-debt cap
+rows to <code class="docutils literal notranslate"><span class="pre">MUSD</span></code> (<code class="docutils literal notranslate"><span class="pre">model._finance_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>) for LP numerical
+conditioning. All input CSVs, NetCDF/Excel outputs, and
+<code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> remain in their documented physical units.</p></li>
 </ul>
 </div>
 </section>

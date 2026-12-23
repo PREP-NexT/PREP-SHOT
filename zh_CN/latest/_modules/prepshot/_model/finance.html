@@ -965,6 +965,15 @@
 
 <span class="sd">This module is OFF unless the user provides ``public_debt_ratio``;</span>
 <span class="sd">the optional caps default to ``+inf`` (no constraint added).</span>
+
+<span class="sd">Note on internal numerical scaling:</span>
+<span class="sd">``model.public_debt_newtech`` remains in physical USD so ``output_data.py``</span>
+<span class="sd">and downstream readers require no conversion. For numerical conditioning,</span>
+<span class="sd">``public_debt_max_system_cons`` and ``public_debt_max_zone_cons`` divide both</span>
+<span class="sd">sides of each cap constraint by ``model._finance_scale = 1e6`` (modeling the</span>
+<span class="sd">row in million USD, ``MUSD``). Constraint duals are therefore in</span>
+<span class="sd">``USD/MUSD`` (divide by ``model._finance_scale`` for dimensionless</span>
+<span class="sd">``USD/USD``).</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -975,6 +984,7 @@
 
 <div class="viewcode-block" id="AddFinanceConstraints"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints">[文档]</a><span class="k">class</span> <span class="nc">AddFinanceConstraints</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Public-debt expressions and (optional) cap constraints.&quot;&quot;&quot;</span>
+    <span class="n">_FINANCE_SCALE</span> <span class="o">=</span> <span class="mf">1e6</span>
 
 <div class="viewcode-block" id="AddFinanceConstraints.__init__"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.__init__">[文档]</a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the class and add expressions / constraints.</span>
@@ -985,6 +995,8 @@
 <span class="sd">            Model object depending on the solver.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_finance_scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_FINANCE_SCALE</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">_finance_scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_finance_scale</span>
         <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
                       <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
@@ -1047,9 +1059,13 @@
         <span class="n">cap</span> <span class="o">=</span> <span class="n">caps</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">cap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cap</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">inv_scale</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_finance_scale</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">lhs</span> <span class="o">+=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
-        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span>
+        <span class="n">lhs</span> <span class="o">+=</span> <span class="p">(</span>
+            <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
+            <span class="o">*</span> <span class="n">inv_scale</span>
+        <span class="p">)</span>
+        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span> <span class="o">*</span> <span class="n">inv_scale</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddFinanceConstraints.public_debt_max_zone_rule"><a class="viewcode-back" href="../../../api/prepshot._model.finance.html#prepshot._model.finance.AddFinanceConstraints.public_debt_max_zone_rule">[文档]</a>    <span class="k">def</span> <span class="nf">public_debt_max_zone_rule</span><span class="p">(</span>
@@ -1059,7 +1075,9 @@
 
 <span class="sd">        ``public_debt_max_zone[z, y]`` is the total upfront public-debt</span>
 <span class="sd">        budget (in constant real dollars, undiscounted) for zone ``z`` in</span>
-<span class="sd">        modeled year ``y``. Missing entry or ``+inf`` skips the constraint.</span>
+<span class="sd">        modeled year ``y``. Both sides are scaled internally by</span>
+<span class="sd">        ``1 / model._finance_scale`` (``MUSD``); duals are in ``USD/MUSD``.</span>
+<span class="sd">        Missing entry or ``+inf`` skips the constraint.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1078,9 +1096,13 @@
         <span class="n">cap</span> <span class="o">=</span> <span class="n">caps</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">cap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cap</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">inv_scale</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_finance_scale</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">lhs</span> <span class="o">+=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
-        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span>
+        <span class="n">lhs</span> <span class="o">+=</span> <span class="p">(</span>
+            <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">public_debt_newtech</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
+            <span class="o">*</span> <span class="n">inv_scale</span>
+        <span class="p">)</span>
+        <span class="n">lhs</span> <span class="o">-=</span> <span class="n">cap</span> <span class="o">*</span> <span class="n">inv_scale</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div></div>
 </pre></div>
 

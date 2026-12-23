@@ -937,8 +937,8 @@
 
 <span class="sd">.. math::</span>
 
-<span class="sd">    {\\rm{carbon}}_y=\\sum_{e\\in\\mathcal{E}}\\sum_{z\\in\mathcal{Z}}</span>
-<span class="sd">    \\sum_{m\\in\mathcal{M}}\\sum_{h\\in\mathcal{H}}</span>
+<span class="sd">    {\\rm{carbon}}_y=\\sum_{e\\in\\mathcal{E}}\\sum_{z\\in\\mathcal{Z}}</span>
+<span class="sd">    \\sum_{m\\in\\mathcal{M}}\\sum_{h\\in\\mathcal{H}}</span>
 <span class="sd">    \\left({{\\rm{CARBON}}}_{y,z,e}\\times </span>
 <span class="sd">    {\\rm{gen}}_{h,m,y,z,e}\\right)\\quad\\forall y</span>
 
@@ -947,10 +947,26 @@
 <span class="sd">.. math::</span>
 <span class="sd">    </span>
 <span class="sd">    {\\rm{carbon}}_y\\le{\\overline{{\\rm{CARBON}}}}_y\\quad\\forall y</span>
-<span class="sd">    </span>
+
+<span class="sd">Note on internal numerical scaling and sparsity:</span>
+<span class="sd">``model.carbon_breakdown``, ``model.carbon_capacity``, ``model.carbon``, and</span>
+<span class="sd">``model.carbon_offset`` remain in physical tonnes of CO2 (``tCO2``), so</span>
+<span class="sd">``cost.py`` and ``output_data.py`` require no unit conversion. For numerical</span>
+<span class="sd">conditioning, emission-limit and positive-rate carbon-offset constraints are</span>
+<span class="sd">internally scaled by ``model._emission_scale = 1e3`` (``ktCO2``). When a</span>
+<span class="sd">model has more than 48 time steps (``len(hour) * len(month) &gt; 48``), any</span>
+<span class="sd">``(year, zone)`` participating in a finite emission cap or positive offset</span>
+<span class="sd">limit is aggregated via a 3-level sparse reduction tree (24-step daily sum</span>
+<span class="sd">-&gt; 30-day monthly sum -&gt; annual ``raw_em_kt`` variable, all in ``ktCO2``)</span>
+<span class="sd">instead of a single ultra-dense constraint row, preserving sparse Cholesky</span>
+<span class="sd">structure for interior-point / barrier solvers.</span>
+
+<span class="sd">Duals of ``model.emission_limit_cons`` are in ``USD/ktCO2`` (NPV); divide by</span>
+<span class="sd">``model._emission_scale`` (``1e3``) to obtain shadow carbon prices in</span>
+<span class="sd">``USD/tCO2``.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
 
 <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
 
@@ -958,6 +974,11 @@
 <div class="viewcode-block" id="AddCo2EmissionConstraints"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints">[文档]</a><span class="k">class</span> <span class="nc">AddCo2EmissionConstraints</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for carbon emission constraints and calculations.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_EMISSION_SCALE</span> <span class="o">=</span> <span class="mf">1e3</span>
+    <span class="n">_SPARSE_TREE_THRESHOLD</span> <span class="o">=</span> <span class="mi">48</span>
+    <span class="n">_DAILY_CHUNK</span> <span class="o">=</span> <span class="mi">24</span>
+    <span class="n">_MONTHLY_CHUNK</span> <span class="o">=</span> <span class="mi">30</span>
+
 <div class="viewcode-block" id="AddCo2EmissionConstraints.__init__"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.__init__">[文档]</a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the class.</span>
 
@@ -968,6 +989,10 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emission_scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_EMISSION_SCALE</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">_emission_scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emission_scale</span>
+        <span class="n">inv_scale</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emission_scale</span>
+
         <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variables</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span>
         <span class="p">)</span>
@@ -985,38 +1010,133 @@
             <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span>
             <span class="n">rule</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">emission_calc_rule</span>
         <span class="p">)</span>
-        <span class="c1"># Carbon emission limits: one row per (limit_id, year) in</span>
-        <span class="c1"># policy_carbon_emission_limit.csv with cols</span>
-        <span class="c1">#   limit_id, year, unit, value, zones</span>
-        <span class="c1"># where `zones` is a comma-separated list of member zone codes.</span>
-        <span class="c1"># Each row becomes one LP constraint:</span>
-        <span class="c1">#   sum(carbon_capacity[year, z] for z in zones) &lt;= value</span>
-        <span class="c1"># Optional: a PCM scenario typically omits the file entirely</span>
-        <span class="c1"># because the annual cap concept doesn&#39;t fit rolling-horizon</span>
-        <span class="c1"># dispatch.  Treat absent / empty input as &quot;no cap&quot;.</span>
+
+        <span class="c1"># Parse finite emission limit rows first so we know which (y, z)</span>
+        <span class="c1"># pairs actually participate in constraints.</span>
         <span class="n">emission_limits_df</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;carbon_emission_limit&#39;</span><span class="p">)</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">raw_rows</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">emission_limits_df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">emission_limits_df</span><span class="p">,</span> <span class="s1">&#39;iterrows&#39;</span><span class="p">)</span>
             <span class="k">else</span> <span class="p">[]</span>
         <span class="p">)</span>
-        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">lr</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">lr</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+        <span class="n">active_limits</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">needed_yz</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">lr</span> <span class="ow">in</span> <span class="n">raw_rows</span><span class="p">:</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
                 <span class="k">continue</span>
-            <span class="n">member_zones</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;zones&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+            <span class="n">member_zones</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">z</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;zones&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="p">]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">member_zones</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
-                <span class="n">model</span><span class="o">.</span><span class="n">carbon_capacity</span><span class="p">[</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">],</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">member_zones</span>
-            <span class="p">)</span> <span class="o">-</span> <span class="n">lr</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">lr</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">]</span>
+            <span class="n">active_limits</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;limit_id&#39;</span><span class="p">],</span> <span class="n">y</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">member_zones</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">member_zones</span><span class="p">:</span>
+                <span class="n">needed_yz</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+
+        <span class="n">offset_limits</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;carbon_offset_limit&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">offset_limits</span><span class="p">[</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">needed_yz</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+
+        <span class="c1"># When &gt; 48 time steps are modeled, build a 3-level sparse reduction</span>
+        <span class="c1"># tree (24-step daily -&gt; 30-day monthly -&gt; annual ktCO2) for each</span>
+        <span class="c1"># constrained (y, z) to avoid ultra-dense 8,760h rows.</span>
+        <span class="n">time_steps</span> <span class="o">=</span> <span class="p">[(</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">month</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_steps</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_SPARSE_TREE_THRESHOLD</span> <span class="ow">and</span> <span class="n">needed_yz</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_build_sparse_emission_tree</span><span class="p">(</span><span class="n">time_steps</span><span class="p">,</span> <span class="n">needed_yz</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">_co2_raw_em_kt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span>
+
+        <span class="c1"># Carbon emission limits: one row per finite (limit_id, year) in</span>
+        <span class="c1"># policy_carbon_emission_limit.csv, scaled to ktCO2.</span>
+        <span class="n">emission_limit_cons</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">limit_id</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">member_zones</span> <span class="ow">in</span> <span class="n">active_limits</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="p">:</span>
+                <span class="n">lhs</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">member_zones</span><span class="p">:</span>
+                    <span class="n">raw_var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">raw_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">lhs</span> <span class="o">+=</span> <span class="n">raw_var</span>
+                    <span class="n">lhs</span> <span class="o">-=</span> <span class="n">inv_scale</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+                <span class="n">lhs</span> <span class="o">-=</span> <span class="n">val</span> <span class="o">*</span> <span class="n">inv_scale</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                        <span class="n">model</span><span class="o">.</span><span class="n">carbon_capacity</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">member_zones</span>
+                    <span class="p">)</span> <span class="o">*</span> <span class="n">inv_scale</span>
+                    <span class="o">-</span> <span class="n">val</span> <span class="o">*</span> <span class="n">inv_scale</span>
+                <span class="p">)</span>
+            <span class="n">con</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span>
                 <span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>
-                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;emission_limit_</span><span class="si">{</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;limit_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">lr</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;emission_limit_</span><span class="si">{</span><span class="n">limit_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="p">)</span>
+            <span class="n">emission_limit_cons</span><span class="p">[(</span><span class="n">limit_id</span><span class="p">,</span> <span class="n">y</span><span class="p">)]</span> <span class="o">=</span> <span class="n">con</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">emission_limit_cons</span> <span class="o">=</span> <span class="n">emission_limit_cons</span>
+
         <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset_limit_cons</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">make_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">,</span>
             <span class="n">rule</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">carbon_offset_limit_rule</span>
         <span class="p">)</span></div>
+
+    <span class="k">def</span> <span class="nf">_build_sparse_emission_tree</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">time_steps</span> <span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">needed_yz</span> <span class="p">:</span> <span class="nb">set</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build 3-level sparse ktCO2 reduction tree for constrained ``(y, z)``.</span>
+
+<span class="sd">        Levels:</span>
+<span class="sd">        1. Daily aggregation: chunks of 24 time steps -&gt; ``day_var`` (ktCO2).</span>
+<span class="sd">        2. Monthly aggregation: chunks of 30 daily vars -&gt; ``month_var`` (ktCO2).</span>
+<span class="sd">        3. Annual aggregation: sum of monthly vars -&gt; ``raw_em_var`` (ktCO2).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">ef_map</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;emission_factor&#39;</span><span class="p">]</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emission_scale</span>
+
+        <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">needed_yz</span><span class="p">):</span>
+            <span class="n">emitting</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">te</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone_techs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="p">[]):</span>
+                <span class="n">ef</span> <span class="o">=</span> <span class="n">ef_map</span><span class="p">[</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">ef</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">emitting</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">ef</span> <span class="o">/</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">emitting</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">continue</span>
+
+            <span class="n">var_lb</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">emitting</span><span class="p">)</span> <span class="k">else</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+
+            <span class="c1"># Level 1: 24-step daily aggregation</span>
+            <span class="n">daily_vars</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_steps</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DAILY_CHUNK</span><span class="p">):</span>
+                <span class="n">chunk</span> <span class="o">=</span> <span class="n">time_steps</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DAILY_CHUNK</span><span class="p">]</span>
+                <span class="n">d_var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">var_lb</span><span class="p">)</span>
+                <span class="n">expr</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">te</span><span class="p">,</span> <span class="n">coeff</span> <span class="ow">in</span> <span class="n">emitting</span><span class="p">:</span>
+                        <span class="n">expr</span> <span class="o">+=</span> <span class="n">coeff</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="n">expr</span> <span class="o">-=</span> <span class="n">d_var</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">daily_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d_var</span><span class="p">)</span>
+
+            <span class="c1"># Level 2: 30-day monthly aggregation</span>
+            <span class="n">monthly_vars</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">daily_vars</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_MONTHLY_CHUNK</span><span class="p">):</span>
+                <span class="n">chunk</span> <span class="o">=</span> <span class="n">daily_vars</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_MONTHLY_CHUNK</span><span class="p">]</span>
+                <span class="n">m_var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">var_lb</span><span class="p">)</span>
+                <span class="n">expr</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                <span class="n">expr</span> <span class="o">-=</span> <span class="n">m_var</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">monthly_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m_var</span><span class="p">)</span>
+
+            <span class="c1"># Level 3: annual zonal raw emission (ktCO2)</span>
+            <span class="n">raw_em_var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">var_lb</span><span class="p">)</span>
+            <span class="n">expr</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">monthly_vars</span><span class="p">)</span>
+            <span class="n">expr</span> <span class="o">-=</span> <span class="n">raw_em_var</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)]</span> <span class="o">=</span> <span class="n">raw_em_var</span>
 
 <div class="viewcode-block" id="AddCo2EmissionConstraints.emission_calc_rule"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule">[文档]</a>    <span class="k">def</span> <span class="nf">emission_calc_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculation of annual carbon emission across all zones and</span>
@@ -1065,7 +1185,10 @@
 <span class="sd">        ``carbon_offset[y,z] &lt;= rate * raw_emissions[y,z]``</span>
 
 <span class="sd">        where ``raw_emissions = carbon_capacity + carbon_offset`` (i.e. the</span>
-<span class="sd">        emissions before offsets are deducted).</span>
+<span class="sd">        emissions before offsets are deducted). When ``rate == 0``, directly</span>
+<span class="sd">        constrains ``carbon_offset[y, z] &lt;= 0`` without summing emissions.</span>
+<span class="sd">        When ``rate &gt; 0``, scales the constraint to ``ktCO2`` (reusing the</span>
+<span class="sd">        3-level sparse reduction tree when active).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1081,8 +1204,22 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">rate</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;carbon_offset_limit&#39;</span><span class="p">][</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">rate</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">],</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span>
+            <span class="p">)</span>
+        <span class="n">inv_scale</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emission_scale</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="p">:</span>
+            <span class="n">raw_kt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_em_kt</span><span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)]</span>
+            <span class="n">lhs</span> <span class="o">=</span> <span class="n">inv_scale</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">raw_kt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">lhs</span> <span class="o">-=</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">raw_kt</span>
+            <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">raw_emissions</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
-        <span class="n">lhs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="o">-</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">raw_emissions</span>
+        <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">inv_scale</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+            <span class="o">-</span> <span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="n">inv_scale</span><span class="p">)</span> <span class="o">*</span> <span class="n">raw_emissions</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCo2EmissionConstraints.carbon_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.carbon_breakdown">[文档]</a>    <span class="k">def</span> <span class="nf">carbon_breakdown</span><span class="p">(</span>
