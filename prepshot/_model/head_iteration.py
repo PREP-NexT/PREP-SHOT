@@ -148,6 +148,7 @@ def process_model_solution(
         # If fixed head is True, do not update water head.
         return True
     # Iterate over each station (station_id is now a tech name string).
+    storage_scale = float(getattr(model, '_storage_scale', 1.0))
     for station_id in stations:
         outflow = np.array([[
             [model.get_value(model.outflow[station_id, h, m, y]) for h in hour]
@@ -155,6 +156,7 @@ def process_model_solution(
         )
         storage = np.array([[
             [model.get_value(model.storage_reservoir[station_id, h, m, y])
+             * storage_scale
             for h in model.hour_p] for m in month] for y in year]
         )
 

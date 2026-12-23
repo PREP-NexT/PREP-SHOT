@@ -459,6 +459,7 @@ def _extract_window_state(
                     state['prior_uc_startup'][(z, te, h_abs)] = s_val
                     state['prior_uc_shutdown'][(z, te, h_abs)] = d_val
     if full_params.get('isinflow') and hasattr(model, 'storage_reservoir'):
+        storage_scale = float(getattr(model, '_storage_scale', 1.0))
         smin = full_params.get('reservoir_storage_min') or {}
         smax = full_params.get('reservoir_storage_max') or {}
         for s in model.station:
@@ -473,7 +474,7 @@ def _extract_window_state(
                 for y in model.year:
                     val = float(model.get_value(
                         model.storage_reservoir[s, terminal_hour, m, y]
-                    ))
+                    )) * storage_scale
                     val = min(max(val, lo + margin), hi - margin)
                     state['hydro_storage'][s] = val
 

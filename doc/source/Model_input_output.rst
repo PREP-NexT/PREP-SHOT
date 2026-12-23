@@ -339,6 +339,13 @@ Optional inputs (skipped when absent)
     is provided. With finance OFF, ``inv_factor`` falls back to the
     zonal discount rate -- so a fresh deployment without finance inputs
     matches the v1.8.x objective exactly.
+  * Internally, PREP-SHOT normalizes reservoir storage to ``Mm**3``
+    (``model._storage_scale = 1e6``), carbon-cap rows to ``ktCO2``
+    (``model._emission_scale = 1e3``, with a 3-level sparse reduction
+    tree when ``len(hour) * len(month) > 48``), and public-debt cap
+    rows to ``MUSD`` (``model._finance_scale = 1e6``) for LP numerical
+    conditioning. All input CSVs, NetCDF/Excel outputs, and
+    ``shadow_price_demand`` remain in their documented physical units.
 
 Outputs
 -------

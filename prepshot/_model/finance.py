@@ -36,6 +36,15 @@ length scaling):
 
 This module is OFF unless the user provides ``public_debt_ratio``;
 the optional caps default to ``+inf`` (no constraint added).
+
+Note on internal numerical scaling:
+``model.public_debt_newtech`` remains in physical USD so ``output_data.py``
+and downstream readers require no conversion. For numerical conditioning,
+``public_debt_max_system_cons`` and ``public_debt_max_zone_cons`` divide both
+sides of each cap constraint by ``model._finance_scale = 1e6`` (modeling the
+row in million USD, ``MUSD``). Constraint duals are therefore in
+``USD/MUSD`` (divide by ``model._finance_scale`` for dimensionless
+``USD/USD``).
 """
 
 import numpy as np
@@ -46,6 +55,7 @@ from prepshot.utils import sparse_tupledict
 
 class AddFinanceConstraints:
     """Public-debt expressions and (optional) cap constraints."""
+    _FINANCE_SCALE = 1e6
 
     def __init__(self, model : object) -> None:
         """Initialize the class and add expressions / constraints.
@@ -56,6 +66,8 @@ class AddFinanceConstraints:
             Model object depending on the solver.
         """
         self.model = model
+        self._finance_scale = self._FINANCE_SCALE
+        model._finance_scale = self._finance_scale
         active_yzt = [(y, z, te) for y in model.year
                       for (z, te) in model.active_zt]
         model.public_debt_newtech = sparse_tupledict(
@@ -118,9 +130,13 @@ class AddFinanceConstraints:
         cap = caps.get(y)
         if cap is None or cap == np.inf:
             return None
+        inv_scale = 1.0 / self._finance_scale
         lhs = poi.ExprBuilder(0)
-        lhs += poi.quicksum(model.public_debt_newtech.select(y, '*', '*'))
-        lhs -= cap
+        lhs += (
+            poi.quicksum(model.public_debt_newtech.select(y, '*', '*'))
+            * inv_scale
+        )
+        lhs -= cap * inv_scale
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def public_debt_max_zone_rule(
@@ -130,7 +146,9 @@ class AddFinanceConstraints:
 
         ``public_debt_max_zone[z, y]`` is the total upfront public-debt
         budget (in constant real dollars, undiscounted) for zone ``z`` in
-        modeled year ``y``. Missing entry or ``+inf`` skips the constraint.
+        modeled year ``y``. Both sides are scaled internally by
+        ``1 / model._finance_scale`` (``MUSD``); duals are in ``USD/MUSD``.
+        Missing entry or ``+inf`` skips the constraint.
 
         Parameters
         ----------
@@ -149,7 +167,11 @@ class AddFinanceConstraints:
         cap = caps.get((z, y))
         if cap is None or cap == np.inf:
             return None
+        inv_scale = 1.0 / self._finance_scale
         lhs = poi.ExprBuilder(0)
-        lhs += poi.quicksum(model.public_debt_newtech.select(y, z, '*'))
-        lhs -= cap
+        lhs += (
+            poi.quicksum(model.public_debt_newtech.select(y, z, '*'))
+            * inv_scale
+        )
+        lhs -= cap * inv_scale
         return model.add_linear_constraint(lhs, poi.Leq, 0)

@@ -97,12 +97,26 @@ functions (e.g., flood control, recreation, and water supply) of the reservoir:
     {\\underline{{\\rm{STORAGE}}}}_s^{\\rm{reservoir}}\\le
     {\\rm{storage}}_{s,h,m,y}^{\\rm{reservoir}}\\le
     {\\overline{{\\rm{STORAGE}}}}_s^{\\rm{reservoir}}\\quad\\forall s,h,m,y
+
+Note on internal numerical scaling:
+``model.storage_reservoir`` is scaled internally by
+``model._storage_scale = 1e6`` (so the LP variable is in :math:`\\text{Mm}^3`
+rather than :math:`\\text{m}^3`) to improve matrix and RHS conditioning on
+large cascading-hydropower models. All input CSVs remain in :math:`\\text{m}^3`;
+any internal reader of ``model.storage_reservoir`` (e.g. ``head_iteration.py``
+and ``pcm.py``) multiplies by ``getattr(model, "_storage_scale", 1.0)`` to
+recover :math:`\\text{m}^3`. Duals of storage/water-balance constraints are
+consequently in ``USD/Mm^3`` (divide by ``model._storage_scale`` for
+``USD/m^3``).
 """
+import numpy as np
 import pyoptinterface as poi
 
 class AddHydropowerConstraints:
     """Class for hydropower constraints and calculations.
     """
+    _STORAGE_SCALE = 1e6
+
     def __init__(self, model : object) -> None:
         """Initialize the class. Here I define the variables needed and the 
         constraints for the hydropower model.
@@ -125,6 +139,10 @@ class AddHydropowerConstraints:
         # "any hydro present at all".
         self.main_hydro = self.hydro_type[0] if self.hydro_type else None
         if self.is_inflow:
+            # Internal storage scaling (m^3 -> Mm^3) to avoid 1e9-1e10 RHS
+            # values in water-balance and reservoir storage constraints.
+            self._storage_scale = self._STORAGE_SCALE
+            model._storage_scale = self._storage_scale
             # Pre-computed dict for lookup efficiency
             # Replaces repetitive DataFrame queries with direct memory access
             self.wdt_dict = {
@@ -339,11 +357,11 @@ class AddHydropowerConstraints:
         """
         model = self.model
         lhs = poi.ExprBuilder()
-        lhs += 3600 * model.params['dt'] * (
+        lhs += (3600.0 * model.params['dt'] / self._storage_scale) * (
             model.inflow[s, h, m, y]
             - model.outflow[s, h, m, y]
             - model.withdraw[s, h, m, y]
-        ) # netstorage
+        ) # netstorage in Mm^3
         lhs += model.storage_reservoir[s, h-1, m, y]
         lhs -= model.storage_reservoir[s, h, m, y]
         return model.add_linear_constraint(lhs, poi.Eq, 0, name=f'water_balance_{s}_{y}_{m}_{h}')
@@ -369,7 +387,10 @@ class AddHydropowerConstraints:
         """
         model = self.model
         hour_period = model.hour_p
-        init_storage = model.params['initial_reservoir_storage_level'][s]
+        init_storage = (
+            model.params['initial_reservoir_storage_level'][s]
+            / self._storage_scale
+        )
         lhs = model.storage_reservoir[s, hour_period[0], m, y] - init_storage
         return model.add_linear_constraint(lhs, poi.Eq, 0)
 
@@ -402,14 +423,18 @@ class AddHydropowerConstraints:
         if model.params.get('skip_end_storage', False):
             return None
         hour_period = model.hour_p
-        final_storage = model.params['final_reservoir_storage_level'][s]
+        final_storage = (
+            model.params['final_reservoir_storage_level'][s]
+            / self._storage_scale
+        )
         lhs = model.storage_reservoir[s, hour_period[-1], m, y] - final_storage
         return model.add_linear_constraint(lhs, poi.Eq, 0)
 
     def outflow_low_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Lower bound of total outflow.
+        """Lower bound of total outflow (skipped when ``<= 0``, since
+        ``genflow`` and ``spillflow`` both have ``lb=0``).
 
         Parameters
         ----------
@@ -424,18 +449,20 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when redundant.
         """
         model = self.model
         min_outflow = self.min_outflow_cache[s]
+        if min_outflow <= 0.0:
+            return None
         lhs = model.outflow[s, h, m, y] - min_outflow
         return model.add_linear_constraint(lhs, poi.Geq, 0)
 
     def outflow_up_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Upper bound of total outflow.
+        """Upper bound of total outflow (skipped when infinite).
         
         Parameters
         ----------
@@ -450,18 +477,20 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when unbounded.
         """
         model = self.model
         max_outflow = self.max_outflow_cache[s]
+        if np.isinf(max_outflow):
+            return None
         lhs = model.outflow[s, h, m, y] - max_outflow
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def genflow_up_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Upper bound of generation flow.
+        """Upper bound of generation flow (skipped when infinite).
         
         Parameters
         ----------
@@ -476,18 +505,20 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model. 
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when unbounded.
         """
         model = self.model
         max_genflow = self.max_genflow_cache[s]
+        if np.isinf(max_genflow):
+            return None
         lhs = model.genflow[s, h, m, y] - max_genflow
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def storage_low_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Lower bound of reservoir storage.
+        """Lower bound of reservoir storage (in :math:`\\text{Mm}^3`).
         
         Parameters
         ----------
@@ -506,14 +537,17 @@ class AddHydropowerConstraints:
             The constraint of the model.
         """
         model = self.model
-        min_storage = model.params['reservoir_storage_min'][s, m, h]
+        min_storage = (
+            model.params['reservoir_storage_min'][s, m, h]
+            / self._storage_scale
+        )
         lhs = model.storage_reservoir[s, h, m, y] - min_storage
         return model.add_linear_constraint(lhs, poi.Geq, 0)
 
     def storage_up_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Upper bound of reservoir storage.
+        """Upper bound of reservoir storage (in :math:`\\text{Mm}^3`).
 
         Parameters
         ----------
@@ -532,14 +566,17 @@ class AddHydropowerConstraints:
             The constraint of the model.
         """
         model = self.model
-        max_storage = model.params['reservoir_storage_max'][s, m, h]
+        max_storage = (
+            model.params['reservoir_storage_max'][s, m, h]
+            / self._storage_scale
+        )
         lhs = model.storage_reservoir[s, h, m, y] - max_storage
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def output_low_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Lower bound of hydropower output.
+        """Lower bound of hydropower output (skipped when ``<= 0``).
 
         Parameters
         ----------
@@ -554,18 +591,20 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when redundant.
         """
         model = self.model
         min_output = self.min_capacity_cache[s]
+        if min_output <= 0.0:
+            return None
         lhs = model.output[s, h, m, y] - min_output
         return model.add_linear_constraint(lhs, poi.Geq, 0)
 
     def output_up_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Upper bound of hydropower output.
+        """Upper bound of hydropower output (skipped when infinite).
 
         Parameters
         ----------
@@ -580,11 +619,13 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when unbounded.
         """
         model = self.model
         max_output = self.max_capacity_cache[s]
+        if np.isinf(max_output):
+            return None
         lhs = model.output[s, h, m, y] - max_output
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
