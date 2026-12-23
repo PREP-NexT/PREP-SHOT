@@ -357,20 +357,22 @@ class AddCostObjective:
         model = self.model
         if model.params['isinflow']:
             coef = 3600 * model.params['dt'] * model.params['price']
+            if coef == 0:
+                return poi.ExprBuilder(0)
             vf = model.params['var_factor']
             w = model.params['weight']
+            coef_w = coef / w
             # Each hydro plant has a home zone -- use that zone's
             # var_factor for discounting the plant's water-withdrawal
             # income.
             station_zone = model.params['reservoir_zone']
-            income = sum(
-                model.withdraw[s, h, m, y] * coef * vf[y, station_zone[s]]
+            return poi.quicksum(
+                model.withdraw[s, h, m, y] * (coef_w * vf[y, station_zone[s]])
                 for s in model.station
                 for h in model.hour
                 for m in model.month
                 for y in model.year
-            ) / w
-            return income
+            )
 
         return poi.ExprBuilder(0)
 
@@ -471,6 +473,8 @@ class AddCostObjective:
         """
         model = self.model
         ct = model.params['carbon_tax'][z, y]
+        if ct == 0:
+            return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
         return ct * model.carbon_capacity[y, z] * vf
 
@@ -493,6 +497,8 @@ class AddCostObjective:
         """
         model = self.model
         cop = model.params['carbon_offset_price'][z, y]
+        if cop == 0:
+            return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
         return cop * model.carbon_offset[y, z] * vf
 

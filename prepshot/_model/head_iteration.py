@@ -14,7 +14,6 @@ import pandas as pd
 import pyoptinterface as poi
 
 from prepshot.utils import interpolate_z_by_q_or_s
-from prepshot.utils import cartesian_product
 
 def initialize_waterhead(
     stations : List[str], year : List[int],
@@ -111,14 +110,24 @@ def process_model_solution(
     bool
         True if the model is solved, False otherwise.
     """
-    idx = pd.IndexSlice
-    for s, h, m, y in cartesian_product(stations, hour, month, year):
-        efficiency = params['reservoir_coefficient'][s]
-        model.set_normalized_coefficient(
-            model.output_calc_cons[s, h, m, y],
-            model.genflow[s, h, m, y],
-            - efficiency * 1e-3 * old_waterhead.loc[s, idx[y, m, h]]
-        )
+    head_arr = old_waterhead.to_numpy(dtype=float, copy=False)
+    row_pos = {s: i for i, s in enumerate(old_waterhead.index)}
+    col_pos = {col: j for j, col in enumerate(old_waterhead.columns)}
+    eff_map = params['reservoir_coefficient']
+    output_cons = model.output_calc_cons
+    genflow = model.genflow
+    set_coeff = model.set_normalized_coefficient
+    for s in stations:
+        head_row = head_arr[row_pos[s]]
+        neg_eff = -eff_map[s] * 1e-3
+        for y in year:
+            for m in month:
+                for h in hour:
+                    set_coeff(
+                        output_cons[s, h, m, y],
+                        genflow[s, h, m, y],
+                        neg_eff * float(head_row[col_pos[(y, m, h)]]),
+                    )
     # Solve the model and check the solution status.
     model.set_model_attribute(poi.ModelAttribute.Silent, False)
     model.optimize() # add log into log file
