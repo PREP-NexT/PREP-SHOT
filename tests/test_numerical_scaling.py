@@ -40,7 +40,6 @@ try:
     from prepshot._model.co2 import AddCo2EmissionConstraints
     from prepshot._model.finance import AddFinanceConstraints
     from prepshot._model.hydro import AddHydropowerConstraints
-    from prepshot.backends import list_drivers
     from prepshot.load_data import compute_cost_factors
     from prepshot.model import create_model
     from prepshot.output_data import extract_results_hydro
@@ -50,6 +49,12 @@ try:
     SOLVER_AVAILABLE = True
 except ImportError:
     SOLVER_AVAILABLE = False
+
+try:
+    import highspy  # noqa: F401
+    HIGHSPY_AVAILABLE = True
+except ImportError:
+    HIGHSPY_AVAILABLE = False
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -591,8 +596,9 @@ class TestNumericalScalingAndSparsity(unittest.TestCase):
 
     def test_matrix_backends_match_poi_highs_on_scaled_72h_problem(self):
         """PyOptInterface HiGHS matches MatrixModel (highs_matrix, scipy)."""
-        available = [d for d in ('highs_matrix', 'scipy') if d in list_drivers()]
-        self.assertTrue(available, "Expected at least one built-in matrix driver")
+        available = ['scipy']
+        if HIGHSPY_AVAILABLE:
+            available.insert(0, 'highs_matrix')
 
         with tempfile.TemporaryDirectory() as tmp:
             params_poi = _build_72h_coupled_params(

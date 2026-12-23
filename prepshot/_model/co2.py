@@ -106,10 +106,10 @@ class AddCo2EmissionConstraints:
             for z in member_zones:
                 needed_yz.add((y, z))
 
-        offset_limits = model.params['carbon_offset_limit']
+        offset_limits = model.params.get('carbon_offset_limit') or {}
         for y in model.year:
             for z in model.zone:
-                if offset_limits[z, y] > 0.0:
+                if float(offset_limits.get((z, y), 0.0) or 0.0) > 0.0:
                     needed_yz.add((y, z))
 
         # When > 48 time steps are modeled, build a 3-level sparse reduction
@@ -274,7 +274,8 @@ class AddCo2EmissionConstraints:
             A constraint of the model.
         """
         model = self.model
-        rate = model.params['carbon_offset_limit'][z, y]
+        offset_limits = model.params.get('carbon_offset_limit') or {}
+        rate = float(offset_limits.get((z, y), 0.0) or 0.0)
         if rate == 0.0:
             return model.add_linear_constraint(
                 model.carbon_offset[y, z], poi.Leq, 0
