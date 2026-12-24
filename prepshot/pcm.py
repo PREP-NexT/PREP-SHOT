@@ -128,6 +128,7 @@ Or programmatically::
 import argparse
 import json
 import logging
+import math
 from pathlib import Path
 from typing import Optional
 
@@ -218,10 +219,12 @@ def load_fixed_capacity(
 
 
 def _lock_no_expansion(model) -> None:
-    """Pin ``cap_newtech`` to zero so the model is dispatch-only.
+    """Pin ``cap_newtech`` and ``cap_newline`` to zero so the model is
+    dispatch-only.
 
     Must be called *after* ``create_model`` -- it sets the upper bound
-    on each ``cap_newtech`` variable to 0, which presolve folds away.
+    on each ``cap_newtech`` and ``cap_newline`` variable to 0, which
+    presolve folds away.
     """
     import pyoptinterface as poi
     for y in model.year:
@@ -231,6 +234,11 @@ def _lock_no_expansion(model) -> None:
                 model.set_variable_attribute(
                     v, poi.VariableAttribute.UpperBound, 0.0
                 )
+    if hasattr(model, 'cap_newline'):
+        for v in model.cap_newline.values():
+            model.set_variable_attribute(
+                v, poi.VariableAttribute.UpperBound, 0.0
+            )
 
 
 def _override_existing_fleet(params: dict, cap_lookup: dict) -> None:
@@ -362,14 +370,18 @@ def _build_window_params(
 
 
 def _extract_window_state(
-    model, full_params: dict, terminal_hour: int
+    model,
+    full_params: dict,
+    terminal_hour: int,
+    prev_state: Optional[dict] = None,
 ) -> dict:
     """Read storage levels + cascade outflows at end of the committed
     window to seed the next window.
 
-    Hydro storage is clamped a small fraction inside ``[storage_min,
-    storage_max]`` so floating-point boundary values from the LP
-    optimum don't accidentally violate the next window's bounds.
+    Hydro storage is clamped into ``[max(0, storage_min), storage_max]``
+    at ``terminal_hour`` (guarding infinite upper bounds) so minor LP
+    feasibility noise does not violate the next window's bounds without
+    distorting water mass balance.
 
     Battery SOC is converted from absolute MWh (the form held by
     ``model.storage``) to the per-unit-of-capacity fraction that
@@ -377,16 +389,15 @@ def _extract_window_state(
     same ``esl * cap * epr`` relation as the
     ``init_energy_storage_rule``.
 
-    **Prior outflow state (v1.17+).** For each upstream station with a
-    delay ``D``, the next window's first ``D`` hours of downstream
-    inflow refer back to the upstream's outflow over hours
-    ``[terminal_hour - D + 1, terminal_hour]``. We extract those
-    values now and stash them as a flat
-    ``{(station, hour, month, year) -> m**3/s}`` lookup that the
-    next window's ``hydro.inflow_rule`` will consult when ``t <
-    hour[0]``. Without this, downstream stations would see only
-    natural inflow at window boundaries -- often infeasible when
-    ``min_outflow > natural_inflow``.
+    **Prior outflow & UC state across short steps.** For each upstream
+    station with a delay ``D`` (or UC tech with min up/down time ``L``),
+    the next window's first hours refer back over
+    ``[terminal_hour - D + 1, terminal_hour]`` (or ``L``). Entries that
+    fall inside the current window are read from ``model``; entries
+    older than ``model.hour[0]`` (which arise whenever ``D > step_h`` or
+    ``L > step_h``) are carried forward from ``prev_state`` (falling
+    back to ``full_params``) so multi-window lookback history is never
+    truncated.
     """
     state = {
         'hydro_storage': {},
@@ -397,6 +408,22 @@ def _extract_window_state(
         'prior_uc_shutdown': {},
         'prior_gen': {},
     }
+    model_hours = set(model.hour)
+    prev_uc_startup = (
+        prev_state.get('prior_uc_startup')
+        if prev_state is not None
+        else full_params.get('prior_uc_startup')
+    ) or {}
+    prev_uc_shutdown = (
+        prev_state.get('prior_uc_shutdown')
+        if prev_state is not None
+        else full_params.get('prior_uc_shutdown')
+    ) or {}
+    prev_outflow = (
+        prev_state.get('prior_outflow')
+        if prev_state is not None
+        else full_params.get('prior_outflow')
+    ) or {}
     # ----- Generation level at window end: terminal gen[h] per
     # (z, te), so next window's ramping rules at h0 can link
     # gen[h0] to the prior window's terminal value instead of being
@@ -445,45 +472,59 @@ def _extract_window_state(
                 # max_lookback hours, keyed by absolute hour.
                 for offset in range(max_lookback):
                     h_abs = terminal_hour - offset
-                    if h_abs not in set(model.hour):
-                        continue
-                    try:
-                        s_val = float(model.get_value(
-                            model.startup[h_abs, m0, y0, z, te]
-                        ))
-                        d_val = float(model.get_value(
-                            model.shutdown[h_abs, m0, y0, z, te]
-                        ))
-                    except (KeyError, TypeError):
-                        continue
-                    state['prior_uc_startup'][(z, te, h_abs)] = s_val
-                    state['prior_uc_shutdown'][(z, te, h_abs)] = d_val
+                    if h_abs in model_hours:
+                        try:
+                            s_val = float(model.get_value(
+                                model.startup[h_abs, m0, y0, z, te]
+                            ))
+                            d_val = float(model.get_value(
+                                model.shutdown[h_abs, m0, y0, z, te]
+                            ))
+                        except (KeyError, TypeError):
+                            continue
+                        state['prior_uc_startup'][(z, te, h_abs)] = s_val
+                        state['prior_uc_shutdown'][(z, te, h_abs)] = d_val
+                    else:
+                        if (z, te, h_abs) in prev_uc_startup:
+                            state['prior_uc_startup'][(z, te, h_abs)] = float(
+                                prev_uc_startup[(z, te, h_abs)]
+                            )
+                        if (z, te, h_abs) in prev_uc_shutdown:
+                            state['prior_uc_shutdown'][(z, te, h_abs)] = float(
+                                prev_uc_shutdown[(z, te, h_abs)]
+                            )
     if full_params.get('isinflow') and hasattr(model, 'storage_reservoir'):
         storage_scale = float(getattr(model, '_storage_scale', 1.0))
         smin = full_params.get('reservoir_storage_min') or {}
         smax = full_params.get('reservoir_storage_max') or {}
         for s in model.station:
-            # storage_*[s, m, h] -- pick m=h=1 as a per-station bound
-            # (these CSVs in shipped examples are flat across the
-            # representative period). PCM v1.14.1 will resolve per-hour
-            # bounds properly.
-            lo = float(smin.get((s, 1, 1), 0.0))
-            hi = float(smax.get((s, 1, 1), float('inf')))
-            margin = max(0.0, (hi - lo) * 1e-3)  # 0.1 % buffer
             for m in model.month:
+                lo = float(
+                    smin.get((s, m, terminal_hour), smin.get((s, 1, 1), 0.0))
+                )
+                hi = float(
+                    smax.get(
+                        (s, m, terminal_hour), smax.get((s, 1, 1), float('inf'))
+                    )
+                )
                 for y in model.year:
                     val = float(model.get_value(
                         model.storage_reservoir[s, terminal_hour, m, y]
                     )) * storage_scale
-                    val = min(max(val, lo + margin), hi - margin)
+                    val = max(val, 0.0)
+                    if math.isfinite(lo):
+                        val = max(val, lo)
+                    if math.isfinite(hi):
+                        val = min(val, hi)
                     state['hydro_storage'][s] = val
 
         # Prior outflow lookup: for every upstream-of-anyone station
         # ``s`` and every absolute hour ``h_abs`` in
-        # ``[terminal_hour - max_delay + 1, terminal_hour]``, stash
-        # ``outflow[s, h_abs, m, y]``. The next window's
-        # ``hydro.inflow_rule`` keys this dict when ``t < hour[0]``.
+        # ``[terminal_hour - max_delay_steps + 1, terminal_hour]``,
+        # stash ``outflow[s, h_abs, m, y]`` (carrying forward older
+        # entries from ``prev_outflow`` when ``max_delay_steps > step_h``).
         wdt_df = full_params.get('water_delay_time')
+        dt = float(full_params.get('dt', 1.0))
         if (
             wdt_df is not None
             and hasattr(wdt_df, 'iterrows')
@@ -491,26 +532,30 @@ def _extract_window_state(
             and not wdt_df['delay'].isna().all()
         ):
             upstream_stations = set(wdt_df['upstream_tech'].astype(str))
-            max_delay = int(wdt_df['delay'].max())
+            max_delay_steps = int(int(wdt_df['delay'].max()) / dt)
         else:
             upstream_stations = set()
-            max_delay = 0
+            max_delay_steps = 0
+        station_set = set(model.station)
         for s in upstream_stations:
-            if s not in set(model.station):
+            if s not in station_set:
                 continue
-            for offset in range(max_delay):
+            for offset in range(max_delay_steps):
                 h_abs = terminal_hour - offset
-                if h_abs not in set(model.hour):
-                    continue
                 for m in model.month:
                     for y in model.year:
-                        try:
-                            v = float(model.get_value(
-                                model.outflow[s, h_abs, m, y]
-                            ))
-                        except (KeyError, TypeError):
-                            continue
-                        state['prior_outflow'][(s, h_abs, m, y)] = v
+                        if h_abs in model_hours:
+                            try:
+                                v = float(model.get_value(
+                                    model.outflow[s, h_abs, m, y]
+                                ))
+                            except (KeyError, TypeError):
+                                continue
+                            state['prior_outflow'][(s, h_abs, m, y)] = v
+                        elif (s, h_abs, m, y) in prev_outflow:
+                            state['prior_outflow'][(s, h_abs, m, y)] = float(
+                                prev_outflow[(s, h_abs, m, y)]
+                            )
 
     if hasattr(model, 'storage') and getattr(model, 'storage_tech', None):
         epr_lookup = full_params.get('energy_to_power_ratio') or {}
@@ -765,8 +810,8 @@ def run_pcm(
     scenario_dir,
     *,
     year: Optional[int] = None,
-    horizon_h: int = 48,
-    step_h: int = 24,
+    horizon_h: Optional[int] = None,
+    step_h: Optional[int] = None,
     cap_source: Optional[str] = None,
     total_h: Optional[int] = None,
     allow_load_shedding: Optional[bool] = None,
@@ -782,10 +827,14 @@ def run_pcm(
     year : int, optional
         Which model year to dispatch. Defaults to the first year of
         the config's planning horizon.
-    horizon_h : int
-        Window length in hours. Defaults to 48.
-    step_h : int
-        Window advance in hours (committed segment). Defaults to 24.
+    horizon_h : int, optional
+        Window length in hours. Overrides ``pcm_parameters.horizon_h``
+        from ``config.json`` when set; falls back to 48 when neither is
+        specified.
+    step_h : int, optional
+        Window advance in hours (committed segment). Overrides
+        ``pcm_parameters.step_h`` from ``config.json`` when set; falls
+        back to 24 when neither is specified.
     cap_source : str, optional
         Path to a CEM ``baseline.nc`` or capacity CSV. If omitted,
         the CEM-shipped existing fleet is used unchanged.
@@ -838,8 +887,19 @@ def run_pcm(
 
     if year is None:
         year = pcm_block.get('year', full_params['year'][0])
-    horizon_h = horizon_h or pcm_block.get('horizon_h', 48)
-    step_h = step_h or pcm_block.get('step_h', 24)
+    if horizon_h is None:
+        horizon_h = int(pcm_block.get('horizon_h', 48))
+    if step_h is None:
+        step_h = int(pcm_block.get('step_h', 24))
+    if horizon_h <= 0 or step_h <= 0:
+        raise ValueError(
+            f"horizon_h ({horizon_h}) and step_h ({step_h}) must be "
+            "positive integers."
+        )
+    if step_h > horizon_h:
+        raise ValueError(
+            f"step_h ({step_h}) must not exceed horizon_h ({horizon_h})."
+        )
     cap_source = cap_source or pcm_block.get('cap_source')
     if total_h is None:
         total_h = pcm_block.get('total_h')
@@ -944,7 +1004,9 @@ def run_pcm(
         window_outs.append(
             _extract_window_dispatch(m, commit_hours, int(year))
         )
-        state = _extract_window_state(m, win_params, commit_hours[-1])
+        state = _extract_window_state(
+            m, win_params, commit_hours[-1], prev_state=state
+        )
 
         logging.info(
             'PCM window [%d..%d] solved; committed [%d..%d]; advancing.',
@@ -982,10 +1044,12 @@ def main() -> None:
         help='Scenario directory (defaults to cwd).',
     )
     p.add_argument('--year', type=int, default=None)
-    p.add_argument('--horizon', type=int, default=48,
-                   help='Window length in hours.')
-    p.add_argument('--step', type=int, default=24,
-                   help='Window advance in hours.')
+    p.add_argument('--horizon', type=int, default=None,
+                   help='Window length in hours (overrides config '
+                        'pcm_parameters.horizon_h; default 48).')
+    p.add_argument('--step', type=int, default=None,
+                   help='Window advance in hours (overrides config '
+                        'pcm_parameters.step_h; default 24).')
     p.add_argument('--cap-source', default=None,
                    help='Path to a CEM baseline.nc or capacity CSV.')
     p.add_argument('--total-h', type=int, default=None,

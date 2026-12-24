@@ -357,7 +357,7 @@ class AddCostObjective:
         model = self.model
         if model.params['isinflow']:
             coef = 3600 * model.params['dt'] * model.params['price']
-            if coef == 0:
+            if coef <= 0:
                 return poi.ExprBuilder(0)
             vf = model.params['var_factor']
             w = model.params['weight']

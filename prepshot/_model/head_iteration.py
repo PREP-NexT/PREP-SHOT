@@ -131,7 +131,17 @@ def process_model_solution(
     # Solve the model and check the solution status.
     model.set_model_attribute(poi.ModelAttribute.Silent, False)
     model.optimize() # add log into log file
-    status = model.get_model_attribute(poi.ModelAttribute.TerminationStatus)
+    try:
+        status = model.get_model_attribute(poi.ModelAttribute.TerminationStatus)
+    except AttributeError as exc:
+        # Older pyoptinterface releases raise AttributeError("Infeasible")
+        # inside highs.get_terminationstatus when HiGHS reports infeasibility.
+        import logging as _lg
+        _lg.warning(
+            "head_iteration: solver termination status lookup raised %r "
+            "(non-optimal/infeasible) -- returning False.", exc
+        )
+        return False
     if status != poi.TerminationStatusCode.OPTIMAL:
         # Log the actual status so CI failures are diagnostic rather
         # than just "solve_model returned False". HiGHS occasionally

@@ -93,6 +93,53 @@ class TestLoadExcelDataOptional(unittest.TestCase):
             logging.disable(logging.NOTSET)
         self.assertEqual(data_store["foo"], {})
 
+    def test_multiple_missing_optionals_keep_distinct_scalar_defaults(self):
+        """Multiple missing optional files with distinct scalar defaults must
+        not alias the last loop variable via Python closure late binding."""
+        params_info = {
+            "max_gen_profile": {
+                "file_name": "tech_max_gen_profile",
+                "format": "long",
+                "required": False,
+                "default": 1,
+            },
+            "min_gen_profile": {
+                "file_name": "tech_min_gen_profile",
+                "format": "long",
+                "required": False,
+                "default": 0,
+            },
+            "custom_factor": {
+                "file_name": "custom_factor",
+                "format": "long",
+                "required": False,
+                "default": 42.5,
+            },
+            "dict_default": {
+                "file_name": "dict_default",
+                "format": "long",
+                "required": False,
+                "default": {},
+            },
+        }
+        data_store = {}
+        logging.disable(logging.DEBUG)
+        try:
+            load_excel_data(self.input_folder, params_info, data_store)
+        finally:
+            logging.disable(logging.NOTSET)
+
+        self.assertEqual(
+            data_store["max_gen_profile"][("Solar", "BA1", 2020, 1, 1)], 1
+        )
+        self.assertEqual(
+            data_store["min_gen_profile"][("Solar", "BA1", 2020, 1, 1)], 0
+        )
+        self.assertEqual(data_store["custom_factor"][("any",)], 42.5)
+        # Mutating the returned dict default must not mutate params_info.
+        data_store["dict_default"]["k"] = 99
+        self.assertEqual(params_info["dict_default"]["default"], {})
+
 
 if __name__ == "__main__":
     unittest.main()

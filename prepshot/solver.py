@@ -77,7 +77,12 @@ def solve_model(model: object, params: dict) -> bool:
             model, params, error_threshold, iteration_number
         )
     model.optimize()
-    status = model.get_model_attribute(poi.ModelAttribute.TerminationStatus)
+    try:
+        status = model.get_model_attribute(poi.ModelAttribute.TerminationStatus)
+    except AttributeError:
+        # Older pyoptinterface releases raise AttributeError("Infeasible")
+        # inside highs.get_terminationstatus when HiGHS reports infeasibility.
+        return False
     if status != poi.TerminationStatusCode.OPTIMAL:
         return False
     return True

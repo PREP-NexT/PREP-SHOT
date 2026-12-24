@@ -143,6 +143,10 @@ class AddHydropowerConstraints:
             # values in water-balance and reservoir storage constraints.
             self._storage_scale = self._STORAGE_SCALE
             model._storage_scale = self._storage_scale
+            # Only couple model.withdraw into water balance when water-
+            # withdrawal pricing is active (price > 0); otherwise model.withdraw
+            # is already pinned to ub=0 in model.py.
+            self._withdraw_enabled = float(model.params.get('price', 0.0)) > 0.0
             # Pre-computed dict for lookup efficiency
             # Replaces repetitive DataFrame queries with direct memory access
             self.wdt_dict = {
@@ -357,11 +361,11 @@ class AddHydropowerConstraints:
         """
         model = self.model
         lhs = poi.ExprBuilder()
-        lhs += (3600.0 * model.params['dt'] / self._storage_scale) * (
-            model.inflow[s, h, m, y]
-            - model.outflow[s, h, m, y]
-            - model.withdraw[s, h, m, y]
-        ) # netstorage in Mm^3
+        net_flow = model.inflow[s, h, m, y] - model.outflow[s, h, m, y]
+        if self._withdraw_enabled:
+            net_flow -= model.withdraw[s, h, m, y]
+        lhs += (3600.0 * model.params['dt'] / self._storage_scale) * net_flow
+        # netstorage in Mm^3
         lhs += model.storage_reservoir[s, h-1, m, y]
         lhs -= model.storage_reservoir[s, h, m, y]
         return model.add_linear_constraint(lhs, poi.Eq, 0, name=f'water_balance_{s}_{y}_{m}_{h}')

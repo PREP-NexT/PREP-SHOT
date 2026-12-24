@@ -71,9 +71,12 @@ for numerical stability; in practice DC OPF angles stay well within
 
 This module is LP-stable: no binaries, no new non-convexity.
 """
+import logging
 import math
 
 import pyoptinterface as poi
+
+from prepshot.utils import sparse_tupledict
 
 
 class AddDCFlowConstraints:
@@ -114,13 +117,32 @@ class AddDCFlowConstraints:
             lb=-math.pi, ub=math.pi,
         )
 
+        # Active lines (directed and unordered pairs with both directions
+        # present) so DC-OPF and N-1 constraints stay sparse and never index
+        # non-existent edges or self-loops in sparse tupledicts.
+        self._active_lines_set = set(model.active_lines)
+        self._active_unordered_lines = sorted({
+            (z1, z2)
+            for (z1, z2) in self._active_lines_set
+            if z1 < z2 and (z2, z1) in self._active_lines_set
+        })
+        self._active_unordered_set = set(self._active_unordered_lines)
+        self._storage_set = set(model.storage_tech)
+
+        active_hmy_unordered_lines = [
+            (h, m, y, z1, z2)
+            for h in model.hour
+            for m in model.month
+            for y in model.year
+            for (z1, z2) in self._active_unordered_lines
+        ]
+
         model.dc_theta_ref_cons = poi.make_tupledict(
             model.hour, model.month, model.year,
             rule=self.theta_ref_rule,
         )
-        model.dc_flow_cons = poi.make_tupledict(
-            model.hour, model.month, model.year, model.zone, model.zone,
-            rule=self.flow_rule,
+        model.dc_flow_cons = sparse_tupledict(
+            active_hmy_unordered_lines, self.flow_rule
         )
 
         # N-1 security-constrained mode (v1.18+). For each line listed
@@ -142,47 +164,57 @@ class AddDCFlowConstraints:
                 a, b_ = str(r['zone1']), str(r['zone2'])
                 if a in zone_set and b_ in zone_set and a != b_:
                     pairs.append(tuple(sorted([a, b_])))
-        # De-duplicate while preserving order.
+        # De-duplicate while preserving order, ignoring non-active lines.
         seen = set()
         self.contingencies = []
         for p in pairs:
             if p not in seen:
                 seen.add(p)
+                if p not in self._active_unordered_set:
+                    logging.warning(
+                        "Ignoring N-1 contingency %s: line is not in "
+                        "active_lines.", p
+                    )
+                    continue
                 self.contingencies.append(p)
         if not self.contingencies:
             return
         contingency_idx = list(range(len(self.contingencies)))
         model.contingency_idx = contingency_idx
 
+        active_hmyz1z2c = [
+            (h, m, y, z1, z2, c)
+            for (h, m, y, z1, z2) in model.active_hmyz1z2
+            for c in contingency_idx
+        ]
+        active_hmy_unordered_lines_c = [
+            (h, m, y, z1, z2, c)
+            for (h, m, y, z1, z2) in active_hmy_unordered_lines
+            for c in contingency_idx
+        ]
+
         # theta_c[h, m, y, z, c] -- phase angle in contingency c.
         model.theta_c = model.add_variables(
             model.hour, model.month, model.year, model.zone, contingency_idx,
             lb=-math.pi, ub=math.pi,
         )
-        # trans_export_c[h, m, y, z1, z2, c] -- flow per direction in
-        # contingency c, mirroring the base-case trans_export shape.
-        model.trans_export_c = model.add_variables(
-            model.hour, model.month, model.year, model.zone, model.zone,
-            contingency_idx,
-            lb=0,
-        )
+        # trans_export_c[h, m, y, z1, z2, c] -- flow per active directed
+        # line in contingency c, mirroring the sparse trans_export shape.
+        _new_var = lambda *_: model.add_variable(lb=0)
+        model.trans_export_c = sparse_tupledict(active_hmyz1z2c, _new_var)
 
         # Reference bus per contingency.
         model.dc_theta_ref_c_cons = poi.make_tupledict(
             model.hour, model.month, model.year, contingency_idx,
             rule=self.theta_ref_c_rule,
         )
-        # DC flow eq per (line, contingency).
-        model.dc_flow_c_cons = poi.make_tupledict(
-            model.hour, model.month, model.year, model.zone, model.zone,
-            contingency_idx,
-            rule=self.flow_c_rule,
+        # DC flow eq per (active unordered line, contingency).
+        model.dc_flow_c_cons = sparse_tupledict(
+            active_hmy_unordered_lines_c, self.flow_c_rule
         )
-        # Capacity bound per (direction, contingency).
-        model.dc_cap_c_cons = poi.make_tupledict(
-            model.hour, model.month, model.year, model.zone, model.zone,
-            contingency_idx,
-            rule=self.cap_c_rule,
+        # Capacity bound per (active directed line, contingency).
+        model.dc_cap_c_cons = sparse_tupledict(
+            active_hmyz1z2c, self.cap_c_rule
         )
         # Per-(zone, contingency) demand balance: same gen + charge as
         # base case, but flows redistributed.
@@ -205,12 +237,18 @@ class AddDCFlowConstraints:
     ) -> poi.ConstraintIndex:
         """Net flow = susceptance * angle difference * dt.
 
-        Only emitted for ordered pairs ``(z1, z2)`` with ``z1 < z2``
-        and a positive susceptance, so each electrical line gets one
+        Only emitted for ordered pairs ``(z1, z2)`` with ``z1 < z2``,
+        both directions present in ``model.active_lines``, and a
+        positive susceptance, so each electrical line gets one
         constraint instead of two redundant ones. The capacity bound
         on each ``trans_export`` direction stays in place.
         """
         if z1 >= z2:
+            return None
+        if (
+            (z1, z2) not in self._active_lines_set
+            or (z2, z1) not in self._active_lines_set
+        ):
             return None
         b = self.b.get((z1, z2), 0)
         if b == 0:
@@ -249,8 +287,10 @@ class AddDCFlowConstraints:
         """
         if z1 >= z2:
             return None
-        b = self.b.get((z1, z2), 0)
-        if b == 0:
+        if (
+            (z1, z2) not in self._active_lines_set
+            or (z2, z1) not in self._active_lines_set
+        ):
             return None
         out_pair = self.contingencies[c]  # alphabetised tuple
         model = self.model
@@ -263,6 +303,9 @@ class AddDCFlowConstraints:
             return model.add_linear_constraint(
                 model.trans_export_c[h, m, y, z2, z1, c], poi.Eq, 0
             )
+        b = self.b.get((z1, z2), 0)
+        if b == 0:
+            return None
         lhs = (
             model.trans_export_c[h, m, y, z1, z2, c]
             - model.trans_export_c[h, m, y, z2, z1, c]
@@ -304,24 +347,24 @@ class AddDCFlowConstraints:
         load = model.params['demand']
         dt = model.params['dt']
         eff = model.params['transmission_line_efficiency']
-        # Imports = sum of inbound flows weighted by line efficiency.
+        # Imports = sum of inbound flows along active lines weighted by
+        # line efficiency (mirroring demand.py's sparse neighbour loops).
         imp_z = poi.quicksum(
             eff[z1, z] * model.trans_export_c[h, m, y, z1, z, c]
-            for z1 in model.zone
+            for z1 in model.in_neighbours.get(z, [])
         )
         exp_z = poi.quicksum(
             model.trans_export_c[h, m, y, z, z1, c]
-            for z1 in model.zone
+            for z1 in model.out_neighbours.get(z, [])
         )
         gen_z = poi.quicksum(
             model.gen[h, m, y, z, te]
             for te in model.zone_techs.get(z, [])
         )
-        storage_set = set(model.storage_tech)
         charge_z = poi.quicksum(
             model.charge[h, m, y, z, te]
             for te in model.zone_techs.get(z, [])
-            if te in storage_set
+            if te in self._storage_set
         )
         # Mirror the base-case load-shedding slack so contingency
         # power balance can use it too.

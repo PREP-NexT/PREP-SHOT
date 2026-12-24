@@ -315,8 +315,16 @@ def define_variables(model : object) -> None:
         model.spillflow = model.add_variables(
             model.station, model.hour, model.month, model.year, lb=0
         )
+        # Water withdrawal is only enabled when a positive water-withdrawal
+        # price is configured (general_parameters.price > 0). When price <= 0,
+        # pin withdraw to 0 (ub=0) so it cannot act as an unpriced, unbounded
+        # water sink that bypasses spillflow, outflow bounds, and cascades.
+        withdraw_kwargs = {'lb': 0}
+        if float(model.params.get('price', 0.0)) <= 0.0:
+            withdraw_kwargs['ub'] = 0.0
         model.withdraw = model.add_variables(
-            model.station, model.hour, model.month, model.year, lb=0
+            model.station, model.hour, model.month, model.year,
+            **withdraw_kwargs,
         )
         model.storage_reservoir = model.add_variables(
             model.station, model.hour_p, model.month, model.year, lb=0

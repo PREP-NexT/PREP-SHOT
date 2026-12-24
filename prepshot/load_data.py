@@ -286,9 +286,11 @@ def load_excel_data(
                 # Scalar default: wrap in a defaultdict so any tuple-key
                 # lookup (e.g. params['carbon_tax'][z, y]) returns the
                 # scalar without the model code needing to know whether
-                # the file was loaded or not.
-                scalar = default
-                default = defaultdict(lambda: scalar)
+                # the file was loaded or not. Bind ``s=default`` early so
+                # multiple missing optional files do not share one closure.
+                default = defaultdict(lambda s=default: s)
+            else:
+                default = dict(default)
             data_store[key] = default
             logging.debug(
                 "Optional input '%s' not found at %s; using default.",
