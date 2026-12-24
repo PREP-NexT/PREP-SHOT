@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """PREP-SHOT package metadata and lazy top-level public API exports."""
 
-__version__ = "1.29.0"
+__version__ = "1.30.0"
 __author__ = "Zhanwei Liu"
 __email__ = "liuzhanwei@u.nus.edu"
 __license__ = "GPL-3.0"

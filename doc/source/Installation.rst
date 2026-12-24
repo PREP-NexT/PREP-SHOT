@@ -7,20 +7,8 @@ This page covers PREP-SHOT setup and library use. For a hands-on first
 solve, see :doc:`Quickstart`.
 
 
-Step 1: Download
-++++++++++++++++
-
-Clone the repository:
-
-.. code-block:: bash
-
-    git clone https://github.com/PREP-NexT/PREP-SHOT.git
-
-Or download a `zip archive <https://github.com/PREP-NexT/PREP-SHOT/archive/refs/heads/main.zip>`__.
-
-
-Step 2: Install
-+++++++++++++++
+Step 1: Install from PyPI (recommended)
++++++++++++++++++++++++++++++++++++++++
 
 PREP-SHOT requires Python 3.10--3.13. A dedicated `conda environment
 <https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html>`_
@@ -28,16 +16,33 @@ is recommended so the optimization-solver dependencies stay isolated:
 
 .. code-block:: bash
 
-    cd PREP-SHOT
     conda create -n prep-shot python=3.11 -y
     conda activate prep-shot
+    pip install prepshot
+
+``pip install prepshot`` pulls in every runtime dependency declared in
+``pyproject.toml`` (including ``highsbox`` for the default open-source
+`HiGHS <https://highs.dev/>`_ solver and ``pyarrow`` for rolling PCM
+Parquet outputs).
+
+To also browse the 10 full case-study and benchmark datasets under
+``examples/`` (or develop PREP-SHOT locally), clone the repository and
+install in editable mode instead:
+
+.. code-block:: bash
+
+    git clone https://github.com/PREP-NexT/PREP-SHOT.git
+    cd PREP-SHOT
     pip install -e .
 
-``pip install -e .`` installs PREP-SHOT itself in editable mode AND
-pulls in every runtime dependency declared in ``pyproject.toml``. The
-default solver `HiGHS <https://highs.dev/>`_ is installed
-automatically as a wheel; commercial solvers need a separate install
-and a ``solver`` change in the scenario's ``config.json``.
+(Or download a `zip archive <https://github.com/PREP-NexT/PREP-SHOT/archive/refs/heads/main.zip>`__.)
+
+Step 2: Configure a solver (optional)
++++++++++++++++++++++++++++++++++++++
+
+The default solver `HiGHS <https://highs.dev/>`_ is installed
+automatically as a wheel; commercial and GPU solvers need a separate
+install and a ``solver`` change in the scenario's ``config.json``.
 
 .. tabs::
 
@@ -141,17 +146,17 @@ Optional dependency groups:
 
 .. code-block:: bash
 
-    pip install -e .[highs-matrix]  # highspy direct-CSR matrix driver
-    pip install -e .[notebook]      # jupyterlab, matplotlib, h5netcdf
-    pip install -e .[dev,docs]      # pytest, sphinx
+    pip install "prepshot[highs-matrix]"  # highspy direct-CSR matrix driver
+    pip install "prepshot[notebook]"      # jupyterlab, matplotlib, h5netcdf
+    pip install -e ".[dev,docs]"          # pytest, sphinx (from source checkout)
 
-A PyPI release (``pip install prepshot``) is planned alongside the v2.0
-stability promise. To pin a specific version meanwhile, install
-directly from GitHub:
+To pin a specific release from PyPI or directly from GitHub:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>   # e.g. v1.29.0 or main
+    pip install "prepshot==1.30.0"
+    # or from a git tag / branch:
+    pip install git+https://github.com/PREP-NexT/PREP-SHOT@v1.30.0
 
 
 Step 3: Run a scenario

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 15:21+0800\n"
+"POT-Creation-Date: 2026-12-24 16:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -42,6 +42,14 @@ msgid ""
 "remains supported and reads those files relative to ``run.py`` instead."
 msgstr ""
 
+#: of prepshot.cli.cli_main:1
+msgid "Console-script entry point translating ``main()`` bool to POSIX exit code."
+msgstr ""
+
+#: ../../source/api/prepshot.cli.rst of prepshot.cli.cli_main
+msgid "Return type"
+msgstr ""
+
 #: of prepshot.cli.main:1
 msgid "Run a full PREP-SHOT solve (or handle CLI subcommands)."
 msgstr ""
@@ -64,10 +72,6 @@ msgstr ""
 msgid ""
 "``True`` if the model solved to optimality and results were saved (or a "
 "CLI utility command succeeded), ``False`` otherwise."
-msgstr ""
-
-#: ../../source/api/prepshot.cli.rst
-msgid "Return type"
 msgstr ""
 
 #~ msgid "Run a full PREP-SHOT solve."

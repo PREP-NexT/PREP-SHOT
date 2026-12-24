@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 15:21+0800\n"
+"POT-Creation-Date: 2026-12-24 16:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,26 +29,10 @@ msgid ""
 msgstr "本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 :doc:`Quickstart`。"
 
 #: ../../source/Installation.rst:11
-msgid "Step 1: Download"
-msgstr "第 1 步:下载"
+msgid "Step 1: Install from PyPI (recommended)"
+msgstr "第 1 步：从 PyPI 安装（推荐）"
 
 #: ../../source/Installation.rst:13
-msgid "Clone the repository:"
-msgstr "克隆代码仓库:"
-
-#: ../../source/Installation.rst:19
-msgid ""
-"Or download a `zip archive <https://github.com/PREP-NexT/PREP-"
-"SHOT/archive/refs/heads/main.zip>`__."
-msgstr ""
-"或下载 `zip 压缩包 <https://github.com/PREP-NexT/PREP-"
-"SHOT/archive/refs/heads/main.zip>`__。"
-
-#: ../../source/Installation.rst:23
-msgid "Step 2: Install"
-msgstr "第 2 步:安装"
-
-#: ../../source/Installation.rst:25
 msgid ""
 "PREP-SHOT requires Python 3.10--3.13. A dedicated `conda environment "
 "<https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-"
@@ -59,23 +43,50 @@ msgstr ""
 "<https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-"
 "environments.html>`_ ，以便隔离优化求解器依赖："
 
-#: ../../source/Installation.rst:36
+#: ../../source/Installation.rst:23
 msgid ""
-"``pip install -e .`` installs PREP-SHOT itself in editable mode AND pulls"
-" in every runtime dependency declared in ``pyproject.toml``. The default "
-"solver `HiGHS <https://highs.dev/>`_ is installed automatically as a "
-"wheel; commercial solvers need a separate install and a ``solver`` change"
-" in the scenario's ``config.json``."
+"``pip install prepshot`` pulls in every runtime dependency declared in "
+"``pyproject.toml`` (including ``highsbox`` for the default open-source "
+"`HiGHS <https://highs.dev/>`_ solver and ``pyarrow`` for rolling PCM "
+"Parquet outputs)."
 msgstr ""
-"``pip install -e .`` 会以可编辑模式安装 PREP-SHOT,并自动安装 ``pyproject.toml`` "
-"中声明的所有运行时依赖。默认求解器 `HiGHS <https://highs.dev/>`_ 以 wheel "
-"形式自动安装;商用求解器需另行安装,并在算例的 ``config.json`` 中修改 ``solver`` 字段。"
+"``pip install prepshot`` 会自动安装 ``pyproject.toml`` 中声明的所有运行时依赖（包括默认开源求解器 "
+"`HiGHS <https://highs.dev/>`_ 所需的 ``highsbox`` ，以及滚动 PCM 导出 Parquet 所需的 "
+"``pyarrow`` ）。"
 
-#: ../../source/Installation.rst:44
+#: ../../source/Installation.rst:28
+msgid ""
+"To also browse the 10 full case-study and benchmark datasets under "
+"``examples/`` (or develop PREP-SHOT locally), clone the repository and "
+"install in editable mode instead:"
+msgstr "如需浏览 ``examples/`` 下的全部 10 个完整案例研究与验证基准数据集（或在本地参与开发），可克隆仓库并以可编辑模式安装："
+
+#: ../../source/Installation.rst:38
+msgid ""
+"(Or download a `zip archive <https://github.com/PREP-NexT/PREP-"
+"SHOT/archive/refs/heads/main.zip>`__.)"
+msgstr ""
+"（也可直接下载 `zip 压缩包 <https://github.com/PREP-NexT/PREP-"
+"SHOT/archive/refs/heads/main.zip>`__ 。）"
+
+#: ../../source/Installation.rst:41
+msgid "Step 2: Configure a solver (optional)"
+msgstr "第 2 步：配置求解器（可选）"
+
+#: ../../source/Installation.rst:43
+msgid ""
+"The default solver `HiGHS <https://highs.dev/>`_ is installed "
+"automatically as a wheel; commercial and GPU solvers need a separate "
+"install and a ``solver`` change in the scenario's ``config.json``."
+msgstr ""
+"默认求解器 `HiGHS <https://highs.dev/>`_ 已以 wheel 形式自动安装；商用求解器或 GPU "
+"求解器需另行安装，并在算例的 ``config.json`` 中修改 ``solver`` 字段。"
+
+#: ../../source/Installation.rst:49
 msgid "HiGHS (default)"
 msgstr "HiGHS (默认)"
 
-#: ../../source/Installation.rst:46
+#: ../../source/Installation.rst:51
 msgid ""
 "No extra install needed -- ``pip install -e .`` already pulled in "
 "``highsbox``, which ships HiGHS as a wheel. Confirm with:"
@@ -83,17 +94,17 @@ msgstr ""
 "无需额外安装—— ``pip install -e .`` 已经引入了 ``highsbox``,它将 HiGHS 以 wheel "
 "形式提供。可用以下命令验证:"
 
-#: ../../source/Installation.rst:53 ../../source/Installation.rst:69
-#: ../../source/Installation.rst:84 ../../source/Installation.rst:99
-#: ../../source/Installation.rst:111
+#: ../../source/Installation.rst:58 ../../source/Installation.rst:74
+#: ../../source/Installation.rst:89 ../../source/Installation.rst:104
+#: ../../source/Installation.rst:116
 msgid "In ``config.json``:"
 msgstr "在 ``config.json`` 中:"
 
-#: ../../source/Installation.rst:59
+#: ../../source/Installation.rst:64
 msgid "Gurobi"
 msgstr "Gurobi"
 
-#: ../../source/Installation.rst:61
+#: ../../source/Installation.rst:66
 msgid ""
 "Install Gurobi from `gurobi.com <https://www.gurobi.com/features"
 "/academic-named-user-license/>`_ and obtain an academic license. Then:"
@@ -101,31 +112,31 @@ msgstr ""
 "从 `gurobi.com <https://www.gurobi.com/features/academic-named-user-"
 "license/>`_ 下载并安装 Gurobi,申请学术许可证。然后执行:"
 
-#: ../../source/Installation.rst:75
+#: ../../source/Installation.rst:80
 msgid "COPT"
 msgstr "COPT"
 
-#: ../../source/Installation.rst:77
+#: ../../source/Installation.rst:82
 msgid ""
 "Install COPT from `copt.de <https://www.copt.de/>`_; academic licenses "
 "are free. Then:"
 msgstr "从 `copt.de <https://www.copt.de/>`_ 下载并安装 COPT;学术许可证免费。然后执行:"
 
-#: ../../source/Installation.rst:90
+#: ../../source/Installation.rst:95
 msgid "MOSEK"
 msgstr "MOSEK"
 
-#: ../../source/Installation.rst:92
+#: ../../source/Installation.rst:97
 msgid ""
 "Install MOSEK from `mosek.com <https://www.mosek.com/>`_; an academic "
 "license is free. Then:"
 msgstr "从 `mosek.com <https://www.mosek.com/>`_ 下载并安装 MOSEK;学术许可证免费。然后执行:"
 
-#: ../../source/Installation.rst:105
+#: ../../source/Installation.rst:110
 msgid "NVIDIA cuOpt (GPU)"
 msgstr "NVIDIA cuOpt (GPU)"
 
-#: ../../source/Installation.rst:107
+#: ../../source/Installation.rst:112
 msgid ""
 "Requires an NVIDIA GPU with CUDA. Install the matching cuOpt wheel from "
 "`NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ (e.g. ``cuopt-cu12``)."
@@ -133,7 +144,7 @@ msgstr ""
 "需要支持 CUDA 的 NVIDIA GPU。请从 `NVIDIA cuOpt "
 "<https://docs.nvidia.com/cuopt/>`_ 安装对应的 wheel 包（例如 ``cuopt-cu12`` ）。"
 
-#: ../../source/Installation.rst:122
+#: ../../source/Installation.rst:127
 msgid ""
 "Supported ``method`` values: ``\"PDLP\"``, ``\"Barrier\"``, "
 "``\"DualSimplex\"``, and ``\"Concurrent\"`` (plus MILP when integer unit "
@@ -142,18 +153,18 @@ msgstr ""
 "支持的 ``method`` 取值包括 ``\"PDLP\"`` 、 ``\"Barrier\"`` 、 ``\"DualSimplex\"`` "
 "与 ``\"Concurrent\"`` （开启整数机组组合时亦支持 MILP）。"
 
-#: ../../source/Installation.rst:126
+#: ../../source/Installation.rst:131
 msgid "Custom Plugins"
 msgstr "自定义插件"
 
-#: ../../source/Installation.rst:128
+#: ../../source/Installation.rst:133
 msgid ""
 "External matrix-based solvers can register themselves via the "
 "``prepshot.solvers`` Python entry-point group in their own "
 "``pyproject.toml``:"
 msgstr "外部矩阵求解器可通过自身 ``pyproject.toml`` 中的 ``prepshot.solvers`` Python 入口点组完成自动注册："
 
-#: ../../source/Installation.rst:137
+#: ../../source/Installation.rst:142
 msgid ""
 "Once installed, set ``\"solver\": \"my_solver\"`` in ``config.json`` and "
 "PREP-SHOT discovers it automatically."
@@ -161,24 +172,19 @@ msgstr ""
 "安装完成后，在 ``config.json`` 中设置 ``\"solver\": \"my_solver\"`` ，PREP-SHOT "
 "即可自动发现并调用该求解器。"
 
-#: ../../source/Installation.rst:140
+#: ../../source/Installation.rst:145
 msgid "Optional dependency groups:"
 msgstr "可选依赖组:"
 
-#: ../../source/Installation.rst:148
-msgid ""
-"A PyPI release (``pip install prepshot``) is planned alongside the v2.0 "
-"stability promise. To pin a specific version meanwhile, install directly "
-"from GitHub:"
-msgstr ""
-"我们计划随 v2.0 稳定性承诺一同发布 PyPI 版本 (``pip install "
-"prepshot``)。在此之前,如需锁定特定版本,可直接从 GitHub 安装:"
+#: ../../source/Installation.rst:153
+msgid "To pin a specific release from PyPI or directly from GitHub:"
+msgstr "如需从 PyPI 或 GitHub 固定安装特定版本："
 
-#: ../../source/Installation.rst:158
+#: ../../source/Installation.rst:163
 msgid "Step 3: Run a scenario"
 msgstr "第 3 步:运行算例"
 
-#: ../../source/Installation.rst:160
+#: ../../source/Installation.rst:165
 msgid ""
 "Each subdirectory of ``examples/`` is a self-contained scenario. Pick one"
 " and run from inside it; see :doc:`Quickstart` for a hands-on walkthrough"
@@ -187,11 +193,11 @@ msgstr ""
 "``examples/`` 下的每个子目录都是一个自包含的算例。任选其一,进入该目录运行;参见 :doc:`Quickstart` 对 "
 "``three_zone`` 数据集的完整动手演练。"
 
-#: ../../source/Installation.rst:174
+#: ../../source/Installation.rst:179
 msgid "Ten scenarios ship with the repo:"
 msgstr "仓库随附十个开箱即用的算例："
 
-#: ../../source/Installation.rst:176
+#: ../../source/Installation.rst:181
 msgid ""
 "**Case-study & tutorial scenarios (4):** ``three_zone`` (synthetic "
 "3-zone, used by :doc:`Quickstart`), ``southeast_asia`` (Lower Mekong, 5 "
@@ -203,7 +209,7 @@ msgstr ""
 "``southeast_asia`` （湄公河下游 5 国、57 座水库）、 ``thailand`` （单区域 CEM，含 13 "
 "座湄公河流域水库）以及 ``thailand_pcm`` （全年 472 节点滚动时域 PCM）。"
 
-#: ../../source/Installation.rst:181
+#: ../../source/Installation.rst:186
 msgid ""
 "**External validation benchmarks (6):** ``pjm5`` (PJM 5-bus DC-OPF), "
 "``rts79`` (IEEE RTS-79), ``rts96`` (IEEE RTS-96), ``cambodia`` and "
@@ -213,7 +219,7 @@ msgstr ""
 "``rts96`` （IEEE RTS-96）、 ``cambodia`` 与 ``laos`` （PowNet 移植算例）以及 "
 "``pypsa_germany`` （PyPSA SciGRID-DE）。"
 
-#: ../../source/Installation.rst:185
+#: ../../source/Installation.rst:190
 msgid ""
 "To scaffold a minimal, runnable 2-zone starter scenario anywhere without "
 "copying ``examples/`` (useful after installing from PyPI or a git tag):"
@@ -221,7 +227,7 @@ msgstr ""
 "如需在不复制 ``examples/`` 目录的情况下于任意位置生成一个最小可运行的 2 区域入门算例（从 PyPI 或 git "
 "标签安装后尤为便捷）："
 
-#: ../../source/Installation.rst:196
+#: ../../source/Installation.rst:201
 msgid ""
 "To run your own scenario from a full multi-zone template, copy "
 "``examples/three_zone/`` and edit ``input/*.csv`` + ``config.json``."
@@ -229,11 +235,11 @@ msgstr ""
 "如需基于完整多区域模板构建自定义算例，可复制 ``examples/three_zone/`` 并修改其中的 ``input/*.csv`` 与 "
 "``config.json`` 。"
 
-#: ../../source/Installation.rst:201
+#: ../../source/Installation.rst:206
 msgid "Step 4: Use PREP-SHOT as a Python library"
 msgstr "第 4 步:作为 Python 库使用 PREP-SHOT"
 
-#: ../../source/Installation.rst:203
+#: ../../source/Installation.rst:208
 msgid ""
 "After installing PREP-SHOT, top-level entry points can be imported "
 "directly from ``prepshot`` (lazily loaded so ``import prepshot`` stays "
@@ -243,7 +249,7 @@ msgstr ""
 "安装 PREP-SHOT 后，可直接从顶层包 ``prepshot`` 导入常用入口函数（采用懒加载机制，确保 ``import "
 "prepshot`` 保持轻量快速）。高层接口可在任意算例目录上运行完整的 CEM 或滚动 PCM 流程："
 
-#: ../../source/Installation.rst:219
+#: ../../source/Installation.rst:224
 msgid ""
 "For finer-grained control -- parameter sweeps in memory, inspecting the "
 "model after solving, or extracting an ``xarray.Dataset`` directly without"
@@ -252,7 +258,7 @@ msgstr ""
 "如需更精细的控制——例如在内存中做参数扫描、求解后检查模型内部状态，或直接提取 ``xarray.Dataset`` 而跳过 Excel "
 "写盘——可使用底层分步接口："
 
-#: ../../source/Installation.rst:243
+#: ../../source/Installation.rst:248
 msgid ""
 "The Python API is stable across the v1.x series; it is the recommended "
 "surface for downstream code that depends on PREP-SHOT. See "
@@ -277,4 +283,23 @@ msgstr ""
 #~ "``prepshot.cli.main``,它与 ``prepshot`` 命令行脚本等价,会在含有 "
 #~ "``config.json`` 与 ``params.json`` 的目录上完整执行 "
 #~ "\"建模—求解—保存\" 全过程:"
+
+#~ msgid "Step 1: Download"
+#~ msgstr "第 1 步:下载"
+
+#~ msgid "Clone the repository:"
+#~ msgstr "克隆代码仓库:"
+
+#~ msgid "Step 2: Install"
+#~ msgstr "第 2 步:安装"
+
+#~ msgid ""
+#~ "A PyPI release (``pip install "
+#~ "prepshot``) is planned alongside the "
+#~ "v2.0 stability promise. To pin a "
+#~ "specific version meanwhile, install directly"
+#~ " from GitHub:"
+#~ msgstr ""
+#~ "我们计划随 v2.0 稳定性承诺一同发布 PyPI 版本 (``pip "
+#~ "install prepshot``)。在此之前,如需锁定特定版本,可直接从 GitHub 安装:"
 

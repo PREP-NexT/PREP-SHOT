@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/prepshot/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/prepshot.svg"></a>
   <a href="https://www.python.org/"><img alt="Build" src="https://img.shields.io/badge/Made%20with-Python-1f425f.svg?color=purple"></a>
   <a href="https://github.com/PREP-NexT/PREP-SHOT"><img src="https://img.shields.io/github/contributors/PREP-NexT/PREP-SHOT.svg" alt="GitHub contributors"></a>
   <a href="https://github.com/PREP-NexT/PREP-SHOT"><img src="https://img.shields.io/github/issues/PREP-NexT/PREP-SHOT.svg" alt="GitHub issues"></a>
@@ -52,30 +53,27 @@ The fastest way to try PREP-SHOT is in a hosted notebook -- click the Colab badg
 
 For a more realistic case study, see [`examples/southeast_asia/SoutheastAsia.ipynb`](examples/southeast_asia/SoutheastAsia.ipynb) -- a walkthrough of the Lower Mekong basin dataset that ships with PREP-SHOT (5 countries, 57 cascading hydropower stations, 2030 carbon cap).
 
-For a local setup follow the steps below.
+For a local setup, install PREP-SHOT from PyPI (requires Python 3.10–3.13):
 
-1. Clone the repo
+1. Install PREP-SHOT
+
+    ```bash
+    conda create -n prep-shot python=3.11 -y
+    conda activate prep-shot
+    pip install prepshot
+    ```
+
+    Or install from source in editable mode (includes all 10 full scenarios under `examples/`):
 
     ```bash
     git clone https://github.com/PREP-NexT/PREP-SHOT.git
-    ```
-
-2. Install the dependencies
-
-    ```bash
     cd PREP-SHOT
-    conda create -n prep-shot python=3.11 -y
-    conda activate prep-shot
     pip install -e .
     ```
 
-    Requires Python 3.10–3.13 (`pip install -e .` installs PREP-SHOT in editable mode together with all runtime dependencies from `pyproject.toml`; you can also install dependencies directly via `pip install -r requirements.txt`).
+2. Run your first model
 
-    To install a specific release directly from GitHub without cloning, use `pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>` (PyPI publishing is configured via `.github/workflows/publish.yml`).
-
-3. Run your first model
-
-    To scaffold a minimal, self-contained 2-zone starter scenario anywhere on disk (ideal when installed as a package without cloning `examples/`):
+    To scaffold a minimal, self-contained 2-zone starter scenario anywhere on disk (ideal after `pip install prepshot`):
 
     ```bash
     prepshot init my_case
