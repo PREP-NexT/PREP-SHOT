@@ -123,6 +123,17 @@ def _is_down_product(product: str) -> bool:
     return product.endswith('_down')
 
 
+def _is_offline_product(product: str) -> bool:
+    """``True`` for offline upward contingency reserves (e.g. ``non_spinning``).
+
+    Offline products may be supplied by uncommitted capacity up to
+    ``cap_existing``; all other upward products (``spinning``,
+    ``regulation_up``, etc.) require synchronized online capacity when UC
+    is active.
+    """
+    return product == 'non_spinning' or product.startswith('non_spinning')
+
+
 class AddReserveConstraints:
     """Granular operating-reserve constraints (multi-product)."""
 
@@ -155,6 +166,13 @@ class AddReserveConstraints:
             t: [p for p in self.products_up if self.is_eligible[(t, p)]]
             for t in model.tech
         }
+        self._eligible_up_online_by_tech = {
+            t: [
+                p for p in self.products_up
+                if self.is_eligible[(t, p)] and not _is_offline_product(p)
+            ]
+            for t in model.tech
+        }
         self._eligible_down_by_tech = {
             t: [p for p in self.products_down if self.is_eligible[(t, p)]]
             for t in model.tech
@@ -169,6 +187,16 @@ class AddReserveConstraints:
 
         self._active_zt = set(model.active_zt)
         self._storage_set = set(getattr(model, 'storage_tech', []) or [])
+        self._uc_eligible_techs = (
+            set(getattr(model, 'uc_eligible_techs', ()) or ())
+            if hasattr(model, 'online')
+            else set()
+        )
+        self._uc_unit_size = (
+            dict(getattr(model, 'uc_unit_size', {}) or {})
+            if self._uc_eligible_techs
+            else {}
+        )
 
         # Same p_max_pu / p_min_pu sources as gen_up_bound_rule.
         self._p_max_pu = dict(model.params.get('max_gen_profile') or {})
@@ -205,6 +233,18 @@ class AddReserveConstraints:
         # -- summing across eligible products in that direction.
         model.reserve_headroom_up_cons = sparse_tupledict(
             model.active_hmyzte, self.headroom_up_rule
+        )
+        # When UC is active, online upward reserves (spinning, regulation_up)
+        # are additionally bounded by committed online capacity
+        # ``online * unit_size * p_max_pu * dt`` while offline reserves
+        # (non_spinning) may still draw on uncommitted installed capacity.
+        uc_active_hmyzte = [
+            key for key in model.active_hmyzte
+            if key[4] in self._uc_eligible_techs
+            and key[4] not in self._storage_set
+        ]
+        model.reserve_uc_online_headroom_up_cons = sparse_tupledict(
+            uc_active_hmyzte, self.uc_online_headroom_up_rule
         )
         model.reserve_headroom_down_cons = sparse_tupledict(
             model.active_hmyzte, self.headroom_down_rule
@@ -253,10 +293,39 @@ class AddReserveConstraints:
             lhs -= model.charge[h, m, y, z, te]
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
+    def uc_online_headroom_up_rule(self, h, m, y, z, te):
+        """Online upward reserve headroom for UC-eligible thermal techs.
+
+        ``sum_{p in up_online} reserve[..., p] + gen
+        <= online * unit_size * p_max_pu * dt``.
+        Ensures offline units cannot supply spinning or regulation_up
+        reserves while still allowing ``non_spinning`` up to installed
+        capacity via ``headroom_up_rule``.
+        """
+        elig_up_online = self._eligible_up_online_by_tech.get(te)
+        if not elig_up_online:
+            return None
+        model = self.model
+        u = float(self._uc_unit_size.get(te, 1.0))
+        p_max_pu = self._p_max_pu.get((te, z, y, m, h), 1)
+        dt = model.params['dt']
+        lhs = (
+            poi.quicksum(
+                model.reserve[h, m, y, z, te, p] for p in elig_up_online
+            )
+            + model.gen[h, m, y, z, te]
+            - model.online[h, m, y, z, te] * u * p_max_pu * dt
+        )
+        return model.add_linear_constraint(lhs, poi.Leq, 0)
+
     def headroom_down_rule(self, h, m, y, z, te):
         """Power headroom for downward reserves.
 
-        Generators: ``sum_{p in down} reserve[..., p] <= gen - cap * p_min * dt``.
+        Generators (non-UC): ``sum_{p in down} reserve[..., p]
+        <= gen - cap * p_min * dt``.
+        Generators (UC-eligible): ``sum_{p in down} reserve[..., p]
+        <= gen - online * unit_size * p_min * dt`` so offline units
+        (``online = 0, gen = 0``) stay feasible when ``p_min > 0``.
         Storage (bidirectional): ``sum_{p in down} reserve[..., p] + charge
         - gen <= cap * p_max * dt`` (reducing scheduled discharging and/or
         increasing charging up to the inverter limit).
@@ -279,13 +348,18 @@ class AddReserveConstraints:
             )
             return model.add_linear_constraint(lhs, poi.Leq, 0)
         p_min_pu = self._p_min_pu.get((te, z, y, m, h), 0)
+        if te in self._uc_eligible_techs:
+            u = float(self._uc_unit_size.get(te, 1.0))
+            min_bound = model.online[h, m, y, z, te] * u * p_min_pu * dt
+        else:
+            min_bound = model.cap_existing[y, z, te] * p_min_pu * dt
         lhs = (
             poi.quicksum(
                 model.reserve[h, m, y, z, te, p]
                 for p in elig_down
             )
             - model.gen[h, m, y, z, te]
-            + model.cap_existing[y, z, te] * p_min_pu * dt
+            + min_bound
         )
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 

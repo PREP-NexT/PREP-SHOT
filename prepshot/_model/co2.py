@@ -59,9 +59,12 @@ class AddCo2EmissionConstraints:
             Model object depending on the solver.
 
         """
+        from prepshot._model.heat_rate import heat_rate_segments_by_tech
+
         self.model = model
         self._emission_scale = self._EMISSION_SCALE
         model._emission_scale = self._emission_scale
+        self._hr_segs_by_tech = heat_rate_segments_by_tech(model)
         inv_scale = 1.0 / self._emission_scale
 
         model.carbon_offset = model.add_variables(
@@ -165,16 +168,28 @@ class AddCo2EmissionConstraints:
         scale = self._emission_scale
 
         for y, z in sorted(needed_yz):
-            emitting = []
+            emitting_flat = []
+            emitting_seg = []
             for te in model.zone_techs.get(z, []):
                 ef = ef_map[te, y]
-                if ef != 0.0:
-                    emitting.append((te, ef / (w * scale)))
-            if not emitting:
+                if ef == 0.0:
+                    continue
+                base_coeff = ef / (w * scale)
+                segs = self._hr_segs_by_tech.get(te)
+                if segs:
+                    for s_idx, (_, mult) in enumerate(segs, start=1):
+                        emitting_seg.append((te, s_idx, base_coeff * float(mult)))
+                else:
+                    emitting_flat.append((te, base_coeff))
+            if not emitting_flat and not emitting_seg:
                 self._raw_em_kt[(y, z)] = None
                 continue
 
-            var_lb = 0.0 if all(c >= 0.0 for _, c in emitting) else -np.inf
+            all_coeffs = (
+                [c for _, c in emitting_flat]
+                + [c for _, _, c in emitting_seg]
+            )
+            var_lb = 0.0 if all(c >= 0.0 for c in all_coeffs) else -np.inf
 
             # Level 1: 24-step daily aggregation
             daily_vars = []
@@ -183,8 +198,10 @@ class AddCo2EmissionConstraints:
                 d_var = model.add_variable(lb=var_lb)
                 expr = poi.ExprBuilder()
                 for h, m in chunk:
-                    for te, coeff in emitting:
+                    for te, coeff in emitting_flat:
                         expr += coeff * model.gen[h, m, y, z, te]
+                    for te, s_idx, coeff in emitting_seg:
+                        expr += coeff * model.gen_segment[h, m, y, z, te, s_idx]
                 expr -= d_var
                 model.add_linear_constraint(expr, poi.Eq, 0)
                 daily_vars.append(d_var)
@@ -328,6 +345,19 @@ class AddCo2EmissionConstraints:
         if ef == 0:
             return poi.ExprBuilder(0)
         w = model.params['weight']
+        segs = self._hr_segs_by_tech.get(te)
+        if segs:
+            # Combustion emissions scale with fuel burn: weight each
+            # piecewise heat-rate segment by its relative heat-rate multiplier.
+            gen_seg = model.gen_segment
+            expr = poi.ExprBuilder()
+            for s_idx, (_, mult) in enumerate(segs, start=1):
+                expr += (ef * float(mult) / w) * poi.quicksum(
+                    gen_seg[h, m, y, z, te, s_idx]
+                    for m in model.month
+                    for h in model.hour
+                )
+            return expr
         gen = model.gen
         return (ef / w) * poi.quicksum(
             gen[h, m, y, z, te]

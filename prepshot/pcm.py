@@ -447,9 +447,16 @@ def _extract_window_state(
         eligible_techs = {t for t, v in elig.items() if bool(v)}
         min_up_dict = full_params.get('uc_min_up_time') or {}
         min_down_dict = full_params.get('uc_min_down_time') or {}
+        dt_uc = float(full_params.get('dt', 1.0))
         max_lookback = max(
-            [int(min_up_dict.get(t, 1)) for t in eligible_techs]
-            + [int(min_down_dict.get(t, 1)) for t in eligible_techs]
+            [
+                max(1, math.ceil(float(min_up_dict.get(t, 1)) / dt_uc))
+                for t in eligible_techs
+            ]
+            + [
+                max(1, math.ceil(float(min_down_dict.get(t, 1)) / dt_uc))
+                for t in eligible_techs
+            ]
             + [1]
         )
         m0 = model.month[0]

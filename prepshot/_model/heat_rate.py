@@ -207,6 +207,28 @@ class AddHeatRateConstraints:
         return model.add_linear_constraint(lhs, poi.Eq, 0)
 
 
+def heat_rate_segments_by_tech(model) -> dict:
+    """Return ``{tech: [(frac_max, multiplier), ...]}`` sorted by ``frac_max``
+    when piecewise-linear heat rates are enabled and ``model.gen_segment``
+    exists; otherwise return an empty dict.
+    """
+    if not model.params.get('is_piecewise_heat_rate', False):
+        return {}
+    if not hasattr(model, 'gen_segment'):
+        return {}
+    df = model.params.get('heat_rate')
+    if df is None or not hasattr(df, 'iterrows') or df.empty:
+        return {}
+    segs_by_tech = {}
+    for tech, grp in df.groupby('tech'):
+        segs_by_tech[str(tech)] = list(
+            grp.sort_values('frac_max')[
+                ['frac_max', 'multiplier']
+            ].itertuples(index=False, name=None)
+        )
+    return segs_by_tech
+
+
 def build_heat_rate_fuel_breakdown(model) -> dict:
     """Return per-``(year, zone, tech)`` NPV fuel cost expressions for
     technologies using a piecewise-linear heat-rate curve.
@@ -215,26 +237,13 @@ def build_heat_rate_fuel_breakdown(model) -> dict:
     curves are loaded.
     """
     breakdown = {}
-    if not model.params.get('is_piecewise_heat_rate', False):
-        return breakdown
-    if not hasattr(model, 'gen_segment'):
-        return breakdown
-
-    df = model.params.get('heat_rate')
-    if df is None or not hasattr(df, 'iterrows') or df.empty:
+    segs_by_tech = heat_rate_segments_by_tech(model)
+    if not segs_by_tech:
         return breakdown
 
     fuel_price = model.params.get('fuel_price') or {}
     vf = model.params['var_factor']
     w = model.params['weight']
-
-    segs_by_tech = {}
-    for tech, grp in df.groupby('tech'):
-        segs_by_tech[tech] = list(
-            grp.sort_values('frac_max')[
-                ['frac_max', 'multiplier']
-            ].itertuples(index=False, name=None)
-        )
 
     tech_set = set(model.tech)
     for te, segs in segs_by_tech.items():

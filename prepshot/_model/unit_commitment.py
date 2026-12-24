@@ -77,6 +77,8 @@ All optional (rows missing or files missing -> safe defaults):
 * ``tech_startup_cost.csv`` -- ``tech, value`` ($/MW). Default ``0``.
 * ``tech_no_load_cost.csv`` -- ``tech, value`` ($/MW-h). Default ``0``.
 """
+import math
+
 import pyoptinterface as poi
 
 from prepshot.utils import sparse_tupledict
@@ -115,25 +117,15 @@ class AddUnitCommitmentConstraints:
             if relax == 'integer' else poi.VariableDomain.Continuous
         )
 
-        # Per-(zone, tech) integer count of units in the existing cluster.
-        # cap_existing is an ExprBuilder; we use the *params* ['existing_
-        # fleet'] dict directly so this stays a Python integer.
-        self.n_units = {}
-        fleet = model.params.get('existing_fleet') or {}
-        for z in model.zone:
-            for te in model.tech:
-                if not self.is_eligible[te]:
-                    continue
-                u = float(self.unit_size.get(te, 1.0))
-                if u <= 0:
-                    self.n_units[(z, te)] = 0
-                    continue
-                # Sum capacity across commission years for this (zone, tech)
-                cap_mw = sum(
-                    float(cap) for (t, zz, _cy), cap in fleet.items()
-                    if t == te and zz == z
-                )
-                self.n_units[(z, te)] = int(cap_mw / u + 1e-6)
+        # Expose UC metadata on model so downstream modules (e.g. reserve.py)
+        # can gate spinning/downward headroom on ``model.online``.
+        model.uc_eligible_techs = {
+            t for t, ok in self.is_eligible.items() if ok
+        }
+        model.uc_unit_size = {
+            t: float(self.unit_size.get(t, 1.0))
+            for t in model.uc_eligible_techs
+        }
 
         # p_max_pu / p_min_pu lookups (same source as generation.py).
         # Must be computed BEFORE make_tupledict invokes the rules.
@@ -188,8 +180,12 @@ class AddUnitCommitmentConstraints:
     # Rules
 
     def n_unit_bound_rule(self, h, m, y, z, te):
-        """``online[h] <= N_units`` and force online=startup=shutdown=0
-        for non-eligible (z, te) cells."""
+        """``unit_size * online[h] <= cap_existing[y, z, te]``.
+
+        Binding against ``model.cap_existing`` (a linear expression of
+        in-service existing fleet plus newly built ``cap_newtech``) keeps
+        UC consistent with both plant retirements and capacity expansion.
+        """
         model = self.model
         if not self.is_eligible[te]:
             # Lock all three to 0 so they don't drift in the LP relax.
@@ -198,10 +194,13 @@ class AddUnitCommitmentConstraints:
             return model.add_linear_constraint(
                 model.shutdown[h, m, y, z, te], poi.Eq, 0
             )
-        n = self.n_units.get((z, te), 0)
-        return model.add_linear_constraint(
-            model.online[h, m, y, z, te] - n, poi.Leq, 0
-        )
+        u = float(self.unit_size.get(te, 1.0))
+        if u <= 0:
+            return model.add_linear_constraint(
+                model.online[h, m, y, z, te], poi.Eq, 0
+            )
+        lhs = u * model.online[h, m, y, z, te] - model.cap_existing[y, z, te]
+        return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def state_evolution_rule(self, h, m, y, z, te):
         """``online[h] - online[h-1] = startup[h] - shutdown[h]``.
@@ -270,32 +269,34 @@ class AddUnitCommitmentConstraints:
         return model.add_linear_constraint(lhs, poi.Geq, 0)
 
     def min_up_rule(self, h, m, y, z, te):
-        """``online[h] >= sum_{i=0..MinUp-1} startup[h-i]`` -- if a
-        unit started in any of the last MinUp hours, it must be
-        online now.
+        """``online[h] >= sum_{i=0..MinUpSteps-1} startup[h-i]`` -- if a
+        unit started in any of the last ``ceil(MinUp / dt)`` steps, it
+        must be online now.
 
-        The lookback spans absolute hours ``[h - mu + 1, h]``.  Hours
-        that fall inside the current window pull
-        ``model.startup[h_abs, ...]``; hours that fall before the
-        window's first hour pull the carried-over count from
+        The lookback spans absolute steps ``[h - mu_steps + 1, h]``.
+        Steps that fall inside the current window pull
+        ``model.startup[h_abs, ...]``; steps that fall before the
+        window's first step pull the carried-over count from
         ``params['prior_uc_startup'][(z, te, h_abs)]`` (populated by
         the previous PCM window's ``_extract_window_state``).
         Missing prior values default to 0, equivalent to "no startup
-        recorded that hour" -- a safe under-count that only affects
-        very early hours of the first run.
+        recorded that step" -- a safe under-count that only affects
+        very early steps of the first run.
         """
         model = self.model
         if not self.is_eligible[te]:
             return None
-        mu = int(self.min_up.get(te, 1))
-        if mu <= 1:
-            return None  # 1-hour min-up = no real constraint
+        dt = float(model.params['dt'])
+        mu_hours = float(self.min_up.get(te, 1))
+        mu_steps = max(1, math.ceil(mu_hours / dt))
+        if mu_steps <= 1:
+            return None  # 1-step min-up = no real constraint
         h0 = model.hour[0]
-        in_window = [hh for hh in range(h - mu + 1, h + 1) if hh >= h0]
+        in_window = [hh for hh in range(h - mu_steps + 1, h + 1) if hh >= h0]
         prior_starts = (model.params.get('prior_uc_startup') or {})
         prior_total = sum(
             float(prior_starts.get((z, te, hh), 0.0))
-            for hh in range(h - mu + 1, h0)
+            for hh in range(h - mu_steps + 1, h0)
         )
         if not in_window and prior_total == 0.0:
             return None
@@ -309,36 +310,43 @@ class AddUnitCommitmentConstraints:
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 
     def min_down_rule(self, h, m, y, z, te):
-        """``(N_units - online[h]) >= sum_{i=0..MinDown-1} shutdown[h-i]``.
+        """``unit_size * (online[h] + sum_{i=0..MinDownSteps-1} shutdown[h-i])
+        <= cap_existing[y, z, te]``.
 
-        Symmetric to ``min_up_rule``: the lookback over absolute hours
-        ``[h - md + 1, h]`` pulls in-window shutdowns from
+        Symmetric to ``min_up_rule``: the lookback over
+        ``ceil(MinDown / dt)`` steps pulls in-window shutdowns from
         ``model.shutdown`` and pre-window shutdowns from
         ``params['prior_uc_shutdown'][(z, te, h_abs)]``.
         """
         model = self.model
         if not self.is_eligible[te]:
             return None
-        md = int(self.min_down.get(te, 1))
-        if md <= 1:
+        dt = float(model.params['dt'])
+        md_hours = float(self.min_down.get(te, 1))
+        md_steps = max(1, math.ceil(md_hours / dt))
+        if md_steps <= 1:
+            return None
+        u = float(self.unit_size.get(te, 1.0))
+        if u <= 0:
             return None
         h0 = model.hour[0]
-        in_window = [hh for hh in range(h - md + 1, h + 1) if hh >= h0]
+        in_window = [hh for hh in range(h - md_steps + 1, h + 1) if hh >= h0]
         prior_shuts = (model.params.get('prior_uc_shutdown') or {})
         prior_total = sum(
             float(prior_shuts.get((z, te, hh), 0.0))
-            for hh in range(h - md + 1, h0)
+            for hh in range(h - md_steps + 1, h0)
         )
         if not in_window and prior_total == 0.0:
             return None
-        n = self.n_units.get((z, te), 0)
         lhs = (
-            model.online[h, m, y, z, te]
-            + poi.quicksum(
-                model.shutdown[hh, m, y, z, te] for hh in in_window
+            u * (
+                model.online[h, m, y, z, te]
+                + poi.quicksum(
+                    model.shutdown[hh, m, y, z, te] for hh in in_window
+                )
+                + prior_total
             )
-            + prior_total
-            - n
+            - model.cap_existing[y, z, te]
         )
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 

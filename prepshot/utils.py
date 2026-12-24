@@ -178,7 +178,7 @@ def calc_inv_cost_factor(
     dep_period : int,
     interest_rate : float,
     year_built : int,
-    discount_rate : int,
+    discount_rate : float,
     year_min : int,
     year_max : int
 ) -> float:
@@ -229,7 +229,10 @@ def calc_inv_cost_factor(
     0.595856
 
     """
-    check_positive(dep_period, interest_rate, year_built, year_min, year_max)
+    check_positive(
+        dep_period, interest_rate, year_built, discount_rate,
+        year_min, year_max,
+    )
     if (year_max < year_min) or (year_max < year_built)                      \
         or (year_built < year_min):
         raise ValueError("Invalid year values.")

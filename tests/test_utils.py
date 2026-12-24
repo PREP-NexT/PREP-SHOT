@@ -63,6 +63,10 @@ class TestUtils(unittest.TestCase):
                 expected,
                 places=12,
             )
+        with self.assertRaises(ValueError):
+            calc_inv_cost_factor(20, 0.05, 2025, 0.0, 2020, 2050)
+        with self.assertRaises(ValueError):
+            calc_inv_cost_factor(20, 0.05, 2025, -0.05, 2020, 2050)
 
     def test_calc_period_lengths(self):
         """Test per-year stage lengths for uniform and non-uniform grids."""

@@ -72,12 +72,12 @@ def compute_error(
     float
         The error of the water head.
     """
-    new_waterhead[new_waterhead <= 0] = 1
+    denom = new_waterhead.where(new_waterhead > 0, 1.0)
     error = (
         abs(new_waterhead - old_waterhead)
-        / new_waterhead
+        / denom
     ).mean(axis='columns').mean()
-    return error
+    return float(error)
 
 def process_model_solution(
     model : object, stations : List[str], year : List[int], month : List[int],

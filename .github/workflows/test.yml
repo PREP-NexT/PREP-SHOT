@@ -59,6 +59,7 @@ jobs:
           python -m unittest discover -s tests -p "test_numerical_scaling.py" -v
           python -m unittest discover -s tests -p "test_p0_fixes.py" -v
           python -m unittest discover -s tests -p "test_p1_performance_and_sparsity.py" -v
+          python -m unittest discover -s tests -p "test_p2_consistency_and_repro.py" -v
           python -m unittest discover -s tests -p "test_pjm5_benchmark.py" -v
 
       - name: Run end-to-end regression test

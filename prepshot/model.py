@@ -348,12 +348,16 @@ def define_constraints(model : object) -> None:
     AddGenerationConstraints(model)
     AddTransmissionConstraints(model)
     AddDCFlowConstraints(model)
+    # Heat-rate segments must be created before CO2 so piecewise heat-rate
+    # multipliers scale combustion emissions consistently with fuel burn.
+    AddHeatRateConstraints(model)
     AddCo2EmissionConstraints(model)
     AddStorageConstraints(model)
     AddHydropowerConstraints(model)
-    AddReserveConstraints(model)
+    # Unit commitment must be created before reserves so spinning/regulation
+    # headroom and minimum-output downward headroom can bind to model.online.
     AddUnitCommitmentConstraints(model)
-    AddHeatRateConstraints(model)
+    AddReserveConstraints(model)
     AddDemandConstraints(model)
 
 @timer

@@ -406,7 +406,7 @@ def extract_sets(data_store : dict) -> None:
     data_store["month"] = sorted({
         i[2] for i in data_store["demand"].keys() if isinstance(i[2], int)
     })
-    data_store["zone"] = list({i[0] for i in data_store["demand"].keys()})
+    data_store["zone"] = sorted({i[0] for i in data_store["demand"].keys()})
     data_store["tech"] = data_store["technologies"]["tech"].tolist()
 
 
