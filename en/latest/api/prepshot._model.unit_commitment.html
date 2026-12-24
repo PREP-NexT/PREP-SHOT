@@ -537,6 +537,7 @@
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1061,9 +1062,10 @@ cluster = one unit at full cap, equivalent to LP behaviour).</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_down_rule">
 <span class="sig-name descname"><span class="pre">min_down_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/unit_commitment.html#AddUnitCommitmentConstraints.min_down_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_down_rule" title="Permalink to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(N_units</span> <span class="pre">-</span> <span class="pre">online[h])</span> <span class="pre">&gt;=</span> <span class="pre">sum_{i=0..MinDown-1}</span> <span class="pre">shutdown[h-i]</span></code>.</p>
-<p>Symmetric to <code class="docutils literal notranslate"><span class="pre">min_up_rule</span></code>: the lookback over absolute hours
-<code class="docutils literal notranslate"><span class="pre">[h</span> <span class="pre">-</span> <span class="pre">md</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">h]</span></code> pulls in-window shutdowns from
+<dd><p><code class="docutils literal notranslate"><span class="pre">unit_size</span> <span class="pre">*</span> <span class="pre">(online[h]</span> <span class="pre">+</span> <span class="pre">sum_{i=0..MinDownSteps-1}</span> <span class="pre">shutdown[h-i])</span>
+<span class="pre">&lt;=</span> <span class="pre">cap_existing[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code>.</p>
+<p>Symmetric to <code class="docutils literal notranslate"><span class="pre">min_up_rule</span></code>: the lookback over
+<code class="docutils literal notranslate"><span class="pre">ceil(MinDown</span> <span class="pre">/</span> <span class="pre">dt)</span></code> steps pulls in-window shutdowns from
 <code class="docutils literal notranslate"><span class="pre">model.shutdown</span></code> and pre-window shutdowns from
 <code class="docutils literal notranslate"><span class="pre">params['prior_uc_shutdown'][(z,</span> <span class="pre">te,</span> <span class="pre">h_abs)]</span></code>.</p>
 </dd></dl>
@@ -1071,25 +1073,27 @@ cluster = one unit at full cap, equivalent to LP behaviour).</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_up_rule">
 <span class="sig-name descname"><span class="pre">min_up_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/unit_commitment.html#AddUnitCommitmentConstraints.min_up_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_up_rule" title="Permalink to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">online[h]</span> <span class="pre">&gt;=</span> <span class="pre">sum_{i=0..MinUp-1}</span> <span class="pre">startup[h-i]</span></code> -- if a
-unit started in any of the last MinUp hours, it must be
-online now.</p>
-<p>The lookback spans absolute hours <code class="docutils literal notranslate"><span class="pre">[h</span> <span class="pre">-</span> <span class="pre">mu</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">h]</span></code>.  Hours
-that fall inside the current window pull
-<code class="docutils literal notranslate"><span class="pre">model.startup[h_abs,</span> <span class="pre">...]</span></code>; hours that fall before the
-window's first hour pull the carried-over count from
+<dd><p><code class="docutils literal notranslate"><span class="pre">online[h]</span> <span class="pre">&gt;=</span> <span class="pre">sum_{i=0..MinUpSteps-1}</span> <span class="pre">startup[h-i]</span></code> -- if a
+unit started in any of the last <code class="docutils literal notranslate"><span class="pre">ceil(MinUp</span> <span class="pre">/</span> <span class="pre">dt)</span></code> steps, it
+must be online now.</p>
+<p>The lookback spans absolute steps <code class="docutils literal notranslate"><span class="pre">[h</span> <span class="pre">-</span> <span class="pre">mu_steps</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">h]</span></code>.
+Steps that fall inside the current window pull
+<code class="docutils literal notranslate"><span class="pre">model.startup[h_abs,</span> <span class="pre">...]</span></code>; steps that fall before the
+window's first step pull the carried-over count from
 <code class="docutils literal notranslate"><span class="pre">params['prior_uc_startup'][(z,</span> <span class="pre">te,</span> <span class="pre">h_abs)]</span></code> (populated by
 the previous PCM window's <code class="docutils literal notranslate"><span class="pre">_extract_window_state</span></code>).
 Missing prior values default to 0, equivalent to &quot;no startup
-recorded that hour&quot; -- a safe under-count that only affects
-very early hours of the first run.</p>
+recorded that step&quot; -- a safe under-count that only affects
+very early steps of the first run.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.unit_commitment.AddUnitCommitmentConstraints.n_unit_bound_rule">
 <span class="sig-name descname"><span class="pre">n_unit_bound_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/unit_commitment.html#AddUnitCommitmentConstraints.n_unit_bound_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot._model.unit_commitment.AddUnitCommitmentConstraints.n_unit_bound_rule" title="Permalink to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">online[h]</span> <span class="pre">&lt;=</span> <span class="pre">N_units</span></code> and force online=startup=shutdown=0
-for non-eligible (z, te) cells.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">unit_size</span> <span class="pre">*</span> <span class="pre">online[h]</span> <span class="pre">&lt;=</span> <span class="pre">cap_existing[y,</span> <span class="pre">z,</span> <span class="pre">te]</span></code>.</p>
+<p>Binding against <code class="docutils literal notranslate"><span class="pre">model.cap_existing</span></code> (a linear expression of
+in-service existing fleet plus newly built <code class="docutils literal notranslate"><span class="pre">cap_newtech</span></code>) keeps
+UC consistent with both plant retirements and capacity expansion.</p>
 </dd></dl>
 
 <dl class="py method">

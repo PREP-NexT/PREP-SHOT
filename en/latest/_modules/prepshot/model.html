@@ -529,6 +529,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1276,12 +1277,16 @@
     <span class="n">AddGenerationConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddTransmissionConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddDCFlowConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="c1"># Heat-rate segments must be created before CO2 so piecewise heat-rate</span>
+    <span class="c1"># multipliers scale combustion emissions consistently with fuel burn.</span>
+    <span class="n">AddHeatRateConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddCo2EmissionConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddStorageConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddHydropowerConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-    <span class="n">AddReserveConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="c1"># Unit commitment must be created before reserves so spinning/regulation</span>
+    <span class="c1"># headroom and minimum-output downward headroom can bind to model.online.</span>
     <span class="n">AddUnitCommitmentConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-    <span class="n">AddHeatRateConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">AddReserveConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">AddDemandConstraints</span><span class="p">(</span><span class="n">model</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="create_model"><a class="viewcode-back" href="../../api/prepshot.model.html#prepshot.model.create_model">[docs]</a><span class="nd">@timer</span>
