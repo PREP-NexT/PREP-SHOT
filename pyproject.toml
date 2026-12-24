@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,9 @@ name = "prepshot"
 dynamic = ["version"]
 description = "Pathways for Renewable Energy Planning coupling Short-term Hydropower OperaTion (PREP-SHOT)"
 readme = "README.md"
-requires-python = ">=3.10"
-license = {text = "GPL-3.0"}
+requires-python = ">=3.10,<3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [
     {name = "Zhanwei Liu", email = "liuzhanwei@u.nus.edu"},
 ]
@@ -16,12 +17,12 @@ keywords = ["energy-systems", "optimization", "hydropower", "linear-programming"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
@@ -69,7 +70,7 @@ Issues = "https://github.com/PREP-NexT/PREP-SHOT/issues"
 Changelog = "https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/Changelog.rst"
 
 [project.scripts]
-prepshot = "prepshot.cli:main"
+prepshot = "prepshot.cli:cli_main"
 
 [tool.setuptools.dynamic]
 version = {attr = "prepshot.__version__"}

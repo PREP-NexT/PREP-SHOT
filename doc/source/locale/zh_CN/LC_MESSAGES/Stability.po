@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"POT-Creation-Date: 2026-12-24 15:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -42,13 +42,19 @@ msgstr "v1.x 面向前沿研究使用；任何需要严格可复现的研究请�
 #: ../../source/Stability.rst:13
 msgid ""
 "The Python entry point ``prepshot.model.create_model(params)`` (also re-"
-"exported at the top level as ``prepshot.create_model(params)``) is "
-"**stable**; arguments and return type will not change in v1.x."
+"exported lazily at the top level alongside ``initialize_environment``, "
+"``solve_model``, ``save_result``, ``extract_results_non_hydro``, "
+"``extract_results_hydro``, ``run_cem``, ``run_pcm``, and "
+"``init_scenario``) is **stable**; ``create_model`` arguments and return "
+"type will not change in v1.x."
 msgstr ""
-"Python 入口函数 ``prepshot.model.create_model(params)`` （同时在顶层导出为 "
-"``prepshot.create_model(params)`` ）保持 **稳定** ；其参数与返回类型在 v1.x 期间不会变更。"
+"Python 入口函数 ``prepshot.model.create_model(params)`` （与 "
+"``initialize_environment`` 、 ``solve_model`` 、 ``save_result`` 、 "
+"``extract_results_non_hydro`` 、 ``extract_results_hydro`` 、 ``run_cem`` 、"
+" ``run_pcm`` 及 ``init_scenario`` 一同在顶层懒加载导出）保持 **稳定** ； ``create_model`` "
+"的参数与返回类型在 v1.x 期间不会变更。"
 
-#: ../../source/Stability.rst:16
+#: ../../source/Stability.rst:19
 msgid ""
 "The ``params.json`` input schema is **evolving** and tracked by "
 "``_schema_version`` (currently ``2``). Breaking changes can land on minor"
@@ -57,7 +63,7 @@ msgstr ""
 "``params.json`` 输入模式处于 **演进期** ，通过 ``_schema_version`` （当前为 ``2`` "
 "）进行版本追踪。v1.x 的次版本更新可能引入破坏性模式变更，详见更新日志（Changelog）。"
 
-#: ../../source/Stability.rst:19
+#: ../../source/Stability.rst:22
 msgid ""
 "The pluggable matrix-solver extension surface (``prepshot.backends`` and "
 "the ``prepshot.solvers`` entry-point group) is **evolving** within v1.x."
@@ -65,29 +71,29 @@ msgstr ""
 "可插拔矩阵求解器扩展接口（ ``prepshot.backends`` 与 ``prepshot.solvers`` 入口点组）在 v1.x "
 "期间处于 **演进期** 。"
 
-#: ../../source/Stability.rst:22
+#: ../../source/Stability.rst:25
 msgid ""
 "The ``prepshot/_model/`` sub-package internals (constraint classes, rule "
 "methods) are **internal**; they may change without notice."
 msgstr "``prepshot/_model/`` 子包内部实现（约束类与规则方法）属于 **内部接口** ，可能在不另行通知的情况下调整。"
 
-#: ../../source/Stability.rst:26
+#: ../../source/Stability.rst:29
 msgid "v2.0 -- stable (planned)"
 msgstr "v2.0 —— 稳定版（规划中）"
 
-#: ../../source/Stability.rst:28
+#: ../../source/Stability.rst:31
 msgid "When the input schema and Python API both feel right:"
 msgstr "待输入模式与 Python API 均趋于成熟后："
 
-#: ../../source/Stability.rst:30
+#: ../../source/Stability.rst:33
 msgid "Both surfaces will be promised stable."
 msgstr "输入模式与 Python API 均提供长期稳定性承诺。"
 
-#: ../../source/Stability.rst:31
+#: ../../source/Stability.rst:34
 msgid "Breaking changes will require a major version bump."
 msgstr "任何破坏性变更均需升级主版本号。"
 
-#: ../../source/Stability.rst:32
+#: ../../source/Stability.rst:35
 msgid ""
 "A migration registry (``prepshot/migrations/``) will be in place so that "
 "future schema bumps come with automated migrations."

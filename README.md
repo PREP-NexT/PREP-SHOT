@@ -69,13 +69,22 @@ For a local setup follow the steps below.
     pip install -e .
     ```
 
-    Requires Python 3.10–3.12 (`pip install -e .` installs PREP-SHOT in editable mode together with all runtime dependencies from `pyproject.toml`; you can also install dependencies directly via `pip install -r requirements.txt`).
+    Requires Python 3.10–3.13 (`pip install -e .` installs PREP-SHOT in editable mode together with all runtime dependencies from `pyproject.toml`; you can also install dependencies directly via `pip install -r requirements.txt`).
 
-    A PyPI release is planned with v2.0; until then, use `pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>` to pin a specific version.
+    To install a specific release directly from GitHub without cloning, use `pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>` (PyPI publishing is configured via `.github/workflows/publish.yml`).
 
 3. Run your first model
 
-    Each subdirectory of `examples/` is a self-contained scenario (`config.json` + `params.json` + `input/`). Pick a CEM scenario and run from inside it:
+    To scaffold a minimal, self-contained 2-zone starter scenario anywhere on disk (ideal when installed as a package without cloning `examples/`):
+
+    ```bash
+    prepshot init my_case
+    cd my_case
+    prepshot                   # capacity expansion (CEM)
+    python -m prepshot.pcm .   # rolling-horizon dispatch (PCM)
+    ```
+
+    Or pick one of the 10 full scenarios shipped under `examples/` (`config.json` + `params.json` + `input/`):
 
     ```bash
     cd examples/three_zone     # or southeast_asia, thailand

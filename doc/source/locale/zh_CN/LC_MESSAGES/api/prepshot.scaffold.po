@@ -1,0 +1,78 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 15:21+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api/prepshot.scaffold.rst:2
+msgid "scaffold"
+msgstr ""
+
+#: of prepshot.scaffold:1
+msgid "Lightweight starter scenario generator (``prepshot init``)."
+msgstr ""
+
+#: of prepshot.scaffold:3
+msgid ""
+"Creates a self-contained, minimal 2-zone / 2-year / 24-hour PREP-SHOT "
+"scenario directory using the canonical ``_schema_version: 2`` input "
+"layout so users who install PREP-SHOT from PyPI (without cloning the "
+"multi-megabyte ``examples/`` tree) can run their first CEM and PCM solves"
+" in seconds."
+msgstr ""
+
+#: of prepshot.scaffold.init_scenario:1
+msgid "Create a minimal, runnable 2-zone PREP-SHOT starter scenario."
+msgstr ""
+
+#: of prepshot.scaffold.init_scenario:3
+msgid ""
+"The generated directory contains ``config.json``, ``params.json`` "
+"(``_schema_version: 2``), and ``input/*.csv`` for a 2-zone (``North`` / "
+"``South``), 2-year (``2025``, ``2030``), 24-hour system with ``Gas``, "
+"``Solar``, ``Battery``, and one inter-zone transmission corridor. Both "
+"CEM (``prepshot``) and rolling PCM (``python -m prepshot.pcm .``) solve "
+"cleanly out of the box with HiGHS."
+msgstr ""
+
+#: ../../source/api/prepshot.scaffold.rst
+msgid "Parameters"
+msgstr ""
+
+#: of prepshot.scaffold.init_scenario:11
+msgid "Directory to create. Defaults to ``\"prepshot_scenario\"``."
+msgstr ""
+
+#: of prepshot.scaffold.init_scenario:13
+msgid ""
+"Allow writing into an existing non-empty directory. Defaults to ``False``"
+" (raises ``FileExistsError`` if non-empty)."
+msgstr ""
+
+#: ../../source/api/prepshot.scaffold.rst
+msgid "Returns"
+msgstr ""
+
+#: of prepshot.scaffold.init_scenario:17
+msgid "Resolved path to the created scenario directory."
+msgstr ""
+
+#: ../../source/api/prepshot.scaffold.rst
+msgid "Return type"
+msgstr ""
+

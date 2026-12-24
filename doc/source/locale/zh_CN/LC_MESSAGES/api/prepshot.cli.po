@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 15:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.cli.rst:2
 msgid "cli"
@@ -31,11 +31,11 @@ msgstr ""
 msgid "Run as a console script after ``pip install``::"
 msgstr ""
 
-#: of prepshot.cli:7
+#: of prepshot.cli:10
 msgid "Or as a Python module::"
 msgstr ""
 
-#: of prepshot.cli:11
+#: of prepshot.cli:15
 msgid ""
 "Both forms look for ``config.json`` and ``params.json`` in the current "
 "working directory by default. The legacy entry point (``python run.py``) "
@@ -43,10 +43,10 @@ msgid ""
 msgstr ""
 
 #: of prepshot.cli.main:1
-msgid "Run a full PREP-SHOT solve."
+msgid "Run a full PREP-SHOT solve (or handle CLI subcommands)."
 msgstr ""
 
-#: of prepshot.cli.main
+#: ../../source/api/prepshot.cli.rst
 msgid "Parameters"
 msgstr ""
 
@@ -56,17 +56,26 @@ msgid ""
 " current working directory."
 msgstr ""
 
-#: of prepshot.cli.main
+#: ../../source/api/prepshot.cli.rst
 msgid "Returns"
 msgstr ""
 
 #: of prepshot.cli.main:7
 msgid ""
-"``True`` if the model solved to optimality and results were saved, "
-"``False`` otherwise."
+"``True`` if the model solved to optimality and results were saved (or a "
+"CLI utility command succeeded), ``False`` otherwise."
 msgstr ""
 
-#: of prepshot.cli.main
+#: ../../source/api/prepshot.cli.rst
 msgid "Return type"
 msgstr ""
+
+#~ msgid "Run a full PREP-SHOT solve."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``True`` if the model solved to "
+#~ "optimality and results were saved, "
+#~ "``False`` otherwise."
+#~ msgstr ""
 
