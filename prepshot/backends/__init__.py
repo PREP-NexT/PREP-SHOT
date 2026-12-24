@@ -39,6 +39,7 @@ __all__ = [
     "POI_SOLVERS",
     "SolveResult",
     "TerminationStatus",
+    "apply_solver_parameters",
     "create_solver_model",
     "get_driver",
     "get_solver_backend",
@@ -46,6 +47,8 @@ __all__ = [
     "register_driver",
     "resolve_backend",
 ]
+
+_SOLVER_META_KEYS = frozenset({"solver", "solver_path", "backend"})
 
 
 class MatrixSolverFactory:
@@ -112,12 +115,30 @@ def get_solver_backend(
     return MatrixSolverFactory(solver_name, solver_path=solver_path)
 
 
+def apply_solver_parameters(model: Any, solver_cfg: Dict[str, Any]) -> None:
+    """Forward solver-specific options from ``solver_cfg`` to ``model``.
+
+    For PyOptInterface HiGHS (``solver == 'highs'`` on the ``'poi'`` backend),
+    HiGHS's own algorithm selector option is also named ``'solver'``, which
+    collides with PREP-SHOT's backend selector key. Matching ``highs_matrix``,
+    ``'method'`` (e.g. ``'ipm'``, ``'simplex'``, ``'pdlp'``, ``'choose'``) is
+    translated to HiGHS's raw ``'solver'`` option.
+    """
+    solver_name = str(solver_cfg.get("solver", "")).strip().lower()
+    is_poi_highs = solver_name == "highs" and not isinstance(model, MatrixModel)
+    for key, value in solver_cfg.items():
+        if key in _SOLVER_META_KEYS:
+            continue
+        if is_poi_highs and key == "method":
+            model.set_raw_parameter("solver", str(value))
+        else:
+            model.set_raw_parameter(key, value)
+
+
 def create_solver_model(params: Dict[str, Any]) -> Any:
     """Create and configure a solver model from ``params``."""
     solver_factory = get_solver_backend(params)
     model = solver_factory.Model()
     model.params = params
-    for key, value in params["solver"].items():
-        if key not in ("solver", "solver_path", "backend"):
-            model.set_raw_parameter(key, value)
+    apply_solver_parameters(model, params["solver"])
     return model

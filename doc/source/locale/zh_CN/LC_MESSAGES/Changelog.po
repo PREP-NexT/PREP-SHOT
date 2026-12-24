@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:17+0800\n"
+"POT-Creation-Date: 2026-12-24 17:26+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,19 +19,91 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/Changelog.rst:2
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2
 msgid "Changelog"
 msgstr ""
 
-#: ../../source/Changelog.rst:4
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:4
 msgid "Here, you'll find notable changes for each version of PREP-SHOT."
 msgstr ""
 
-#: ../../source/Changelog.rst:7
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:7
+msgid "Version 1.30.1 - December 24, 2026"
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:9
+msgid ""
+"Python library / notebook ergonomics and solver-import hygiene fixes "
+"following the initial PyPI release."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:13
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:81
+msgid "Fixed & Improved"
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:15
+msgid ""
+"**Lazy PyOptInterface solver imports:** Only import the configured solver"
+" submodule (e.g. ``pyoptinterface.highs``) instead of eagerly importing "
+"``copt``, ``gurobi``, and ``mosek`` at module load time, eliminating "
+"spurious COPT shared-library warnings when running HiGHS."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:19
+msgid ""
+"**Jupyter/IPython & library API ergonomics:** ``initialize_environment`` "
+"now accepts a scenario directory path (``str`` / ``Path``) directly in "
+"addition to the 3-key dict, uses ``parse_known_args`` (with optional "
+"``cli_args``) so Jupyter kernel flags such as ``-f`` no longer abort "
+"execution, and resolves relative ``output_folder`` and ``log/`` paths "
+"against the scenario directory instead of polluting the caller's CWD."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:25
+msgid ""
+"**NetCDF & notebook-extra resilience:** Added ``h5py>=3.8`` alongside "
+"``h5netcdf>=1.0`` in the ``notebook`` extra (and "
+"``doc/requirements.txt``), and added an automatic ``engine=\"scipy\"`` "
+"fallback in ``output_data.save_result`` when the default NetCDF backend "
+"raises ``ImportError``."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:30
+msgid ""
+"**Portable demand shadow-price extraction:** Updated "
+"``output_data.extract_results_non_hydro`` to extract "
+"``shadow_price_demand`` via ``ConstraintAttribute.Dual`` with fallbacks "
+"to ``get_constraint_dual`` and raw ``Pi``/``dual`` attributes, fixing "
+"missing shadow prices on commercial PyOptInterface backends such as "
+"Gurobi."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:36
+msgid ""
+"**HiGHS algorithm selection & hydro log-option handling:** Forwarded "
+"``solver_parameters.method`` (e.g. ``\"ipm\"``, ``\"simplex\"``, "
+"``\"pdlp\"``) to HiGHS's raw ``\"solver\"`` option on the PyOptInterface "
+"backend (matching ``highs_matrix``), preserved user-supplied solver "
+"logging / silence flags (e.g. ``output_flag``, ``OutputFlag``, "
+"``log_to_console``) during hydropower head iteration instead of forcing "
+"``Silent=False``, and generalized the non-optimal status warning in "
+"``head_iteration.py``."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:43
+msgid ""
+"**Partial dict overrides & log typo:** Guarded optional ``carbon_tax`` "
+"and ``carbon_offset_price`` lookups in ``cost.py`` against partial/empty "
+"dicts (avoiding ``KeyError`` during in-memory sweeps), and fixed "
+"``\"seds\"`` -> ``\"secs\"`` in ``prepshot.logs.timer``."
+msgstr ""
+
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:49
 msgid "Version 1.30.0 - December 24, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:9
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:51
 msgid ""
 "First official PyPI release (``pip install prepshot``), complete top-"
 "level Python API, built-in ``prepshot init`` starter scenario generator, "
@@ -39,28 +111,46 @@ msgid ""
 "EN/zh_CN documentation, and hardened CI/publishing workflows."
 msgstr ""
 
-#: ../../source/Changelog.rst:15 ../../source/Changelog.rst:66
-#: ../../source/Changelog.rst:142 ../../source/Changelog.rst:200
-#: ../../source/Changelog.rst:250 ../../source/Changelog.rst:307
-#: ../../source/Changelog.rst:347 ../../source/Changelog.rst:411
-#: ../../source/Changelog.rst:482 ../../source/Changelog.rst:563
-#: ../../source/Changelog.rst:667 ../../source/Changelog.rst:816
-#: ../../source/Changelog.rst:902 ../../source/Changelog.rst:989
-#: ../../source/Changelog.rst:1166 ../../source/Changelog.rst:1265
-#: ../../source/Changelog.rst:1315 ../../source/Changelog.rst:1385
-#: ../../source/Changelog.rst:1459 ../../source/Changelog.rst:1535
-#: ../../source/Changelog.rst:1592 ../../source/Changelog.rst:1659
-#: ../../source/Changelog.rst:1704 ../../source/Changelog.rst:1739
-#: ../../source/Changelog.rst:1833 ../../source/Changelog.rst:1912
-#: ../../source/Changelog.rst:2023 ../../source/Changelog.rst:2184
-#: ../../source/Changelog.rst:2227 ../../source/Changelog.rst:2286
-#: ../../source/Changelog.rst:2332 ../../source/Changelog.rst:2364
-#: ../../source/Changelog.rst:2385 ../../source/Changelog.rst:2416
-#: ../../source/Changelog.rst:2459 ../../source/Changelog.rst:2485
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:57
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:108
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:184
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:242
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:292
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:349
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:389
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:453
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:524
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:605
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:709
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:858
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:944
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1031
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1208
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1307
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1357
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1427
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1501
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1577
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1634
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1701
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1746
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1781
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1875
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1954
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2065
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2226
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2269
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2328
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2374
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2406
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2427
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2458
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2501
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2527
 msgid "Added"
 msgstr ""
 
-#: ../../source/Changelog.rst:17
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:59
 msgid ""
 "**PyPI packaging & Trusted Publishing (``pip install prepshot``):** "
 "Modernized ``pyproject.toml`` to PEP 639 SPDX licensing "
@@ -70,7 +160,7 @@ msgid ""
 "and OIDC Trusted Publishing for TestPyPI / PyPI."
 msgstr ""
 
-#: ../../source/Changelog.rst:23
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:65
 msgid ""
 "**Top-level lazy Python API & ``prepshot init`` CLI:** Re-exported "
 "``initialize_environment``, ``create_model``, ``solve_model``, "
@@ -80,7 +170,7 @@ msgid ""
 "(minimal 2-zone runnable CEM/PCM template) and ``prepshot --version``."
 msgstr ""
 
-#: ../../source/Changelog.rst:29
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:71
 #, python-brace-format
 msgid ""
 "**Complete CEM NetCDF exports:** Exported ``cost_carbon``, "
@@ -90,18 +180,14 @@ msgid ""
 "``storage_reservoir`` trajectories."
 msgstr ""
 
-#: ../../source/Changelog.rst:34
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:76
 msgid ""
 "**Scheduled external benchmarks workflow:** Added "
 "``.github/workflows/benchmarks.yml`` (weekly + manual dispatch) covering "
 "the Cambodia, Laos, IEEE RTS-79, and IEEE RTS-96 validation suites."
 msgstr ""
 
-#: ../../source/Changelog.rst:39
-msgid "Fixed & Improved"
-msgstr ""
-
-#: ../../source/Changelog.rst:41
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:83
 msgid ""
 "**Console-script POSIX exit code:** Added ``prepshot.cli.cli_main()`` so "
 "the ``prepshot`` CLI exits ``0`` on success (instead of ``sys.exit(True) "
@@ -109,7 +195,7 @@ msgid ""
 "library callers."
 msgstr ""
 
-#: ../../source/Changelog.rst:45
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:87
 msgid ""
 "**Documentation, examples, notebooks, and zh_CN i18n:** Aligned "
 "``Model_input_output.rst``, ``Mathematical_notations.rst``, "
@@ -123,11 +209,11 @@ msgid ""
 "Node 24-native major versions."
 msgstr ""
 
-#: ../../source/Changelog.rst:57
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:99
 msgid "Version 1.29.0 - December 24, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:59
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:101
 msgid ""
 "Large-scale 8,760-hour numerical conditioning and modeling speedups, "
 "``base_year`` NPV discounting with direct stage public-debt budgets, "
@@ -136,7 +222,7 @@ msgid ""
 "piecewise heat-rate CO2 accounting."
 msgstr ""
 
-#: ../../source/Changelog.rst:68
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:110
 msgid ""
 "**Configurable NPV discounting reference year "
 "(``general_parameters.base_year``):** Supports discounting all cost "
@@ -147,18 +233,18 @@ msgid ""
 "stage-length scaling."
 msgstr ""
 
-#: ../../source/Changelog.rst:74
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:116
 msgid ""
 "**Optional Excel export toggle (``general_parameters.save_excel``):** "
 "Defaults to ``true``; setting ``false`` skips multi-minute ``.xlsx`` "
 "writes on large 8,760-hour runs while still writing NetCDF outputs."
 msgstr ""
 
-#: ../../source/Changelog.rst:79
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:121
 msgid "Performance & Numerical Conditioning"
 msgstr ""
 
-#: ../../source/Changelog.rst:81
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:123
 #, python-brace-format
 msgid ""
 "**Default internal unit scaling & 3-level CO2 sparse tree:** Scaled "
@@ -169,7 +255,7 @@ msgid ""
 " external CSV/NetCDF outputs and expressions in physical units."
 msgstr ""
 
-#: ../../source/Changelog.rst:88
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:130
 msgid ""
 "**Eliminated :math:`O(N^2)` model-build bottlenecks:** Replaced all "
 "``tupledict.select()`` linear scans in ``cost.py``, ``co2.py``, and "
@@ -179,7 +265,7 @@ msgid ""
 "bounds (also fixing HiGHS 1.15+ errors on infinite RHS)."
 msgstr ""
 
-#: ../../source/Changelog.rst:94
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:136
 msgid ""
 "**Sparse 6-D reserves & ``cap_newtech``:** Built ``model.reserve`` and "
 "``model.cap_newtech`` sparsely over active eligible tuples instead of "
@@ -187,15 +273,19 @@ msgid ""
 "reserve variables by >5,000x)."
 msgstr ""
 
-#: ../../source/Changelog.rst:100 ../../source/Changelog.rst:159
-#: ../../source/Changelog.rst:1513 ../../source/Changelog.rst:1795
-#: ../../source/Changelog.rst:1998 ../../source/Changelog.rst:2372
-#: ../../source/Changelog.rst:2401 ../../source/Changelog.rst:2465
-#: ../../source/Changelog.rst:2492
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:142
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:201
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1555
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1837
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2040
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2414
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2443
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2507
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2534
 msgid "Fixed"
 msgstr ""
 
-#: ../../source/Changelog.rst:102
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:144
 msgid ""
 "**N-1 security-constrained DC-OPF (``is_n1_secure=True``):** Sparsified "
 "``dc_flow_cons``, ``trans_export_c``, ``dc_flow_c_cons``, "
@@ -203,14 +293,14 @@ msgid ""
 "and neighbour lists, fixing ``KeyError`` crashes on sparse networks."
 msgstr ""
 
-#: ../../source/Changelog.rst:106
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:148
 msgid ""
 "**Optional CSV scalar-default closure aliasing:** Early-bound default "
 "scalars in ``load_data.load_excel_data`` so multiple missing optional "
 "CSVs retain independent defaults."
 msgstr ""
 
-#: ../../source/Changelog.rst:109
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:151
 msgid ""
 "**PCM rolling-horizon dispatch:** Locked ``cap_newline`` in "
 "``_lock_no_expansion``; defaulted ``run_pcm`` / CLI ``horizon_h`` and "
@@ -220,14 +310,14 @@ msgid ""
 "time-indexed bounds without ``NaN`` or artificial 0.1% margins."
 msgstr ""
 
-#: ../../source/Changelog.rst:116
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:158
 msgid ""
 "**Zero-price hydro water conservation:** Pinned ``model.withdraw`` to "
 "``ub=0`` (and omitted it from water balance) when ``price <= 0`` so "
 "inflow cannot evaporate through an unpriced sink."
 msgstr ""
 
-#: ../../source/Changelog.rst:119
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:161
 msgid ""
 "**Multi-module physics & reproducibility:** Bound UC online / min-down "
 "limits to linear ``model.cap_existing`` (capturing retirements and new "
@@ -240,7 +330,7 @@ msgid ""
 "``discount_rate`` in ``calc_inv_cost_factor``."
 msgstr ""
 
-#: ../../source/Changelog.rst:128
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:170
 msgid ""
 "**Docs & security:** Upgraded ``doc/requirements.txt`` (clearing all 5 "
 "Dependabot alerts on ``setuptools`` and ``pygments``) and consolidated "
@@ -248,11 +338,11 @@ msgid ""
 "deployment."
 msgstr ""
 
-#: ../../source/Changelog.rst:134
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:176
 msgid "Version 1.28.0 - December 21, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:136
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:178
 msgid ""
 "Pluggable direct-CSR matrix solver backend (with GPU-accelerated NVIDIA "
 "cuOpt and ``prepshot.solvers`` entry-point discovery), modeling bug fixes"
@@ -260,7 +350,7 @@ msgid ""
 "plus package/documentation harmonization."
 msgstr ""
 
-#: ../../source/Changelog.rst:144
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:186
 msgid ""
 "**Pluggable matrix solver backend (PR #64):** New ``prepshot.backends`` "
 "package with a PyOptInterface-compatible ``MatrixModel`` that builds the "
@@ -270,7 +360,7 @@ msgid ""
 "``prepshot.solvers`` Python entry-point group."
 msgstr ""
 
-#: ../../source/Changelog.rst:150
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:192
 msgid ""
 "**Soft terminal storage penalty in PCM (PR #57):** Optional "
 "``pcm_parameters.terminal_storage_penalty`` prevents artificial end-of-"
@@ -278,14 +368,14 @@ msgid ""
 "infeasibility."
 msgstr ""
 
-#: ../../source/Changelog.rst:154
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:196
 msgid ""
 "**Fuel cost breakdown output (PR #62):** Exported ``cost_fuel_breakdown``"
 " (including piecewise heat-rate fuel costs) in result NetCDF/Excel "
 "outputs."
 msgstr ""
 
-#: ../../source/Changelog.rst:161
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:203
 msgid ""
 "**Storage & reserve physics (PR #56, #59, #60):** Enforced combined "
 "charge/discharge power capacity bound with ``p_max_pu`` for symmetric "
@@ -294,7 +384,7 @@ msgid ""
 "scaling."
 msgstr ""
 
-#: ../../source/Changelog.rst:166
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:208
 msgid ""
 "**Finance & discounting (PR #61, #63):** Constrained undiscounted upfront"
 " public-debt principal scaled by per-stage length ``delta_y`` (supporting"
@@ -302,14 +392,14 @@ msgid ""
 "to the exact same per-year discounting grid as ``calc_cost_factor``."
 msgstr ""
 
-#: ../../source/Changelog.rst:171
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:213
 msgid ""
 "**Transmission & solver setup (PR #62):** Enforced "
 "``transmission_lifetime`` retirements on newly built lines and fixed "
 "``solver_path`` handling."
 msgstr ""
 
-#: ../../source/Changelog.rst:174
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:216
 msgid ""
 "**CI, metadata & documentation (PR #58 + docs audit):** Updated CI to "
 "Python 3.10--3.12, harmonized package license metadata to GPL-3.0 and "
@@ -318,25 +408,29 @@ msgid ""
 "Mathematical Notations, How-To recipes, API reference, and citations."
 msgstr ""
 
-#: ../../source/Changelog.rst:182
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:224
 msgid "Version 1.27.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:184
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:226
 msgid ""
 "Sixth external benchmark: PyPSA's German single-day OPF (Brown et al. "
 "2018, JORS).  PREP-SHOT lands on EUR 4.72 M for the 24-hour dispatch on "
 "the SciGRID network, inside PyPSA's published EUR 4-5 M range."
 msgstr ""
 
-#: ../../source/Changelog.rst:190 ../../source/Changelog.rst:238
-#: ../../source/Changelog.rst:335 ../../source/Changelog.rst:399
-#: ../../source/Changelog.rst:471 ../../source/Changelog.rst:541
-#: ../../source/Changelog.rst:644 ../../source/Changelog.rst:764
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:232
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:280
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:377
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:441
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:513
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:583
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:686
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:806
 msgid "Why"
 msgstr ""
 
-#: ../../source/Changelog.rst:192
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:234
 msgid ""
 "Cambodia + Laos validate against an external Pyomo solver (PowNet); PJM "
 "5-bus / RTS-79 / RTS-96 validate against analytic merit-order benchmarks."
@@ -346,7 +440,7 @@ msgid ""
 "reference."
 msgstr ""
 
-#: ../../source/Changelog.rst:202
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:244
 msgid ""
 "``examples/pypsa_germany/`` -- single-bus aggregation of PyPSA's "
 "`scigrid-de <https://github.com/PyPSA/pypsa/tree/master/examples/networks"
@@ -358,7 +452,7 @@ msgid ""
 "Total Pmax = 172.5 GW; 24-hour energy = 1 210 GWh; peak load 58.4 GW."
 msgstr ""
 
-#: ../../source/Changelog.rst:211
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:253
 msgid ""
 "``examples/pypsa_germany/Germany.ipynb`` -- notebook with the citation, "
 "data conversion, run, and validation cells (per- carrier dispatch matches"
@@ -366,22 +460,27 @@ msgid ""
 "Coal marginal + Gas / Oil ~ 0)."
 msgstr ""
 
-#: ../../source/Changelog.rst:216
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:258
 msgid ""
 "``doc/source/Germany.ipynb`` -- symlink into the existing \"Validation "
 "Benchmarks\" toctree."
 msgstr ""
 
-#: ../../source/Changelog.rst:220 ../../source/Changelog.rst:276
-#: ../../source/Changelog.rst:319 ../../source/Changelog.rst:376
-#: ../../source/Changelog.rst:446 ../../source/Changelog.rst:521
-#: ../../source/Changelog.rst:747 ../../source/Changelog.rst:789
-#: ../../source/Changelog.rst:1576 ../../source/Changelog.rst:1720
-#: ../../source/Changelog.rst:1780
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:262
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:318
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:361
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:418
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:488
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:563
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:789
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:831
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1618
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1762
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1822
 msgid "Notes"
 msgstr ""
 
-#: ../../source/Changelog.rst:222
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:264
 msgid ""
 "Same caveats as the other ports: single-bus aggregation drops PyPSA's "
 "585-bus DC OPF + line-flow detail, and we don't model the 38 pumped-"
@@ -390,11 +489,11 @@ msgid ""
 "validate either way."
 msgstr ""
 
-#: ../../source/Changelog.rst:229
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:271
 msgid "Version 1.26.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:231
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:273
 #, python-format
 msgid ""
 "Two new validation benchmarks: PowNet Cambodia and Laos (Chowdhury et al."
@@ -403,7 +502,7 @@ msgid ""
 " of a hydro-export system (hydro > 75 % of annual energy)."
 msgstr ""
 
-#: ../../source/Changelog.rst:240
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:282
 msgid ""
 "PJM 5-bus / RTS-79 / RTS-96 are textbook DC-OPF benchmarks with analytic "
 "reference numbers.  The PowNet cases are real-world hydro-thermal systems"
@@ -411,14 +510,14 @@ msgid ""
 "-- a different validation flavour."
 msgstr ""
 
-#: ../../source/Changelog.rst:245
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:287
 msgid ""
 "Cambodia is thermal-dominated with a small hydro base; Laos is hydro-"
 "export-dominated.  The two together cover the spectrum of ASEAN power-"
 "system shapes."
 msgstr ""
 
-#: ../../source/Changelog.rst:252
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:294
 msgid ""
 "``examples/cambodia/`` -- single-bus aggregation of PowNet's Cambodia "
 "2016 dataset (18 thermals + 6 hydros + 3 imports, 8 760 hours).  Hydro "
@@ -427,14 +526,14 @@ msgid ""
 "https://github.com/kamal0013/PowNet/tree/v2.1/model_library/cambodia"
 msgstr ""
 
-#: ../../source/Changelog.rst:258
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:300
 msgid ""
 "``examples/laos/`` -- same structure for Laos 2016 (5 thermals + 30 "
 "hydros + 4 imports).  Source: "
 "https://github.com/kamal0013/PowNet/tree/v2.1/model_library/laos"
 msgstr ""
 
-#: ../../source/Changelog.rst:261
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:303
 #, python-brace-format
 msgid ""
 "``examples/{cambodia,laos}/{Cambodia,Laos}.ipynb`` -- tutorial notebooks "
@@ -442,38 +541,38 @@ msgid ""
 "stacked dispatch plots."
 msgstr ""
 
-#: ../../source/Changelog.rst:264
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:306
 msgid ""
 "``tests/test_pownet_benchmark.py`` -- 5 assertions (gated by "
 "``PREPSHOT_SKIP_SLOW``):"
 msgstr ""
 
-#: ../../source/Changelog.rst:267
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:309
 msgid ""
 "Cambodia thermal+import = 3.90 TWh +/- 0.1 (matches PowNet's "
 "``out_camb_R1_2016_mwh.csv``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:269
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:311
 msgid ""
 "Cambodia hydro + import dispatch match the must-take input profiles to "
 "the MWh."
 msgstr ""
 
-#: ../../source/Changelog.rst:271
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:313
 #, python-format
 msgid "Laos hydro share > 75 % of annual energy."
 msgstr ""
 
-#: ../../source/Changelog.rst:272
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:314
 msgid "Laos thermal share (coal + biomass) < 10 %."
 msgstr ""
 
-#: ../../source/Changelog.rst:273
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:315
 msgid "Laos total annual gen ~ 30 TWh (matches augmented demand)."
 msgstr ""
 
-#: ../../source/Changelog.rst:278
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:320
 msgid ""
 "**Single-bus aggregation.** All demand buses in each country collapse "
 "onto one zone; bus-level dispatch and DC-OPF detail are dropped.  System-"
@@ -482,7 +581,7 @@ msgid ""
 "bus mapping that PowNet's public data doesn't ship explicitly."
 msgstr ""
 
-#: ../../source/Changelog.rst:285
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:327
 msgid ""
 "**Augmented demand.** ~3 290 hours in Cambodia (and ~5 850 hours in Laos)"
 " have must-take supply > original demand, totalling 0.49 TWh (Cambodia) /"
@@ -491,7 +590,7 @@ msgid ""
 "modelling cross-border exports as internal demand absorption."
 msgstr ""
 
-#: ../../source/Changelog.rst:292
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:334
 #, python-format
 msgid ""
 "**Variable cost simplification.** PowNet's ``fuel_price.csv`` has hourly "
@@ -499,11 +598,11 @@ msgid ""
 "tech median annual fuel price.  This drops < 1 % of the cost detail."
 msgstr ""
 
-#: ../../source/Changelog.rst:298
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:340
 msgid "Version 1.25.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:300
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:342
 msgid ""
 "Documentation: the three external-benchmark notebooks (PJM 5-bus, RTS-79,"
 " RTS-96) are now first-class doc pages.  They live under a new "
@@ -512,20 +611,20 @@ msgid ""
 "reference numbers."
 msgstr ""
 
-#: ../../source/Changelog.rst:309
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:351
 msgid ""
 "New ``Validation Benchmarks`` toctree caption in ``doc/source/index.rst``"
 " linking the three notebooks in increasing complexity (PJM 5-bus -> "
 "RTS-79 -> RTS-96)."
 msgstr ""
 
-#: ../../source/Changelog.rst:312
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:354
 msgid ""
 "Landing-page section \"Validation benchmarks\" with a one-line summary of"
 " each benchmark and its reference number."
 msgstr ""
 
-#: ../../source/Changelog.rst:314
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:356
 #, python-brace-format
 msgid ""
 "Symlinks ``doc/source/{PJM5,RTS79,RTS96}.ipynb`` -> "
@@ -533,18 +632,18 @@ msgid ""
 "``Thailand``, ``SoutheastAsia``, ``ThailandPCM``."
 msgstr ""
 
-#: ../../source/Changelog.rst:321
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:363
 msgid ""
 "The notebooks were committed in v1.22.0 / v1.23.0 / v1.24.0 with the "
 "matching ``examples/`` data and pytest regressions.  This release just "
 "plumbs them into the Sphinx build so they show up in the rendered docs."
 msgstr ""
 
-#: ../../source/Changelog.rst:327
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:369
 msgid "Version 1.24.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:329
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:371
 msgid ""
 "Third external benchmark: IEEE RTS-96 (3-area, 73-bus extension of "
 "RTS-79).  Full-year PCM solves cleanly with each area's dispatch matching"
@@ -552,7 +651,7 @@ msgid ""
 "check on a multi-area network."
 msgstr ""
 
-#: ../../source/Changelog.rst:337
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:379
 msgid ""
 "RTS-79 (v1.23.0) validates single-area DC OPF + nodal LP correctness.  "
 "RTS-96 adds the multi-area dimension: 3 RTS-79 copies connected by 5 "
@@ -563,7 +662,7 @@ msgid ""
 "correctly."
 msgstr ""
 
-#: ../../source/Changelog.rst:349
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:391
 msgid ""
 "``examples/rts96/`` -- 73 buses (areas 1xx / 2xx / 3xx, with bus 325 as "
 "area-3's tie-only node), 96 generators, 107 unique intra-area lines "
@@ -572,39 +671,39 @@ msgid ""
 " to every area.  Annual peak = 8 550 MW (= 3 x 2 850 MW). Runs via::"
 msgstr ""
 
-#: ../../source/Changelog.rst:360
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:402
 msgid "Full-year wall time: ~100 s."
 msgstr ""
 
-#: ../../source/Changelog.rst:362
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:404
 msgid ""
 "``tests/test_rts96_benchmark.py`` -- four full-year assertions (gated by "
 "``PREPSHOT_SKIP_SLOW``):"
 msgstr ""
 
-#: ../../source/Changelog.rst:365
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:407
 msgid "**Annual energy balance** -- gen == demand (45 891 GWh, no shed)."
 msgstr ""
 
-#: ../../source/Changelog.rst:367
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:409
 msgid ""
 "**Per-carrier annual energy = 3 x RTS-79** within +/- 30 GWh: nuclear 20 "
 "937, coal 16 882, hydro 7 862, oil 210."
 msgstr ""
 
-#: ../../source/Changelog.rst:369
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:411
 msgid ""
 "**CFs match RTS-79 envelope** -- nuclear / hydro > 99 %, coal in [40 %, "
 "65 %], oil < 5 %."
 msgstr ""
 
-#: ../../source/Changelog.rst:371
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:413
 msgid ""
 "**Peak-hour dispatch is 3 x RTS-79** within 1 MW per carrier -- hydro "
 "900, nuclear 2 400, coal 3 822, oil 1 428 MW."
 msgstr ""
 
-#: ../../source/Changelog.rst:378
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:420
 msgid ""
 "The 5 inter-area ties stay unbound through the full year because each "
 "area can serve its own peak from its own gen. Validation still confirms "
@@ -612,18 +711,18 @@ msgid ""
 "result diverges from 3 x RTS-79."
 msgstr ""
 
-#: ../../source/Changelog.rst:384
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:426
 msgid ""
 "Test runs in ~97 s and is included in the standard suite under the "
 "``PREPSHOT_SKIP_SLOW`` gate (now 34 tests; fast suite 25 with 9 skipped "
 "under ``PREPSHOT_SKIP_SLOW=1``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:389
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:431
 msgid "Version 1.23.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:391
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:433
 msgid ""
 "Second external benchmark: IEEE RTS-79 (24-bus reliability test system), "
 "full-year PCM.  At peak the dispatch matches the unconstrained merit-"
@@ -632,7 +731,7 @@ msgid ""
 "below 1 % CF -- the textbook thermal-dominated dispatch pattern."
 msgstr ""
 
-#: ../../source/Changelog.rst:401
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:443
 msgid ""
 "PJM 5-bus (v1.22.0) is the smallest possible LMP / DC-OPF check. RTS-79 "
 "is one tier up: 24 buses, 32 generators across nine plant types (oil, "
@@ -643,7 +742,7 @@ msgid ""
 " required to produce the \"ground truth\"."
 msgstr ""
 
-#: ../../source/Changelog.rst:413
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:455
 msgid ""
 "``examples/rts79/`` -- full-year PCM scenario matching MATPOWER "
 "``case24_ieee_rts``.  Bus loads, generator capacities, and ``c1`` linear "
@@ -652,61 +751,61 @@ msgid ""
 "8442).  Runs via::"
 msgstr ""
 
-#: ../../source/Changelog.rst:422
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:464
 msgid ""
 "``input/demand.csv`` ships the full IEEE RTS-79 hourly load profile (8 "
 "736 hours = 52 weeks x 7 days x 24 hours), built from Tables 1-3 of the "
 "1979 paper:"
 msgstr ""
 
-#: ../../source/Changelog.rst:426
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:468
 #, python-format
 msgid "Table 1: weekly peak as % of annual peak (52 values)."
 msgstr ""
 
-#: ../../source/Changelog.rst:427
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:469
 #, python-format
 msgid "Table 2: daily peak as % of weekly peak (Mon-Sun)."
 msgstr ""
 
-#: ../../source/Changelog.rst:428
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:470
 #, python-format
 msgid ""
 "Table 3: hourly peak as % of daily peak, by season (winter / summer / "
 "spring-fall) and weekday vs weekend."
 msgstr ""
 
-#: ../../source/Changelog.rst:431
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:473
 msgid ""
 "``tests/test_rts79_benchmark.py`` -- four assertions on the full-year "
 "solve (~22 s on commodity hardware, gated by ``PREPSHOT_SKIP_SLOW``):"
 msgstr ""
 
-#: ../../source/Changelog.rst:435
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:477
 msgid ""
 "**Annual energy balance**: dispatched gen == demand (15 297 GWh, no "
 "shedding)."
 msgstr ""
 
-#: ../../source/Changelog.rst:437
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:479
 msgid ""
 "**Annual energy by carrier**: nuclear ~6 979 GWh, coal ~5 627, hydro ~2 "
 "621, oil ~70 GWh."
 msgstr ""
 
-#: ../../source/Changelog.rst:439
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:481
 msgid ""
 "**Capacity factors**: nuclear & hydro > 99 %, coal in [40 %, 65 %], oil <"
 " 5 %."
 msgstr ""
 
-#: ../../source/Changelog.rst:441
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:483
 msgid ""
 "**Peak-hour dispatch** (hour 8 442, 2 850 MW load): hydro 300, nuclear "
 "800, coal 1 274, oil 476 MW -- matches merit-order to 1 MW."
 msgstr ""
 
-#: ../../source/Changelog.rst:448
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:490
 msgid ""
 "The MATPOWER cost data is quadratic (``cost = c2 P^2 + c1 P + c0``); we "
 "take ``c1`` as the per-MWh dispatch cost and drop the quadratic / no-load"
@@ -717,7 +816,7 @@ msgid ""
 "bus 7's surplus U100 generation)."
 msgstr ""
 
-#: ../../source/Changelog.rst:457
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:499
 msgid ""
 "The U50 hydro plants are modelled as fixed-cost dispatchable techs "
 "(``carrier='hydro'`` but no reservoir / inflow physics). A future "
@@ -725,11 +824,11 @@ msgid ""
 "drive a real reservoir representation."
 msgstr ""
 
-#: ../../source/Changelog.rst:463
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:505
 msgid "Version 1.22.0 - May 8, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:465
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:507
 msgid ""
 "First externally-anchored validation benchmark: the Hogan / PJM 5-bus "
 "system (MATPOWER ``case5``). PREP-SHOT now reproduces MATPOWER's "
@@ -737,7 +836,7 @@ msgid ""
 "dispatch to under 0.5 MW on a single-hour DC OPF."
 msgstr ""
 
-#: ../../source/Changelog.rst:473
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:515
 msgid ""
 "The other shipped examples (``three_zone``, ``southeast_asia``, "
 "``thailand_pcm``) all validate against PREP-SHOT's own past results -- "
@@ -748,7 +847,7 @@ msgid ""
 "cost."
 msgstr ""
 
-#: ../../source/Changelog.rst:484
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:526
 msgid ""
 "``examples/pjm5/`` -- single-hour, single-year scenario matching MATPOWER"
 " ``case5``: 5 buses, 5 generators (Alta, ParkCity, Solitude, Sundance, "
@@ -758,35 +857,35 @@ msgid ""
 "1``."
 msgstr ""
 
-#: ../../source/Changelog.rst:490
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:532
 msgid ""
 "``tests/test_pjm5_benchmark.py`` -- four assertions against MATPOWER's "
 "published values:"
 msgstr ""
 
-#: ../../source/Changelog.rst:493
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:535
 msgid "total cost == ``$17,479.89`` +/- $1"
 msgstr ""
 
-#: ../../source/Changelog.rst:494
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:536
 msgid ""
 "per-tech dispatch within 0.5 MW (Alta 40, ParkCity 170, Solitude 323.49, "
 "Sundance 0, Brighton 466.51)"
 msgstr ""
 
-#: ../../source/Changelog.rst:496
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:538
 msgid "LMP at bus 3 == $30 / MWh (Solitude marginal)"
 msgstr ""
 
-#: ../../source/Changelog.rst:497
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:539
 msgid "LMP at bus 5 == $10 / MWh (Brighton marginal)"
 msgstr ""
 
-#: ../../source/Changelog.rst:498
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:540
 msgid "LMPs at every bus inside the merit-order envelope $10..$50"
 msgstr ""
 
-#: ../../source/Changelog.rst:500
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:542
 msgid ""
 "The bus-1 / bus-2 / bus-4 LMPs ($16.98, $26.38, $39.94 with PREP-SHOT) "
 "differ by a few $/MWh from MATPOWER's published values ($14.27, $15.08, "
@@ -796,22 +895,34 @@ msgid ""
 "marginal-plant LMPs."
 msgstr ""
 
-#: ../../source/Changelog.rst:509 ../../source/Changelog.rst:604
-#: ../../source/Changelog.rst:689 ../../source/Changelog.rst:775
-#: ../../source/Changelog.rst:961 ../../source/Changelog.rst:1012
-#: ../../source/Changelog.rst:1236 ../../source/Changelog.rst:1337
-#: ../../source/Changelog.rst:1430 ../../source/Changelog.rst:1503
-#: ../../source/Changelog.rst:1554 ../../source/Changelog.rst:1626
-#: ../../source/Changelog.rst:1675 ../../source/Changelog.rst:1764
-#: ../../source/Changelog.rst:1866 ../../source/Changelog.rst:1936
-#: ../../source/Changelog.rst:1972 ../../source/Changelog.rst:2201
-#: ../../source/Changelog.rst:2246 ../../source/Changelog.rst:2302
-#: ../../source/Changelog.rst:2345 ../../source/Changelog.rst:2394
-#: ../../source/Changelog.rst:2474 ../../source/Changelog.rst:2495
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:551
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:646
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:731
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:817
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1003
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1054
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1278
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1379
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1472
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1545
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1596
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1668
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1717
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1806
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1908
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1978
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2014
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2243
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2288
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2344
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2387
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2436
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2516
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2537
 msgid "Changed"
 msgstr ""
 
-#: ../../source/Changelog.rst:511
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:553
 msgid ""
 "``prepshot/pcm.py:_extract_window_dispatch`` LMP extractor: prefer the "
 "typed ``ConstraintAttribute.Dual`` API (which works on PoI 0.4's HiGHS "
@@ -821,7 +932,7 @@ msgid ""
 "Quadratric`` on linear constraints, but HiGHS handles it correctly."
 msgstr ""
 
-#: ../../source/Changelog.rst:523
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:565
 msgid ""
 "The PJM 5-bus is small enough to run in 0.07 s end-to-end and its test "
 "class is included in ``tests/`` -- it runs as part of the standard suite."
@@ -829,11 +940,11 @@ msgid ""
 "IEEE RTS-79 for full-year PCM / UC) can follow the same pattern."
 msgstr ""
 
-#: ../../source/Changelog.rst:530
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:572
 msgid "Version 1.21.0 - May 7, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:532
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:574
 msgid ""
 "PCM additions: load shedding (``reliability_parameters``, ``--allow-load-"
 "shedding`` / ``--voll`` CLI flags), locational marginal prices in the "
@@ -843,11 +954,11 @@ msgid ""
 " would have been ~16 GB)."
 msgstr ""
 
-#: ../../source/Changelog.rst:543
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:585
 msgid "Three independent needs that landed in the same release window:"
 msgstr ""
 
-#: ../../source/Changelog.rst:545
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:587
 msgid ""
 "**Load shedding** -- on big nodal models, single PCM windows are "
 "occasionally infeasible due to local water/storage budgets (cascade "
@@ -856,14 +967,14 @@ msgid ""
 "and the output reveals exactly which (hour, zone) pairs hit the floor."
 msgstr ""
 
-#: ../../source/Changelog.rst:551
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:593
 msgid ""
 "**LMP** -- the dual of the nodal power-balance constraint is the bus-"
 "level marginal price; it's the standard PCM diagnostic for congestion / "
 "fuel-mix transitions / scarcity. CEM mode already ships this; PCM didn't."
 msgstr ""
 
-#: ../../source/Changelog.rst:555
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:597
 msgid ""
 "**Parquet output** -- pivoting the long-format result rows to dense "
 "``(hour, month, year, zone, ...)`` xarray arrays is wasteful when the "
@@ -872,11 +983,11 @@ msgid ""
 " ~2 B cells and blows up to ~16 GB."
 msgstr ""
 
-#: ../../source/Changelog.rst:565
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:607
 msgid "``reliability_parameters`` block in ``config.json``::"
 msgstr ""
 
-#: ../../source/Changelog.rst:572
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:614
 msgid ""
 "When ``allow_load_shedding`` is true, ``model.lns[h, m, y, z]`` enters "
 "the nodal power-balance constraint as a non-negative slack and the "
@@ -885,19 +996,19 @@ msgid ""
 "byte-for-byte unchanged."
 msgstr ""
 
-#: ../../source/Changelog.rst:577
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:619
 msgid ""
 "``prepshot.pcm`` CLI flags ``--allow-load-shedding`` and ``--voll "
 "<USD/MWh>`` override the config block at run time."
 msgstr ""
 
-#: ../../source/Changelog.rst:579
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:621
 msgid ""
 "``run_pcm(..., allow_load_shedding=True, voll=10000.0)`` programmatic "
 "kwargs."
 msgstr ""
 
-#: ../../source/Changelog.rst:581
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:623
 msgid ""
 "``lmp.parquet`` in the PCM output bundle: per-(hour, month, year, zone) "
 "shadow price of the demand-balance constraint, scaled to real-year "
@@ -905,7 +1016,7 @@ msgid ""
 " at ``voll`` for shortage hours."
 msgstr ""
 
-#: ../../source/Changelog.rst:586
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:628
 msgid ""
 "PoI portability shim: PoI 0.4's ``get_constraint_attribute(c, "
 "ConstraintAttribute.Dual)`` raises ``AttributeError: Quadratric`` (sic) "
@@ -914,7 +1025,7 @@ msgid ""
 "constraint."
 msgstr ""
 
-#: ../../source/Changelog.rst:592
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:634
 msgid ""
 "``examples/thailand_pcm/ThailandPCM.ipynb`` Section 10 \"Result "
 "analysis\" -- six diagnostic plots (annual generation by carrier, peak-"
@@ -927,7 +1038,7 @@ msgid ""
 "V_min > 0.5 * V_max."
 msgstr ""
 
-#: ../../source/Changelog.rst:606
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:648
 msgid ""
 "``prepshot/pcm.py:_save_pcm_netcdf`` -- writes long-format "
 "``output/baseline_pcm/<var>.parquet`` (zstd-compressed) plus a "
@@ -935,7 +1046,7 @@ msgid ""
 "year output goes from ~16 GB-in-memory (didn't fit) to ~40 MB on disk."
 msgstr ""
 
-#: ../../source/Changelog.rst:611
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:653
 msgid ""
 "``prepshot/pcm.py:_extract_window_dispatch`` -- iterates "
 "``model.zone_techs[z]`` and ``model.out_neighbours[z]`` so it works "
@@ -943,18 +1054,18 @@ msgid ""
 "Previously KeyError'd at the first inactive ``(z, te)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:616
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:658
 msgid ""
 "``prepshot/pcm.py:_extract_window_state`` -- guards the empty "
 "``reservoir_water_delay_time`` case (``int(NaN)`` raised when the cascade"
 " table has no rows)."
 msgstr ""
 
-#: ../../source/Changelog.rst:621
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:663
 msgid "Caveats"
 msgstr ""
 
-#: ../../source/Changelog.rst:623
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:665
 msgid ""
 "PoI HiGHS does not consistently expose constraint duals as a typed "
 "attribute; the raw ``dual`` lookup is used as a fallback and may not work"
@@ -963,11 +1074,11 @@ msgid ""
 "the rest of the output is unaffected."
 msgstr ""
 
-#: ../../source/Changelog.rst:631
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:673
 msgid "Version 1.20.0 - May 7, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:633
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:675
 msgid ""
 "Sparsity refactor: every variable and constraint family that was indexed "
 "over the dense ``zone x tech`` or ``zone x zone`` Cartesian now iterates "
@@ -979,14 +1090,14 @@ msgid ""
 "build step alone."
 msgstr ""
 
-#: ../../source/Changelog.rst:646
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:688
 msgid ""
 "Profiling on the Thai PCM (full-nodal, 472 zones, 212 techs, 615 directed"
 " lines) showed three structurally wasteful patterns, all in the same "
 "shape:"
 msgstr ""
 
-#: ../../source/Changelog.rst:650
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:692
 #, python-format
 msgid ""
 "``model.add_variables(model.zone, model.tech, ...)`` creates ~5 M ``gen``"
@@ -994,7 +1105,7 @@ msgid ""
 " plant lives at exactly one bus."
 msgstr ""
 
-#: ../../source/Changelog.rst:653
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:695
 #, python-format
 msgid ""
 "``model.add_variables(model.zone, model.zone, ...)`` creates ~10.7 M "
@@ -1002,7 +1113,7 @@ msgid ""
 "Thailand only has 1230 directed lines."
 msgstr ""
 
-#: ../../source/Changelog.rst:656
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:698
 msgid ""
 "Every ``poi.make_tupledict(model.hour, model.month, model.year, "
 "model.zone, model.tech, rule=...)`` runs the rule 4.8 M times per "
@@ -1010,7 +1121,7 @@ msgid ""
 "families."
 msgstr ""
 
-#: ../../source/Changelog.rst:661
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:703
 msgid ""
 "PoI's ``make_tupledict`` walks the dense Cartesian even when the rule "
 "returns ``None`` (the sparse-storage path saves the result but not the "
@@ -1018,7 +1129,7 @@ msgid ""
 " no LP-side payoff."
 msgstr ""
 
-#: ../../source/Changelog.rst:669
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:711
 msgid ""
 "``prepshot.utils.sparse_tupledict(index_iter, rule)`` -- like "
 "``poi.make_tupledict`` but iterates an explicit list of keys instead of "
@@ -1026,7 +1137,7 @@ msgid ""
 "``isinstance`` overhead."
 msgstr ""
 
-#: ../../source/Changelog.rst:673
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:715
 msgid ""
 "``prepshot.load_data.compute_active_zone_tech(data_store)`` populates "
 "``data_store['active_zt']`` / ``['tech_zones']`` / ``['zone_techs']`` / "
@@ -1035,7 +1146,7 @@ msgid ""
 "reuses it."
 msgstr ""
 
-#: ../../source/Changelog.rst:679
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:721
 msgid ""
 "``prepshot.load_data.compute_active_lines(data_store)`` populates "
 "``data_store['active_lines']`` / ``['out_neighbours']`` / "
@@ -1043,7 +1154,7 @@ msgid ""
 "``transmission_candidates``."
 msgstr ""
 
-#: ../../source/Changelog.rst:683
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:725
 msgid ""
 "``prepshot.model.define_active_zone_tech(model)`` derives the per-window "
 "time-indexed key lists ``model.active_hmyzte``, "
@@ -1051,7 +1162,7 @@ msgid ""
 "``model.active_yz1z2`` from those sets."
 msgstr ""
 
-#: ../../source/Changelog.rst:691
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:733
 msgid ""
 "Sparse variable creation in ``define_variables``: ``gen``, ``charge``, "
 "``storage``, ``cap_newline``, ``trans_export`` now use "
@@ -1059,7 +1170,7 @@ msgid ""
 "``model.add_variables(*sets)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:695
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:737
 msgid ""
 "All constraint rules that were ``poi.make_tupledict(..., model.zone, "
 "model.tech, ...)`` switched to ``sparse_tupledict`` over "
@@ -1070,7 +1181,7 @@ msgid ""
 "in ``model.py``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:702
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:744
 msgid ""
 "All ``for te in model.tech`` quicksums in nodal balance rules switched to"
 " ``for te in model.zone_techs.get(z, [])``; same for ``for z1 in "
@@ -1078,7 +1189,7 @@ msgid ""
 "``model.out_neighbours.get(z, [])``."
 msgstr ""
 
-#: ../../source/Changelog.rst:707
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:749
 msgid ""
 "``prepshot._model.investment.AddInvestmentConstraints`` now pre-indexes "
 "``existing_fleet`` by ``(zone, tech)`` once at ``__init__`` time so "
@@ -1087,7 +1198,7 @@ msgid ""
 "worst genexpr scan)."
 msgstr ""
 
-#: ../../source/Changelog.rst:713
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:755
 msgid ""
 "``prepshot.model.define_complex_sets`` no longer pads the dense ``zone x "
 "zone`` Cartesian (was 222 784 dict writes on Thai PCM); only pads on the "
@@ -1096,7 +1207,7 @@ msgid ""
 " ``transmission_line_lifetime`` = 9999 rather than 0 = expired)."
 msgstr ""
 
-#: ../../source/Changelog.rst:719
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:761
 msgid ""
 "``prepshot.pcm._build_window_params`` -- shallow copy "
 "(``dict(full_params)``) instead of ``deepcopy``. The big dicts "
@@ -1105,112 +1216,115 @@ msgid ""
 " PCM, more than 20x the actual ``create_model`` cost."
 msgstr ""
 
-#: ../../source/Changelog.rst:727
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:769
 msgid "Performance"
 msgstr ""
 
-#: ../../source/Changelog.rst:729
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:771
 msgid ""
 "Single-window timings, Thai PCM 472-bus 212-tech 1230-line configuration,"
 " M1 Max:"
 msgstr ""
 
-#: ../../source/Changelog.rst:733
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:775
 msgid "Stage"
 msgstr ""
 
-#: ../../source/Changelog.rst:733
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:775
 msgid "v1.19"
 msgstr ""
 
-#: ../../source/Changelog.rst:733
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:775
 msgid "v1.20"
 msgstr ""
 
-#: ../../source/Changelog.rst:733
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:775
 msgid "Speedup"
 msgstr ""
 
-#: ../../source/Changelog.rst:735
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:777
 msgid "``_build_window_params``"
 msgstr ""
 
-#: ../../source/Changelog.rst:735
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:777
 msgid "10.9 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:735
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:777
 msgid "~0 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:735
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:777
 msgid "1000x+"
 msgstr ""
 
-#: ../../source/Changelog.rst:736
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:778
 msgid "``create_model`` (LP build)"
 msgstr ""
 
-#: ../../source/Changelog.rst:736
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:778
 msgid "26+ min"
 msgstr ""
 
-#: ../../source/Changelog.rst:736
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:778
 msgid "0.55 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:736
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:778
 msgid "~3000x"
 msgstr ""
 
-#: ../../source/Changelog.rst:737
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:779
 msgid "``solve_model`` (HiGHS / Gurobi)"
 msgstr ""
 
-#: ../../source/Changelog.rst:737 ../../source/Changelog.rst:738
-#: ../../source/Changelog.rst:739 ../../source/Changelog.rst:740
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:779
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:780
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:781
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:782
 msgid "--"
 msgstr ""
 
-#: ../../source/Changelog.rst:737
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:779
 msgid "0.20 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:738
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:780
 msgid "``_extract_window_dispatch``"
 msgstr ""
 
-#: ../../source/Changelog.rst:738
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:780
 msgid "0.02 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:739
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:781
 msgid "Per-window total"
 msgstr ""
 
-#: ../../source/Changelog.rst:739 ../../source/Changelog.rst:740
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:781
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:782
 msgid "infeasible"
 msgstr ""
 
-#: ../../source/Changelog.rst:739
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:781
 msgid "~0.8 s"
 msgstr ""
 
-#: ../../source/Changelog.rst:740
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:782
 msgid "Full year (365 windows)"
 msgstr ""
 
-#: ../../source/Changelog.rst:740
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:782
 msgid "~5-10 min"
 msgstr ""
 
-#: ../../source/Changelog.rst:743
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:785
 msgid ""
 "three_zone full regression-test wall-clock: 145 s -> 117 s. Objective "
 "drift: < 0.04 % (within the 1e-2 tolerance)."
 msgstr ""
 
-#: ../../source/Changelog.rst:749
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:791
 msgid ""
 "The remaining theoretical lever is reusing the model object across "
 "rolling-horizon windows (``set_normalized_rhs`` / "
@@ -1219,11 +1333,11 @@ msgid ""
 " this release."
 msgstr ""
 
-#: ../../source/Changelog.rst:756
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:798
 msgid "Version 1.19.1 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:758
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:800
 msgid ""
 "CI hotfix: turn off ``is_n1_secure`` in ``three_zone`` so the regression "
 "test passes reliably across Python 3.9 / 3.10 / 3.11 on GitHub Actions. "
@@ -1231,7 +1345,7 @@ msgid ""
 " the regression-test scenario."
 msgstr ""
 
-#: ../../source/Changelog.rst:766
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:808
 msgid ""
 "CI runner on Python 3.10 reported ``solve_model returned False`` after a "
 "409-second solve. The 4 x larger N-1 LP plus continuous-UC + piecewise-"
@@ -1241,13 +1355,13 @@ msgid ""
 "shrinks the LP back to the v1.17 size and HiGHS solves cleanly."
 msgstr ""
 
-#: ../../source/Changelog.rst:777
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:819
 msgid ""
 "``examples/three_zone/config.json``: ``dc_parameters.is_n1_secure : true "
 "-> false``."
 msgstr ""
 
-#: ../../source/Changelog.rst:779
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:821
 msgid ""
 "``prepshot/_model/head_iteration.py``: when ``model.optimize()`` returns "
 "a non-OPTIMAL status, log the actual ``TerminationStatus`` enum at "
@@ -1256,14 +1370,14 @@ msgid ""
 "returned False\" assertion."
 msgstr ""
 
-#: ../../source/Changelog.rst:784
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:826
 msgid ""
 "``tests/test_regression.py`` ``EXPECTED_OBJECTIVE`` re-baselined to "
 "``1.9007200040e11`` (v1.17-shape LP without N-1, drops the +11 % N-1 "
 "premium that was in the v1.18/v1.19 baselines)."
 msgstr ""
 
-#: ../../source/Changelog.rst:791
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:833
 msgid ""
 "The N-1 feature still ships and still works -- enable it per scenario by "
 "flipping ``is_n1_secure: true`` in that scenario's ``config.json``. "
@@ -1271,11 +1385,11 @@ msgid ""
 "contingency CSVs in place for opt-in."
 msgstr ""
 
-#: ../../source/Changelog.rst:798
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:840
 msgid "Version 1.19.0 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:800
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:842
 msgid ""
 "New feature: optional **piecewise-linear heat rates** for thermal "
 "generators. Replaces the flat ``fuel_price * gen`` fuel-cost model with a"
@@ -1286,7 +1400,7 @@ msgid ""
 "ordering constraints."
 msgstr ""
 
-#: ../../source/Changelog.rst:808
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:850
 msgid ""
 "Closes Tier 1 item 4 (generator economics granularity) of the PCM-gap "
 "analysis. Real heat-rate curves below the design point (part-load losses "
@@ -1295,53 +1409,53 @@ msgid ""
 "above-design \"increasing marginal heat rate\" half cleanly."
 msgstr ""
 
-#: ../../source/Changelog.rst:818
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:860
 msgid ""
 "``prepshot/_model/heat_rate.py`` -- ``AddHeatRateConstraints`` class. Per"
 " ``(h, m, y, z, te)`` in the heat-rate set, three new constraint "
 "families:"
 msgstr ""
 
-#: ../../source/Changelog.rst:822
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:864
 msgid "**sum-to-gen**: ``sum_s gen_segment[..., s] = gen[..., te]``"
 msgstr ""
 
-#: ../../source/Changelog.rst:823
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:865
 msgid ""
 "**per-segment width**: ``gen_segment[..., s] <= (frac_max[s] - "
 "frac_max[s-1]) * cap_existing[y,z,te] * dt``"
 msgstr ""
 
-#: ../../source/Changelog.rst:825
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:867
 msgid ""
 "**unused-segment zero**: lock ``gen_segment[..., s] = 0`` for segments "
 "not declared for the tech."
 msgstr ""
 
-#: ../../source/Changelog.rst:828
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:870
 msgid ""
 "And a new variable ``model.gen_segment`` (lb=0) sized over ``(hour, "
 "month, year, zone, tech, segment_idx)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:831
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:873
 msgid ""
 "``add_heat_rate_fuel_cost(model)`` (in the same module) returns the per-"
 "segment fuel cost contribution as an ExprBuilder:"
 msgstr ""
 
-#: ../../source/Changelog.rst:834
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:876
 msgid "fuel_price[te, y] * sum_s multiplier[s] * gen_segment[..., s]"
 msgstr ""
 
-#: ../../source/Changelog.rst:836
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:878
 msgid ""
 "NPV-discounted via ``var_factor[y, z]`` and divided by ``weight`` -- "
 "identical accounting to the rest of ``cost_var``. Wired into "
 "``cost.var_cost_rule``."
 msgstr ""
 
-#: ../../source/Changelog.rst:840
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:882
 msgid ""
 "``cost.fuel_cost_breakdown`` now SKIPS techs that have a heat-rate curve "
 "(returns a zero ExprBuilder for them). Those techs are priced through "
@@ -1349,7 +1463,7 @@ msgid ""
 " would be double-counted."
 msgstr ""
 
-#: ../../source/Changelog.rst:845
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:887
 msgid ""
 "New optional input ``tech_heat_rate.csv`` (table format) with columns "
 "``tech, segment, frac_max, multiplier``. One row per (tech, segment); "
@@ -1358,29 +1472,29 @@ msgid ""
 "``ValueError`` if violated)."
 msgstr ""
 
-#: ../../source/Changelog.rst:851
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:893
 msgid ""
 "New ``cost_parameters.is_piecewise_heat_rate`` config flag (default "
 "false). When false, the module is a no-op and PREP-SHOT keeps the v1.18 "
 "flat-rate behaviour byte-for-byte."
 msgstr ""
 
-#: ../../source/Changelog.rst:856
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:898
 msgid "Default heat-rate curves shipped"
 msgstr ""
 
-#: ../../source/Changelog.rst:858
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:900
 msgid "3-segment convex curve for every thermal tech in every example:"
 msgstr ""
 
-#: ../../source/Changelog.rst:860
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:902
 #, python-format
 msgid ""
 "Segment 1 (0-50 % of cap):   multiplier 1.00 (baseline) Segment 2 (50-80 "
 "% of cap):  multiplier 1.03 Segment 3 (80-100 % of cap): multiplier 1.10"
 msgstr ""
 
-#: ../../source/Changelog.rst:864
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:906
 msgid ""
 "Eligible carriers: coal, oil, gas, bioenergy, biomass, nuclear, "
 "geothermal. Solar / wind / hydro / storage are not thermal; "
@@ -1388,33 +1502,34 @@ msgid ""
 "(which is 0 for renewables anyway)."
 msgstr ""
 
-#: ../../source/Changelog.rst:870
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:912
 msgid "Per-example wiring"
 msgstr ""
 
-#: ../../source/Changelog.rst:872
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:914
 msgid ""
 "``three_zone``: ``is_piecewise_heat_rate=true``. 1 thermal tech (Coal) x "
 "3 segments = 3 rows in tech_heat_rate.csv."
 msgstr ""
 
-#: ../../source/Changelog.rst:874
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:916
 msgid ""
 "``thailand``: ``is_piecewise_heat_rate=false``. CSV ships (3 thermal "
 "techs x 3 segments = 9 rows) for opt-in."
 msgstr ""
 
-#: ../../source/Changelog.rst:876
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:918
 msgid ""
 "``southeast_asia``: ``is_piecewise_heat_rate=false``. CSV ships (4 "
 "thermal techs x 3 segments = 12 rows) for opt-in."
 msgstr ""
 
-#: ../../source/Changelog.rst:880 ../../source/Changelog.rst:1144
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:922
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1186
 msgid "Regression"
 msgstr ""
 
-#: ../../source/Changelog.rst:882
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:924
 #, python-format
 msgid ""
 "three_zone EXPECTED_OBJECTIVE 2.1091201892e11 -> 2.1092168430e11 (+0.005 "
@@ -1425,11 +1540,11 @@ msgid ""
 "meaningful."
 msgstr ""
 
-#: ../../source/Changelog.rst:890
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:932
 msgid "Version 1.18.0 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:892
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:934
 msgid ""
 "New feature: optional **N-1 security-constrained DC OPF** at the zone "
 "level. Layered on top of the v1.13 DC flow module: when enabled, the same"
@@ -1440,84 +1555,84 @@ msgid ""
 "analysis."
 msgstr ""
 
-#: ../../source/Changelog.rst:904
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:946
 msgid ""
 "``prepshot/_model/dc_flow.py`` extended with four new rule methods and "
 "three new variable sets, all gated by ``dc_parameters.is_n1_secure``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:908
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:950
 msgid "``model.theta_c[h, m, y, z, c]`` -- phase angle in contingency ``c``."
 msgstr ""
 
-#: ../../source/Changelog.rst:910
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:952
 msgid ""
 "``model.trans_export_c[h, m, y, z1, z2, c]`` -- per-direction flow in "
 "contingency ``c``."
 msgstr ""
 
-#: ../../source/Changelog.rst:912
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:954
 msgid "``theta_ref_c_rule`` -- pin reference zone's angle to 0 per contingency."
 msgstr ""
 
-#: ../../source/Changelog.rst:914
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:956
 msgid ""
 "``flow_c_rule`` -- DC flow eq for every (line, contingency) pair; the "
 "outaged line itself is forced to zero in both directions."
 msgstr ""
 
-#: ../../source/Changelog.rst:917
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:959
 msgid ""
 "``cap_c_rule`` -- per-direction capacity bound (numerically same as the "
 "base case)."
 msgstr ""
 
-#: ../../source/Changelog.rst:919
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:961
 msgid ""
 "``demand_balance_c_rule`` -- per-(zone, contingency) power balance using "
 "contingency-case flows but the SHARED base-case ``gen`` and ``charge``."
 msgstr ""
 
-#: ../../source/Changelog.rst:923
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:965
 msgid ""
 "New optional input ``transmission_contingencies.csv`` (cols ``zone1, "
 "zone2``) listing the lines to protect against. Empty file or missing -> "
 "no contingencies, equivalent to ``is_n1_secure=false``."
 msgstr ""
 
-#: ../../source/Changelog.rst:928
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:970
 msgid ""
 "New config flag ``dc_parameters.is_n1_secure`` (default ``false``). "
 "Requires ``is_dc_flow=true``; falsey configs preserve byte-for- byte "
 "v1.17 behaviour."
 msgstr ""
 
-#: ../../source/Changelog.rst:932
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:974
 msgid "Per-example wiring:"
 msgstr ""
 
-#: ../../source/Changelog.rst:934
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:976
 msgid ""
 "``three_zone``: ``is_n1_secure=true``; all 3 lines protected. Three-fold "
 "parallel constraint set on top of the base case."
 msgstr ""
 
-#: ../../source/Changelog.rst:936
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:978
 msgid "``thailand``: ``is_n1_secure=false`` (single zone, no inter-zone lines)."
 msgstr ""
 
-#: ../../source/Changelog.rst:938
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:980
 msgid ""
 "``southeast_asia``: ``is_n1_secure=false``; CSV ships listing the 7 "
 "inter-country lines for opt-in. The 8x problem-size multiplier on a "
 "288-hour x 5-zone scenario isn't currently practical for routine runs."
 msgstr ""
 
-#: ../../source/Changelog.rst:944
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:986
 msgid "Implementation notes"
 msgstr ""
 
-#: ../../source/Changelog.rst:946
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:988
 msgid ""
 "**Preventive** policy chosen over corrective: ``gen`` is one decision "
 "feasible everywhere, no post-contingency redispatch. Stays LP, simpler to"
@@ -1525,7 +1640,7 @@ msgid ""
 "(with ramp-limited redispatch) is a v1.19+ candidate."
 msgstr ""
 
-#: ../../source/Changelog.rst:952
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:994
 msgid ""
 "The contingency-case flows are bounded by the SAME ``cap_lines_existing``"
 " as the base case. A real SCUC would often increase emergency ratings; "
@@ -1533,13 +1648,13 @@ msgid ""
 "conservative."
 msgstr ""
 
-#: ../../source/Changelog.rst:957
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:999
 msgid ""
 "No additional cost terms -- the security constraint is purely "
 "feasibility-side."
 msgstr ""
 
-#: ../../source/Changelog.rst:963
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1005
 msgid ""
 "``tests/test_regression.py`` baseline re-captured for three_zone with N-1"
 " enabled: ``1.9009490431e11`` -> ``2.1091201892e11`` (~+11 %). The "
@@ -1547,22 +1662,23 @@ msgid ""
 "transmission more than any single line could survive outaging."
 msgstr ""
 
-#: ../../source/Changelog.rst:970 ../../source/Changelog.rst:1028
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1012
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1070
 msgid "Verified"
 msgstr ""
 
-#: ../../source/Changelog.rst:972
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1014
 msgid ""
 "three_zone CEM solves with full feature stack (UC continuous + 4-product "
 "reserves + DC flow + N-1) in roughly the same time as v1.17 (~5-10 min "
 "for 3 head iterations)."
 msgstr ""
 
-#: ../../source/Changelog.rst:977
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1019
 msgid "Version 1.17.0 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:979
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1021
 msgid ""
 "Closes the v1.14.1 limitation: **PCM rolling-horizon now works with "
 "cascading hydro and the full v1.15 / v1.16 feature stack** (UC, multi-"
@@ -1573,7 +1689,7 @@ msgid ""
 "``min_outflow`` exceeded their incremental natural inflow)."
 msgstr ""
 
-#: ../../source/Changelog.rst:991
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1033
 msgid ""
 "New ``params['prior_outflow']`` lookup, dict-keyed by ``(station, hour, "
 "month, year) -> m**3/s``. Populated by "
@@ -1582,7 +1698,7 @@ msgid ""
 "upstream station are stashed and threaded into the next window's params."
 msgstr ""
 
-#: ../../source/Changelog.rst:998
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1040
 msgid ""
 "``prepshot._model.hydro.inflow_rule`` now consults "
 "``params['prior_outflow']`` when ``t = h - delay < hour[0]``. The numeric"
@@ -1591,25 +1707,25 @@ msgid ""
 "horizon CEM solve."
 msgstr ""
 
-#: ../../source/Changelog.rst:1004
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1046
 msgid "Three-tier fallback:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1006
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1048
 msgid "CEM (``cyclic_hydro=True``): wrap modularly within the window."
 msgstr ""
 
-#: ../../source/Changelog.rst:1007
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1049
 msgid "PCM with ``prior_outflow`` (v1.17+): use the carried numeric."
 msgstr ""
 
-#: ../../source/Changelog.rst:1008
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1050
 msgid ""
 "PCM without ``prior_outflow`` (first window): drop the term -- the "
 "v1.14.1 fallback, accurate only for the very first window."
 msgstr ""
 
-#: ../../source/Changelog.rst:1014
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1056
 msgid ""
 "Default reserve eligibility for **hydro** carriers: now eligible for "
 "``non_spinning`` (in addition to the existing ``regulation_up``, "
@@ -1621,43 +1737,44 @@ msgid ""
 "presolve infeasibility under PCM mode."
 msgstr ""
 
-#: ../../source/Changelog.rst:1024
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1066
 msgid ""
 "``tests/test_regression.py`` baseline re-captured after the hydro "
 "non_spinning eligibility tweak. Drift is sub-percent."
 msgstr ""
 
-#: ../../source/Changelog.rst:1030
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1072
 msgid ""
 "PCM single-window with full feature stack (UC continuous-relax + "
 "4-product reserves + DC flow + per-station hydro): ``three_zone`` solves "
 "to optimal in ~1 minute."
 msgstr ""
 
-#: ../../source/Changelog.rst:1033
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1075
 msgid ""
 "PCM multi-window rolling with cascade (``--horizon 24 --step 12``) on the"
 " same setup: 4 sequential windows all Optimal, dispatch written to "
 "``baseline_pcm.nc``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1036
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1078
 msgid ""
 "PCM + UC compose: ``--cap-source <CEM_baseline>`` + UC continuous "
 "relaxation works."
 msgstr ""
 
-#: ../../source/Changelog.rst:1038
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1080
 msgid ""
 "Single-window PCM at ``--horizon 48 --step 48`` remains the minimal "
 "\"fixed-capacity dispatch validator\" mode."
 msgstr ""
 
-#: ../../source/Changelog.rst:1042 ../../source/Changelog.rst:1283
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1084
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1325
 msgid "Known limitations"
 msgstr ""
 
-#: ../../source/Changelog.rst:1044
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1086
 msgid ""
 "The carbon emission cap from ``policy_carbon_emission_limit.csv`` is "
 "still applied per-window without rescaling for window length; the naive "
@@ -1666,11 +1783,11 @@ msgid ""
 "window-length-rescaled cap is the correct formulation. v1.18 candidate."
 msgstr ""
 
-#: ../../source/Changelog.rst:1052
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1094
 msgid "Version 1.16.0 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1054
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1096
 msgid ""
 "Generalises the reserve module from a single up/down pair to **named "
 "reserve products**, matching the structure of real ancillary-services "
@@ -1679,111 +1796,111 @@ msgid ""
 "Phase B = UC overlay in v1.15; Phase C = DC flow in v1.13)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1061
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1103
 msgid "Default product set"
 msgstr ""
 
-#: ../../source/Changelog.rst:1063
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1105
 msgid ""
 "Four products ship by default. The direction (up vs down) is encoded in "
 "the product *name* (suffix ``_down`` -> down direction):"
 msgstr ""
 
-#: ../../source/Changelog.rst:1066
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1108
 msgid ""
 "``regulation_up`` / ``regulation_down`` -- frequency regulation, fast "
 "governor response."
 msgstr ""
 
-#: ../../source/Changelog.rst:1068
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1110
 msgid "``spinning`` -- contingency reserve, online + ready, up-only."
 msgstr ""
 
-#: ../../source/Changelog.rst:1069
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1111
 msgid ""
 "``non_spinning`` -- contingency reserve, may be offline (in a real UC; in"
 " our LP relaxation it's just a slower-response reserve), up-only."
 msgstr ""
 
-#: ../../source/Changelog.rst:1073
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1115
 msgid ""
 "Adding a new product (e.g. ``flex_ramp_up``, ``flex_ramp_down``) requires"
 " no code change -- just rows in the eligibility CSV."
 msgstr ""
 
-#: ../../source/Changelog.rst:1077
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1119
 msgid "Schema change (BREAKING)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1079
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1121
 msgid ""
 "``tech_reserve_eligible.csv``: cols ``(tech, eligible)`` -> ``(tech, "
 "product, eligible)``. v1.12-v1.15 files need migration: each old row "
 "becomes one row per product the tech is eligible for."
 msgstr ""
 
-#: ../../source/Changelog.rst:1083
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1125
 msgid ""
 "``reserve_requirement_up.csv`` + ``reserve_requirement_down.csv`` "
 "consolidated into ``reserve_requirement.csv`` with cols ``(zone, year, "
 "product, unit, value)``. Direction inferred from product name."
 msgstr ""
 
-#: ../../source/Changelog.rst:1088
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1130
 msgid ""
 "``params.json`` schema entries ``reserve_requirement_up`` / "
 "``reserve_requirement_down`` replaced by a single ``reserve_requirement``"
 " entry."
 msgstr ""
 
-#: ../../source/Changelog.rst:1092
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1134
 msgid ""
 "Migration ships in-place: the three example datasets all have new CSVs in"
 " v1.16. v1.16 will not read v1.12-v1.15 reserve files."
 msgstr ""
 
-#: ../../source/Changelog.rst:1096
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1138
 msgid "Constraints"
 msgstr ""
 
-#: ../../source/Changelog.rst:1098
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1140
 msgid ""
 "The headroom is now **shared across products in the same direction** "
 "(otherwise a unit's spare megawatts would be double-counted across "
 "regulation + spinning):"
 msgstr ""
 
-#: ../../source/Changelog.rst:1102
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1144
 #, python-brace-format
 msgid "for each (h, m, y, z, te) and direction d in {up, down}:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1103
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1145
 #, python-brace-format
 msgid "sum_{p in products_d} reserve[h,m,y,z,t,p] + (gen if d=up else"
 msgstr ""
 
-#: ../../source/Changelog.rst:1104
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1146
 msgid "-gen + cap*p_min*dt) <= cap * p_max * dt"
 msgstr ""
 
-#: ../../source/Changelog.rst:1106
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1148
 msgid "Per-product zonal requirement:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1108
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1150
 msgid "for each (h, m, y, z, p):"
 msgstr ""
 
-#: ../../source/Changelog.rst:1109
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1151
 msgid "sum_t reserve[h,m,y,z,t,p] >= REQ[z,y,p] * dt"
 msgstr ""
 
-#: ../../source/Changelog.rst:1112
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1154
 msgid "Output"
 msgstr ""
 
-#: ../../source/Changelog.rst:1114
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1156
 msgid ""
 "The two ``reserve_up`` / ``reserve_down`` xarray DataArrays are replaced "
 "by a single ``reserve`` array dimensioned ``(hour, month, year, zone, "
@@ -1791,45 +1908,45 @@ msgid ""
 "direction view."
 msgstr ""
 
-#: ../../source/Changelog.rst:1120
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1162
 msgid "Eligibility defaults shipped"
 msgstr ""
 
-#: ../../source/Changelog.rst:1122
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1164
 msgid "By carrier (in ``tech_registry.csv``):"
 msgstr ""
 
-#: ../../source/Changelog.rst:1124
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1166
 msgid "coal / oil / gas / bioenergy / biomass: all 4 products."
 msgstr ""
 
-#: ../../source/Changelog.rst:1125
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1167
 msgid "nuclear: spinning + non_spinning only (slow ramp)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1126
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1168
 msgid "geothermal: regulation_up + spinning + non_spinning."
 msgstr ""
 
-#: ../../source/Changelog.rst:1127
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1169
 msgid ""
 "hydro (including cascading per-station): regulation_up, regulation_down, "
 "spinning. Excludes non_spinning (hydro can't black-start as quickly as a "
 "peaker)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1130
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1172
 msgid ""
 "solar / wind / storage discharge: not eligible (storage will get proper "
 "regulation eligibility in v1.17 once the UC overlay understands charging-"
 "mode reserve)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1135
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1177
 msgid "Default requirement values"
 msgstr ""
 
-#: ../../source/Changelog.rst:1137
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1179
 msgid ""
 "The single ``value`` from ``reserve_requirement_up.csv`` (v1.15) is split"
 " across products as: regulation_up 10 %, regulation_down 10 %, spinning "
@@ -1838,7 +1955,7 @@ msgid ""
 "tightening of policy."
 msgstr ""
 
-#: ../../source/Changelog.rst:1146
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1188
 #, python-format
 msgid ""
 "``three_zone`` ``EXPECTED_OBJECTIVE`` 1.9070270274e11 -> 1.9070043702e11 "
@@ -1846,11 +1963,11 @@ msgid ""
 "reserve is unchanged)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1151
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1193
 msgid "Version 1.15.0 - May 6, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1153
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1195
 msgid ""
 "New feature: optional **unit commitment (UC)** overlay using a clustered "
 "MILP formulation. Closes the LP-vs-PCM fidelity gap on the thermal-fleet "
@@ -1861,104 +1978,104 @@ msgid ""
 "realistic minimum up/down times and startup costs."
 msgstr ""
 
-#: ../../source/Changelog.rst:1161
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1203
 msgid ""
 "This is the **Phase B** milestone of the PCM-fidelity roadmap (after "
 "v1.13 DC flow and v1.14 PCM mode). With UC enabled, PREP-SHOT becomes a "
 "**MILP** (HiGHS handles it; runtime grows several-fold)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1168
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1210
 msgid ""
 "``prepshot/_model/unit_commitment.py`` -- ``AddUnitCommitment "
 "Constraints`` class with three new decision variables per ``(h, m, y, z, "
 "te)``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1172
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1214
 msgid ""
 "``online[h]`` -- number of units in the cluster online (integer in ``[0, "
 "N_units]`` where ``N_units = cap_existing / unit_size``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1174
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1216
 msgid "``startup[h]`` -- units started this hour."
 msgstr ""
 
-#: ../../source/Changelog.rst:1175
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1217
 msgid "``shutdown[h]`` -- units shut down this hour."
 msgstr ""
 
-#: ../../source/Changelog.rst:1177
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1219
 msgid "And six new constraint types:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1179
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1221
 msgid "**N-units bound**: ``online[h] <= N_units``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1180
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1222
 msgid ""
 "**State evolution**: ``online[h] - online[h-1] = startup[h] - "
 "shutdown[h]`` (skipped at ``h == hour[0]``; first-hour state free)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1183
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1225
 msgid ""
 "**Dispatch upper / lower bound on online units**: ``gen[h] <=/>= "
 "online[h] * unit_size * p_max_pu (or p_min_pu) * dt``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1185
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1227
 #, python-brace-format
 msgid "**Min up time**: ``online[h] >= sum_{i=0..MinUp-1} startup[h-i]``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1186
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1228
 #, python-brace-format
 msgid ""
 "**Min down time**: ``(N_units - online[h]) >= sum_{i=0..MinDown-1} "
 "shutdown[h-i]``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1189
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1231
 msgid ""
 "New cost terms wired into ``cost.py`` via ``add_uc_cost_terms``: startup "
 "cost (``$/MW`` per startup) and no-load cost (``$/MW-h`` while online), "
 "both NPV-discounted via ``var_factor[y, z]`` and divided by ``weight``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1194
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1236
 msgid ""
 "Six new optional inputs in every shipped example, all keyed by tech (file"
 " -> column):"
 msgstr ""
 
-#: ../../source/Changelog.rst:1197
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1239
 msgid "``tech_uc_eligible.csv``     -> ``eligible`` (boolean)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1198
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1240
 msgid "``tech_unit_size.csv``       -> ``value`` (MW)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1199
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1241
 msgid "``tech_min_up_time.csv``     -> ``value`` (hours)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1200
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1242
 msgid "``tech_min_down_time.csv``   -> ``value`` (hours)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1201
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1243
 msgid "``tech_startup_cost.csv``    -> ``value`` ($/MW)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1202
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1244
 msgid "``tech_no_load_cost.csv``    -> ``value`` ($/MW-h)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1204
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1246
 msgid ""
 "Defaults are ballpark NREL ATB / PowNet values: Coal 250 MW units, 8h up,"
 " 8h down, $150/MW startup, $3/MW-h no-load; Gas 150 MW units, 2h/1h, "
@@ -1967,11 +2084,11 @@ msgid ""
 "Edit the CSVs to fine-tune per scenario."
 msgstr ""
 
-#: ../../source/Changelog.rst:1211
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1253
 msgid "New ``uc_parameters`` block in each example's ``config.json``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1213
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1255
 msgid ""
 "``three_zone``: ``is_uc=true``, ``uc_relaxation=\"continuous\"``. The "
 "full integer MILP on three_zone with the default 3-pass head iteration "
@@ -1981,31 +2098,31 @@ msgid ""
 "``\"integer\"`` for genuine MILP runs."
 msgstr ""
 
-#: ../../source/Changelog.rst:1220
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1262
 msgid "``thailand``: ``is_uc=false``. Single-zone full-year LP is already heavy."
 msgstr ""
 
-#: ../../source/Changelog.rst:1222
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1264
 msgid ""
 "``southeast_asia``: ``is_uc=false``. Multi-zone, multi-station hydro -- "
 "MILP would push runtime past acceptable smoke-test bounds."
 msgstr ""
 
-#: ../../source/Changelog.rst:1226
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1268
 msgid ""
 "Set ``uc_relaxation=\"continuous\"`` to fall back to the LP relaxation "
 "(binaries become continuous in their natural ranges) -- useful for warm-"
 "starts and scaling tests."
 msgstr ""
 
-#: ../../source/Changelog.rst:1230
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1272
 msgid ""
 "``prepshot.load_data.extract_config_data`` now returns ``is_uc`` and "
 "``uc_relaxation`` so downstream modules can branch on them. Missing block"
 " -> defaults off, pre-1.15 ``config.json`` files are byte-compatible."
 msgstr ""
 
-#: ../../source/Changelog.rst:1238
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1280
 msgid ""
 "``tests/test_regression.py`` ``EXPECTED_OBJECTIVE`` re-baselined for "
 "``three_zone`` with UC enabled. UC adds startup + no-load costs and may "
@@ -2013,35 +2130,35 @@ msgid ""
 "drift history extends to v1.15.0."
 msgstr ""
 
-#: ../../source/Changelog.rst:1244
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1286
 msgid "Performance notes"
 msgstr ""
 
-#: ../../source/Changelog.rst:1246
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1288
 msgid ""
 "MILP solve on ``three_zone`` (48 hours, 3 zones, 4 thermal techs): a few "
 "seconds."
 msgstr ""
 
-#: ../../source/Changelog.rst:1248
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1290
 msgid ""
 "Full-year (8760 hour) MILP at scenario sizes like ``thailand``: not "
 "tractable directly -- pair with PCM rolling-horizon mode "
 "(``prepshot.pcm``) which solves UC on overlapping windows."
 msgstr ""
 
-#: ../../source/Changelog.rst:1251
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1293
 msgid ""
 "Set ``uc_relaxation=\"continuous\"`` to keep the model LP for quick "
 "experimentation; the integer constraint drops, but the constraint "
 "topology and cost terms stay in place."
 msgstr ""
 
-#: ../../source/Changelog.rst:1256
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1298
 msgid "Version 1.14.1 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1258
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1300
 msgid ""
 "Incremental fixes on top of the v1.14.0 PCM scaffold. Adds a non-cyclic "
 "hydro mode and battery SOC carryover. Multi-window rolling now solves on "
@@ -2049,7 +2166,7 @@ msgid ""
 "window cascade-state issue moves to v1.15+."
 msgstr ""
 
-#: ../../source/Changelog.rst:1267
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1309
 msgid ""
 "New ``cyclic_hydro`` param flag (default ``True`` for CEM compatibility)."
 " When ``False`` (set automatically by "
@@ -2060,7 +2177,7 @@ msgid ""
 "its beginning."
 msgstr ""
 
-#: ../../source/Changelog.rst:1274
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1316
 msgid ""
 "Battery SOC carryover in ``prepshot.pcm._extract_window_state``: read "
 "each ``model.storage[terminal_hour, m, y, z, te]`` (in MWh), divide by "
@@ -2071,7 +2188,7 @@ msgid ""
 "to 0)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1285
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1327
 msgid ""
 "**Cascading hydro across windows**: at window boundaries, downstream "
 "stations see only their natural (incremental) inflow because the "
@@ -2083,7 +2200,7 @@ msgid ""
 "in v1.15+ via a cross-window cascade-state vector."
 msgstr ""
 
-#: ../../source/Changelog.rst:1294
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1336
 msgid ""
 "**Annual carbon cap not rescaled to window length**: the naive filter "
 "applies the full-year cap to each window. Not binding for the shipped "
@@ -2091,11 +2208,11 @@ msgid ""
 "hours_in_year`` in v1.15."
 msgstr ""
 
-#: ../../source/Changelog.rst:1300
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1342
 msgid "Version 1.14.0 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1302
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1344
 msgid ""
 "New mode: **production-cost-model (PCM)** with a rolling-horizon driver. "
 "Companion to the default capacity-expansion (CEM) flow in ``run.py``: PCM"
@@ -2104,7 +2221,7 @@ msgid ""
 "windows. PowNet- and PyPSA-style."
 msgstr ""
 
-#: ../../source/Changelog.rst:1308
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1350
 msgid ""
 "This is the **Phase A scaffold** of the PCM-fidelity roadmap (Phase B = "
 "unit commitment overlay, Phase C = DC flow which already landed in "
@@ -2113,18 +2230,18 @@ msgid ""
 "the module docstring and tracked for v1.14.1."
 msgstr ""
 
-#: ../../source/Changelog.rst:1317
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1359
 msgid "``prepshot/pcm.py`` -- new module + CLI entry point::"
 msgstr ""
 
-#: ../../source/Changelog.rst:1322
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1364
 msgid ""
 "Supports both ``.nc`` (CEM result) and ``.csv`` capacity sources. Output "
 "lands in ``output/baseline_pcm.nc`` so it doesn't collide with CEM's "
 "``baseline.nc``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1326
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1368
 msgid ""
 "New ``skip_end_storage`` param flag plumbed through "
 "``hydro.end_storage_rule`` and ``storage.end_energy_storage_rule``; when "
@@ -2133,14 +2250,14 @@ msgid ""
 " window)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1332
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1374
 msgid ""
 "``prepshot.load_data.extract_config_data`` now also returns "
 "``hours_in_year`` so PCM windows can recompute the cost-objective "
 "``weight`` for shorter time slices."
 msgstr ""
 
-#: ../../source/Changelog.rst:1339
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1381
 msgid ""
 "``model.hour_p`` now derives from ``hour[0]`` (``[hour[0] - 1] + hour``) "
 "instead of being hardcoded to ``[0] + hour``. CEM behaviour is unchanged "
@@ -2148,21 +2265,21 @@ msgid ""
 " get the correct prior-hour anchor for storage balances."
 msgstr ""
 
-#: ../../source/Changelog.rst:1345
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1387
 msgid ""
 "``storage.init_energy_storage_rule`` and "
 "``storage.end_energy_storage_rule`` reference ``model.hour_p[0]`` instead"
 " of literal ``0`` for the prior-hour storage variable."
 msgstr ""
 
-#: ../../source/Changelog.rst:1349
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1391
 msgid ""
 "``generation.ramping_up_rule`` / ``ramping_down_rule`` skip the inter-"
 "hour delta when ``h == model.hour[0]`` (no ``h - 1`` in the set). Was ``1"
 " < h``, now ``h > model.hour[0]``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1353
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1395
 msgid ""
 "``hydro.inflow_rule`` rewrites the cyclic-wrap arithmetic to use modular "
 "indexing relative to ``hour[0]``, ``hour[-1]`` instead of the implicit "
@@ -2170,11 +2287,11 @@ msgid ""
 "``hour=[1..N]``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1359
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1401
 msgid "Known limitations (v1.14.0 alpha)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1361
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1403
 msgid ""
 "**Multi-window rolling is unstable.** The hydro module's cyclic "
 "``inflow_rule`` couples ``upstream.outflow[hour[-1]]`` to "
@@ -2185,7 +2302,7 @@ msgid ""
 "hydro to a non-cyclic rolling form."
 msgstr ""
 
-#: ../../source/Changelog.rst:1369
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1411
 msgid ""
 "**Battery state carryover deferred.** ``initial_energy_storage_ level`` "
 "is per-unit-of-cap, not absolute MWh; an absolute-MWh state extracted "
@@ -2194,11 +2311,11 @@ msgid ""
 "v1.14.1."
 msgstr ""
 
-#: ../../source/Changelog.rst:1376
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1418
 msgid "Version 1.13.0 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1378
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1420
 msgid ""
 "New feature: optional **DC linearised power flow** for inter-zone "
 "transmission. Layered on top of the existing transport-model "
@@ -2207,29 +2324,29 @@ msgid ""
 " toward production-cost-model fidelity."
 msgstr ""
 
-#: ../../source/Changelog.rst:1387
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1429
 msgid "``prepshot/_model/dc_flow.py`` -- ``AddDCFlowConstraints`` class."
 msgstr ""
 
-#: ../../source/Changelog.rst:1389
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1431
 msgid ""
 "**theta variable**: ``model.theta[h, m, y, z]``, free in ``[-pi, pi]``. "
 "Created only when the module is enabled."
 msgstr ""
 
-#: ../../source/Changelog.rst:1391
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1433
 msgid ""
 "**reference bus**: ``theta[h, m, y, ref_zone] = 0`` per timestep, pinning"
 " the otherwise translation-invariant solution."
 msgstr ""
 
-#: ../../source/Changelog.rst:1393
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1435
 msgid ""
 "**flow equation**: for every unordered zone pair ``(z1, z2)`` with a "
 "positive susceptance ``b``,"
 msgstr ""
 
-#: ../../source/Changelog.rst:1396
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1438
 #, python-brace-format
 msgid ""
 "\\\\text{trans\\\\_export}_{z_1,z_2} - "
@@ -2237,25 +2354,25 @@ msgid ""
 "  = b \\\\cdot (\\\\theta_{z_1} - \\\\theta_{z_2}) \\\\cdot \\\\Delta h"
 msgstr ""
 
-#: ../../source/Changelog.rst:1401
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1443
 msgid ""
 "Each pair gets ONE constraint (alphabetical ordering avoids duplicates). "
 "Pairs with ``b = 0`` -- electrically disconnected -- are skipped, so the "
 "constraint structure matches the network topology."
 msgstr ""
 
-#: ../../source/Changelog.rst:1405
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1447
 msgid ""
 "**stays LP**: no binaries, no non-convexity. Adds ``|hour| x |month| x "
 "|year|`` reference-bus equalities plus ``|hour| x |month| x |year| x "
 "N_pairs`` flow equalities."
 msgstr ""
 
-#: ../../source/Changelog.rst:1409
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1451
 msgid "New optional input file in every shipped example:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1411
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1453
 msgid ""
 "``transmission_susceptance.csv`` (cols ``zone1, zone2, unit, value``): "
 "per-pair susceptance in MW/rad. Defaults derived from line capacity: ``b "
@@ -2263,60 +2380,60 @@ msgid ""
 "saturates the line. Override per pair to fine-tune."
 msgstr ""
 
-#: ../../source/Changelog.rst:1417
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1459
 msgid "New ``dc_parameters`` block in each example's ``config.json``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1419
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1461
 msgid "``three_zone``: ``is_dc_flow=true``, ``reference_zone=BA1``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1420
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1462
 msgid "``thailand``: ``is_dc_flow=false`` (single-zone, nothing to constrain)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1422
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1464
 msgid "``southeast_asia``: ``is_dc_flow=true``, ``reference_zone=Thailand``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1425
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1467
 msgid ""
 "``prepshot/load_data.py`` reads the new config block (default "
 "``is_dc_flow=false`` if the section is missing -- pre-1.13 "
 "``config.json`` files are byte-compatible)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1432
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1474
 msgid ""
 "``tests/test_regression.py``: ``EXPECTED_OBJECTIVE`` for the "
 "``three_zone`` regression bumped to ``1.8967979487e11``. Drift history "
 "kept inline for traceability:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1436
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1478
 msgid "v1.1.1  -> ``1.8793771299e11``  (transport, no reserve)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1437
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1479
 msgid "v1.12.0 -> ``1.8878269786e11``  (+ reserve up/down)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1438
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1480
 msgid "v1.13.0 -> ``1.8967979487e11``  (+ DC flow Kirchhoff)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1440
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1482
 msgid ""
 "Each step is a real model upgrade, not solver drift; the regression test "
 "catches accidental cost regressions, and the layered baselines let future"
 " readers see what each feature added."
 msgstr ""
 
-#: ../../source/Changelog.rst:1445
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1487
 msgid "Version 1.12.0 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1447
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1489
 msgid ""
 "New feature: operating-reserve constraints (LP relaxation, no unit "
 "commitment). Two reserve directions are tracked -- **up** (capacity "
@@ -2330,32 +2447,32 @@ msgid ""
 "studies."
 msgstr ""
 
-#: ../../source/Changelog.rst:1461
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1503
 msgid ""
 "``prepshot/_model/reserve.py`` -- new constraint class "
 "``AddReserveConstraints`` with four rules per timestep:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1464
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1506
 msgid ""
 "**headroom up**: ``reserve_up[h,m,y,z,t] <= cap_existing * p_max_pu * dt "
 "- gen[h,m,y,z,t]`` for eligible techs (forced to 0 otherwise)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1467
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1509
 msgid ""
 "**headroom down**: ``reserve_down[h,m,y,z,t] <= gen[h,m,y,z,t] - "
 "cap_existing * p_min_pu * dt`` for eligible techs (forced to 0 "
 "otherwise)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1470
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1512
 msgid ""
 "**requirement up / down**: ``sum_t reserve_<dir>[h,m,y,z,t] >= "
 "reserve_requirement_<dir>[z,y] * dt`` per (zone, year, hour)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1473
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1515
 msgid ""
 "``model.reserve_up`` and ``model.reserve_down`` decision variables "
 "(``hour x month x year x zone x tech``), both gated by "
@@ -2364,11 +2481,11 @@ msgid ""
 "``config.json`` is byte-compatible."
 msgstr ""
 
-#: ../../source/Changelog.rst:1479
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1521
 msgid "New optional inputs in every shipped example:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1481
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1523
 msgid ""
 "``tech_reserve_eligible.csv`` (cols ``tech, eligible``): dispatchable "
 "carriers (coal, gas, oil, bioenergy, hydro, nuclear, geothermal) default "
@@ -2377,7 +2494,7 @@ msgid ""
 "ramp either way; storage and VRE can't."
 msgstr ""
 
-#: ../../source/Changelog.rst:1487
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1529
 #, python-format
 msgid ""
 "``reserve_requirement_up.csv`` and ``reserve_requirement_down.csv`` (cols"
@@ -2388,7 +2505,7 @@ msgid ""
 "directions."
 msgstr ""
 
-#: ../../source/Changelog.rst:1494
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1536
 msgid ""
 "New ``reserve_parameters`` block in each example's ``config.json``. Set "
 "to ``\"is_reserve\": true`` for ``three_zone`` and ``thailand`` (~4 "
@@ -2399,7 +2516,7 @@ msgid ""
 "the flag works out of the box."
 msgstr ""
 
-#: ../../source/Changelog.rst:1505
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1547
 msgid ""
 "``tests/test_regression.py``: ``EXPECTED_OBJECTIVE`` for the "
 "``three_zone`` regression bumped from ``1.8793771299e11`` (v1.1.1 "
@@ -2408,7 +2525,7 @@ msgid ""
 "point on eligible techs, which raises total NPV cost by ~0.4 %."
 msgstr ""
 
-#: ../../source/Changelog.rst:1515
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1557
 #, python-brace-format
 msgid ""
 "``examples/southeast_asia/input/reservoir_{initial,final}_storage_ "
@@ -2422,11 +2539,11 @@ msgid ""
 "average operating point for these reservoirs."
 msgstr ""
 
-#: ../../source/Changelog.rst:1527
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1569
 msgid "Version 1.11.1 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1529
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1571
 msgid ""
 "Documentation infrastructure: docs are now hosted on Read the Docs at "
 "https://prep-shot.readthedocs.io/, with a Chinese (``zh_CN``) translation"
@@ -2434,14 +2551,14 @@ msgid ""
 " only)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1537
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1579
 msgid ""
 "``.readthedocs.yaml`` -- the build config RTD requires. ubuntu-22.04 + "
 "python 3.11, pandoc apt package (for nbsphinx), and ``pip install -e .`` "
 "so autodoc can import ``prepshot``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1540
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1582
 msgid ""
 "``html_theme_options`` ported from ``godotengine/godot-docs``: "
 "``flyout_display: \"attached\"`` puts the version + language picker "
@@ -2449,13 +2566,13 @@ msgid ""
 "framework is enabled for the project."
 msgstr ""
 
-#: ../../source/Changelog.rst:1544
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1586
 msgid ""
 "``sphinxcontrib-mermaid`` extension + an architecture diagram on the "
 "landing page."
 msgstr ""
 
-#: ../../source/Changelog.rst:1546
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1588
 msgid ""
 "In-tree Chinese (``zh_CN``) translation scaffolding under "
 "``doc/source/locale/zh_CN/LC_MESSAGES/`` -- 11 pages translated: index, "
@@ -2463,20 +2580,20 @@ msgid ""
 "how-to recipes (~447 strings total)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1550
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1592
 msgid ""
 "\"Translating the Documentation\" section in ``Contribution.rst`` with "
 "the extract / update / translate / build workflow."
 msgstr ""
 
-#: ../../source/Changelog.rst:1556
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1598
 msgid ""
 "All \"Official Documentation\" / \"Tutorial Page\" links in the README, "
 "``index.rst``, and ``Installation.rst`` repointed from the GitHub-Pages "
 "URL to ``https://prep-shot.readthedocs.io/``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1559
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1601
 msgid ""
 "The mermaid architecture diagram on the landing page rewritten to use "
 "Mermaid's quoted-label ``\\\\n`` syntax instead of HTML ``<br/>``, "
@@ -2484,14 +2601,17 @@ msgid ""
 "contents."
 msgstr ""
 
-#: ../../source/Changelog.rst:1565 ../../source/Changelog.rst:1639
-#: ../../source/Changelog.rst:1689 ../../source/Changelog.rst:1856
-#: ../../source/Changelog.rst:1923 ../../source/Changelog.rst:1965
-#: ../../source/Changelog.rst:2319
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1607
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1681
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1731
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1898
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1965
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2007
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2361
 msgid "Removed"
 msgstr ""
 
-#: ../../source/Changelog.rst:1567
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1609
 msgid ""
 "The ``Generate offline PDF`` step from ``.github/workflows/static.yml`` "
 "and the ``texlive-latex-recommended`` / ``texlive-xetex`` / ``latexmk`` /"
@@ -2500,11 +2620,11 @@ msgid ""
 " now via the htmlzip download from RTD."
 msgstr ""
 
-#: ../../source/Changelog.rst:1572
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1614
 msgid "Empty ``.gitattributes`` and the easter-egg ``downwasher`` glossary entry."
 msgstr ""
 
-#: ../../source/Changelog.rst:1578
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1620
 msgid ""
 "This is the **first release with ``.readthedocs.yaml`` shipped**. Earlier"
 " tags (``v1.11.0`` and below) cannot build on RTD because RTD now "
@@ -2513,17 +2633,17 @@ msgid ""
 " They remain accessible as GitHub release tarballs."
 msgstr ""
 
-#: ../../source/Changelog.rst:1586
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1628
 msgid "Version 1.11.0 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1588
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1630
 msgid ""
 "Documentation polish: better navigation, more reference content, no new "
 "features."
 msgstr ""
 
-#: ../../source/Changelog.rst:1594
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1636
 msgid ""
 "``doc/source/Glossary.rst`` -- a reference for the energy-modeling, "
 "hydropower, and optimization terminology used throughout the docs (~50 "
@@ -2531,37 +2651,37 @@ msgid ""
 " hydropower, WACC, ...)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1598
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1640
 msgid ""
 "``doc/source/how_to/`` -- a new \"How-To Recipes\" section with five "
 "short, focused walkthroughs for common tasks:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1601
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1643
 msgid "``add_a_technology`` -- introduce a new generation tech via CSV edits."
 msgstr ""
 
-#: ../../source/Changelog.rst:1603
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1645
 msgid ""
 "``tighten_a_carbon_cap`` -- run a counterfactual without overwriting the "
 "baseline."
 msgstr ""
 
-#: ../../source/Changelog.rst:1605
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1647
 msgid "``compare_two_scenarios`` -- side-by-side analysis with xarray."
 msgstr ""
 
-#: ../../source/Changelog.rst:1606
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1648
 msgid "``inspect_lmps`` -- read the v1.9.1 ``shadow_price_demand`` output."
 msgstr ""
 
-#: ../../source/Changelog.rst:1608
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1650
 msgid ""
 "``add_a_cascading_hydropower_system`` -- introduce a multi- station "
 "cascade with reservoir physics."
 msgstr ""
 
-#: ../../source/Changelog.rst:1611
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1653
 msgid ""
 "Architecture diagram on the landing page (``index.rst``), drawn with the "
 "new ``sphinxcontrib-mermaid`` extension. Shows the data flow from "
@@ -2569,26 +2689,26 @@ msgid ""
 "``solve_model`` / ``extract_results`` and back out as NetCDF."
 msgstr ""
 
-#: ../../source/Changelog.rst:1616
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1658
 msgid ""
 "\"Edit on GitHub\" link in the top-right of every page (via "
 "``html_context`` in ``conf.py``) so readers can fix typos and rephrase "
 "paragraphs without cloning."
 msgstr ""
 
-#: ../../source/Changelog.rst:1619
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1661
 msgid ""
 "Solver-choice tabs (``HiGHS``/``Gurobi``/``COPT``/``MOSEK``) in "
 "``Installation.rst``, leaning on the existing ``sphinx_tabs`` extension."
 msgstr ""
 
-#: ../../source/Changelog.rst:1622
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1664
 msgid ""
 "Quick-link bar on the landing page above the Overview section (Get "
 "started / Install / How-to / Inputs / GitHub)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1628
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1670
 msgid ""
 "The sidebar is now grouped into four sections via separate ``toctree`` "
 "directives: **Getting Started** (Installation, Quickstart), **User "
@@ -2598,37 +2718,37 @@ msgid ""
 "list."
 msgstr ""
 
-#: ../../source/Changelog.rst:1634
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1676
 msgid ""
 "The Quickstart now includes a \"Scenario background\" section (3 BAs, 15 "
 "hydropower stations, 2020-2030 zero-carbon pathway) -- previously a "
 "separate Tutorial page."
 msgstr ""
 
-#: ../../source/Changelog.rst:1641
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1683
 msgid ""
 "``doc/source/Tutorial.rst`` -- a 47-line page that only contained "
 "scenario context and a redirect to Quickstart. Its content moved into the"
 " Quickstart's intro."
 msgstr ""
 
-#: ../../source/Changelog.rst:1644
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1686
 msgid ""
 "Duplicate \"Run an example\" / \"Run your own model\" instructions from "
 "``Installation.rst`` -- now a 1-line pointer to Quickstart."
 msgstr ""
 
-#: ../../source/Changelog.rst:1646
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1688
 msgid ""
 "\"Input formats\" and \"Migrating an existing input directory\" sections "
 "from ``Installation.rst`` -- redundant with ``Model_input_output.rst``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1651
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1693
 msgid "Version 1.10.0 - May 5, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1653
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1695
 msgid ""
 "Repository housekeeping. Each shipped scenario is now self-contained "
 "under ``examples/`` with its own ``config.json`` + ``params.json`` + "
@@ -2636,7 +2756,7 @@ msgid ""
 " users explicitly pick one with ``cd examples/<scenario>``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1661
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1703
 msgid ""
 "``examples/thailand/`` -- the legacy ``single_node_with_hydro/`` dataset "
 "migrated from v1.4 wide-format Excel to the v1.9 long-CSV schema. 13 "
@@ -2646,7 +2766,7 @@ msgid ""
 "API."
 msgstr ""
 
-#: ../../source/Changelog.rst:1667
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1709
 #, python-brace-format
 msgid ""
 "``examples/three_zone/{config.json, params.json, input/}`` -- the "
@@ -2654,7 +2774,7 @@ msgid ""
 " test) now self-contained."
 msgstr ""
 
-#: ../../source/Changelog.rst:1670
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1712
 #, python-brace-format
 msgid ""
 "``examples/southeast_asia/{config.json, params.json, input/, "
@@ -2662,63 +2782,63 @@ msgid ""
 "with its own dataset directory."
 msgstr ""
 
-#: ../../source/Changelog.rst:1677
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1719
 msgid ""
 "``run.py`` now takes an optional positional scenario-directory argument "
 "(defaults to ``cwd``). Without args, expects to be run from inside an "
 "``examples/<scenario>/`` directory."
 msgstr ""
 
-#: ../../source/Changelog.rst:1680
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1722
 msgid ""
 "``tests/test_regression.py`` ``cd``s into ``examples/three_zone/`` for "
 "the duration of the solve."
 msgstr ""
 
-#: ../../source/Changelog.rst:1682
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1724
 msgid ""
 "``prepshot/logs.py`` -- fixed mkdir bug (was creating ``log/``'s parent, "
 "not ``log/`` itself); the directory is now auto-created on first run "
 "rather than tracked in git."
 msgstr ""
 
-#: ../../source/Changelog.rst:1685
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1727
 msgid ""
 "``examples/single_node_with_hydro/`` -> ``examples/thailand/`` "
 "(consistent geography-based naming with ``southeast_asia/``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1691
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1733
 msgid "Repo-root ``config.json`` and ``params.json`` (no default scenario)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1692
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1734
 msgid ""
 "Repo-root ``log/`` and ``output/`` directories (now ignored as runtime "
 "artifacts)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1694
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1736
 msgid ""
 "``binder/`` (Binder launcher config) -- cold start was too slow. Colab "
 "remains as the online launcher."
 msgstr ""
 
-#: ../../source/Changelog.rst:1696
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1738
 msgid ""
 "``toolkit/`` -- merged into ``tools/`` (single namespace for one-off "
 "scripts)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1698
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1740
 msgid "Empty ``.gitattributes``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1701
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1743
 msgid "Version 1.9.1 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1706
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1748
 msgid ""
 "New output variable ``shadow_price_demand`` -- the dual of the nodal "
 "power-balance constraint, exposing the locational marginal price (LMP) at"
@@ -2728,7 +2848,7 @@ msgid ""
 "by ``var_factor[year, zone]`` to recover undiscounted real-year prices."
 msgstr ""
 
-#: ../../source/Changelog.rst:1714
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1756
 msgid ""
 "``prepshot/output_data.py::create_data_array`` gained an ``extractor`` "
 "parameter so the same helper can lift either primal values "
@@ -2736,7 +2856,7 @@ msgid ""
 "(``model.get_constraint_dual``) out of a tupledict."
 msgstr ""
 
-#: ../../source/Changelog.rst:1722
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1764
 msgid ""
 "The shadow-price extraction is wrapped in a try/except: if the solver "
 "does not return duals (e.g. for a MIP solve, or after an infeasible run),"
@@ -2744,11 +2864,11 @@ msgid ""
 "rather than aborting the run."
 msgstr ""
 
-#: ../../source/Changelog.rst:1728
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1770
 msgid "Version 1.9.0 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1730
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1772
 msgid ""
 "Optional finance module: weighted-average cost of capital (WACC) for new-"
 "build investment, plus public-debt accounting and caps. Backported from "
@@ -2758,36 +2878,36 @@ msgid ""
 "``1.880e+11`` for the canonical ``input/`` dataset."
 msgstr ""
 
-#: ../../source/Changelog.rst:1741
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1783
 msgid "``prepshot/_model/finance.py`` with ``AddFinanceConstraints``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1743
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1785
 msgid ""
 "``public_debt_newtech[y, z, te]`` -- discounted public-debt obligation "
 "incurred by each new-tech investment, exported in the ``year.nc`` "
 "results."
 msgstr ""
 
-#: ../../source/Changelog.rst:1746
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1788
 msgid ""
 "System-wide cap: ``sum over (z, te) of public_debt_newtech[y, z, te] <= "
 "public_debt_max_system[y]``. Skipped when missing or ``+inf``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1749
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1791
 msgid ""
 "Per-zone cap: ``sum over te of public_debt_newtech[y, z, te] <= "
 "public_debt_max_zone[z, y]``. Same skip behavior."
 msgstr ""
 
-#: ../../source/Changelog.rst:1752
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1794
 msgid ""
 "``prepshot/utils.py::calc_interest_rate`` -- weighted-average cost of "
 "capital from public-debt / private-debt / equity tranches."
 msgstr ""
 
-#: ../../source/Changelog.rst:1754
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1796
 msgid ""
 "Seven new optional inputs (all ``required: false``): "
 "``finance_public_debt_ratio.csv`` (per-tech), "
@@ -2799,7 +2919,7 @@ msgid ""
 "``finance_public_debt_max_zone.csv`` (per-zone, per-year)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1766
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1808
 msgid ""
 "``prepshot/load_data.py::compute_cost_factors`` -- when finance inputs "
 "are present, ``inv_factor[tech, year, zone]`` discounts the construction "
@@ -2809,7 +2929,7 @@ msgid ""
 "legacy behavior is preserved."
 msgstr ""
 
-#: ../../source/Changelog.rst:1772
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1814
 msgid ""
 "``prepshot/model.py::create_model`` -- ``AddFinanceConstraints`` is wired"
 " in only when ``params['public_debt_ratio']`` is populated, so users "
@@ -2817,13 +2937,13 @@ msgid ""
 "variables."
 msgstr ""
 
-#: ../../source/Changelog.rst:1776
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1818
 msgid ""
 "``prepshot/output_data.py::extract_results_non_hydro`` -- emits "
 "``public_debt_newtech`` only when finance is enabled."
 msgstr ""
 
-#: ../../source/Changelog.rst:1782
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1824
 msgid ""
 "The dev-branch commit used wide-Excel inputs and ``np.Inf``; this "
 "backport uses long-format CSV, ``np.inf``, and the v1.8.0 ``max``/``min``"
@@ -2831,18 +2951,18 @@ msgid ""
 "``public_debt_upper_bound_system``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1787
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1829
 msgid ""
 "Cap rules treat both missing entries and ``+inf`` as \"no constraint\", "
 "matching the candidates / carbon-emission-limit conventions elsewhere in "
 "the model."
 msgstr ""
 
-#: ../../source/Changelog.rst:1792
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1834
 msgid "Version 1.8.1 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1797
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1839
 msgid ""
 "``prepshot/_model/investment.py``: retirement check now looks up "
 "``lifetime`` at the commissioning year, not the current modeled year, so "
@@ -2850,19 +2970,19 @@ msgid ""
 "regardless of any later parameter changes. Bug present in two locations:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1803
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1845
 msgid ""
 "``tech_lifetime_rule`` (existing-fleet retirement, introduced by the "
 "v1.7.0 refactor): ``lifetime[te, y]`` -> ``lifetime[te, cy]``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1805
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1847
 msgid ""
 "``remaining_capacity_rule`` (new-build retirement, original PR #47 by "
 "Quan YUAN): ``lt[te, y]`` -> ``lt[te, yy]``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1808
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1850
 msgid ""
 "The shipped ``input/tech_lifetime.csv`` has constant lifetime across "
 "years for every tech, so the regression objective is unchanged at "
@@ -2870,11 +2990,11 @@ msgid ""
 "lifetimes (e.g. modeling tech improvement)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1814
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1856
 msgid "Version 1.8.0 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1816
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1858
 msgid ""
 "PyPSA-style data model. The fixed ``resource_type`` enum is replaced with"
 " a free-form ``carrier`` string plus boolean per-tech behavior flags; any"
@@ -2889,21 +3009,21 @@ msgid ""
 "transmission lines."
 msgstr ""
 
-#: ../../source/Changelog.rst:1828
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1870
 msgid ""
 "The regression test confirms the model objective is unchanged at "
 "``1.880e+11`` for the canonical ``input/`` dataset across all "
 "intermediate refactors."
 msgstr ""
 
-#: ../../source/Changelog.rst:1835
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1877
 msgid ""
 "``input/tech_registry.csv`` (was ``technologies.csv``) -- per-tech "
 "registry with columns ``tech``, ``name``, ``carrier``, ``is_storage``. "
 "Replaces the rigid ``resource_type`` enum."
 msgstr ""
 
-#: ../../source/Changelog.rst:1838
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1880
 msgid ""
 "``input/tech_max_gen_profile.csv`` and ``input/tech_min_gen_profile.csv``"
 " -- optional time-varying upper / lower bounds on dispatch (PyPSA's "
@@ -2911,27 +3031,27 @@ msgid ""
 "``must_run`` paths."
 msgstr ""
 
-#: ../../source/Changelog.rst:1842
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1884
 msgid ""
 "``input/transmission_candidates.csv`` -- symmetric counterpart to "
 "``tech_candidates.csv`` for new transmission lines, with columns ``zone1,"
 " zone2, year, unit, capacity_min, capacity_max``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1845
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1887
 msgid ""
 "``input/transmission_existing.csv`` -- now keyed by ``(zone1, zone2, "
 "commission_year)`` and respects ``transmission_lifetime``, matching the "
 "existing-fleet structure for plants."
 msgstr ""
 
-#: ../../source/Changelog.rst:1848
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1890
 msgid ""
 "Per-zone discount factor: ``input/economic_discount_factor.csv`` is keyed"
 " by ``(zone, year)``; cost factors propagate through ``cost.py``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1850
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1892
 msgid ""
 "Custom carbon-emission-limit regions in "
 "``input/policy_carbon_emission_limit.csv``: each row carries a comma-"
@@ -2939,56 +3059,56 @@ msgid ""
 "per-zone duplication."
 msgstr ""
 
-#: ../../source/Changelog.rst:1858
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1900
 msgid ""
 "``prepshot/_model/nondispatchable.py`` -- subsumed by the unified "
 "``gen_up_bound_rule`` / ``gen_low_bound_rule`` in "
 "``prepshot/_model/generation.py``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1861
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1903
 msgid ""
 "``predefined_hydropower.csv`` and the ``must_run`` else-branch in "
 "``hydro.py`` -- replaced by ``tech_min_gen_profile.csv``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1863
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1905
 msgid "``capacity_factor.csv`` -- replaced by ``tech_max_gen_profile.csv``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1868
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1910
 msgid ""
 "**Naming sweep:** all ``upper_bound`` / ``lower_bound`` files, param "
 "keys, and DataFrame columns renamed to ``max`` / ``min``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1871
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1913
 msgid "``tech_upper_bound.csv`` -> ``tech_capacity_max.csv``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1872
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1914
 msgid "``tech_lower_bound.csv`` -> ``tech_capacity_min.csv``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1873
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1915
 msgid "``reservoir_storage_upper_bound.csv`` -> ``reservoir_storage_max.csv``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1874
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1916
 msgid "``reservoir_storage_lower_bound.csv`` -> ``reservoir_storage_min.csv``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1875
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1917
 msgid ""
 "``tech_candidates.csv`` columns ``lower_bound`` / ``upper_bound`` -> "
 "``capacity_min`` / ``capacity_max``"
 msgstr ""
 
-#: ../../source/Changelog.rst:1877
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1919
 msgid "``transmission_candidates.csv`` columns: same rename."
 msgstr ""
 
-#: ../../source/Changelog.rst:1879
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1921
 msgid ""
 "**File prefixes:** input files regrouped by domain. ``hydro_inflow.csv`` "
 "-> ``reservoir_inflow.csv``; ``charge_efficiency.csv`` -> "
@@ -2997,14 +3117,14 @@ msgid ""
 "``economic_discount_factor.csv``; etc."
 msgstr ""
 
-#: ../../source/Changelog.rst:1884
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1926
 msgid ""
 "**Hydro plants are first-class techs.** Each plant appears in "
 "``tech_registry.csv`` with ``carrier='hydro'``; reservoir parameters are "
 "keyed per station (no ``main_hydro`` aggregation)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1887
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1929
 msgid ""
 "**Demand units.** ``demand.csv`` now carries instantaneous power in MW "
 "(PyPSA convention). The nodal balance constraint multiplies by ``dt`` to "
@@ -3012,32 +3132,32 @@ msgid ""
 "already in MWh."
 msgstr ""
 
-#: ../../source/Changelog.rst:1891
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1933
 msgid ""
 "``prepshot/model.py::define_basic_sets`` derives ``hydro_tech``, "
 "``storage_tech``, and ``dispatchable_tech`` from the registry's "
 "``carrier`` and ``is_storage`` columns rather than a fixed enum."
 msgstr ""
 
-#: ../../source/Changelog.rst:1894
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1936
 msgid ""
 "``prepshot/_model/generation.py`` defines a single pair of generation "
 "bound rules using ``p_max_pu`` / ``p_min_pu`` lookups, replacing the per-"
 "resource-type branches."
 msgstr ""
 
-#: ../../source/Changelog.rst:1897
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1939
 msgid ""
 "``prepshot/_model/transmission.py`` builds existing transmission capacity"
 " by summing over ``(zone1, zone2, commission_year)`` entries still in "
 "service, mirroring ``tech_lifetime_rule``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1902
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1944
 msgid "Version 1.7.0 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1904
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1946
 msgid ""
 "Data-model cleanup ahead of the v1.8.0 PyPSA-style API. The existing-"
 "fleet representation is reshaped from an awkward ``(zone, tech, age)`` "
@@ -3047,14 +3167,14 @@ msgid ""
 "registry."
 msgstr ""
 
-#: ../../source/Changelog.rst:1914
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1956
 msgid ""
 "``input/existing_fleet.csv`` and ``southeast_asia/existing_fleet.csv`` --"
 " one row per existing-capacity block (tech, zone, commission year, "
 "capacity). Sparse representation: only non-zero entries are listed."
 msgstr ""
 
-#: ../../source/Changelog.rst:1917
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1959
 msgid ""
 "``technologies.csv`` (replaces ``technology_type.csv``) with columns "
 "``tech`` and ``type``. Designed to grow into a richer per-tech registry "
@@ -3062,96 +3182,96 @@ msgid ""
 "the v1.8.0 API work."
 msgstr ""
 
-#: ../../source/Changelog.rst:1925
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1967
 msgid ""
 "``historical_capacity.csv`` -- replaced by ``existing_fleet.csv``. The "
 "``age`` dimension is gone; capacity blocks now record an explicit "
 "``commission_year``, which is unambiguous and survives schedule shifts."
 msgstr ""
 
-#: ../../source/Changelog.rst:1929
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1971
 msgid ""
 "``technology_portfolio.csv`` -- file existed in the schema but was never "
 "referenced by any model rule (all values were 0 in the shipped data). "
 "Dead code; deleted."
 msgstr ""
 
-#: ../../source/Changelog.rst:1932
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1974
 msgid "``technology_type.csv`` -- renamed to ``technologies.csv`` (see Added)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1938
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1980
 msgid "``prepshot/_model/investment.py::tech_lifetime_rule`` rewritten:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1940
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1982
 msgid ""
 "**Before:** sum ``historical_capacity[zone, tech, age]`` for ``age`` in "
 "``[0, lifetime - service_time)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1942
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1984
 msgid ""
 "**After:** sum ``existing_fleet[tech, zone, commission_year]`` for all "
 "commission years where ``commission_year <= y < commission_year + "
 "lifetime``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1946
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1988
 msgid ""
 "The two formulations are mathematically equivalent for the shipped data; "
 "the regression test confirms the model objective is unchanged at "
 "``1.879e+11``."
 msgstr ""
 
-#: ../../source/Changelog.rst:1950
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1992
 msgid ""
 "``prepshot/load_data.py::extract_sets`` derives the ``tech`` set from "
 "``technologies`` (was ``technology_type``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1952
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1994
 msgid ""
 "``prepshot/model.py::define_basic_sets`` reads tech categories from "
 "``technologies`` (was ``technology_type``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1954
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:1996
 msgid ""
 "``prepshot/_model/hydro.py`` reads the hydro-tech list from "
 "``technologies`` (was ``technology_type``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1958
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2000
 msgid "Version 1.6.0 - May 3, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:1960
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2002
 msgid ""
 "Cleanup release. The wide-Excel reading machinery is removed, the "
 "migration tool is rewritten to work under pandas >= 2.0, and the "
 "``pandas<2.0`` / ``numpy<2.0`` caps from v1.3.1 are lifted."
 msgstr ""
 
-#: ../../source/Changelog.rst:1967
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2009
 msgid ""
 "``prepshot.load_data.read_excel`` -- deleted. Nothing in the runtime path"
 " used it after v1.5.0; the migration tool now has its own "
 "``pd.read_excel`` call."
 msgstr ""
 
-#: ../../source/Changelog.rst:1974
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2016
 msgid "``tools/migrate_to_long.py`` rewritten to be self-contained:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1976
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2018
 msgid ""
 "Bundles its own copy of the v1.4.x wide-format spec (since the on-disk "
 "``params.json`` is now v1.5.0 long-format and no longer carries that "
 "information)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1979
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2021
 msgid ""
 "Uses a custom ``flatten_wide_to_dict`` helper that replicates the v1.4.x "
 "``unstack``-based key ordering by direct cell iteration. Works under "
@@ -3159,54 +3279,54 @@ msgid ""
 "column-level values)."
 msgstr ""
 
-#: ../../source/Changelog.rst:1983
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2025
 msgid ""
 "Verified to produce byte-equivalent output to the shipped v1.5.0 "
 "``input/`` CSVs (modulo annotation columns) for all 38 dict-shape "
 "parameters."
 msgstr ""
 
-#: ../../source/Changelog.rst:1987
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2029
 msgid "``pyproject.toml`` and ``requirements.txt`` floors raised:"
 msgstr ""
 
-#: ../../source/Changelog.rst:1989
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2031
 msgid "``numpy>=1.26.0`` (no upper cap)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1990
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2032
 msgid "``pandas>=2.0.0`` (no upper cap)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1991
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2033
 msgid "``xarray>=2023.10.0`` (no upper cap)"
 msgstr ""
 
-#: ../../source/Changelog.rst:1993
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2035
 msgid ""
 "Tested with numpy 2.0.2, pandas 2.3.3, xarray 2024.7.0; full test suite "
 "passes (22 tests, end-to-end regression objective unchanged at "
 "1.879e+11)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2000
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2042
 msgid ""
 "``np.Inf`` references in ``prepshot/_model/investment.py`` and "
 "``prepshot/_model/co2.py`` replaced with ``np.inf`` (``np.Inf`` was "
 "removed in numpy 2.0)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2005
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2047
 msgid "Version 1.5.0 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2008
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2050
 msgid ""
 "**Schema bump 1 -> 2.** This is a breaking input-format change. Existing "
 "input directories must be migrated. See migration notes below."
 msgstr ""
 
-#: ../../source/Changelog.rst:2012
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2054
 msgid ""
 "Every input is now a CSV. The unstack-based wide-Excel code path is no "
 "longer used by the loader at runtime, though ``read_excel`` remains in "
@@ -3214,7 +3334,7 @@ msgid ""
 " -> v1.5.0 migration tool is on the v1.6.0 roadmap)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2017
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2059
 msgid ""
 "The ``pandas<2.0`` cap from v1.3.1 is *still in place* in v1.5.0 because "
 "``read_excel`` (used by the migration tool) calls ``unstack``. Once the "
@@ -3222,37 +3342,38 @@ msgid ""
 "lifted."
 msgstr ""
 
-#: ../../source/Changelog.rst:2025
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2067
 msgid ""
 "``tools/migrate_to_long.py`` -- runnable migration script that converts a"
 " directory of wide-format Excel inputs to long-format CSVs using the "
 "legacy params.json spec for shape information. Run as::"
 msgstr ""
 
-#: ../../source/Changelog.rst:2031
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2073
 msgid ""
 "Tailored schema-1 -> schema-2 migration hint in ``check_schema``: users "
 "feeding a v1.4.x or earlier params.json now get a clear pointer at "
 "``tools/migrate_to_long.py`` instead of a generic version mismatch error."
 msgstr ""
 
-#: ../../source/Changelog.rst:2037 ../../source/Changelog.rst:2435
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2079
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2477
 msgid "Changed (Breaking)"
 msgstr ""
 
-#: ../../source/Changelog.rst:2039
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2081
 msgid ""
 "``params.json`` schema bumped to ``_schema_version: 2``. Files with "
 "``_schema_version: 1`` are rejected with a migration hint."
 msgstr ""
 
-#: ../../source/Changelog.rst:2041
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2083
 msgid ""
 "All Group-1/2 parameters in ``input/`` and ``southeast_asia/`` have been "
 "converted from wide ``.xlsx`` to long ``.csv``:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2044
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2086
 msgid ""
 "Capacity / cost: ``technology_*``, ``transmission_line_*``, "
 "``capacity_factor``, ``new_technology_*_bound``, ``lifetime``, "
@@ -3262,7 +3383,7 @@ msgid ""
 "``energy_to_power_ratio``, ``ramp_up``, ``ramp_down``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2050
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2092
 msgid ""
 "Time-series / spatial: ``demand``, ``inflow``, ``predefined_hydropower``,"
 " ``distance``, ``reservoir_storage_upper_bound``, "
@@ -3270,13 +3391,13 @@ msgid ""
 "``final_reservoir_storage_level``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2055
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2097
 msgid ""
 "Domain: ``carbon_emission_limit``, ``emission_factor``, "
 "``carbon_offset_price``, ``carbon_offset_limit``, ``discount_factor``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2058
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2100
 msgid ""
 "``params.json`` entries for migrated parameters now declare just "
 "``\"format\": \"long\"`` plus ``drop_na`` (and ``required``/``default`` "
@@ -3284,31 +3405,31 @@ msgid ""
 "``header_rows``, ``unstack_levels``, ``first_col_only``) are dropped."
 msgstr ""
 
-#: ../../source/Changelog.rst:2064
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2106
 msgid "Annotation columns"
 msgstr ""
 
-#: ../../source/Changelog.rst:2066
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2108
 msgid ""
 "Long-format CSVs now support **annotation columns** -- human-readable "
 "metadata that lives alongside the data but is ignored by the model "
 "loader. Following the TransitionZero convention:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2070
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2112
 msgid ""
 "Every long CSV has a ``unit`` column (e.g. ``MWh``, ``USD/tonneCO2``, "
 "``m3/s``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2072
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2114
 msgid ""
 "The eight per-field reservoir CSVs additionally have a ``name`` column "
 "with the human-readable station name (e.g. \"Grand Coulee\") alongside "
 "the ``stcd`` ID."
 msgstr ""
 
-#: ../../source/Changelog.rst:2076
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2118
 #, python-brace-format
 msgid ""
 "The loader filters out columns whose name (case-insensitive) is in the "
@@ -3318,37 +3439,37 @@ msgid ""
 "dim-key tuples, so model code is unaffected."
 msgstr ""
 
-#: ../../source/Changelog.rst:2082
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2124
 msgid ""
 "Two new unit tests cover annotation handling: "
 "``test_unit_column_filtered`` and "
 "``test_name_and_other_annotation_columns_filtered``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2087
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2129
 msgid "Column renames for clarity"
 msgstr ""
 
-#: ../../source/Changelog.rst:2089
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2131
 msgid ""
 "Several cryptic abbreviations have been replaced with self-describing "
 "names across the input CSVs and model code:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2092
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2134
 msgid ""
 "``stcd`` (and ``station`` for params that previously used that name) -> "
 "``station_id`` everywhere -- inputs, ``model.station``, "
 "``params['station_id']``, local variables."
 msgstr ""
 
-#: ../../source/Changelog.rst:2095
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2137
 msgid ""
 "``POWER_ID`` / ``NEXTPOWER_ID`` (water_delay_time) -> "
 "``upstream_station_id`` / ``downstream_station_id``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2097
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2139
 msgid ""
 "``Z`` / ``Q`` / ``V`` in the piecewise-function lookups -> "
 "``tailrace_level`` / ``discharge`` / ``forebay_level`` / ``volume`` (the "
@@ -3356,22 +3477,22 @@ msgid ""
 "and forebay level in the other)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2101
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2143
 msgid ""
 "``coeff`` -> ``coefficient``, ``GQ_max`` -> ``generation_flow_max``, "
 "``N_min`` / ``N_max`` -> ``capacity_min`` / ``capacity_max`` for the per-"
 "field reservoir CSVs."
 msgstr ""
 
-#: ../../source/Changelog.rst:2106
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2148
 msgid "Group 3 migration"
 msgstr ""
 
-#: ../../source/Changelog.rst:2108
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2150
 msgid "The four \"table-shaped\" parameters are now CSVs as well:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2110
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2152
 msgid ""
 "``water_delay_time``, ``reservoir_tailrace_level_discharge_function``, "
 "``reservoir_forebay_level_volume_function`` -- already 3-column long "
@@ -3379,14 +3500,14 @@ msgid ""
 "dispatch (returns a DataFrame for downstream ``groupby``/column access)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2115
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2157
 msgid ""
 "``reservoir_characteristics`` -- previously one wide table with ~13 "
 "fields per station -- has been **split into 8 single-field long CSVs**, "
 "one per field the model actually uses:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2119
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2161
 msgid ""
 "``reservoir_zone``, ``reservoir_coefficient``, ``reservoir_outflow_min``,"
 " ``reservoir_outflow_max``, ``reservoir_generation_flow_max``, "
@@ -3394,7 +3515,7 @@ msgid ""
 "``reservoir_head``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2124
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2166
 msgid ""
 "Four field renames in the process (``coeff`` -> ``coefficient``, "
 "``GQ_max`` -> ``generation_flow_max``, ``N_min`` -> ``capacity_min``, "
@@ -3403,14 +3524,14 @@ msgid ""
 " been dropped."
 msgstr ""
 
-#: ../../source/Changelog.rst:2130
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2172
 msgid ""
 "``params.json`` gains a new ``\"format\": \"table\"`` value alongside "
 "``\"format\": \"long\"`` for parameters consumed as DataFrames rather "
 "than dicts."
 msgstr ""
 
-#: ../../source/Changelog.rst:2134
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2176
 msgid ""
 "Model code (9 sites in ``hydro.py`` / ``head_iteration.py`` / "
 "``load_data.py``) updated to read from the new per-field params: "
@@ -3419,23 +3540,25 @@ msgid ""
 "confirms the model objective is unchanged after the refactor."
 msgstr ""
 
-#: ../../source/Changelog.rst:2141 ../../source/Changelog.rst:2210
-#: ../../source/Changelog.rst:2271 ../../source/Changelog.rst:2353
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2183
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2252
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2313
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2395
 msgid "Migration notes"
 msgstr ""
 
-#: ../../source/Changelog.rst:2143
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2185
 msgid ""
 "The shipped ``input/`` and ``southeast_asia/`` directories are already in"
 " v1.5.0 shape. For custom input directories (e.g. scenario forks such as "
 "``input_s100_baseline_*``):"
 msgstr ""
 
-#: ../../source/Changelog.rst:2147
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2189
 msgid "``tools/migrate_to_long.py`` covers the dict-shape parameters; run::"
 msgstr ""
 
-#: ../../source/Changelog.rst:2151
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2193
 msgid ""
 "The four Group-3 parameters and ``reservoir_characteristics``'s field-"
 "split are not yet automated. Until the v1.6.0 expanded migration tool "
@@ -3443,7 +3566,7 @@ msgid ""
 "file shapes, or open an issue if you need porting help."
 msgstr ""
 
-#: ../../source/Changelog.rst:2157
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2199
 msgid ""
 "Custom ``params.json`` files (i.e. anyone who has forked params.json) "
 "will need to mirror the canonical v1.5.0 file shipped in this release: "
@@ -3452,11 +3575,11 @@ msgid ""
 "the legacy wide-format keys."
 msgstr ""
 
-#: ../../source/Changelog.rst:2164
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2206
 msgid "Version 1.4.0 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2166
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2208
 msgid ""
 "PREP-SHOT now supports long-format (\"tidy\") CSV inputs as a parallel "
 "option to the wide-Excel format. New parameters can be born long-format "
@@ -3464,11 +3587,11 @@ msgid ""
 "migrate one at a time when convenient."
 msgstr ""
 
-#: ../../source/Changelog.rst:2172
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2214
 msgid "Why long-format"
 msgstr ""
 
-#: ../../source/Changelog.rst:2174
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2216
 msgid ""
 "Adding a dimension to a long-format file is a non-breaking column add, "
 "not a reshape. This eliminates the recurring \"the bound files were "
@@ -3476,14 +3599,14 @@ msgid ""
 "which historically required migrating every existing input directory."
 msgstr ""
 
-#: ../../source/Changelog.rst:2179
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2221
 msgid ""
 "Long-format is the canonical input shape used by OSeMOSYS, GenX, Switch, "
 "and PyPSA -- researchers familiar with those tools will find the "
 "convention intuitive."
 msgstr ""
 
-#: ../../source/Changelog.rst:2186
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2228
 msgid ""
 "``prepshot/load_data.py::read_long_csv`` -- new reader for tidy CSVs. "
 "Convention: dimension columns first, value column last. Output dict shape"
@@ -3492,7 +3615,7 @@ msgid ""
 "unchanged regardless of which format is on disk."
 msgstr ""
 
-#: ../../source/Changelog.rst:2191
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2233
 msgid ""
 "``params.json`` entries support a new ``\"format\": \"long\"`` key. When "
 "set, the loader looks for ``<file_name>.csv`` instead of "
@@ -3501,14 +3624,14 @@ msgid ""
 "``first_col_only``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2196
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2238
 msgid ""
 "``tests/test_long_format.py`` -- 7 unit tests covering 1-dim, 2-dim, and "
 "3-dim CSV reading; NaN-row dropping; format dispatch in "
 "``load_excel_data``; and the optional-input fallback for long-format."
 msgstr ""
 
-#: ../../source/Changelog.rst:2203
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2245
 msgid ""
 "``carbon_tax`` migrated from wide-Excel to long-CSV as the working "
 "demonstration of the new format. ``input/carbon_tax.csv`` and "
@@ -3517,13 +3640,13 @@ msgid ""
 "the regression test passes unchanged at ``1.879e+11`` objective."
 msgstr ""
 
-#: ../../source/Changelog.rst:2212
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2254
 msgid ""
 "No action needed for existing input directories that are not based on the"
 " canonical ``input/`` -- their wide-format files keep working."
 msgstr ""
 
-#: ../../source/Changelog.rst:2214
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2256
 msgid ""
 "Users with custom ``carbon_tax.xlsx`` files who pull v1.4.0 should "
 "convert them to ``carbon_tax.csv`` (zone, year, value columns) and drop "
@@ -3531,21 +3654,21 @@ msgid ""
 "format."
 msgstr ""
 
-#: ../../source/Changelog.rst:2218
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2260
 msgid "Future features should prefer long-format from the start."
 msgstr ""
 
-#: ../../source/Changelog.rst:2221
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2263
 msgid "Version 1.3.2 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2223
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2265
 msgid ""
 "Continuous-integration release. The full unit-test suite now runs "
 "automatically on every push and pull request via GitHub Actions."
 msgstr ""
 
-#: ../../source/Changelog.rst:2229
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2271
 msgid ""
 "``.github/workflows/test.yml``: matrix-tests on Python 3.9 / 3.10 / 3.11."
 " Runs the fast unit tests (schema, optional inputs, utils) on every push "
@@ -3553,53 +3676,53 @@ msgid ""
 "``main`` to keep PR feedback fast."
 msgstr ""
 
-#: ../../source/Changelog.rst:2234
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2276
 msgid ""
 "The fast tests give contributors a quick green/red signal on every PR; "
 "the regression test on ``main`` catches any change that would alter the "
 "model's optimal objective on the canonical ``input/`` dataset."
 msgstr ""
 
-#: ../../source/Changelog.rst:2239
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2281
 msgid "Version 1.3.1 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2241
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2283
 msgid ""
 "Security / dependency hygiene release. Bumps declared dependency floors "
 "to clear known CVEs in the previously pinned old releases (the v0.1.x-era"
 " pins were 2-4 years old)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2248
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2290
 msgid "``pyproject.toml`` and ``requirements.txt`` floors raised to:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2250
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2292
 msgid "``numpy>=1.26.0,<2.0``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2251
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2293
 msgid "``scipy>=1.11.4``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2252
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2294
 msgid "``pandas>=1.5.3,<2.0``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2253
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2295
 msgid "``xarray>=2023.4.0,<2024``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2254
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2296
 msgid "``openpyxl>=3.1.2``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2255
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2297
 msgid "``xlsxwriter>=3.1.0``"
 msgstr ""
 
-#: ../../source/Changelog.rst:2257
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2299
 msgid ""
 "``pandas`` and ``numpy`` are temporarily capped below 2.0 because pandas "
 "2.x's ``DataFrame.unstack`` no longer accepts duplicate column-level "
@@ -3608,29 +3731,29 @@ msgid ""
 "``unstack``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2264
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2306
 msgid "Tested with"
 msgstr ""
 
-#: ../../source/Changelog.rst:2266
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2308
 msgid ""
 "numpy 1.26.4, scipy 1.13.1, pandas 1.5.3, xarray 2023.12.0, openpyxl "
 "3.1.5, xlsxwriter 3.2.9, pyoptinterface 0.2.5, highsbox 1.7.0. Full test "
 "suite (13 tests) passes."
 msgstr ""
 
-#: ../../source/Changelog.rst:2273
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2315
 msgid ""
 "Existing environments should run ``pip install -U -r requirements.txt`` "
 "(or ``pip install -e .`` if you use the editable install) to pick up the "
 "bumped dependency versions."
 msgstr ""
 
-#: ../../source/Changelog.rst:2278
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2320
 msgid "Version 1.3.0 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2280
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2322
 msgid ""
 "Features can now ship with optional input files. New parameters declared "
 "``\"required\": false`` in ``params.json`` no longer force every existing"
@@ -3638,17 +3761,17 @@ msgid ""
 "is used when the file is absent."
 msgstr ""
 
-#: ../../source/Changelog.rst:2288
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2330
 msgid "``params.json`` entries support two new keys:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2290
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2332
 msgid ""
 "``\"required\"`` (bool, default ``true``): when ``false``, a missing "
 "input file is tolerated."
 msgstr ""
 
-#: ../../source/Changelog.rst:2292
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2334
 #, python-brace-format
 msgid ""
 "``\"default\"`` (any, default ``{}``): the value substituted when an "
@@ -3657,14 +3780,14 @@ msgid ""
 " keep working unchanged."
 msgstr ""
 
-#: ../../source/Changelog.rst:2297
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2339
 msgid ""
 "``tests/test_optional_inputs.py`` covers required-missing-terminates, "
 "optional-missing-uses-scalar-default, and optional-missing-no-default "
 "(empty dict)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2304
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2346
 msgid ""
 "The four carbon-market / technology_lower_bound entries in "
 "``params.json`` are now marked ``\"required\": false, \"default\": 0``, "
@@ -3673,14 +3796,14 @@ msgid ""
 " files."
 msgstr ""
 
-#: ../../source/Changelog.rst:2309
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2351
 msgid ""
 "``README.md`` now documents the editable-install path (``pip install -e "
 ".``) and the ``prepshot`` / ``python -m prepshot`` console-script entry "
 "points introduced in v1.2.0."
 msgstr ""
 
-#: ../../source/Changelog.rst:2312
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2354
 msgid ""
 "``doc/source/Installation.rst`` extended with a \"Use PREP-SHOT as a "
 "Python library\" section that shows both the high-level "
@@ -3689,7 +3812,7 @@ msgid ""
 "downstream code that imports PREP-SHOT programmatically."
 msgstr ""
 
-#: ../../source/Changelog.rst:2321
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2363
 msgid ""
 "``tests/test_prepshot.py`` -- removed. It exercised the legacy "
 "``load_data``, ``read_four_dims``, ``read_three_dims`` etc. APIs that "
@@ -3697,15 +3820,15 @@ msgid ""
 "file had been a silent import error since then."
 msgstr ""
 
-#: ../../source/Changelog.rst:2327
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2369
 msgid "Version 1.2.0 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2329
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2371
 msgid "PREP-SHOT is now installable as a Python package."
 msgstr ""
 
-#: ../../source/Changelog.rst:2334
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2376
 msgid ""
 "``pyproject.toml`` at the repo root, declaring ``prepshot`` as an "
 "installable package with pinned-but-flexible dependency floors. Allows "
@@ -3713,23 +3836,23 @@ msgid ""
 "once published to PyPI."
 msgstr ""
 
-#: ../../source/Changelog.rst:2338
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2380
 msgid ""
 "``prepshot/cli.py`` -- ``main()`` entry point that looks for "
 "``config.json`` and ``params.json`` in the current working directory."
 msgstr ""
 
-#: ../../source/Changelog.rst:2340
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2382
 msgid "``prepshot/__main__.py`` -- enables ``python -m prepshot`` invocation."
 msgstr ""
 
-#: ../../source/Changelog.rst:2341
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2383
 msgid ""
 "Console-script entry point ``prepshot`` (declared in "
 "``[project.scripts]``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2347
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2389
 msgid ""
 "``run.py`` is now a thin backward-compatible shim that delegates to "
 "``prepshot.cli.main``. It preserves the legacy file-relative path "
@@ -3737,22 +3860,22 @@ msgid ""
 "existing ``python run.py`` workflows continue to work unchanged."
 msgstr ""
 
-#: ../../source/Changelog.rst:2355
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2397
 msgid ""
 "New: ``pip install -e .`` from the repo root, then run ``prepshot`` (or "
 "``python -m prepshot``) from any directory containing ``config.json`` and"
 " ``params.json``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2358
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2400
 msgid "Existing: ``python run.py`` still works as before -- no action needed."
 msgstr ""
 
-#: ../../source/Changelog.rst:2361
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2403
 msgid "Version 1.1.2 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2366
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2408
 msgid ""
 "``tests/test_regression.py``: end-to-end regression test that runs the "
 "full ``python run.py`` flow on the canonical ``input/`` dataset and locks"
@@ -3760,7 +3883,7 @@ msgid ""
 "tolerance. Set ``PREPSHOT_SKIP_SLOW=1`` to skip it (about 150 s)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2374
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2416
 msgid ""
 "``prepshot/set_up.py`` now skips underscore-prefixed metadata keys (e.g. "
 "``_schema_version``) when iterating ``params.json`` to build the argparse"
@@ -3770,100 +3893,100 @@ msgid ""
 "``process_data`` working in isolation."
 msgstr ""
 
-#: ../../source/Changelog.rst:2382
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2424
 msgid "Version 1.1.1 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2387
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2429
 msgid ""
 "``prepshot.load_data.CURRENT_SCHEMA`` constant and a ``check_schema()`` "
 "guard that validates ``params.json`` carries a compatible "
 "``_schema_version`` before any input is loaded."
 msgstr ""
 
-#: ../../source/Changelog.rst:2390
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2432
 msgid ""
 "``tests/test_schema_version.py`` covering the happy path plus rejection "
 "of missing, older, and newer schema stamps."
 msgstr ""
 
-#: ../../source/Changelog.rst:2396
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2438
 msgid ""
 "``process_data`` now filters out keys beginning with ``_`` (such as "
 "``_schema_version``) before iterating the parameter list, so metadata "
 "stamps cannot accidentally be treated as input files."
 msgstr ""
 
-#: ../../source/Changelog.rst:2403
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2445
 msgid ""
 "Legacy ``params.json`` files (pre-v1.1.0, no ``_schema_version`` stamp) "
 "now produce a clear migration hint instead of a downstream ``KeyError`` /"
 " ``FileNotFoundError``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2408
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2450
 msgid "Version 1.1.0 - May 2, 2026"
 msgstr ""
 
-#: ../../source/Changelog.rst:2411
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2453
 msgid ""
 "**v1.x is a rapid-evolution series.** Breaking input-format changes may "
 "occur on minor version bumps. API and input-schema stability will be "
 "promised with v2.0.0. See the Stability page."
 msgstr ""
 
-#: ../../source/Changelog.rst:2418
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2460
 msgid ""
 "Time-varying capacity bounds: ``technology_upper_bound``, "
 "``technology_lower_bound``, ``new_technology_upper_bound``, and "
 "``new_technology_lower_bound`` are now indexed by ``(zone, tech, year)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2421
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2463
 msgid "Re-introduced ``technology_lower_bound`` constraint on ``cap_existing``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2422
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2464
 msgid "Carbon market:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2424
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2466
 msgid "``carbon_offset[y, z]`` decision variable."
 msgstr ""
 
-#: ../../source/Changelog.rst:2425
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2467
 msgid "``carbon_tax`` cost term in the objective."
 msgstr ""
 
-#: ../../source/Changelog.rst:2426
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2468
 msgid "``carbon_offset_price`` cost term in the objective."
 msgstr ""
 
-#: ../../source/Changelog.rst:2427
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2469
 msgid ""
 "Fractional ``carbon_offset_limit`` constraint (``offset <= rate * raw "
 "zonal emissions``)."
 msgstr ""
 
-#: ../../source/Changelog.rst:2429
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2471
 msgid "``carbon_capacity[y, z]`` now nets out purchased offsets."
 msgstr ""
 
-#: ../../source/Changelog.rst:2431
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2473
 msgid "``southeast_asia/`` dataset migrated to the new schema."
 msgstr ""
 
-#: ../../source/Changelog.rst:2432
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2474
 msgid "``params.json`` now stamps ``_schema_version: 1``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2437
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2479
 msgid ""
 "Bound input files reshaped from ``(tech, zone)`` to ``(zone, tech, "
 "year)``."
 msgstr ""
 
-#: ../../source/Changelog.rst:2438
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2480
 msgid ""
 "Four new required input files: ``technology_lower_bound``, "
 "``carbon_tax``, ``carbon_offset_price``, ``carbon_offset_limit``. The "
@@ -3871,91 +3994,91 @@ msgid ""
 "dormant."
 msgstr ""
 
-#: ../../source/Changelog.rst:2442
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2484
 msgid ""
 "``params.json`` files without ``_schema_version`` are rejected by the "
 "loader."
 msgstr ""
 
-#: ../../source/Changelog.rst:2446
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2488
 msgid "Version 1.0 - Jul 21, 2025"
 msgstr ""
 
-#: ../../source/Changelog.rst:2448
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2490
 msgid ""
 "First v1.0 release. Aggregates all changes since v0.1.2 (PRs #23-#34). "
 "See the GitHub release notes for the full list. Notable highlights:"
 msgstr ""
 
-#: ../../source/Changelog.rst:2451
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2493
 msgid "Bug fixes and refinements to constraint definitions."
 msgstr ""
 
-#: ../../source/Changelog.rst:2452
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2494
 msgid "Documentation improvements and added publications."
 msgstr ""
 
-#: ../../source/Changelog.rst:2453
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2495
 msgid "Stabilized PyOptInterface integration."
 msgstr ""
 
-#: ../../source/Changelog.rst:2456
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2498
 msgid "Version 0.1.2 - Jul 22, 2024"
 msgstr ""
 
-#: ../../source/Changelog.rst:2461
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2503
 msgid "Added mathematical notations to the constraint module."
 msgstr ""
 
-#: ../../source/Changelog.rst:2462
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2504
 msgid "Added a test script for `prepshot.utils`."
 msgstr ""
 
-#: ../../source/Changelog.rst:2467
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2509
 msgid "Fixed the format of the API reference."
 msgstr ""
 
-#: ../../source/Changelog.rst:2468
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2510
 msgid "Fix code blocks of documentation."
 msgstr ""
 
-#: ../../source/Changelog.rst:2469
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2511
 msgid ""
 "Updated `Contribution.rst` to include context on running tests and code "
 "style checks."
 msgstr ""
 
-#: ../../source/Changelog.rst:2470
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2512
 msgid ""
 "Defined explicit data types for inputs and outputs of functions for "
 "better type checking and readability."
 msgstr ""
 
-#: ../../source/Changelog.rst:2471
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2513
 msgid ""
 "Added `pyoptinterface._src.core_ext` to Pylint's extension package allow "
 "list to resolve cpp-extension-no-member warning."
 msgstr ""
 
-#: ../../source/Changelog.rst:2476
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2518
 msgid ""
 "Updated `model.py` to keep necessary decision variables and use "
 "expressions for intermediate variables instead of direct determination."
 msgstr ""
 
-#: ../../source/Changelog.rst:2477
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2519
 msgid ""
 "Refactored `extract_results_non_hydro` in `output_data.py` to extract "
 "common features for different variables, simplifying the code."
 msgstr ""
 
-#: ../../source/Changelog.rst:2478
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2520
 msgid ""
 "Removed definitions of complex sets and opted for simple sets wherever "
 "possible to streamline the code."
 msgstr ""
 
-#: ../../source/Changelog.rst:2479
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2521
 msgid ""
 "Refactor: Organize import order of modules according to PEP 8 guidelines:"
 " (1) Grouped standard library imports at the top; (2) Followed by third-"
@@ -3963,85 +4086,85 @@ msgid ""
 "bottom."
 msgstr ""
 
-#: ../../source/Changelog.rst:2482
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2524
 msgid "Version 0.1.1 - Jul 11, 2024"
 msgstr ""
 
-#: ../../source/Changelog.rst:2487
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2529
 msgid ""
 "Add an example, expansion of Southeast Asia Mainland power system "
 "considering hydropower of Lower Mekong River."
 msgstr ""
 
-#: ../../source/Changelog.rst:2488
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2530
 msgid "Update the documentation with a docstring for each function and class."
 msgstr ""
 
-#: ../../source/Changelog.rst:2489
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2531
 msgid "Add the `Semantic Versioning Specification <https://semver.org>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2497
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2539
 msgid ""
 "Support for solvers such as GUROBI (Commercial), COPT (Commercial), MOSEK"
 " (Commercial), and HiGHS (Open source) via `PyOptInterface "
 "<https://github.com/metab0t/PyOptInterface>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2498
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2540
 msgid "Change default solver to HiGHS."
 msgstr ""
 
-#: ../../source/Changelog.rst:2499
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2541
 msgid ""
 "Change the code comment style to `NumPy <https://sphinxcontrib-"
 "napoleon.readthedocs.io/en/latest/example_numpy.html>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2500
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2542
 msgid "Change the code style to `PEP8 <https://pep8.org>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2501
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2543
 msgid ""
 "Categorize constraint definitions based on type (co2, cost, demand, "
 "generation, hydro, investment, nondispatchable, storage, transmission) "
 "for better organization."
 msgstr ""
 
-#: ../../source/Changelog.rst:2502
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2544
 msgid ""
 "Split `rule.py` class into serveral smaller, focused classes according to"
 " categorized constraint definitions."
 msgstr ""
 
-#: ../../source/Changelog.rst:2503
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2545
 msgid ""
 "Simplify model by replacing intermediate constraints with direct "
 "expressions."
 msgstr ""
 
-#: ../../source/Changelog.rst:2504
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2546
 msgid ""
 "Extract new modules `solver.py`, `output_data.py`, and `set_up.py` from "
 "`run.py` and `utils.py`."
 msgstr ""
 
-#: ../../source/Changelog.rst:2505
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2547
 msgid "Remove `parameters.py` into `set_up.py`."
 msgstr ""
 
-#: ../../source/Changelog.rst:2506
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2548
 msgid ""
 "Refactor and improve comments and function names for clarity and "
 "conciseness."
 msgstr ""
 
-#: ../../source/Changelog.rst:2509
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2551
 msgid "Deprecated"
 msgstr ""
 
-#: ../../source/Changelog.rst:2511
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2553
 msgid ""
 "Removed dependency on `Pyomo "
 "<https://pyomo.readthedocs.io/en/stable/solving_pyomo_models.html>`_ due "
@@ -4050,29 +4173,29 @@ msgid ""
 "<https://metab0t.github.io/PyOptInterface/benchmark.html>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2514
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2556
 msgid "Version 0.1.0 - Jun 24, 2024"
 msgstr ""
 
-#: ../../source/Changelog.rst:2516
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2558
 msgid ""
 "PREP-SHOT model is released with basic functionality for energy expansion"
 " planning."
 msgstr ""
 
-#: ../../source/Changelog.rst:2517
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2559
 msgid ""
 "Linear programming optimization model for energy systems with multiple "
 "zones."
 msgstr ""
 
-#: ../../source/Changelog.rst:2518
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2560
 msgid ""
 "Support for solvers such as Gurobi, CPLEX, MOSEK, and GLPK via `Pyomo "
 "<https://pyomo.readthedocs.io/en/stable/solving_pyomo_models.html>`_."
 msgstr ""
 
-#: ../../source/Changelog.rst:2519
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/Changelog.rst:2561
 msgid "Input and output handling with `pandas` and `Xarray`."
 msgstr ""
 

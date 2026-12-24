@@ -853,27 +853,10 @@ def run_pcm(
         from ``config.json`` when set. Defaults to ``50.0``; set to
         ``0`` to disable.
     """
-    setup_logging()
     scenario_dir = Path(scenario_dir).resolve()
+    setup_logging(log_dir=scenario_dir / 'log')
 
-    cfg = {
-        'filepath': str(scenario_dir),
-        'config_filename': str(scenario_dir / 'config.json'),
-        'params_filename': str(scenario_dir / 'params.json'),
-    }
-    # initialize_environment registers an argparse parser with one flag
-    # per scenario parameter (carbon_tax, demand, ...). Our CLI flags
-    # (--year, --horizon, ...) would collide with that parser when
-    # invoked via "python -m prepshot.pcm ...". Strip our flags by
-    # presenting initialize_environment a clean argv -- we've already
-    # captured what we need from the user.
-    import sys as _sys
-    _saved_argv = _sys.argv
-    _sys.argv = [_saved_argv[0]]
-    try:
-        full_params = initialize_environment(cfg)
-    finally:
-        _sys.argv = _saved_argv
+    full_params = initialize_environment(scenario_dir, cli_args=[])
     pcm_block = json.loads(
         (scenario_dir / 'config.json').read_text()
     ).get('pcm_parameters') or {}

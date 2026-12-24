@@ -61,6 +61,7 @@ notebook = [
     "jupyterlab>=4",
     "matplotlib>=3.5",
     "h5netcdf>=1.0",
+    "h5py>=3.8",
 ]
 
 [project.urls]

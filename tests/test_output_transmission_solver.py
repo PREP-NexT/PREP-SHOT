@@ -127,6 +127,133 @@ class TestUpdateOutputFilenameAndSolverPath(unittest.TestCase):
             with self.assertRaises(ValueError):
                 get_solver({'solver': {'solver': 'highs'}})
 
+    @unittest.skipUnless(SOLVER_AVAILABLE, "pyoptinterface not available")
+    def test_highs_solver_load_does_not_eagerly_import_copt(self):
+        """Selecting highs must not eagerly import unused commercial POI modules."""
+        import subprocess
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import sys; "
+                    "from prepshot.solver import get_solver; "
+                    "get_solver({'solver': {'solver': 'highs'}}); "
+                    "assert 'pyoptinterface.copt' not in sys.modules; "
+                    "assert 'pyoptinterface.gurobi' not in sys.modules; "
+                    "assert 'pyoptinterface.mosek' not in sys.modules; "
+                    "print('LAZY_OK')"
+                ),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("LAZY_OK", proc.stdout)
+
+    @unittest.skipUnless(SOLVER_AVAILABLE, "pyoptinterface not available")
+    def test_highs_method_option_forwards_to_raw_solver_parameter(self):
+        """PoI HiGHS translates 'method' -> raw 'solver' while other backends keep 'method'."""
+        from prepshot.backends import MatrixModel, apply_solver_parameters
+        from prepshot.solver import set_solver_parameters
+
+        calls = []
+
+        class FakePoiModel:
+            def __init__(self, solver_cfg):
+                self.params = {'solver': solver_cfg}
+
+            def set_raw_parameter(self, key, value):
+                calls.append((key, value))
+
+        # PoI HiGHS translates 'method' -> 'solver'
+        m_highs = FakePoiModel({'solver': 'highs', 'method': 'ipm', 'threads': 4})
+        set_solver_parameters(m_highs)
+        self.assertEqual(calls, [('solver', 'ipm'), ('threads', 4)])
+
+        # Other PoI solvers preserve 'method' unchanged
+        calls.clear()
+        m_gurobi = FakePoiModel({'solver': 'gurobi', 'method': 2})
+        set_solver_parameters(m_gurobi)
+        self.assertEqual(calls, [('method', 2)])
+
+        # MatrixModel preserves 'method' for its driver
+        mm = MatrixModel('scipy')
+        apply_solver_parameters(mm, {'solver': 'highs', 'backend': 'matrix', 'method': 'ipm'})
+        self.assertEqual(mm._options.get('method'), 'ipm')
+        self.assertNotIn('solver', mm._options)
+
+        # Real PoI HiGHS accepts method='ipm' + output_flag=False end-to-end
+        from pyoptinterface import highs
+        highs.autoload_library()
+        real_m = highs.Model()
+        real_m.params = {'solver': {'solver': 'highs', 'method': 'ipm', 'output_flag': False}}
+        set_solver_parameters(real_m)
+        x = real_m.add_variable(lb=0.0)
+        real_m.add_linear_constraint(x >= 2.0)
+        real_m.set_objective(3.0 * x)
+        real_m.optimize()
+        self.assertAlmostEqual(real_m.get_obj_value(), 6.0, places=5)
+
+    @unittest.skipUnless(SOLVER_AVAILABLE, "pyoptinterface not available")
+    def test_head_iteration_respects_explicit_solver_log_option(self):
+        """process_model_solution does not force Silent=False if user configured log flags."""
+        import pyoptinterface as poi
+        from prepshot._model.head_iteration import process_model_solution
+
+        class StubHydroModel:
+            def __init__(self):
+                self.output_calc_cons = {}
+                self.genflow = {}
+                self.silent_calls = []
+
+            def set_normalized_coefficient(self, con, var, val):
+                pass
+
+            def set_model_attribute(self, attr, value):
+                if attr == poi.ModelAttribute.Silent:
+                    self.silent_calls.append(value)
+
+            def optimize(self):
+                pass
+
+            def get_model_attribute(self, attr):
+                if attr == poi.ModelAttribute.TerminationStatus:
+                    return poi.TerminationStatusCode.OPTIMAL
+                raise AttributeError(attr)
+
+        empty_wh = pd.DataFrame()
+        base_params = {
+            'reservoir_coefficient': {},
+            'iteration_number': 1,
+        }
+
+        # Default (no explicit log flag) -> keeps Silent=False
+        m_default = StubHydroModel()
+        ok = process_model_solution(
+            m_default, [], [2025], [1], [1],
+            {**base_params, 'solver': {'solver': 'highs'}},
+            empty_wh, empty_wh,
+        )
+        self.assertTrue(ok)
+        self.assertEqual(m_default.silent_calls, [False])
+
+        # Explicit output_flag / OutputFlag -> does NOT force Silent=False
+        for cfg in (
+            {'solver': 'highs', 'output_flag': False},
+            {'solver': 'gurobi', 'OutputFlag': 0},
+            {'solver': 'cuopt', 'log_to_console': False},
+        ):
+            m_quiet = StubHydroModel()
+            ok = process_model_solution(
+                m_quiet, [], [2025], [1], [1],
+                {**base_params, 'solver': cfg},
+                empty_wh, empty_wh,
+            )
+            self.assertTrue(ok)
+            self.assertEqual(m_quiet.silent_calls, [])
+
 
 @unittest.skipUnless(
     SOLVER_AVAILABLE, "pyoptinterface / HiGHS not available in this env"
@@ -548,6 +675,44 @@ class TestOutputDataAndTransmissionRetirement(unittest.TestCase):
                 expected_final,
                 delta=max(1.0, 1e-5 * abs(expected_final)),
             )
+
+    def test_dual_extractor_supports_gurobi_style_poi_and_pi_fallback(self):
+        """_make_dual_extractor works when a backend lacks get_constraint_dual."""
+        import pyoptinterface as poi
+        from prepshot.output_data import _make_dual_extractor
+
+        constraints = {(1, 1, 2025, 'Z1'): 'c0'}
+
+        class GurobiPoi06Model:
+            def get_constraint_attribute(self, con, attr):
+                if attr == poi.ConstraintAttribute.Dual:
+                    return -42.5
+                raise AttributeError(attr)
+
+        class GurobiPoi04Model:
+            def get_constraint_attribute(self, con, attr):
+                raise AttributeError("Quadratric")
+
+            def get_constraint_raw_attribute_double(self, con, name):
+                if name == 'Pi':
+                    return -17.25
+                raise AttributeError(name)
+
+        class LegacyDualOnlyModel:
+            def get_constraint_dual(self, con):
+                return -9.0
+
+        ex06 = _make_dual_extractor(GurobiPoi06Model(), constraints)
+        self.assertIsNotNone(ex06)
+        self.assertAlmostEqual(ex06('c0'), -42.5)
+
+        ex04 = _make_dual_extractor(GurobiPoi04Model(), constraints)
+        self.assertIsNotNone(ex04)
+        self.assertAlmostEqual(ex04('c0'), -17.25)
+
+        ex_legacy = _make_dual_extractor(LegacyDualOnlyModel(), constraints)
+        self.assertIsNotNone(ex_legacy)
+        self.assertAlmostEqual(ex_legacy('c0'), -9.0)
 
 
 if __name__ == '__main__':

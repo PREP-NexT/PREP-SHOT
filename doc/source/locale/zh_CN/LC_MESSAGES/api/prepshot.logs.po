@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 16:47+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.logs.rst:2
 msgid "logs"
@@ -33,7 +33,7 @@ msgstr ""
 msgid "Log key parameters used for the model."
 msgstr ""
 
-#: of prepshot.logs.log_parameter_info prepshot.logs.timer
+#: ../../source/api/prepshot.logs.rst
 msgid "Parameters"
 msgstr ""
 
@@ -41,13 +41,18 @@ msgstr ""
 msgid "Dictionary containing configuration data for the model."
 msgstr ""
 
-#: of prepshot.logs.log_parameter_info prepshot.logs.setup_logging
-#: prepshot.logs.timer
+#: ../../source/api/prepshot.logs.rst
 msgid "Return type"
 msgstr ""
 
 #: of prepshot.logs.setup_logging:1
 msgid "Set up logging configuration for the model run."
+msgstr ""
+
+#: of prepshot.logs.setup_logging:3
+msgid ""
+"Directory where the timestamped log file is created. Defaults to "
+"``'log'`` in the current working directory."
 msgstr ""
 
 #: of prepshot.logs.timer:1
@@ -58,7 +63,7 @@ msgstr ""
 msgid "The function to be decorated."
 msgstr ""
 
-#: of prepshot.logs.timer
+#: ../../source/api/prepshot.logs.rst
 msgid "Returns"
 msgstr ""
 

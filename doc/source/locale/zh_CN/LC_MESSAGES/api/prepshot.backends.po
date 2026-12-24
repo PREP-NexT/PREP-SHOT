@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT 1.29.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"POT-Creation-Date: 2026-12-24 17:26+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/api/prepshot.backends.rst:2
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/api/prepshot.backends.rst:2
 msgid "backends"
 msgstr ""
 
@@ -57,7 +57,8 @@ msgstr ""
 msgid "Lightweight handle returned by ``MatrixModel.add_linear_constraint``."
 msgstr ""
 
-#: ../../source/api/prepshot.backends.rst of
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/api/prepshot.backends.rst
+#: of prepshot.backends.apply_solver_parameters
 #: prepshot.backends.create_solver_model prepshot.backends.drivers.get_driver
 #: prepshot.backends.get_solver_backend prepshot.backends.resolve_backend
 msgid "Parameters"
@@ -74,8 +75,9 @@ msgid ""
 "to a canonical ``scipy.sparse.csr_matrix`` on ``optimize()``."
 msgstr ""
 
-#: ../../source/api/prepshot.backends.rst of
-#: prepshot.backends.MatrixSolverFactory.Model
+#: ../../../Users/energy/.gemini/antigravity/scratch/PREP-SHOT/doc/source/api/prepshot.backends.rst
+#: of prepshot.backends.MatrixSolverFactory.Model
+#: prepshot.backends.apply_solver_parameters
 #: prepshot.backends.create_solver_model prepshot.backends.drivers.get_driver
 #: prepshot.backends.drivers.list_drivers prepshot.backends.get_solver_backend
 #: prepshot.backends.matrix_model.MatrixModel.to_matrix_problem
@@ -642,6 +644,20 @@ msgstr ""
 
 #: of prepshot.backends.TerminationStatus.zfill:3
 msgid "The string is never truncated."
+msgstr ""
+
+#: of prepshot.backends.apply_solver_parameters:1
+msgid "Forward solver-specific options from ``solver_cfg`` to ``model``."
+msgstr ""
+
+#: of prepshot.backends.apply_solver_parameters:3
+msgid ""
+"For PyOptInterface HiGHS (``solver == 'highs'`` on the ``'poi'`` "
+"backend), HiGHS's own algorithm selector option is also named "
+"``'solver'``, which collides with PREP-SHOT's backend selector key. "
+"Matching ``highs_matrix``, ``'method'`` (e.g. ``'ipm'``, ``'simplex'``, "
+"``'pdlp'``, ``'choose'``) is translated to HiGHS's raw ``'solver'`` "
+"option."
 msgstr ""
 
 #: of prepshot.backends.create_solver_model:1

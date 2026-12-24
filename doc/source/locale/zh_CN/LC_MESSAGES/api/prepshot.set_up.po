@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 16:47+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.set_up.rst:2
 msgid "set_up"
@@ -33,26 +33,33 @@ msgstr ""
 msgid "Load configuration data, set up logging, and process input parameters."
 msgstr ""
 
-#: of prepshot.set_up.initialize_environment
-#: prepshot.set_up.parse_cli_arguments
+#: ../../source/api/prepshot.set_up.rst
 msgid "Parameters"
 msgstr ""
 
 #: of prepshot.set_up.initialize_environment:3
-msgid "Dictionary containing paths to parameters and configuration files."
+msgid ""
+"Either a path to a scenario directory containing ``config.json`` and "
+"``params.json``, or a dictionary with keys ``'filepath'``, "
+"``'config_filename'``, and ``'params_filename'``."
 msgstr ""
 
-#: of prepshot.set_up.initialize_environment
-#: prepshot.set_up.parse_cli_arguments
+#: of prepshot.set_up.initialize_environment:7
+msgid ""
+"Optional explicit CLI override arguments (e.g. ``['--demand=high']`` or "
+"``[]``). When ``None`` (default), parses known scenario flags from "
+"``sys.argv[1:]``."
+msgstr ""
+
+#: ../../source/api/prepshot.set_up.rst
 msgid "Returns"
 msgstr ""
 
-#: of prepshot.set_up.initialize_environment:6
+#: of prepshot.set_up.initialize_environment:12
 msgid "Dictionary containing the global parameters."
 msgstr ""
 
-#: of prepshot.set_up.initialize_environment
-#: prepshot.set_up.parse_cli_arguments
+#: ../../source/api/prepshot.set_up.rst
 msgid "Return type"
 msgstr ""
 
@@ -61,10 +68,26 @@ msgid "Parse command-line arguments from a list of names of parameters."
 msgstr ""
 
 #: of prepshot.set_up.parse_cli_arguments:3
+msgid ""
+"Uses ``parse_known_args`` so unknown flags injected by host runners (such"
+" as Jupyter/IPython ``-f kernel.json`` or pytest options) do not abort "
+"programmatic ``initialize_environment`` calls."
+msgstr ""
+
+#: of prepshot.set_up.parse_cli_arguments:7
 msgid "List of parameters."
 msgstr ""
 
-#: of prepshot.set_up.parse_cli_arguments:6
+#: of prepshot.set_up.parse_cli_arguments:9
+msgid ""
+"Explicit argument list to parse (e.g. ``[]`` to ignore ``sys.argv``). "
+"Defaults to ``None`` (reads ``sys.argv[1:]``)."
+msgstr ""
+
+#: of prepshot.set_up.parse_cli_arguments:13
 msgid "Parsed command-line arguments."
 msgstr ""
+
+#~ msgid "Dictionary containing paths to parameters and configuration files."
+#~ msgstr ""
 

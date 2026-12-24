@@ -5,32 +5,24 @@
 
 from __future__ import annotations
 
+import importlib
 import logging
 from typing import Any, Dict, Optional, Tuple
-
-from pyoptinterface import copt, gurobi, highs, mosek
 
 POI_SOLVERS: Tuple[str, ...] = ("mosek", "gurobi", "highs", "copt", "xpress")
 
 
-def _get_poi_solver_map(
-    overrides: Optional[Dict[str, Any]] = None,
-) -> Dict[str, Any]:
-    solver_map: Dict[str, Any] = {
-        "mosek": mosek,
-        "gurobi": gurobi,
-        "highs": highs,
-        "copt": copt,
-    }
+def _import_poi_solver(key: str) -> Any:
+    """Lazily import only the requested PyOptInterface solver submodule."""
     try:
-        from pyoptinterface import xpress  # type: ignore[attr-defined]
-
-        solver_map["xpress"] = xpress
-    except ImportError:
-        pass
-    if overrides:
-        solver_map.update(overrides)
-    return solver_map
+        return importlib.import_module(f"pyoptinterface.{key}")
+    except ImportError as exc:
+        if key == "xpress":
+            raise ImportError(
+                "PyOptInterface in this environment does not include 'xpress'. "
+                "Upgrade pyoptinterface to use the Xpress backend."
+            ) from exc
+        raise
 
 
 def load_poi_solver(
@@ -41,16 +33,12 @@ def load_poi_solver(
 ) -> Any:
     """Load and return the requested PyOptInterface solver module."""
     key = solver_name.strip().lower()
-    solver_map = _get_poi_solver_map(solver_map_overrides)
-    if key not in solver_map:
-        if key == "xpress":
-            raise ImportError(
-                "PyOptInterface in this environment does not include 'xpress'. "
-                "Upgrade pyoptinterface to use the Xpress backend."
-            )
+    if solver_map_overrides and key in solver_map_overrides:
+        poi_solver = solver_map_overrides[key]
+    elif key in POI_SOLVERS:
+        poi_solver = _import_poi_solver(key)
+    else:
         raise ValueError(f"Unsupported PyOptInterface solver: {solver_name}")
-
-    poi_solver = solver_map[key]
     if not poi_solver.autoload_library():
         logging.warning(
             "%s library failed to load automatically. "

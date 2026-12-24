@@ -11,8 +11,47 @@ import numpy as np
 import xarray as xr
 import pandas as pd
 
+import pyoptinterface as poi
+
 from prepshot.logs import timer
 from prepshot.utils import cartesian_product
+
+
+def _make_dual_extractor(model: object, constraints: dict):
+    """Return a callable extracting constraint duals across all solver backends.
+
+    HiGHS and ``MatrixModel`` expose ``get_constraint_dual`` as well as
+    ``get_constraint_attribute(..., poi.ConstraintAttribute.Dual)``; Gurobi
+    (and other commercial PyOptInterface backends) do not implement
+    ``get_constraint_dual`` and may require ``ConstraintAttribute.Dual`` or
+    the raw ``Pi`` attribute depending on the PyOptInterface version.
+    """
+    probe = next(iter(constraints.values()), None)
+    if probe is None:
+        return None
+    try:
+        model.get_constraint_attribute(probe, poi.ConstraintAttribute.Dual)
+        return lambda c: float(
+            model.get_constraint_attribute(c, poi.ConstraintAttribute.Dual)
+        )
+    except Exception:
+        pass
+    if hasattr(model, 'get_constraint_dual'):
+        try:
+            model.get_constraint_dual(probe)
+            return lambda c: float(model.get_constraint_dual(c))
+        except Exception:
+            pass
+    for raw_name in ('Pi', 'dual'):
+        if hasattr(model, 'get_constraint_raw_attribute_double'):
+            try:
+                model.get_constraint_raw_attribute_double(probe, raw_name)
+                return lambda c, n=raw_name: float(
+                    model.get_constraint_raw_attribute_double(c, n)
+                )
+            except Exception:
+                continue
+    return None
 
 
 def create_data_array(
@@ -178,11 +217,16 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
     # Skipped silently if the solver did not return duals (e.g. MIP,
     # infeasible).
     try:
+        dual_extractor = _make_dual_extractor(model, model.power_balance_cons)
+        if dual_extractor is None:
+            raise RuntimeError(
+                "backend exposes no ConstraintAttribute.Dual / get_constraint_dual / Pi"
+            )
         data_vars['shadow_price_demand'] = create_data_array(
             model.power_balance_cons,
             ['hour', 'month', 'year', 'zone'],
             'dollar/MWh (NPV)', model,
-            extractor=lambda c: -model.get_constraint_dual(c),
+            extractor=lambda c: -dual_extractor(c),
         )
     except Exception as e:
         logging.warning(
@@ -307,9 +351,17 @@ def save_result(model : object) -> None:
         ds = extract_results_hydro(model)
     else:
         ds = extract_results_non_hydro(model)
-    ds.to_netcdf(f'{output_filename}.nc')
+    nc_path = f'{output_filename}.nc'
+    try:
+        ds.to_netcdf(nc_path)
+    except ImportError as exc:
+        logging.warning(
+            "Default NetCDF backend unavailable (%s); falling back to scipy engine.",
+            exc,
+        )
+        ds.to_netcdf(nc_path, engine='scipy')
     logging.info(
-        "Results are written to %s.nc", output_filename
+        "Results are written to %s", nc_path
     )
     if model.params.get('save_excel', True):
         save_to_excel(ds, output_filename)

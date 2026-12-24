@@ -154,9 +154,9 @@ To pin a specific release from PyPI or directly from GitHub:
 
 .. code-block:: bash
 
-    pip install "prepshot==1.30.0"
+    pip install "prepshot==1.30.1"
     # or from a git tag / branch:
-    pip install git+https://github.com/PREP-NexT/PREP-SHOT@v1.30.0
+    pip install git+https://github.com/PREP-NexT/PREP-SHOT@v1.30.1
 
 
 Step 3: Run a scenario
@@ -234,11 +234,7 @@ without writing Excel files -- use the lower-level functions:
         extract_results_non_hydro,
     )
 
-    parameters = initialize_environment({
-        "filepath": "/path/to/scenario",
-        "config_filename": "/path/to/scenario/config.json",
-        "params_filename": "/path/to/scenario/params.json",
-    })
+    parameters = initialize_environment("/path/to/scenario")
 
     model = create_model(parameters)
     solved = solve_model(model, parameters)

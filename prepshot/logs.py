@@ -7,19 +7,25 @@ the start and end of functions.
 
 import logging
 import time
-from typing import Any
+from typing import Any, Union
 from pathlib import Path
 from functools import wraps
 
 
-def setup_logging() -> None:
+def setup_logging(log_dir : Union[str, Path] = 'log') -> None:
     """Set up logging configuration for the model run.
+
+    Parameters
+    ----------
+    log_dir : str or Path, optional
+        Directory where the timestamped log file is created. Defaults
+        to ``'log'`` in the current working directory.
     """
     # Ensure the log directory itself exists. (The previous version
     # called .parent.mkdir(...) which only created the parent, not
     # `log/` itself.) The directory is no longer tracked in git --
     # set_up creates it lazily for each run.
-    log_dir = Path('log')
+    log_dir = Path(log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
     log_time = time.strftime("%Y-%m-%d-%H-%M-%S")
     log_file = log_dir / f'main_{log_time}.log'
@@ -91,7 +97,7 @@ def timer(func : object) -> Any:
         result = func(*args, **kwargs)
         run_time = time.time() - start_time
         logging.info(
-            "Finished %s in %.2f seds", repr(func.__name__),
+            "Finished %s in %.2f secs", repr(func.__name__),
             run_time
         )
         return result

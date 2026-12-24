@@ -18,5 +18,6 @@ openpyxl
 pandas
 xarray
 h5netcdf
+h5py
 PyOptInterface
 highsbox

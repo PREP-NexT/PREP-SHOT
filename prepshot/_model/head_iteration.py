@@ -129,7 +129,27 @@ def process_model_solution(
                         neg_eff * float(head_row[col_pos[(y, m, h)]]),
                     )
     # Solve the model and check the solution status.
-    model.set_model_attribute(poi.ModelAttribute.Silent, False)
+    # Only enable solver console logging by default when the user has not
+    # explicitly configured a solver-specific logging/silence option.
+    _log_option_keys = {
+        "output_flag",
+        "outputflag",
+        "log_to_console",
+        "logtoconsole",
+        "logging",
+        "outputlog",
+        "verbose",
+        "disp",
+        "silent",
+        "log",
+        "msk_ipar_log",
+    }
+    solver_cfg = params.get("solver") or {}
+    has_explicit_log_opt = any(
+        str(k).strip().lower() in _log_option_keys for k in solver_cfg
+    )
+    if not has_explicit_log_opt:
+        model.set_model_attribute(poi.ModelAttribute.Silent, False)
     model.optimize() # add log into log file
     try:
         status = model.get_model_attribute(poi.ModelAttribute.TerminationStatus)
@@ -150,7 +170,7 @@ def process_model_solution(
         # us whether to widen the tolerance or fix the formulation.
         import logging as _lg
         _lg.warning(
-            "head_iteration: HiGHS termination status %r != OPTIMAL "
+            "head_iteration: solver termination status %r != OPTIMAL "
             "-- returning False from process_model_solution.", status
         )
         return False

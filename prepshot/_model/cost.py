@@ -55,6 +55,7 @@ direction, and has no such factor.
 
 """
 
+from collections import defaultdict
 from typing import Union
 
 import pyoptinterface as poi
@@ -487,7 +488,13 @@ class AddCostObjective:
             Carbon-tax cost at a given year and zone.
         """
         model = self.model
-        ct = model.params['carbon_tax'][z, y]
+        ct_map = model.params.get('carbon_tax')
+        if ct_map is None:
+            ct = 0.0
+        elif isinstance(ct_map, defaultdict):
+            ct = float(ct_map[z, y])
+        else:
+            ct = float(ct_map.get((z, y), 0.0))
         if ct == 0:
             return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
@@ -511,7 +518,13 @@ class AddCostObjective:
             Carbon-offset cost at a given year and zone.
         """
         model = self.model
-        cop = model.params['carbon_offset_price'][z, y]
+        cop_map = model.params.get('carbon_offset_price')
+        if cop_map is None:
+            cop = 0.0
+        elif isinstance(cop_map, defaultdict):
+            cop = float(cop_map[z, y])
+        else:
+            cop = float(cop_map.get((z, y), 0.0))
         if cop == 0:
             return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
