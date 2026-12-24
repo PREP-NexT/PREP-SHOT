@@ -1111,8 +1111,9 @@ susceptance-times-angle-difference relation as the base case.</p>
 <dt class="sig sig-object py" id="prepshot._model.dc_flow.AddDCFlowConstraints.flow_rule">
 <span class="sig-name descname"><span class="pre">flow_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/dc_flow.html#AddDCFlowConstraints.flow_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.dc_flow.AddDCFlowConstraints.flow_rule" title="永久链接至目标">¶</a></dt>
 <dd><p>Net flow = susceptance * angle difference * dt.</p>
-<p>Only emitted for ordered pairs <code class="docutils literal notranslate"><span class="pre">(z1,</span> <span class="pre">z2)</span></code> with <code class="docutils literal notranslate"><span class="pre">z1</span> <span class="pre">&lt;</span> <span class="pre">z2</span></code>
-and a positive susceptance, so each electrical line gets one
+<p>Only emitted for ordered pairs <code class="docutils literal notranslate"><span class="pre">(z1,</span> <span class="pre">z2)</span></code> with <code class="docutils literal notranslate"><span class="pre">z1</span> <span class="pre">&lt;</span> <span class="pre">z2</span></code>,
+both directions present in <code class="docutils literal notranslate"><span class="pre">model.active_lines</span></code>, and a
+positive susceptance, so each electrical line gets one
 constraint instead of two redundant ones. The capacity bound
 on each <code class="docutils literal notranslate"><span class="pre">trans_export</span></code> direction stays in place.</p>
 <dl class="field-list simple">
