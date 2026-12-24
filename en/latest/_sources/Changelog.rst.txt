@@ -3,6 +3,48 @@ Changelog
 
 Here, you'll find notable changes for each version of PREP-SHOT.
 
+Version 1.30.1 - December 24, 2026
+----------------------------------
+
+Python library / notebook ergonomics and solver-import hygiene fixes
+following the initial PyPI release.
+
+Fixed & Improved
+++++++++++++++++
+
+* **Lazy PyOptInterface solver imports:** Only import the configured
+  solver submodule (e.g. ``pyoptinterface.highs``) instead of eagerly
+  importing ``copt``, ``gurobi``, and ``mosek`` at module load time,
+  eliminating spurious COPT shared-library warnings when running HiGHS.
+* **Jupyter/IPython & library API ergonomics:** ``initialize_environment``
+  now accepts a scenario directory path (``str`` / ``Path``) directly in
+  addition to the 3-key dict, uses ``parse_known_args`` (with optional
+  ``cli_args``) so Jupyter kernel flags such as ``-f`` no longer abort
+  execution, and resolves relative ``output_folder`` and ``log/`` paths
+  against the scenario directory instead of polluting the caller's CWD.
+* **NetCDF & notebook-extra resilience:** Added ``h5py>=3.8`` alongside
+  ``h5netcdf>=1.0`` in the ``notebook`` extra (and ``doc/requirements.txt``),
+  and added an automatic ``engine="scipy"`` fallback in
+  ``output_data.save_result`` when the default NetCDF backend raises
+  ``ImportError``.
+* **Portable demand shadow-price extraction:** Updated
+  ``output_data.extract_results_non_hydro`` to extract
+  ``shadow_price_demand`` via ``ConstraintAttribute.Dual`` with fallbacks
+  to ``get_constraint_dual`` and raw ``Pi``/``dual`` attributes, fixing
+  missing shadow prices on commercial PyOptInterface backends such as
+  Gurobi.
+* **HiGHS algorithm selection & hydro log-option handling:** Forwarded
+  ``solver_parameters.method`` (e.g. ``"ipm"``, ``"simplex"``, ``"pdlp"``)
+  to HiGHS's raw ``"solver"`` option on the PyOptInterface backend
+  (matching ``highs_matrix``), preserved user-supplied solver logging /
+  silence flags (e.g. ``output_flag``, ``OutputFlag``, ``log_to_console``)
+  during hydropower head iteration instead of forcing ``Silent=False``,
+  and generalized the non-optimal status warning in ``head_iteration.py``.
+* **Partial dict overrides & log typo:** Guarded optional
+  ``carbon_tax`` and ``carbon_offset_price`` lookups in ``cost.py``
+  against partial/empty dicts (avoiding ``KeyError`` during in-memory
+  sweeps), and fixed ``"seds"`` -> ``"secs"`` in ``prepshot.logs.timer``.
+
 Version 1.30.0 - December 24, 2026
 ----------------------------------
 

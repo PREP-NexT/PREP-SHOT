@@ -506,7 +506,7 @@ settings, grouped into top-level parameter blocks:
        directory).
    * - ``general_parameters.output_folder``
      - Folder where NetCDF and Excel outputs are written (relative to
-       the current working directory, default ``output``).
+       the scenario directory unless absolute, default ``output``).
    * - ``general_parameters.output_filename``
      - Base name (without extension) of the result files written under
        ``output_folder``.
