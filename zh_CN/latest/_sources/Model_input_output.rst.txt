@@ -388,13 +388,25 @@ is a good entry point.
     - Operating-reserve allocation per
       ``(hour, month, year, zone, tech, product)``. Emitted only when
       ``reserve_parameters.is_reserve=true``.
+  * - lns [#lns]_
+    - MWh per timestep
+    - Unserved demand (load not served) per
+      ``(hour, month, year, zone)``. Emitted only when
+      ``reliability_parameters.allow_load_shedding=true``.
+  * - online, startup, shutdown [#uc]_
+    - units
+    - Clustered unit-commitment online, startup, and shutdown counts
+      per ``(hour, month, year, zone, tech)``. Emitted only when
+      ``uc_parameters.is_uc=true``.
   * - carbon, carbon_breakdown
     - tCO2
     - Total emissions per year, and the per-(year, zone, tech)
       breakdown.
   * - cost
     - dollar
-    - Net present value of total system cost over the planning horizon.
+    - Net present value of total system cost over the planning horizon
+      (equals ``cost_var + cost_fix + cost_newtech + cost_newline +
+      cost_carbon + cost_carbon_offset + cost_uc + cost_lns - income``).
   * - cost_var, cost_var_breakdown, cost_fuel_breakdown
     - dollar
     - Variable O&M + fuel cost (total and per-(year, zone, tech)),
@@ -411,6 +423,11 @@ is a good entry point.
     - dollar
     - Discounted investment cost of new transmission lines (total and
       per-(year, zone1, zone2)).
+  * - cost_carbon, cost_carbon_offset, cost_uc, cost_lns
+    - dollar
+    - Discounted carbon tax, carbon offset purchase, unit-commitment
+      (startup + no-load), and load-shedding penalty totals (each zero
+      when the corresponding feature is inactive).
   * - shadow_price_demand
     - dollar/MWh (NPV)
     - Locational marginal price -- the marginal cost of meeting one
@@ -436,11 +453,20 @@ is a good entry point.
     - m**3/s
     - Per-station hydro generation flow and spill flow (only when
       ``isinflow=true``).
+  * - storage_reservoir
+    - m**3
+    - Per-station reservoir storage trajectory per
+      ``(station, hour, month, year)`` in physical cubic meters (only
+      when ``isinflow=true``).
 
 .. [#opt] Optional output -- present in the NetCDF file only when
    ``finance_public_debt_ratio.csv`` is provided.
 .. [#res] Optional output -- present in the NetCDF file only when
    ``reserve_parameters.is_reserve=true``.
+.. [#lns] Optional output -- present in the NetCDF file only when
+   ``reliability_parameters.allow_load_shedding=true``.
+.. [#uc] Optional output -- present in the NetCDF file only when
+   ``uc_parameters.is_uc=true``.
 
 Running scenarios
 -----------------

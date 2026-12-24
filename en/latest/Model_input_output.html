@@ -1359,8 +1359,8 @@ conditioning. All input CSVs, NetCDF/Excel outputs, and
 (<code class="docutils literal notranslate"><span class="pre">year.xlsx</span></code>). Use <a class="reference external" href="https://docs.xarray.dev/en/stable/">xarray</a> to read the NetCDF file; this
 <a class="reference external" href="https://xiaoganghe.github.io/python-climate-visuals/chapters/data-analytics/xarray-basic.html">tutorial</a>
 is a good entry point.</p>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-text">Output Variables</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Output Variables</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 26.0%" />
 <col style="width: 14.0%" />
@@ -1397,6 +1397,18 @@ additions and retirements.</p></td>
 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech,</span> <span class="pre">product)</span></code>. Emitted only when
 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>.</p></td>
 </tr>
+<tr class="row-odd"><td><p>lns <a class="footnote-reference brackets" href="#lns" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><p>MWh per timestep</p></td>
+<td><p>Unserved demand (load not served) per
+<code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code>. Emitted only when
+<code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>online, startup, shutdown <a class="footnote-reference brackets" href="#uc" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></td>
+<td><p>units</p></td>
+<td><p>Clustered unit-commitment online, startup, and shutdown counts
+per <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code>. Emitted only when
+<code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code>.</p></td>
+</tr>
 <tr class="row-odd"><td><p>carbon, carbon_breakdown</p></td>
 <td><p>tCO2</p></td>
 <td><p>Total emissions per year, and the per-(year, zone, tech)
@@ -1404,7 +1416,9 @@ breakdown.</p></td>
 </tr>
 <tr class="row-even"><td><p>cost</p></td>
 <td><p>dollar</p></td>
-<td><p>Net present value of total system cost over the planning horizon.</p></td>
+<td><p>Net present value of total system cost over the planning horizon
+(equals <code class="docutils literal notranslate"><span class="pre">cost_var</span> <span class="pre">+</span> <span class="pre">cost_fix</span> <span class="pre">+</span> <span class="pre">cost_newtech</span> <span class="pre">+</span> <span class="pre">cost_newline</span> <span class="pre">+</span>
+<span class="pre">cost_carbon</span> <span class="pre">+</span> <span class="pre">cost_carbon_offset</span> <span class="pre">+</span> <span class="pre">cost_uc</span> <span class="pre">+</span> <span class="pre">cost_lns</span> <span class="pre">-</span> <span class="pre">income</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p>cost_var, cost_var_breakdown, cost_fuel_breakdown</p></td>
 <td><p>dollar</p></td>
@@ -1426,7 +1440,13 @@ per-(year, zone, tech)).</p></td>
 <td><p>Discounted investment cost of new transmission lines (total and
 per-(year, zone1, zone2)).</p></td>
 </tr>
-<tr class="row-odd"><td><p>shadow_price_demand</p></td>
+<tr class="row-odd"><td><p>cost_carbon, cost_carbon_offset, cost_uc, cost_lns</p></td>
+<td><p>dollar</p></td>
+<td><p>Discounted carbon tax, carbon offset purchase, unit-commitment
+(startup + no-load), and load-shedding penalty totals (each zero
+when the corresponding feature is inactive).</p></td>
+</tr>
+<tr class="row-even"><td><p>shadow_price_demand</p></td>
 <td><p>dollar/MWh (NPV)</p></td>
 <td><p>Locational marginal price -- the marginal cost of meeting one
 extra MWh of demand at each <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code>.
@@ -1439,27 +1459,33 @@ Sign flipped from the raw dual so positive means &quot;more expensive
 to serve more demand&quot;. Skipped (with a warning logged) if the
 solver does not return duals (e.g. MIP).</p></td>
 </tr>
-<tr class="row-even"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+<tr class="row-odd"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
 <td><p>dollar</p></td>
 <td><p>Undiscounted upfront public-debt principal incurred by new-tech
 investments (<code class="docutils literal notranslate"><span class="pre">tic</span> <span class="pre">*</span> <span class="pre">cap_newtech</span> <span class="pre">*</span> <span class="pre">public_debt_ratio</span></code>). Emitted
 only when the v1.9.0 finance module is active.</p></td>
 </tr>
-<tr class="row-odd"><td><p>income</p></td>
+<tr class="row-even"><td><p>income</p></td>
 <td><p>dollar</p></td>
 <td><p>Discounted income from water-withdrawal services (only when
 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p>genflow, spillflow</p></td>
+<tr class="row-odd"><td><p>genflow, spillflow</p></td>
 <td><p>m**3/s</p></td>
 <td><p>Per-station hydro generation flow and spill flow (only when
 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>storage_reservoir</p></td>
+<td><p>m**3</p></td>
+<td><p>Per-station reservoir storage trajectory per
+<code class="docutils literal notranslate"><span class="pre">(station,</span> <span class="pre">hour,</span> <span class="pre">month,</span> <span class="pre">year)</span></code> in physical cubic meters (only
+when <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>).</p></td>
 </tr>
 </tbody>
 </table>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="opt" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
 <p>Optional output -- present in the NetCDF file only when
 <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> is provided.</p>
 </aside>
@@ -1467,6 +1493,16 @@ only when the v1.9.0 finance module is active.</p></td>
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">2</a><span class="fn-bracket">]</span></span>
 <p>Optional output -- present in the NetCDF file only when
 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>.</p>
+</aside>
+<aside class="footnote brackets" id="lns" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">3</a><span class="fn-bracket">]</span></span>
+<p>Optional output -- present in the NetCDF file only when
+<code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code>.</p>
+</aside>
+<aside class="footnote brackets" id="uc" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">4</a><span class="fn-bracket">]</span></span>
+<p>Optional output -- present in the NetCDF file only when
+<code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code>.</p>
 </aside>
 </aside>
 </section>

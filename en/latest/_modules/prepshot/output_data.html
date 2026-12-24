@@ -1083,6 +1083,28 @@
             <span class="p">[</span><span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'product'</span><span class="p">],</span>
             <span class="s1">'MWh'</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span>
         <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">'lns'</span><span class="p">):</span>
+        <span class="n">data_vars</span><span class="p">[</span><span class="s1">'lns'</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_data_array</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">lns</span><span class="p">,</span>
+            <span class="p">[</span><span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">],</span>
+            <span class="s1">'MWh'</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">'online'</span><span class="p">):</span>
+        <span class="n">data_vars</span><span class="p">[</span><span class="s1">'online'</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_data_array</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">online</span><span class="p">,</span>
+            <span class="p">[</span><span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">],</span>
+            <span class="s1">'units'</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">data_vars</span><span class="p">[</span><span class="s1">'startup'</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_data_array</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">startup</span><span class="p">,</span>
+            <span class="p">[</span><span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">],</span>
+            <span class="s1">'units'</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">data_vars</span><span class="p">[</span><span class="s1">'shutdown'</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_data_array</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">shutdown</span><span class="p">,</span>
+            <span class="p">[</span><span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">,</span> <span class="s1">'zone'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">],</span>
+            <span class="s1">'units'</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span>
+        <span class="p">)</span>
     <span class="c1"># Shadow price (dual) of the nodal power-balance constraint --</span>
     <span class="c1"># the locational marginal price of one extra MWh of demand at</span>
     <span class="c1"># each (hour, month, year, zone). The constraint is posed as</span>
@@ -1112,6 +1134,13 @@
     <span class="n">data_vars</span><span class="p">[</span><span class="s1">'cost_newline'</span><span class="p">]</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
         <span class="n">data</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost_newline</span><span class="p">)</span>
     <span class="p">)</span>
+    <span class="k">for</span> <span class="n">cost_key</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="s1">'cost_carbon'</span><span class="p">,</span> <span class="s1">'cost_carbon_offset'</span><span class="p">,</span> <span class="s1">'cost_uc'</span><span class="p">,</span> <span class="s1">'cost_lns'</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">cost_key</span><span class="p">):</span>
+            <span class="n">data_vars</span><span class="p">[</span><span class="n">cost_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">cost_key</span><span class="p">))</span>
+            <span class="p">)</span>
     <span class="n">data_vars</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
         <span class="n">data</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">income</span><span class="p">)</span>
     <span class="p">)</span>
@@ -1149,6 +1178,15 @@
         <span class="n">model</span><span class="o">.</span><span class="n">spillflow</span><span class="p">,</span> <span class="p">[</span><span class="s1">'station'</span><span class="p">,</span> <span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">],</span> <span class="s1">'m**3s**-1'</span><span class="p">,</span>
         <span class="n">model</span>
     <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">'storage_reservoir'</span><span class="p">):</span>
+        <span class="n">storage_scale</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">'_storage_scale'</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">data_vars</span><span class="p">[</span><span class="s1">'storage_reservoir'</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_data_array</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">storage_reservoir</span><span class="p">,</span>
+            <span class="p">[</span><span class="s1">'station'</span><span class="p">,</span> <span class="s1">'hour'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">],</span>
+            <span class="s1">'m**3'</span><span class="p">,</span>
+            <span class="n">model</span><span class="p">,</span>
+            <span class="n">extractor</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">storage_scale</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span><span class="p">,</span>
+        <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">ds</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">data_vars</span><span class="p">)</span></div>
 

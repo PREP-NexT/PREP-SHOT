@@ -1268,8 +1268,8 @@ tech_no_load_cost</p></td>
 <section id="outputs">
 <h2>输出<a class="headerlink" href="#outputs" title="Link to this heading"></a></h2>
 <p>求解结果写入 NetCDF 文件（默认为 <code class="docutils literal notranslate"><span class="pre">year.nc</span></code> ；见 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">output_filename</span></code> ）以及配套的 Excel 工作簿（ <code class="docutils literal notranslate"><span class="pre">year.xlsx</span></code> ）。可使用 <a class="reference external" href="https://docs.xarray.dev/en/stable/">xarray</a> 读取 NetCDF 文件；此 <a class="reference external" href="https://xiaoganghe.github.io/python-climate-visuals/chapters/data-analytics/xarray-basic.html">教程</a> 是很好的入门资料。</p>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-text">输出变量</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">输出变量</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 26.0%" />
 <col style="width: 14.0%" />
@@ -1302,13 +1302,21 @@ tech_no_load_cost</p></td>
 <td><p>每时段 MWh</p></td>
 <td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech,</span> <span class="pre">product)</span></code> 记录的运行备用分配量。仅在 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时输出。</p></td>
 </tr>
+<tr class="row-odd"><td><p>lns <a class="footnote-reference brackets" href="#lns" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><p>每时段 MWh</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code> 记录的切负荷量（未服务需求）。仅在 <code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code> 时输出。</p></td>
+</tr>
+<tr class="row-even"><td><p>online, startup, shutdown <a class="footnote-reference brackets" href="#uc" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></td>
+<td><p>台</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 记录的聚类机组组合在线、启动与停机台数。仅在 <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code> 时输出。</p></td>
+</tr>
 <tr class="row-odd"><td><p>carbon, carbon_breakdown</p></td>
 <td><p>tCO2</p></td>
 <td><p>每年的总排放,以及按 <code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 的明细。</p></td>
 </tr>
 <tr class="row-even"><td><p>cost</p></td>
 <td><p>美元</p></td>
-<td><p>整个规划期内系统总成本的净现值。</p></td>
+<td><p>规划期内系统总成本的净现值（等于 <code class="docutils literal notranslate"><span class="pre">cost_var</span> <span class="pre">+</span> <span class="pre">cost_fix</span> <span class="pre">+</span> <span class="pre">cost_newtech</span> <span class="pre">+</span> <span class="pre">cost_newline</span> <span class="pre">+</span> <span class="pre">cost_carbon</span> <span class="pre">+</span> <span class="pre">cost_carbon_offset</span> <span class="pre">+</span> <span class="pre">cost_uc</span> <span class="pre">+</span> <span class="pre">cost_lns</span> <span class="pre">-</span> <span class="pre">income</span></code> ）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>cost_var, cost_var_breakdown, cost_fuel_breakdown</p></td>
 <td><p>美元</p></td>
@@ -1326,32 +1334,48 @@ tech_no_load_cost</p></td>
 <td><p>美元</p></td>
 <td><p>新增输电线路的折现投资成本 (总值与按 <code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone1,</span> <span class="pre">zone2)</span></code> 的明细)。</p></td>
 </tr>
-<tr class="row-odd"><td><p>shadow_price_demand</p></td>
+<tr class="row-odd"><td><p>cost_carbon, cost_carbon_offset, cost_uc, cost_lns</p></td>
+<td><p>美元</p></td>
+<td><p>折现后的碳税、碳抵消采购、机组组合（启动+空载）与切负荷惩罚总成本（对应功能未启用时为 0）。</p></td>
+</tr>
+<tr class="row-even"><td><p>shadow_price_demand</p></td>
 <td><p>美元/MWh (NPV)</p></td>
 <td><p>节点边际电价——在每个 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code> 多供应 1 MWh 需求的边际成本。由于目标函数中的运行成本乘以了 <code class="docutils literal notranslate"><span class="pre">var_factor[year,</span> <span class="pre">zone]</span> <span class="pre">/</span> <span class="pre">weight</span></code> （其中 <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code> ），可通过 <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span> <span class="pre">*</span> <span class="pre">weight</span> <span class="pre">/</span> <span class="pre">var_factor[year,</span> <span class="pre">zone]</span></code> 还原为未折现的实际年度电价。符号已相对原始对偶值取反，正值表示&quot;满足更多需求成本更高&quot;。若求解器未返回对偶值（如 MILP），将在记录警告后跳过该变量。</p></td>
 </tr>
-<tr class="row-even"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+<tr class="row-odd"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
 <td><p>美元</p></td>
 <td><p>新增技术投资产生的未折现前置公共债务本金（ <code class="docutils literal notranslate"><span class="pre">tic</span> <span class="pre">*</span> <span class="pre">cap_newtech</span> <span class="pre">*</span> <span class="pre">public_debt_ratio</span></code> ）。仅在启用 v1.9.0 金融模块时输出。</p></td>
 </tr>
-<tr class="row-odd"><td><p>income</p></td>
+<tr class="row-even"><td><p>income</p></td>
 <td><p>美元</p></td>
 <td><p>来自取水服务的折现收益 (仅当 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code> 时)。</p></td>
 </tr>
-<tr class="row-even"><td><p>genflow, spillflow</p></td>
+<tr class="row-odd"><td><p>genflow, spillflow</p></td>
 <td><p>m**3/s</p></td>
 <td><p>按站点的水电发电流量与弃水流量 (仅当 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code> 时)。</p></td>
+</tr>
+<tr class="row-even"><td><p>storage_reservoir</p></td>
+<td><p>m**3</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(station,</span> <span class="pre">hour,</span> <span class="pre">month,</span> <span class="pre">year)</span></code> 记录的各水电站水库库容轨迹，单位为物理立方米（仅在 <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code> 时输出）。</p></td>
 </tr>
 </tbody>
 </table>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="opt" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
 <p>可选输出—— 仅在提供 <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> 时才存在于 NetCDF 文件中。</p>
 </aside>
 <aside class="footnote brackets" id="res" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">2</a><span class="fn-bracket">]</span></span>
 <p>可选输出——仅在 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时出现在 NetCDF 文件中。</p>
+</aside>
+<aside class="footnote brackets" id="lns" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">3</a><span class="fn-bracket">]</span></span>
+<p>可选输出——仅在 <code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code> 时出现在 NetCDF 文件中。</p>
+</aside>
+<aside class="footnote brackets" id="uc" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">4</a><span class="fn-bracket">]</span></span>
+<p>可选输出——仅在 <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code> 时出现在 NetCDF 文件中。</p>
 </aside>
 </aside>
 </section>
