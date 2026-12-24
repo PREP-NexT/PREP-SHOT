@@ -145,6 +145,28 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
             ['hour', 'month', 'year', 'zone', 'tech', 'product'],
             'MWh', model,
         )
+    if hasattr(model, 'lns'):
+        data_vars['lns'] = create_data_array(
+            model.lns,
+            ['hour', 'month', 'year', 'zone'],
+            'MWh', model,
+        )
+    if hasattr(model, 'online'):
+        data_vars['online'] = create_data_array(
+            model.online,
+            ['hour', 'month', 'year', 'zone', 'tech'],
+            'units', model,
+        )
+        data_vars['startup'] = create_data_array(
+            model.startup,
+            ['hour', 'month', 'year', 'zone', 'tech'],
+            'units', model,
+        )
+        data_vars['shutdown'] = create_data_array(
+            model.shutdown,
+            ['hour', 'month', 'year', 'zone', 'tech'],
+            'units', model,
+        )
     # Shadow price (dual) of the nodal power-balance constraint --
     # the locational marginal price of one extra MWh of demand at
     # each (hour, month, year, zone). The constraint is posed as
@@ -174,6 +196,13 @@ def extract_results_non_hydro(model : object) -> xr.Dataset:
     data_vars['cost_newline'] = xr.DataArray(
         data=model.get_value(model.cost_newline)
     )
+    for cost_key in (
+        'cost_carbon', 'cost_carbon_offset', 'cost_uc', 'cost_lns',
+    ):
+        if hasattr(model, cost_key):
+            data_vars[cost_key] = xr.DataArray(
+                data=model.get_value(getattr(model, cost_key))
+            )
     data_vars['income'] = xr.DataArray(
         data=model.get_value(model.income)
     )
@@ -208,6 +237,15 @@ def extract_results_hydro(model : object) -> xr.Dataset:
         model.spillflow, ['station', 'hour', 'month', 'year'], 'm**3s**-1',
         model
     )
+    if hasattr(model, 'storage_reservoir'):
+        storage_scale = float(getattr(model, '_storage_scale', 1.0))
+        data_vars['storage_reservoir'] = create_data_array(
+            model.storage_reservoir,
+            ['station', 'hour', 'month', 'year'],
+            'm**3',
+            model,
+            extractor=lambda v, s=storage_scale: model.get_value(v) * s,
+        )
 
     return ds.assign(data_vars)
 

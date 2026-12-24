@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"POT-Creation-Date: 2026-12-24 15:03+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -129,7 +129,7 @@ msgstr "参数 [单位]"
 #: ../../source/Model_input_output.rst:61
 #: ../../source/Model_input_output.rst:175
 #: ../../source/Model_input_output.rst:370
-#: ../../source/Model_input_output.rst:476
+#: ../../source/Model_input_output.rst:502
 msgid "Description"
 msgstr "说明"
 
@@ -998,6 +998,7 @@ msgstr "trans_export"
 #: ../../source/Model_input_output.rst:377
 #: ../../source/Model_input_output.rst:384
 #: ../../source/Model_input_output.rst:387
+#: ../../source/Model_input_output.rst:392
 msgid "MWh per timestep"
 msgstr "每时段 MWh"
 
@@ -1052,40 +1053,75 @@ msgstr ""
 "``reserve_parameters.is_reserve=true`` 时输出。"
 
 #: ../../source/Model_input_output.rst:391
+msgid "lns [#lns]_"
+msgstr "lns [#lns]_"
+
+#: ../../source/Model_input_output.rst:393
+msgid ""
+"Unserved demand (load not served) per ``(hour, month, year, zone)``. "
+"Emitted only when ``reliability_parameters.allow_load_shedding=true``."
+msgstr ""
+"按 ``(hour, month, year, zone)`` 记录的切负荷量（未服务需求）。仅在 "
+"``reliability_parameters.allow_load_shedding=true`` 时输出。"
+
+#: ../../source/Model_input_output.rst:396
+msgid "online, startup, shutdown [#uc]_"
+msgstr "online, startup, shutdown [#uc]_"
+
+#: ../../source/Model_input_output.rst:397
+msgid "units"
+msgstr "台"
+
+#: ../../source/Model_input_output.rst:398
+msgid ""
+"Clustered unit-commitment online, startup, and shutdown counts per "
+"``(hour, month, year, zone, tech)``. Emitted only when "
+"``uc_parameters.is_uc=true``."
+msgstr ""
+"按 ``(hour, month, year, zone, tech)`` 记录的聚类机组组合在线、启动与停机台数。仅在 "
+"``uc_parameters.is_uc=true`` 时输出。"
+
+#: ../../source/Model_input_output.rst:401
 msgid "carbon, carbon_breakdown"
 msgstr "carbon, carbon_breakdown"
 
-#: ../../source/Model_input_output.rst:392
+#: ../../source/Model_input_output.rst:402
 msgid "tCO2"
 msgstr "tCO2"
 
-#: ../../source/Model_input_output.rst:393
+#: ../../source/Model_input_output.rst:403
 msgid "Total emissions per year, and the per-(year, zone, tech) breakdown."
 msgstr "每年的总排放,以及按 ``(year, zone, tech)`` 的明细。"
 
-#: ../../source/Model_input_output.rst:395
+#: ../../source/Model_input_output.rst:405
 msgid "cost"
 msgstr "cost"
 
-#: ../../source/Model_input_output.rst:396
-#: ../../source/Model_input_output.rst:399
-#: ../../source/Model_input_output.rst:404
-#: ../../source/Model_input_output.rst:407
+#: ../../source/Model_input_output.rst:406
 #: ../../source/Model_input_output.rst:411
+#: ../../source/Model_input_output.rst:416
+#: ../../source/Model_input_output.rst:419
+#: ../../source/Model_input_output.rst:423
 #: ../../source/Model_input_output.rst:427
-#: ../../source/Model_input_output.rst:432
+#: ../../source/Model_input_output.rst:444
+#: ../../source/Model_input_output.rst:449
 msgid "dollar"
 msgstr "美元"
 
-#: ../../source/Model_input_output.rst:397
-msgid "Net present value of total system cost over the planning horizon."
-msgstr "整个规划期内系统总成本的净现值。"
+#: ../../source/Model_input_output.rst:407
+msgid ""
+"Net present value of total system cost over the planning horizon (equals "
+"``cost_var + cost_fix + cost_newtech + cost_newline + cost_carbon + "
+"cost_carbon_offset + cost_uc + cost_lns - income``)."
+msgstr ""
+"规划期内系统总成本的净现值（等于 ``cost_var + cost_fix + cost_newtech + cost_newline + "
+"cost_carbon + cost_carbon_offset + cost_uc + cost_lns - income`` ）。"
 
-#: ../../source/Model_input_output.rst:398
+#: ../../source/Model_input_output.rst:410
 msgid "cost_var, cost_var_breakdown, cost_fuel_breakdown"
 msgstr "cost_var, cost_var_breakdown, cost_fuel_breakdown"
 
-#: ../../source/Model_input_output.rst:400
+#: ../../source/Model_input_output.rst:412
 msgid ""
 "Variable O&M + fuel cost (total and per-(year, zone, tech)), plus the "
 "per-(year, zone, tech) fuel cost component on its own (including "
@@ -1094,43 +1130,54 @@ msgstr ""
 "可变运维成本与燃料成本之和（总计及按 ``(year, zone, tech)`` 明细），以及单独拆出的按 ``(year, zone, "
 "tech)`` 燃料成本明细（启用分段热耗曲线时含分段燃料成本）。"
 
-#: ../../source/Model_input_output.rst:403
+#: ../../source/Model_input_output.rst:415
 msgid "cost_fix, cost_fix_breakdown"
 msgstr "cost_fix, cost_fix_breakdown"
 
-#: ../../source/Model_input_output.rst:405
+#: ../../source/Model_input_output.rst:417
 msgid "Fixed O&M cost (total and per-(year, zone, tech))."
 msgstr "固定 O&M 成本 (总值与按 ``(year, zone, tech)`` 的明细)。"
 
-#: ../../source/Model_input_output.rst:406
+#: ../../source/Model_input_output.rst:418
 msgid "cost_newtech, cost_newtech_breakdown"
 msgstr "cost_newtech, cost_newtech_breakdown"
 
-#: ../../source/Model_input_output.rst:408
+#: ../../source/Model_input_output.rst:420
 msgid ""
 "Discounted investment cost of new tech additions (total and per-(year, "
 "zone, tech))."
 msgstr "新增技术投资的折现成本 (总值与按 ``(year, zone, tech)`` 的明细)。"
 
-#: ../../source/Model_input_output.rst:410
+#: ../../source/Model_input_output.rst:422
 msgid "cost_newline, cost_newline_breakdown"
 msgstr "cost_newline, cost_newline_breakdown"
 
-#: ../../source/Model_input_output.rst:412
+#: ../../source/Model_input_output.rst:424
 msgid ""
 "Discounted investment cost of new transmission lines (total and "
 "per-(year, zone1, zone2))."
 msgstr "新增输电线路的折现投资成本 (总值与按 ``(year, zone1, zone2)`` 的明细)。"
 
-#: ../../source/Model_input_output.rst:414
+#: ../../source/Model_input_output.rst:426
+msgid "cost_carbon, cost_carbon_offset, cost_uc, cost_lns"
+msgstr "cost_carbon, cost_carbon_offset, cost_uc, cost_lns"
+
+#: ../../source/Model_input_output.rst:428
+msgid ""
+"Discounted carbon tax, carbon offset purchase, unit-commitment (startup +"
+" no-load), and load-shedding penalty totals (each zero when the "
+"corresponding feature is inactive)."
+msgstr "折现后的碳税、碳抵消采购、机组组合（启动+空载）与切负荷惩罚总成本（对应功能未启用时为 0）。"
+
+#: ../../source/Model_input_output.rst:431
 msgid "shadow_price_demand"
 msgstr "shadow_price_demand"
 
-#: ../../source/Model_input_output.rst:415
+#: ../../source/Model_input_output.rst:432
 msgid "dollar/MWh (NPV)"
 msgstr "美元/MWh (NPV)"
 
-#: ../../source/Model_input_output.rst:416
+#: ../../source/Model_input_output.rst:433
 msgid ""
 "Locational marginal price -- the marginal cost of meeting one extra MWh "
 "of demand at each ``(hour, month, year, zone)``. Because operational "
@@ -1148,11 +1195,11 @@ msgstr ""
 "还原为未折现的实际年度电价。符号已相对原始对偶值取反，正值表示\"满足更多需求成本更高\"。若求解器未返回对偶值（如 "
 "MILP），将在记录警告后跳过该变量。"
 
-#: ../../source/Model_input_output.rst:426
+#: ../../source/Model_input_output.rst:443
 msgid "public_debt_newtech [#opt]_"
 msgstr "public_debt_newtech [#opt]_"
 
-#: ../../source/Model_input_output.rst:428
+#: ../../source/Model_input_output.rst:445
 msgid ""
 "Undiscounted upfront public-debt principal incurred by new-tech "
 "investments (``tic * cap_newtech * public_debt_ratio``). Emitted only "
@@ -1161,47 +1208,77 @@ msgstr ""
 "新增技术投资产生的未折现前置公共债务本金（ ``tic * cap_newtech * public_debt_ratio`` ）。仅在启用 "
 "v1.9.0 金融模块时输出。"
 
-#: ../../source/Model_input_output.rst:431
+#: ../../source/Model_input_output.rst:448
 msgid "income"
 msgstr "income"
 
-#: ../../source/Model_input_output.rst:433
+#: ../../source/Model_input_output.rst:450
 msgid ""
 "Discounted income from water-withdrawal services (only when "
 "``isinflow=true``)."
 msgstr "来自取水服务的折现收益 (仅当 ``isinflow=true`` 时)。"
 
-#: ../../source/Model_input_output.rst:435
+#: ../../source/Model_input_output.rst:452
 msgid "genflow, spillflow"
 msgstr "genflow, spillflow"
 
-#: ../../source/Model_input_output.rst:436
+#: ../../source/Model_input_output.rst:453
 msgid "m**3/s"
 msgstr "m**3/s"
 
-#: ../../source/Model_input_output.rst:437
+#: ../../source/Model_input_output.rst:454
 msgid ""
 "Per-station hydro generation flow and spill flow (only when "
 "``isinflow=true``)."
 msgstr "按站点的水电发电流量与弃水流量 (仅当 ``isinflow=true`` 时)。"
 
-#: ../../source/Model_input_output.rst:440
+#: ../../source/Model_input_output.rst:456
+msgid "storage_reservoir"
+msgstr "storage_reservoir"
+
+#: ../../source/Model_input_output.rst:457
+msgid "m**3"
+msgstr "m**3"
+
+#: ../../source/Model_input_output.rst:458
+msgid ""
+"Per-station reservoir storage trajectory per ``(station, hour, month, "
+"year)`` in physical cubic meters (only when ``isinflow=true``)."
+msgstr ""
+"按 ``(station, hour, month, year)`` 记录的各水电站水库库容轨迹，单位为物理立方米（仅在 "
+"``isinflow=true`` 时输出）。"
+
+#: ../../source/Model_input_output.rst:462
 msgid ""
 "Optional output -- present in the NetCDF file only when "
 "``finance_public_debt_ratio.csv`` is provided."
 msgstr "可选输出—— 仅在提供 ``finance_public_debt_ratio.csv`` 时才存在于 NetCDF 文件中。"
 
-#: ../../source/Model_input_output.rst:442
+#: ../../source/Model_input_output.rst:464
 msgid ""
 "Optional output -- present in the NetCDF file only when "
 "``reserve_parameters.is_reserve=true``."
 msgstr "可选输出——仅在 ``reserve_parameters.is_reserve=true`` 时出现在 NetCDF 文件中。"
 
-#: ../../source/Model_input_output.rst:446
+#: ../../source/Model_input_output.rst:466
+msgid ""
+"Optional output -- present in the NetCDF file only when "
+"``reliability_parameters.allow_load_shedding=true``."
+msgstr ""
+"可选输出——仅在 ``reliability_parameters.allow_load_shedding=true`` 时出现在 NetCDF "
+"文件中。"
+
+#: ../../source/Model_input_output.rst:468
+msgid ""
+"Optional output -- present in the NetCDF file only when "
+"``uc_parameters.is_uc=true``."
+msgstr "可选输出——仅在 ``uc_parameters.is_uc=true`` 时出现在 NetCDF 文件中。"
+
+#: ../../source/Model_input_output.rst:472
 msgid "Running scenarios"
 msgstr "运行情景"
 
-#: ../../source/Model_input_output.rst:448
+#: ../../source/Model_input_output.rst:474
 msgid ""
 "You can swap any single input file at the command line via "
 "``--<param_key>=<suffix>`` (or ``--<param_key> <suffix>``). PREP-SHOT "
@@ -1216,7 +1293,7 @@ msgstr ""
 "CSV，同时在输出文件名中追加 ``_<param_key>_<suffix>`` "
 "以免覆盖基准结果。例如，要运行\"低需求\"情景，只需在算例目录下准备 ``input/demand_low.csv`` 并执行::"
 
-#: ../../source/Model_input_output.rst:460
+#: ../../source/Model_input_output.rst:486
 msgid ""
 "This writes ``output/year_demand_low.nc`` (and ``.xlsx``). CLI flags are "
 "registered by **param key** (the dict key in ``params.json``), not by "
@@ -1225,79 +1302,79 @@ msgstr ""
 "该命令将写出 ``output/year_demand_low.nc`` （及 ``.xlsx`` ）。命令行参数按 **参数键名** （ "
 "``params.json`` 中的字典键）而非文件名注册——文件改名后两者可能不同。"
 
-#: ../../source/Model_input_output.rst:465
+#: ../../source/Model_input_output.rst:491
 msgid "Setting global parameters"
 msgstr "设置全局参数"
 
-#: ../../source/Model_input_output.rst:467
+#: ../../source/Model_input_output.rst:493
 msgid ""
 "``config.json`` (in each scenario directory) holds the model-wide "
 "settings, grouped into top-level parameter blocks:"
 msgstr "各算例目录下的 ``config.json`` 存放全模型配置，按顶层参数块分组："
 
-#: ../../source/Model_input_output.rst:475
+#: ../../source/Model_input_output.rst:501
 msgid "Setting (section.key)"
 msgstr "配置项（分组.键名）"
 
-#: ../../source/Model_input_output.rst:478
+#: ../../source/Model_input_output.rst:504
 msgid "``general_parameters.input_folder``"
 msgstr "``general_parameters.input_folder``"
 
-#: ../../source/Model_input_output.rst:479
+#: ../../source/Model_input_output.rst:505
 msgid "Folder containing the input CSVs (relative to the scenario directory)."
 msgstr "存放输入 CSV 文件的目录（相对于算例目录）。"
 
-#: ../../source/Model_input_output.rst:481
+#: ../../source/Model_input_output.rst:507
 msgid "``general_parameters.output_folder``"
 msgstr "``general_parameters.output_folder``"
 
-#: ../../source/Model_input_output.rst:482
+#: ../../source/Model_input_output.rst:508
 msgid ""
 "Folder where NetCDF and Excel outputs are written (relative to the "
 "current working directory, default ``output``)."
 msgstr "写入 NetCDF 与 Excel 结果文件的输出目录（相对于当前工作目录，默认 ``output`` ）。"
 
-#: ../../source/Model_input_output.rst:484
+#: ../../source/Model_input_output.rst:510
 msgid "``general_parameters.output_filename``"
 msgstr "``general_parameters.output_filename``"
 
-#: ../../source/Model_input_output.rst:485
+#: ../../source/Model_input_output.rst:511
 msgid ""
 "Base name (without extension) of the result files written under "
 "``output_folder``."
 msgstr "写入 ``output_folder`` 下的结果文件基础名（不含扩展名）。"
 
-#: ../../source/Model_input_output.rst:487
+#: ../../source/Model_input_output.rst:513
 msgid "``general_parameters.hour``"
 msgstr "``general_parameters.hour``"
 
-#: ../../source/Model_input_output.rst:488
+#: ../../source/Model_input_output.rst:514
 msgid "Number of representative hours per period."
 msgstr "每个时段的典型小时数。"
 
-#: ../../source/Model_input_output.rst:489
+#: ../../source/Model_input_output.rst:515
 msgid "``general_parameters.month``"
 msgstr "``general_parameters.month``"
 
-#: ../../source/Model_input_output.rst:490
+#: ../../source/Model_input_output.rst:516
 msgid "Number of representative months per period."
 msgstr "每个时段的典型月份数。"
 
-#: ../../source/Model_input_output.rst:491
+#: ../../source/Model_input_output.rst:517
 msgid "``general_parameters.dt``"
 msgstr "``general_parameters.dt``"
 
-#: ../../source/Model_input_output.rst:492
+#: ../../source/Model_input_output.rst:518
 msgid ""
 "Hours per timestep. ``demand`` is in MW; the balance constraint "
 "multiplies by ``dt`` to convert to MWh per timestep."
 msgstr "每个时段对应的小时数。``demand`` 单位为 MW;平衡约束会乘以 ``dt`` 转换为每时段 MWh。"
 
-#: ../../source/Model_input_output.rst:494
+#: ../../source/Model_input_output.rst:520
 msgid "``general_parameters.hours_in_year``"
 msgstr "``general_parameters.hours_in_year``"
 
-#: ../../source/Model_input_output.rst:495
+#: ../../source/Model_input_output.rst:521
 msgid ""
 "Hours-per-year scalar used for representative-period scaling (``weight = "
 "hour * month * dt / hours_in_year``, typically 8760)."
@@ -1305,11 +1382,11 @@ msgstr ""
 "用于代表期年化缩放的全年小时数标量（ ``weight = hour * month * dt / hours_in_year`` ，通常为 "
 "8760）。"
 
-#: ../../source/Model_input_output.rst:497
+#: ../../source/Model_input_output.rst:523
 msgid "``general_parameters.base_year``"
 msgstr "``general_parameters.base_year``"
 
-#: ../../source/Model_input_output.rst:498
+#: ../../source/Model_input_output.rst:524
 msgid ""
 "Optional positive integer (``<= min(year)``) setting the NPV discounting "
 "reference year ``y_min`` used across all cost factors (``inv_factor``, "
@@ -1326,11 +1403,11 @@ msgstr ""
 "仅等比例缩放净现值目标函数，不改变最优装机方案与前置公共债务统计；在分区域或分年度异质折现率下，调整 ``base_year`` "
 "会改变跨区域/跨年份的相对折现权重。"
 
-#: ../../source/Model_input_output.rst:507
+#: ../../source/Model_input_output.rst:533
 msgid "``general_parameters.price``"
 msgstr "``general_parameters.price``"
 
-#: ../../source/Model_input_output.rst:508
+#: ../../source/Model_input_output.rst:534
 msgid ""
 "Unit price (``dollar/m**3``) for reservoir water-withdrawal income when "
 "``isinflow=true``. Setting ``price <= 0`` disables reservoir water "
@@ -1340,11 +1417,11 @@ msgstr ""
 "``isinflow=true`` 时水库取水收益单价（ ``dollar/m**3`` ）。当 ``price <= 0`` 时将禁用取水项（ "
 "``withdraw = 0`` ），使入库水量严格在库容、发电流量与弃水之间守恒。"
 
-#: ../../source/Model_input_output.rst:512
+#: ../../source/Model_input_output.rst:538
 msgid "``general_parameters.save_excel``"
 msgstr "``general_parameters.save_excel``"
 
-#: ../../source/Model_input_output.rst:513
+#: ../../source/Model_input_output.rst:539
 msgid ""
 "Optional boolean (default ``true``). When ``false``, ``save_result`` "
 "writes only the NetCDF output (``*.nc``) and skips the ``*.xlsx`` export,"
@@ -1353,57 +1430,57 @@ msgstr ""
 "可选布尔值（默认 ``true`` ）。设为 ``false`` 时， ``save_result`` 仅输出 NetCDF 文件（ "
 "``*.nc`` ）并跳过 ``*.xlsx`` 导出，避免 8,760 小时大规模算例耗时数分钟写 Excel。"
 
-#: ../../source/Model_input_output.rst:516
+#: ../../source/Model_input_output.rst:542
 msgid "``hydro_parameters.isinflow``"
 msgstr "``hydro_parameters.isinflow``"
 
-#: ../../source/Model_input_output.rst:517
+#: ../../source/Model_input_output.rst:543
 msgid ""
 "Toggles the hydropower / reservoir constraints. With ``false``, the model"
 " skips all reservoir math."
 msgstr "切换水电 / 水库约束。设为 ``false`` 时模型会跳过所有水库相关计算。"
 
-#: ../../source/Model_input_output.rst:519
+#: ../../source/Model_input_output.rst:545
 msgid "``hydro_parameters.error_threshold``"
 msgstr "``hydro_parameters.error_threshold``"
 
-#: ../../source/Model_input_output.rst:520
+#: ../../source/Model_input_output.rst:546
 msgid "Convergence threshold for the hydropower head-iteration loop."
 msgstr "水电水头迭代循环的收敛阈值。"
 
-#: ../../source/Model_input_output.rst:521
+#: ../../source/Model_input_output.rst:547
 msgid "``hydro_parameters.iteration_number``"
 msgstr "``hydro_parameters.iteration_number``"
 
-#: ../../source/Model_input_output.rst:522
+#: ../../source/Model_input_output.rst:548
 msgid "Maximum head-iteration count."
 msgstr "水头迭代的最大次数。"
 
-#: ../../source/Model_input_output.rst:523
+#: ../../source/Model_input_output.rst:549
 msgid "``dc_parameters.is_dc_flow``"
 msgstr "``dc_parameters.is_dc_flow``"
 
-#: ../../source/Model_input_output.rst:524
+#: ../../source/Model_input_output.rst:550
 msgid ""
 "Enables linearised DC optimal power flow (Kirchhoff phase-angle "
 "constraints; default ``false``)."
 msgstr "启用线性化直流最优潮流（基尔霍夫相角约束；默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:526
+#: ../../source/Model_input_output.rst:552
 msgid "``dc_parameters.reference_zone``"
 msgstr "``dc_parameters.reference_zone``"
 
-#: ../../source/Model_input_output.rst:527
+#: ../../source/Model_input_output.rst:553
 msgid ""
 "Slack bus whose phase angle is fixed to ``0`` (defaults to the first "
 "zone)."
 msgstr "相角固定为 ``0`` 的参考节点（平衡节点；默认取第一个区域）。"
 
-#: ../../source/Model_input_output.rst:529
+#: ../../source/Model_input_output.rst:555
 msgid "``dc_parameters.is_n1_secure``"
 msgstr "``dc_parameters.is_n1_secure``"
 
-#: ../../source/Model_input_output.rst:530
+#: ../../source/Model_input_output.rst:556
 msgid ""
 "Adds preventive N-1 security constraints for every line listed in "
 "``transmission_contingencies.csv`` (requires ``is_dc_flow=true``, default"
@@ -1412,78 +1489,78 @@ msgstr ""
 "为 ``transmission_contingencies.csv`` 中列出的每条线路添加预防性 N-1 安全约束（需同时启用 "
 "``is_dc_flow=true`` ；默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:533
+#: ../../source/Model_input_output.rst:559
 msgid "``reserve_parameters.is_reserve``"
 msgstr "``reserve_parameters.is_reserve``"
 
-#: ../../source/Model_input_output.rst:534
+#: ../../source/Model_input_output.rst:560
 msgid "Enables multi-product operating-reserve constraints (default ``false``)."
 msgstr "启用多产品运行备用约束（默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:536
+#: ../../source/Model_input_output.rst:562
 msgid "``uc_parameters.is_uc``"
 msgstr "``uc_parameters.is_uc``"
 
-#: ../../source/Model_input_output.rst:537
+#: ../../source/Model_input_output.rst:563
 msgid "Enables clustered unit commitment (default ``false``)."
 msgstr "启用聚类机组组合约束（默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:538
+#: ../../source/Model_input_output.rst:564
 msgid "``uc_parameters.uc_relaxation``"
 msgstr "``uc_parameters.uc_relaxation``"
 
-#: ../../source/Model_input_output.rst:539
+#: ../../source/Model_input_output.rst:565
 msgid ""
 "``\"integer\"`` (true MILP, default) or ``\"continuous\"`` (LP "
 "relaxation)."
 msgstr "``\"integer\"`` （严格 MILP，默认）或 ``\"continuous\"`` （线性松弛 LP）。"
 
-#: ../../source/Model_input_output.rst:541
+#: ../../source/Model_input_output.rst:567
 msgid "``cost_parameters.is_piecewise_heat_rate``"
 msgstr "``cost_parameters.is_piecewise_heat_rate``"
 
-#: ../../source/Model_input_output.rst:542
+#: ../../source/Model_input_output.rst:568
 msgid ""
 "Enables convex piecewise-linear fuel heat-rate curves from "
 "``tech_heat_rate.csv`` (default ``false``)."
 msgstr "启用来自 ``tech_heat_rate.csv`` 的凸分段线性燃料热耗曲线（默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:544
+#: ../../source/Model_input_output.rst:570
 msgid "``reliability_parameters.allow_load_shedding``"
 msgstr "``reliability_parameters.allow_load_shedding``"
 
-#: ../../source/Model_input_output.rst:545
+#: ../../source/Model_input_output.rst:571
 msgid ""
 "Adds a non-negative unserved-load slack variable (``lns``) to nodal power"
 " balance (default ``false``)."
 msgstr "在节点电力平衡中添加非负切负荷松弛变量 ``lns`` （默认 ``false`` ）。"
 
-#: ../../source/Model_input_output.rst:547
+#: ../../source/Model_input_output.rst:573
 msgid "``reliability_parameters.voll``"
 msgstr "``reliability_parameters.voll``"
 
-#: ../../source/Model_input_output.rst:548
+#: ../../source/Model_input_output.rst:574
 msgid ""
 "Value of lost load penalty (``dollar/MWh``, default ``10000``) applied to"
 " ``lns`` when load shedding is enabled."
 msgstr "启用切负荷时施加于 ``lns`` 的失负荷价值惩罚（ ``dollar/MWh`` ，默认 ``10000`` ）。"
 
-#: ../../source/Model_input_output.rst:550
+#: ../../source/Model_input_output.rst:576
 msgid "``pcm_parameters.year`` / ``horizon_h`` / ``step_h`` / ``cap_source``"
 msgstr "``pcm_parameters.year`` / ``horizon_h`` / ``step_h`` / ``cap_source``"
 
-#: ../../source/Model_input_output.rst:551
+#: ../../source/Model_input_output.rst:577
 msgid ""
 "Rolling-horizon Production Cost Modeling settings consumed by "
 ":mod:`prepshot.pcm` (modeled year, look-ahead window length in hours, "
 "commit step in hours, and optional capacity source)."
 msgstr "供 :mod:`prepshot.pcm` 使用的滚动时域生产成本建模参数（目标年份、前瞻窗口小时数、滚动步长小时数及可选固定装机容量来源）。"
 
-#: ../../source/Model_input_output.rst:554
+#: ../../source/Model_input_output.rst:580
 msgid "``pcm_parameters.terminal_storage_penalty``"
 msgstr "``pcm_parameters.terminal_storage_penalty``"
 
-#: ../../source/Model_input_output.rst:555
+#: ../../source/Model_input_output.rst:581
 msgid ""
 "Soft penalty (``dollar/MWh``, default ``50.0`` in rolling PCM mode via "
 ":mod:`prepshot.pcm`; set to ``0`` to disable; inactive in CEM mode) on "
@@ -1493,11 +1570,11 @@ msgstr ""
 "滚动 PCM 模式下对窗口末端储能低于目标荷电状态的软惩罚（ ``dollar/MWh`` ，通过 :mod:`prepshot.pcm` "
 "运行时默认 ``50.0`` ，设为 ``0`` 可关闭，CEM 模式下不生效），用于防止窗口末端人为放空储能同时避免引入不可行解。"
 
-#: ../../source/Model_input_output.rst:560
+#: ../../source/Model_input_output.rst:586
 msgid "``solver_parameters.solver``"
 msgstr "``solver_parameters.solver``"
 
-#: ../../source/Model_input_output.rst:561
+#: ../../source/Model_input_output.rst:587
 msgid ""
 "Optimization solver: PyOptInterface solvers (``highs``, ``gurobi``, "
 "``copt``, ``mosek``, ``xpress``), built-in direct-CSR matrix drivers "
@@ -1508,11 +1585,11 @@ msgstr ""
 "``mosek`` 、 ``xpress`` ）、内置直出 CSR 矩阵驱动（ ``cuopt`` 、 ``highs_matrix`` 、 "
 "``scipy`` ）以及任意已安装的 ``prepshot.solvers`` 入口点插件。"
 
-#: ../../source/Model_input_output.rst:565
+#: ../../source/Model_input_output.rst:591
 msgid "``solver_parameters.backend``"
 msgstr "``solver_parameters.backend``"
 
-#: ../../source/Model_input_output.rst:566
+#: ../../source/Model_input_output.rst:592
 msgid ""
 "Optional backend routing override inside ``solver_parameters``: "
 "``\"auto\"`` (default), ``\"poi\"`` (PyOptInterface), or ``\"matrix\"`` "
@@ -1521,11 +1598,11 @@ msgstr ""
 "``solver_parameters`` 内的可选后端路由覆盖项： ``\"auto\"`` （默认）、 ``\"poi\"`` "
 "（PyOptInterface）或 ``\"matrix\"`` （直出 CSR ``MatrixModel`` ）。"
 
-#: ../../source/Model_input_output.rst:569
+#: ../../source/Model_input_output.rst:595
 msgid "``solver_parameters.solver_path``"
 msgstr "``solver_parameters.solver_path``"
 
-#: ../../source/Model_input_output.rst:570
+#: ../../source/Model_input_output.rst:596
 msgid ""
 "Path to the solver's dynamic library or runtime; only needed when auto-"
 "detection fails. See the `PyOptInterface setup notes "
@@ -1536,11 +1613,11 @@ msgstr ""
 "<https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-"
 "optimizers>`_ 。"
 
-#: ../../source/Model_input_output.rst:573
+#: ../../source/Model_input_output.rst:599
 msgid "``solver_parameters.*``"
 msgstr "``solver_parameters.*``"
 
-#: ../../source/Model_input_output.rst:574
+#: ../../source/Model_input_output.rst:600
 msgid ""
 "Any additional keys inside ``solver_parameters`` are forwarded as solver-"
 "specific options for `mosek "
@@ -1559,7 +1636,7 @@ msgstr ""
 "cuOpt <https://docs.nvidia.com/cuopt/>`_ （例如 ``method`` 、 ``tol`` 、 "
 "``time_limit`` 、 ``mip_rel_gap`` ）。"
 
-#: ../../source/Model_input_output.rst:583
+#: ../../source/Model_input_output.rst:609
 msgid ""
 "After tuning ``config.json``, run the model as described in "
 ":ref:`installation`. Each shipped scenario under ``examples/`` (such as "
@@ -1634,4 +1711,7 @@ msgstr ""
 
 #~ msgid "solver_path"
 #~ msgstr "solver_path"
+
+#~ msgid "Net present value of total system cost over the planning horizon."
+#~ msgstr "整个规划期内系统总成本的净现值。"
 

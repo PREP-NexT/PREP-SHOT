@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: true
 
@@ -25,7 +25,7 @@ jobs:
             *)      echo "slug=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT" ;;
           esac
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -44,7 +44,7 @@ jobs:
           DOCS_VERSION_SLUG: ${{ steps.slug.outputs.slug }}
         run: |
           rm -rf doc/build
-          sphinx-build -b html doc/source doc/build/site/en/${{ steps.slug.outputs.slug }}
+          sphinx-build -W --keep-going -b html doc/source doc/build/site/en/${{ steps.slug.outputs.slug }}
 
       - name: Sphinx build (Chinese, main only)
         if: github.ref_name == 'main'
@@ -52,7 +52,7 @@ jobs:
           DOCS_VERSION_SLUG: ${{ steps.slug.outputs.slug }}
           READTHEDOCS_LANGUAGE: zh_CN
         run: |
-          sphinx-build -b html doc/source doc/build/site/zh_CN/${{ steps.slug.outputs.slug }}
+          sphinx-build -W --keep-going -b html doc/source doc/build/site/zh_CN/${{ steps.slug.outputs.slug }}
 
       - name: Write root redirect (main only)
         if: github.event_name != 'pull_request' && github.ref_name == 'main'

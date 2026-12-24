@@ -31,6 +31,7 @@ dependencies = [
     "xarray>=2023.10.0",
     "openpyxl>=3.1.2",
     "xlsxwriter>=3.1.0",
+    "pyarrow>=14.0.0",
     "pyoptinterface>=0.2.5",
     "highsbox>=1.7.0",
 ]

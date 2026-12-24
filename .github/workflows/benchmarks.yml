@@ -1,0 +1,37 @@
+name: benchmarks
+
+on:
+  schedule:
+    # Weekly full benchmark verification (Monday 03:00 UTC).
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  benchmarks:
+    name: benchmarks (Python 3.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements.txt
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run external validation benchmarks
+        run: |
+          python -m unittest discover -s tests -p "test_cambodia_laos_benchmark.py" -v
+          python -m unittest discover -s tests -p "test_rts79_benchmark.py" -v
+          python -m unittest discover -s tests -p "test_rts96_benchmark.py" -v
