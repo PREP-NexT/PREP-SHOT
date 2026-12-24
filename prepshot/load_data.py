@@ -141,6 +141,13 @@ def extract_config_data(config_data : dict) -> dict:
         _validate_base_year(raw_base_year)
         if raw_base_year is not None else None
     )
+    raw_save_excel = config_data['general_parameters'].get('save_excel', True)
+    if not isinstance(raw_save_excel, bool):
+        raise ValueError(
+            "general_parameters.save_excel must be a boolean, "
+            f"got {raw_save_excel!r}"
+        )
+    save_excel = raw_save_excel
     includes_hydrological_constraints =                                       \
         config_data['hydro_parameters']['isinflow']
     error_threshold = float(
@@ -202,6 +209,7 @@ def extract_config_data(config_data : dict) -> dict:
         'price': price,
         'hours_in_year': hours_in_year,
         'base_year': base_year,
+        'save_excel': save_excel,
         'weight': (month * hour * dt) / hours_in_year,
         'solver': config_data['solver_parameters'],
         'isinflow': includes_hydrological_constraints,

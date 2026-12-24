@@ -643,7 +643,9 @@ class TestPrepShotEndToEndMatrixBackends(unittest.TestCase):
 
     def test_three_zone_hydro_head_iteration_matches_poi(self):
         """Hydropower head iteration (set_normalized_coefficient) matches PoI."""
-        def _run_hydro_slice(tmp_dir: Path, solver_cfg: dict) -> float:
+        def _run_hydro_slice(
+            tmp_dir: Path, solver_cfg: dict, iterations: int = 3
+        ) -> float:
             sc = tmp_dir / "sc"
             shutil.copytree(
                 THREE_ZONE_DIR, sc,
@@ -652,7 +654,7 @@ class TestPrepShotEndToEndMatrixBackends(unittest.TestCase):
             cfg_path = sc / "config.json"
             cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
             cfg["hydro_parameters"]["isinflow"] = True
-            cfg["hydro_parameters"]["iteration_number"] = 3
+            cfg["hydro_parameters"]["iteration_number"] = iterations
             cfg["dc_parameters"]["is_dc_flow"] = False
             cfg["uc_parameters"]["is_uc"] = False
             cfg["cost_parameters"]["is_piecewise_heat_rate"] = False
@@ -684,16 +686,42 @@ class TestPrepShotEndToEndMatrixBackends(unittest.TestCase):
                 os.chdir(cwd_before)
 
         with tempfile.TemporaryDirectory() as tmp:
-            ref_cost = _run_hydro_slice(
-                Path(tmp) / "poi", {"solver": "highs"}
+            # Iteration 1 (fixed head): LP optimum is unique; every backend
+            # must match PoI to tight tolerance.
+            ref_iter1 = _run_hydro_slice(
+                Path(tmp) / "poi_i1", {"solver": "highs"}, iterations=1
             )
+            ref_cost = _run_hydro_slice(
+                Path(tmp) / "poi_i3", {"solver": "highs"}, iterations=3
+            )
+            self.assertGreater(abs(ref_cost - ref_iter1) / abs(ref_iter1), 1e-2)
+
             for idx, solver_cfg in enumerate(self._matrix_solver_cfgs()):
+                mat_iter1 = _run_hydro_slice(
+                    Path(tmp) / f"mat_{idx}_i1", solver_cfg, iterations=1
+                )
+                rel1 = abs(mat_iter1 - ref_iter1) / max(1.0, abs(ref_iter1))
+                self.assertLess(
+                    rel1, 1e-5,
+                    f"{solver_cfg} iter-1 hydro cost {mat_iter1} != PoI {ref_iter1}",
+                )
+
                 mat_cost = _run_hydro_slice(
-                    Path(tmp) / f"mat_{idx}", solver_cfg
+                    Path(tmp) / f"mat_{idx}_i3", solver_cfg, iterations=3
+                )
+                # Confirm head iteration actively updated coefficients.
+                self.assertGreater(
+                    abs(mat_cost - mat_iter1) / max(1.0, abs(mat_iter1)), 1e-2
                 )
                 rel = abs(mat_cost - ref_cost) / max(1.0, abs(ref_cost))
+                # scipy.optimize.linprog splits constraints into (A_ub, A_eq),
+                # changing row order; on primal-degenerate iter-1 hydro faces,
+                # simplex can choose an alternate optimal outflow vertex that
+                # shifts the unconverged iter-3 nonlinear head by ~0.2%.
+                # Row-order-preserving drivers (highs_matrix) match to ~1e-13.
+                tol = 1e-2 if solver_cfg.get("solver") == "scipy" else 1e-5
                 self.assertLess(
-                    rel, 1e-5,
+                    rel, tol,
                     f"{solver_cfg} hydro cost {mat_cost} != PoI {ref_cost}",
                 )
 

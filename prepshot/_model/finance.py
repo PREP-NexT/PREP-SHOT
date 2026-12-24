@@ -68,10 +68,8 @@ class AddFinanceConstraints:
         self.model = model
         self._finance_scale = self._FINANCE_SCALE
         model._finance_scale = self._finance_scale
-        active_yzt = [(y, z, te) for y in model.year
-                      for (z, te) in model.active_zt]
         model.public_debt_newtech = sparse_tupledict(
-            active_yzt, self.public_debt_newtech_rule
+            model.active_yzt, self.public_debt_newtech_rule
         )
         model.public_debt_max_system_cons = poi.make_tupledict(
             model.year,
@@ -133,7 +131,10 @@ class AddFinanceConstraints:
         inv_scale = 1.0 / self._finance_scale
         lhs = poi.ExprBuilder(0)
         lhs += (
-            poi.quicksum(model.public_debt_newtech.select(y, '*', '*'))
+            poi.quicksum(
+                model.public_debt_newtech[y, z, te]
+                for (z, te) in model.active_zt
+            )
             * inv_scale
         )
         lhs -= cap * inv_scale
@@ -170,7 +171,10 @@ class AddFinanceConstraints:
         inv_scale = 1.0 / self._finance_scale
         lhs = poi.ExprBuilder(0)
         lhs += (
-            poi.quicksum(model.public_debt_newtech.select(y, z, '*'))
+            poi.quicksum(
+                model.public_debt_newtech[y, z, te]
+                for te in model.zone_techs.get(z, [])
+            )
             * inv_scale
         )
         lhs -= cap * inv_scale

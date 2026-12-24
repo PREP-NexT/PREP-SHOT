@@ -522,7 +522,8 @@ class AddHydropowerConstraints:
     def storage_low_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Lower bound of reservoir storage (in :math:`\\text{Mm}^3`).
+        """Lower bound of reservoir storage in :math:`\\text{Mm}^3`
+        (skipped when ``<= 0``, since ``storage_reservoir`` has ``lb=0``).
         
         Parameters
         ----------
@@ -537,21 +538,24 @@ class AddHydropowerConstraints:
         
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when redundant.
         """
         model = self.model
         min_storage = (
             model.params['reservoir_storage_min'][s, m, h]
             / self._storage_scale
         )
+        if min_storage <= 0.0:
+            return None
         lhs = model.storage_reservoir[s, h, m, y] - min_storage
         return model.add_linear_constraint(lhs, poi.Geq, 0)
 
     def storage_up_bound_rule(
         self, s : str, h : int, m : int, y : int
     ) -> poi.ConstraintIndex:
-        """Upper bound of reservoir storage (in :math:`\\text{Mm}^3`).
+        """Upper bound of reservoir storage in :math:`\\text{Mm}^3`
+        (skipped when infinite).
 
         Parameters
         ----------
@@ -566,14 +570,16 @@ class AddHydropowerConstraints:
             
         Returns
         -------
-        poi.ConstraintIndex
-            The constraint of the model.
+        poi.ConstraintIndex or None
+            The constraint of the model, or ``None`` when unbounded.
         """
         model = self.model
         max_storage = (
             model.params['reservoir_storage_max'][s, m, h]
             / self._storage_scale
         )
+        if np.isinf(max_storage):
+            return None
         lhs = model.storage_reservoir[s, h, m, y] - max_storage
         return model.add_linear_constraint(lhs, poi.Leq, 0)
 

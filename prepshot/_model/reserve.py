@@ -151,6 +151,21 @@ class AddReserveConstraints:
             (t, p): bool(elig.get((t, p), False))
             for t in model.tech for p in products
         }
+        self._eligible_up_by_tech = {
+            t: [p for p in self.products_up if self.is_eligible[(t, p)]]
+            for t in model.tech
+        }
+        self._eligible_down_by_tech = {
+            t: [p for p in self.products_down if self.is_eligible[(t, p)]]
+            for t in model.tech
+        }
+        self._eligible_techs_by_zp = {
+            (z, p): [
+                t for t in model.zone_techs.get(z, [])
+                if self.is_eligible[(t, p)]
+            ]
+            for z in model.zone for p in products
+        }
 
         self._active_zt = set(model.active_zt)
         self._storage_set = set(getattr(model, 'storage_tech', []) or [])
@@ -159,31 +174,35 @@ class AddReserveConstraints:
         self._p_max_pu = dict(model.params.get('max_gen_profile') or {})
         self._p_min_pu = dict(model.params.get('min_gen_profile') or {})
 
-        # Decision variable: reserve[h, m, y, z, t, p] in MWh / step.
-        # Single 6-D variable; the v1.12 reserve_up / reserve_down
-        # become the sum across products in their respective direction.
-        model.reserve = model.add_variables(
-            model.hour, model.month, model.year,
-            model.zone, model.tech, products,
-            lb=0,
-        )
+        # Sparse 6-D decision variable: reserve[h, m, y, z, t, p] (MWh/step),
+        # created only for active (z, t) pairs where (t, p) is eligible.
+        # Non-eligible or inactive combinations are omitted structurally
+        # instead of creating dense zero-locked variables and equality rows.
+        active_ztp = [
+            (z, t, p)
+            for (z, t) in model.active_zt
+            for p in products
+            if self.is_eligible[(t, p)]
+        ]
+        active_hmyztp = [
+            (h, m, y, z, t, p)
+            for h in model.hour
+            for m in model.month
+            for y in model.year
+            for (z, t, p) in active_ztp
+        ]
+        _new_var = lambda *_: model.add_variable(lb=0)
+        model.reserve = sparse_tupledict(active_hmyztp, _new_var)
 
-        # Lock non-eligible (tech, product) cells to 0. We prefer this
-        # over relying on the LP optimum because the requirement
-        # constraint sums across techs -- if non-eligible techs are
-        # free to take any value, the requirement is trivial.
-        model.reserve_non_eligible_cons = poi.make_tupledict(
-            model.hour, model.month, model.year,
-            model.zone, model.tech, products,
-            rule=self.non_eligible_zero_rule,
+        # Kept as an empty tupledict for attribute backwards compatibility;
+        # sparse variable creation already prevents non-eligible or inactive
+        # cells from contributing to requirements.
+        model.reserve_non_eligible_cons = sparse_tupledict(
+            [], lambda *_: None
         )
 
         # Two headroom rules per (h, m, y, z, te) -- one per direction
-        # -- summing across products in that direction.
-        # Sparse over active (z, te) pairs: ``model.gen`` and
-        # ``model.cap_existing`` have no entry for inactive pairs.
-        # Reserve on those pairs is pinned to 0 by
-        # ``non_eligible_zero_rule`` instead.
+        # -- summing across eligible products in that direction.
         model.reserve_headroom_up_cons = sparse_tupledict(
             model.active_hmyzte, self.headroom_up_rule
         )
@@ -209,15 +228,6 @@ class AddReserveConstraints:
     # ------------------------------------------------------------------
     # Rules
 
-    def non_eligible_zero_rule(self, h, m, y, z, te, p):
-        """Force ``reserve[..., te, p] = 0`` when (te, p) isn't eligible
-        or ``te`` has no capacity (existing or candidate) in zone ``z``."""
-        if self.is_eligible[(te, p)] and (z, te) in self._active_zt:
-            return None
-        return self.model.add_linear_constraint(
-            self.model.reserve[h, m, y, z, te, p], poi.Eq, 0
-        )
-
     def headroom_up_rule(self, h, m, y, z, te):
         """Power headroom for upward reserves.
 
@@ -226,19 +236,15 @@ class AddReserveConstraints:
         <= cap * p_max * dt`` (reducing scheduled charging also frees upward
         net-injection headroom).
         """
-        if not self.products_up:
-            return None
-        # Skip when no (te, p) in up direction is eligible -- the sum
-        # would be zero by the non_eligible rule, leaving the trivial
-        # `gen <= cap * p_max * dt` (already enforced by gen_up_bound).
-        if not any(self.is_eligible[(te, p)] for p in self.products_up):
+        elig_up = self._eligible_up_by_tech.get(te)
+        if not elig_up:
             return None
         model = self.model
         p_max_pu = self._p_max_pu.get((te, z, y, m, h), 1)
         dt = model.params['dt']
         lhs = (
             poi.quicksum(
-                model.reserve[h, m, y, z, te, p] for p in self.products_up
+                model.reserve[h, m, y, z, te, p] for p in elig_up
             )
             + model.gen[h, m, y, z, te]
             - model.cap_existing[y, z, te] * p_max_pu * dt
@@ -255,9 +261,8 @@ class AddReserveConstraints:
         - gen <= cap * p_max * dt`` (reducing scheduled discharging and/or
         increasing charging up to the inverter limit).
         """
-        if not self.products_down:
-            return None
-        if not any(self.is_eligible[(te, p)] for p in self.products_down):
+        elig_down = self._eligible_down_by_tech.get(te)
+        if not elig_down:
             return None
         model = self.model
         dt = model.params['dt']
@@ -266,7 +271,7 @@ class AddReserveConstraints:
             lhs = (
                 poi.quicksum(
                     model.reserve[h, m, y, z, te, p]
-                    for p in self.products_down
+                    for p in elig_down
                 )
                 + model.charge[h, m, y, z, te]
                 - model.gen[h, m, y, z, te]
@@ -277,7 +282,7 @@ class AddReserveConstraints:
         lhs = (
             poi.quicksum(
                 model.reserve[h, m, y, z, te, p]
-                for p in self.products_down
+                for p in elig_down
             )
             - model.gen[h, m, y, z, te]
             + model.cap_existing[y, z, te] * p_min_pu * dt
@@ -292,15 +297,14 @@ class AddReserveConstraints:
         scheduled charging (up to ``charge``) and discharges any remainder
         from ``storage[h-1]`` without dropping below zero.
         """
-        if not self.products_up:
-            return None
-        if not any(self.is_eligible[(te, p)] for p in self.products_up):
+        elig_up = self._eligible_up_by_tech.get(te)
+        if not elig_up:
             return None
         model = self.model
         de = model.params['discharge_efficiency'][te, y]
         lhs = (
             poi.quicksum(
-                model.reserve[h, m, y, z, te, p] for p in self.products_up
+                model.reserve[h, m, y, z, te, p] for p in elig_up
             )
             + model.gen[h, m, y, z, te]
             - model.charge[h, m, y, z, te]
@@ -317,9 +321,8 @@ class AddReserveConstraints:
         curtails scheduled discharging (up to ``gen``) and charges any
         remainder without exceeding ``cap_existing * epr``.
         """
-        if not self.products_down:
-            return None
-        if not any(self.is_eligible[(te, p)] for p in self.products_down):
+        elig_down = self._eligible_down_by_tech.get(te)
+        if not elig_down:
             return None
         model = self.model
         ce = model.params['charge_efficiency'][te, y]
@@ -328,7 +331,7 @@ class AddReserveConstraints:
             ce * (
                 poi.quicksum(
                     model.reserve[h, m, y, z, te, p]
-                    for p in self.products_down
+                    for p in elig_down
                 )
                 + model.charge[h, m, y, z, te]
                 - model.gen[h, m, y, z, te]
@@ -352,7 +355,11 @@ class AddReserveConstraints:
         if req_mw == 0:
             return None
         dt = model.params['dt']
-        lhs = poi.quicksum(
-            model.reserve[h, m, y, z, t, p] for t in model.tech
-        ) - req_mw * dt
+        eligible_techs = self._eligible_techs_by_zp[(z, p)]
+        if not eligible_techs:
+            lhs = poi.ExprBuilder(-req_mw * dt)
+        else:
+            lhs = poi.quicksum(
+                model.reserve[h, m, y, z, t, p] for t in eligible_techs
+            ) - req_mw * dt
         return model.add_linear_constraint(lhs, poi.Geq, 0)

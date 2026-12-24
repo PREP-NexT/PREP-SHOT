@@ -67,11 +67,8 @@ class AddCo2EmissionConstraints:
         model.carbon_offset = model.add_variables(
             model.year, model.zone, lb=0
         )
-        active_yzt = [
-            (y, z, te) for y in model.year for (z, te) in model.active_zt
-        ]
         model.carbon_breakdown = sparse_tupledict(
-            active_yzt, self.carbon_breakdown
+            model.active_yzt, self.carbon_breakdown
         )
         model.carbon_capacity = poi.make_tupledict(
             model.year, model.zone,
@@ -224,7 +221,9 @@ class AddCo2EmissionConstraints:
             A constraint of the model.
         """
         model = self.model
-        return poi.quicksum(model.carbon_capacity.select(y, '*'))
+        return poi.quicksum(
+            model.carbon_capacity[y, z] for z in model.zone
+        )
 
     def emission_calc_by_zone_rule(
         self, y : int, z : str
@@ -245,8 +244,13 @@ class AddCo2EmissionConstraints:
             An expression for net zonal emissions.
         """
         model = self.model
-        return poi.quicksum(model.carbon_breakdown.select(y, z, '*'))         \
+        return (
+            poi.quicksum(
+                model.carbon_breakdown[y, z, te]
+                for te in model.zone_techs.get(z, [])
+            )
             - model.carbon_offset[y, z]
+        )
 
     def carbon_offset_limit_rule(
         self, y : int, z : str
@@ -287,7 +291,10 @@ class AddCo2EmissionConstraints:
             if raw_kt is not None:
                 lhs -= rate * raw_kt
             return model.add_linear_constraint(lhs, poi.Leq, 0)
-        raw_emissions = poi.quicksum(model.carbon_breakdown.select(y, z, '*'))
+        raw_emissions = poi.quicksum(
+            model.carbon_breakdown[y, z, te]
+            for te in model.zone_techs.get(z, [])
+        )
         lhs = (
             inv_scale * model.carbon_offset[y, z]
             - (rate * inv_scale) * raw_emissions
@@ -318,5 +325,12 @@ class AddCo2EmissionConstraints:
         """
         model = self.model
         ef = model.params['emission_factor'][te, y]
+        if ef == 0:
+            return poi.ExprBuilder(0)
         w = model.params['weight']
-        return 1 / w * ef * poi.quicksum(model.gen.select('*', '*', y, z, te))
+        gen = model.gen
+        return (ef / w) * poi.quicksum(
+            gen[h, m, y, z, te]
+            for m in model.month
+            for h in model.hour
+        )

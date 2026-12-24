@@ -117,27 +117,34 @@ class TestSparseReserve(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_model_builds_and_inactive_pairs_hold_no_reserve(self):
-        """Headroom is built per active pair; reserve elsewhere is 0."""
+        """Headroom and reserve variables are sparse over active eligible pairs."""
         model = _build(self.scenario)
 
         active = set(model.active_zt)
+        # cap_newtech itself is sparse over active (zone, tech) pairs.
+        self.assertEqual({(z, te) for (_y, z, te) in model.cap_newtech}, active)
         for cons in (
             model.reserve_headroom_up_cons,
             model.reserve_headroom_down_cons,
         ):
             self.assertTrue(cons)
             self.assertLessEqual({key[-2:] for key in cons}, active)
-        # Every reserve variable on an inactive (zone, tech) pair is
-        # pinned to zero, so it cannot serve the requirement for free.
+        # No reserve variables are created for inactive (zone, tech) pairs
+        # or non-eligible (tech, product) pairs, so they cannot serve any
+        # requirement without needing dense zero-locking equality rows.
+        self.assertEqual(len(model.reserve_non_eligible_cons), 0)
+        elig = model.params.get('reserve_eligible') or {}
         h, m, y = model.hour[0], model.month[0], model.year[0]
         for z in model.zone:
             for te in model.tech:
-                if (z, te) in active:
-                    continue
                 for p in model.reserve_products:
-                    self.assertIn(
-                        (h, m, y, z, te, p), model.reserve_non_eligible_cons
+                    expected = (z, te) in active and bool(
+                        elig.get((te, p), False)
                     )
+                    if expected:
+                        self.assertIn((h, m, y, z, te, p), model.reserve)
+                    else:
+                        self.assertNotIn((h, m, y, z, te, p), model.reserve)
 
 
 if __name__ == "__main__":

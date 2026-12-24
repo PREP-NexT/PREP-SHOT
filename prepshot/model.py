@@ -130,6 +130,11 @@ def define_active_zone_tech(model : object) -> None:
 
     # Time-indexed key lists used by generation.py, heat_rate.py,
     # unit_commitment.py, demand.py, etc.
+    model.active_yzt = [
+        (y, z, te)
+        for y in model.year
+        for (z, te) in model.active_zt
+    ]
     model.active_hmyzte = [
         (h, m, y, z, te)
         for h in model.hour
@@ -269,14 +274,12 @@ def define_variables(model : object) -> None:
     """
     from prepshot.utils import sparse_tupledict
 
-    model.cap_newtech = model.add_variables(
-        model.year, model.zone, model.tech, lb=0
-    )
-    # Sparsify cap_newline / trans_export over real (z1, z2) lines
-    # only. Thai PCM goes from 222k dense pairs to ~615 lines; that
-    # propagates into 6 transmission constraint families and the
-    # demand power-balance neighbour quicksums.
+    # Sparsify cap_newtech / cap_newline / trans_export over active
+    # (z, te) and real (z1, z2) lines only. On Thai PCM 472 zones x 212
+    # techs, cap_newtech drops from ~100k dense vars/year to ~212, and
+    # line vars drop from 222k dense pairs to ~615 lines.
     _new_var = lambda *_: model.add_variable(lb=0)
+    model.cap_newtech = sparse_tupledict(model.active_yzt, _new_var)
     model.cap_newline = sparse_tupledict(model.active_yz1z2, _new_var)
     # Sparsify gen / charge / storage variable creation: only build
     # variables for (z, te) pairs that have either existing capacity

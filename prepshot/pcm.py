@@ -227,13 +227,10 @@ def _lock_no_expansion(model) -> None:
     presolve folds away.
     """
     import pyoptinterface as poi
-    for y in model.year:
-        for z in model.zone:
-            for te in model.tech:
-                v = model.cap_newtech[y, z, te]
-                model.set_variable_attribute(
-                    v, poi.VariableAttribute.UpperBound, 0.0
-                )
+    for v in model.cap_newtech.values():
+        model.set_variable_attribute(
+            v, poi.VariableAttribute.UpperBound, 0.0
+        )
     if hasattr(model, 'cap_newline'):
         for v in model.cap_newline.values():
             model.set_variable_attribute(

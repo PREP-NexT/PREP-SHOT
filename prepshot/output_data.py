@@ -271,10 +271,15 @@ def save_result(model : object) -> None:
         ds = extract_results_non_hydro(model)
     ds.to_netcdf(f'{output_filename}.nc')
     logging.info(
-            "Results are written to %s.nc", output_filename
+        "Results are written to %s.nc", output_filename
     )
-    save_to_excel(ds, output_filename)
-    logging.info("Results are written to separate excel files")
+    if model.params.get('save_excel', True):
+        save_to_excel(ds, output_filename)
+        logging.info("Results are written to %s.xlsx", output_filename)
+    else:
+        logging.info(
+            "Skipping Excel export (general_parameters.save_excel=false)."
+        )
 
 
 def update_output_filename(

@@ -70,7 +70,9 @@ class AddCostObjective:
         model : object
             Model to be solved.
         """
+        from prepshot._model.heat_rate import techs_with_heat_rate_curve
         self.model = model
+        self._heat_rate_techs = techs_with_heat_rate_curve(model)
         self.define_objective()
 
     def define_objective(self) -> None:
@@ -171,18 +173,23 @@ class AddCostObjective:
         poi.ExprBuilder
             Fuel cost at a given year, zone and technology.
         """
-        from prepshot._model.heat_rate import techs_with_heat_rate_curve
         model = self.model
         # Techs with a piecewise-linear heat-rate curve are priced
         # through `add_heat_rate_fuel_cost` (per-segment) and must
         # NOT be double-counted here.
-        if te in techs_with_heat_rate_curve(model):
-            return poi.ExprBuilder()
+        if te in self._heat_rate_techs:
+            return poi.ExprBuilder(0)
         fp = model.params['fuel_price'][te, y]
+        if fp == 0:
+            return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
         w = model.params['weight']
-        return (1 / w * fp * vf
-            * poi.quicksum(model.gen.select('*', '*', y, z, te)))
+        gen = model.gen
+        return (fp * vf / w) * poi.quicksum(
+            gen[h, m, y, z, te]
+            for m in model.month
+            for h in model.hour
+        )
 
     def cost_var_line_breakdown(
         self, y : int, z : str, z1 : str
@@ -207,11 +214,17 @@ class AddCostObjective:
         """
         model = self.model
         lvc = model.params['transmission_line_variable_OM_cost'][z, z1, y]
+        if lvc == 0:
+            return poi.ExprBuilder(0)
         # Source-zone discount for inter-zone transmission costs.
         vf = model.params['var_factor'][y, z]
         w = model.params['weight']
-        return (1 / w * lvc * vf
-            * poi.quicksum(model.trans_export.select('*', '*', y, z, z1)))
+        trans_export = model.trans_export
+        return (lvc * vf / w) * poi.quicksum(
+            trans_export[h, m, y, z, z1]
+            for m in model.month
+            for h in model.hour
+        )
 
     def cost_var_tech_breakdown(
         self, y : int, z : str, te : str
@@ -235,10 +248,16 @@ class AddCostObjective:
         """
         model = self.model
         tvc = model.params['technology_variable_OM_cost'][te, y]
+        if tvc == 0:
+            return poi.ExprBuilder(0)
         vf = model.params['var_factor'][y, z]
         w = model.params['weight']
-        return (1 / w * tvc * vf
-            * poi.quicksum(model.gen.select('*', '*', y, z, te)))
+        gen = model.gen
+        return (tvc * vf / w) * poi.quicksum(
+            gen[h, m, y, z, te]
+            for m in model.month
+            for h in model.hour
+        )
 
     def cost_fix_line_breakdown(
         self, y : int, z : str, z1 : str
@@ -390,13 +409,11 @@ class AddCostObjective:
         from prepshot.utils import sparse_tupledict
         # Iterate sparse: (year, z, te) only over real (z, te) pairs,
         # (year, z, z1) only over real lines.
-        active_yzt = [(y, z, te) for y in model.year
-                      for (z, te) in model.active_zt]
         model.cost_var_tech_breakdown = sparse_tupledict(
-            active_yzt, self.cost_var_tech_breakdown
+            model.active_yzt, self.cost_var_tech_breakdown
         )
         model.cost_fuel_breakdown = sparse_tupledict(
-            active_yzt, self.fuel_cost_breakdown
+            model.active_yzt, self.fuel_cost_breakdown
         )
         model.cost_var_line_breakdown = sparse_tupledict(
             model.active_yz1z2, self.cost_var_line_breakdown
@@ -428,10 +445,8 @@ class AddCostObjective:
         """
         from prepshot.utils import sparse_tupledict
         model = self.model
-        active_yzt = [(y, z, te) for y in model.year
-                      for (z, te) in model.active_zt]
         model.cost_newtech_breakdown = sparse_tupledict(
-            active_yzt, self.cost_newtech_breakdown
+            model.active_yzt, self.cost_newtech_breakdown
         )
         return poi.quicksum(model.cost_newtech_breakdown)
 
@@ -543,10 +558,8 @@ class AddCostObjective:
         """
         from prepshot.utils import sparse_tupledict
         model = self.model
-        active_yzt = [(y, z, te) for y in model.year
-                      for (z, te) in model.active_zt]
         model.cost_fix_tech_breakdown = sparse_tupledict(
-            active_yzt, self.cost_fix_tech_breakdown
+            model.active_yzt, self.cost_fix_tech_breakdown
         )
         model.cost_fix_line_breakdown = sparse_tupledict(
             model.active_yz1z2, self.cost_fix_line_breakdown

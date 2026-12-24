@@ -86,11 +86,7 @@ class AddInvestmentConstraints:
 
         # Iterate sparse over (y, z, te) only where (z, te) is in the
         # active set. On Thai PCM 1*472*212 = 100k -> 1*212 = 212.
-        active_yzt = [
-            (y, z, te)
-            for y in model.year
-            for (z, te) in model.active_zt
-        ]
+        active_yzt = model.active_yzt
         self._active_yzt = active_yzt
         model.remaining_technology = sparse_tupledict(
             active_yzt, self.tech_lifetime_rule
