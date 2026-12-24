@@ -1,40 +1,43 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="problem" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="api/prepshot.backends.problem.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
 <meta property="og:description" content="Canonical matrix-form LP/MILP intermediate representation. This module intentionally depends only on numpy and scipy so that solver drivers ( cuopt, highs_matrix, scipy, or external plugins) remain..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_api_prepshot.backends.problem_bc64f48e.png" />
+<meta property="og:image:alt" content="Canonical matrix-form LP/MILP intermediate representation. This module intentionally depends only on numpy and scipy so that solver drivers ( cuopt, highs_matrix, scipy, or external plugins) remain..." />
 <meta name="description" content="Canonical matrix-form LP/MILP intermediate representation. This module intentionally depends only on numpy and scipy so that solver drivers ( cuopt, highs_matrix, scipy, or external plugins) remain..." />
+<meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>problem &mdash; PREP-SHOT (latest) documentation in English</title>
 
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/tabs.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/algolia.css" type="text/css" />
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/custom.css?6" type="text/css" />
-    <link rel="shortcut icon" href="../_static/logo.png"/>
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c91db9e5" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/clipboard.min.js"></script>
-        <script src="../_static/copybutton.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script src="../_static/js/custom.js?3"></script>
-        <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
-        <script defer="defer" src="../_static/js/algolia.js"></script>
+    <link rel="shortcut icon" href="../_static/logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63f3e1e4"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="../_static/js/custom.js?v=b087e124"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
+      <script defer="defer" src="../_static/js/algolia.js?v=a196a698"></script>
     <script src="../_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
   <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.backends.problem.html" />
   <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/api/prepshot.backends.problem.html" />
@@ -55,15 +58,16 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-            <a href="../index.html">
-            <img src="../_static/SVG-03.svg" class="logo" alt="Logo"/>
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/SVG-03.svg" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                latest
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
@@ -81,11 +85,11 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Quickstart.html">Quickstart (30 minutes)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Scenario-background">Scenario background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-1-–-Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-2-–-Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-3-–-Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-4-–-Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-5-–-Where-to-next">Step 5 – Where to next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-1----Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-2----Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-3----Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-4----Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-5----Where-to-next">Step 5 – Where to next</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
@@ -183,7 +187,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#4.-Validation-against-PowNet’s-published-output">4. Validation against PowNet’s published output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#4.-Validation-against-PowNet's-published-output">4. Validation against PowNet’s published output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#5.-Notes-and-caveats">5. Notes and caveats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#See-also">See also</a></li>
 </ul>
@@ -612,86 +616,92 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-29-0-december-24-2026">Version 1.29.0 - December 24, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-numerical-conditioning">Performance &amp; Numerical Conditioning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Why</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id5">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Notes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -702,91 +712,91 @@
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -796,60 +806,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id94">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id95">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -894,7 +904,7 @@
 <li>
 	<ul class="wy-breadcrumbs">
 		
-      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="prepshot.html">API Reference</a></li>
           <li class="breadcrumb-item"><a href="prepshot.backends.html">backends</a></li>
       <li class="breadcrumb-item active">problem</li>
@@ -936,39 +946,15 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
   
-  
-<style>
-/* CSS overrides for sphinx_rtd_theme */
-
-/* 24px margin */
-.nbinput.nblast.container,
-.nboutput.nblast.container {
-    margin-bottom: 19px;  /* padding has already 5px */
-}
-
-/* ... except between code cells! */
-.nblast.container + .nbinput.container {
-    margin-top: -19px;
-}
-
-.admonition > p:before {
-    margin-right: 4px;  /* make room for the exclamation icon */
-}
-
-/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
-.math {
-    text-align: unset;
-}
-</style>
-<section id="module-prepshot.backends.problem">
-<span id="problem"></span><h1>problem<a class="headerlink" href="#module-prepshot.backends.problem" title="Permalink to this heading">¶</a></h1>
+  <section id="module-prepshot.backends.problem">
+<span id="problem"></span><h1>problem<a class="headerlink" href="#module-prepshot.backends.problem" title="Link to this heading"></a></h1>
 <p>Canonical matrix-form LP/MILP intermediate representation.</p>
 <p>This module intentionally depends only on <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and <code class="docutils literal notranslate"><span class="pre">scipy</span></code> so that
 solver drivers (<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>, <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, or external plugins)
 remain decoupled from any algebraic modelling layer.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">MatrixProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sense</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_integer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#MatrixProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">MatrixProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sense</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_integer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#MatrixProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Canonical two-sided LP/MILP in CSR format.</p>
 <p>Formulation (for <code class="docutils literal notranslate"><span class="pre">sense</span> <span class="pre">==</span> <span class="pre">&quot;min&quot;</span></code>; negate <code class="docutils literal notranslate"><span class="pre">c</span></code>/<code class="docutils literal notranslate"><span class="pre">obj_offset</span></code> for max):</p>
@@ -980,100 +966,100 @@ remain decoupled from any algebraic modelling layer.</p>
 </div>
 <p>Unbounded entries use <code class="docutils literal notranslate"><span class="pre">-np.inf</span></code> and <code class="docutils literal notranslate"><span class="pre">+np.inf</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>c</strong> (<em>ndarray</em>) -- </p></li>
-<li><p><strong>A</strong> (<em>csr_matrix</em>) -- </p></li>
-<li><p><strong>c_l</strong> (<em>ndarray</em>) -- </p></li>
-<li><p><strong>c_u</strong> (<em>ndarray</em>) -- </p></li>
-<li><p><strong>l</strong> (<em>ndarray</em>) -- </p></li>
-<li><p><strong>u</strong> (<em>ndarray</em>) -- </p></li>
-<li><p><strong>obj_offset</strong> (<em>float</em>) -- </p></li>
-<li><p><strong>sense</strong> (<em>str</em>) -- </p></li>
-<li><p><strong>is_integer</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
-<li><p><strong>name</strong> (<em>str</em>) -- </p></li>
+<li><p><strong>c</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>A</strong> (<em>csr_matrix</em>)</p></li>
+<li><p><strong>c_l</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>c_u</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>l</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>u</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>obj_offset</strong> (<em>float</em>)</p></li>
+<li><p><strong>sense</strong> (<em>str</em>)</p></li>
+<li><p><strong>is_integer</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.A">
-<span class="sig-name descname"><span class="pre">A</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.A" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">A</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">csr_matrix</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.A" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c">
-<span class="sig-name descname"><span class="pre">c</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">c</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c_l">
-<span class="sig-name descname"><span class="pre">c_l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_l" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">c_l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_l" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.c_u">
-<span class="sig-name descname"><span class="pre">c_u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_u" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">c_u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.c_u" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.is_integer">
-<span class="sig-name descname"><span class="pre">is_integer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_integer" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">is_integer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_integer" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.is_mip">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_mip</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_mip" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_mip</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.is_mip" title="Link to this definition"></a></dt>
 <dd><p>True if at least one variable is constrained to be integer.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.l">
-<span class="sig-name descname"><span class="pre">l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.l" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">l</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.l" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.m">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">m</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.m" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">m</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.m" title="Link to this definition"></a></dt>
 <dd><p>Number of linear constraints.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.n">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">n</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.n" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">n</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.n" title="Link to this definition"></a></dt>
 <dd><p>Number of decision variables.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.name">
-<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.name" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.name" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.nnz">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nnz</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.nnz" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nnz</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.nnz" title="Link to this definition"></a></dt>
 <dd><p>Number of structural nonzeros in A.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.obj_offset">
-<span class="sig-name descname"><span class="pre">obj_offset</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.obj_offset" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">obj_offset</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.obj_offset" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.sense">
-<span class="sig-name descname"><span class="pre">sense</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'min'</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.sense" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">sense</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'min'</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.sense" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.MatrixProblem.u">
-<span class="sig-name descname"><span class="pre">u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.u" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#prepshot.backends.problem.MatrixProblem.u" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">SolveResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_time=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_status=''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#SolveResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.SolveResult" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">SolveResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_time=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_status=''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#SolveResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.SolveResult" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Result returned by any matrix solver driver.</p>
 <p>Dual sign convention (for <code class="docutils literal notranslate"><span class="pre">sense</span> <span class="pre">==</span> <span class="pre">&quot;min&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">c_l</span> <span class="pre">&lt;=</span> <span class="pre">A</span> <span class="pre">x</span> <span class="pre">&lt;=</span> <span class="pre">c_u</span></code>):</p>
@@ -1086,113 +1072,113 @@ remain decoupled from any algebraic modelling layer.</p>
 and <code class="docutils literal notranslate"><span class="pre">cuOpt</span></code> identically so callers can extract shadow prices without
 backend-specific sign flips.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>status</strong> (<a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><em>TerminationStatus</em></a>) -- </p></li>
-<li><p><strong>x</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
-<li><p><strong>y</strong> (<em>Optional</em><em>[</em><em>ndarray</em><em>]</em>) -- </p></li>
-<li><p><strong>objective</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em>) -- </p></li>
-<li><p><strong>wall_time</strong> (<em>float</em>) -- </p></li>
-<li><p><strong>raw_status</strong> (<em>str</em>) -- </p></li>
-<li><p><strong>info</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) -- </p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><em>TerminationStatus</em></a>)</p></li>
+<li><p><strong>x</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>y</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>objective</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>wall_time</strong> (<em>float</em>)</p></li>
+<li><p><strong>raw_status</strong> (<em>str</em>)</p></li>
+<li><p><strong>info</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.info">
-<span class="sig-name descname"><span class="pre">info</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.info" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">info</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.info" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.objective">
-<span class="sig-name descname"><span class="pre">objective</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.objective" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">objective</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.objective" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.raw_status">
-<span class="sig-name descname"><span class="pre">raw_status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.raw_status" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">raw_status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.raw_status" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.status">
-<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><span class="pre">TerminationStatus</span></a></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.status" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prepshot.backends.problem.TerminationStatus" title="prepshot.backends.problem.TerminationStatus"><span class="pre">TerminationStatus</span></a></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.status" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.wall_time">
-<span class="sig-name descname"><span class="pre">wall_time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.wall_time" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">wall_time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.wall_time" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.x">
-<span class="sig-name descname"><span class="pre">x</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.x" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">x</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.x" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.SolveResult.y">
-<span class="sig-name descname"><span class="pre">y</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.y" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">y</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#prepshot.backends.problem.SolveResult.y" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">TerminationStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#TerminationStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">prepshot.backends.problem.</span></span><span class="sig-name descname"><span class="pre">TerminationStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/backends/problem.html#TerminationStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
 <p>Normalized solver termination status shared across all drivers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL">
-<span class="sig-name descname"><span class="pre">ALMOST_OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ALMOST_OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ALMOST_OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ALMOST_OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ALMOST_OPTIMAL" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE">
-<span class="sig-name descname"><span class="pre">DUAL_INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DUAL_INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">DUAL_INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DUAL_INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.DUAL_INFEASIBLE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.INFEASIBLE">
-<span class="sig-name descname"><span class="pre">INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">INFEASIBLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED">
-<span class="sig-name descname"><span class="pre">INFEASIBLE_OR_UNBOUNDED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE_OR_UNBOUNDED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">INFEASIBLE_OR_UNBOUNDED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'INFEASIBLE_OR_UNBOUNDED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.INFEASIBLE_OR_UNBOUNDED" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT">
-<span class="sig-name descname"><span class="pre">ITERATION_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ITERATION_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ITERATION_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ITERATION_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ITERATION_LIMIT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.NOT_CALLED">
-<span class="sig-name descname"><span class="pre">NOT_CALLED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NOT_CALLED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NOT_CALLED" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">NOT_CALLED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NOT_CALLED'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NOT_CALLED" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR">
-<span class="sig-name descname"><span class="pre">NUMERICAL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NUMERICAL_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">NUMERICAL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NUMERICAL_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.NUMERICAL_ERROR" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.OPTIMAL">
-<span class="sig-name descname"><span class="pre">OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OPTIMAL" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">OPTIMAL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OPTIMAL'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OPTIMAL" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.OTHER_ERROR">
-<span class="sig-name descname"><span class="pre">OTHER_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OTHER_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OTHER_ERROR" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">OTHER_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OTHER_ERROR'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.OTHER_ERROR" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.TIME_LIMIT">
-<span class="sig-name descname"><span class="pre">TIME_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TIME_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.TIME_LIMIT" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">TIME_LIMIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TIME_LIMIT'</span></em><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.TIME_LIMIT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.capitalize">
-<span class="sig-name descname"><span class="pre">capitalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.capitalize" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">capitalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.capitalize" title="Link to this definition"></a></dt>
 <dd><p>Return a capitalized version of the string.</p>
 <p>More specifically, make the first character have upper case and the rest lower
 case.</p>
@@ -1200,20 +1186,20 @@ case.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.casefold">
-<span class="sig-name descname"><span class="pre">casefold</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.casefold" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">casefold</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.casefold" title="Link to this definition"></a></dt>
 <dd><p>Return a version of the string suitable for caseless comparisons.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.center">
-<span class="sig-name descname"><span class="pre">center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.center" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.center" title="Link to this definition"></a></dt>
 <dd><p>Return a centered string of length width.</p>
 <p>Padding is done using the specified fill character (default is a space).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.count">
-<span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.count" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.count" title="Link to this definition"></a></dt>
 <dd><p>Return the number of non-overlapping occurrences of substring sub in
 string S[start:end].  Optional arguments start and end are
 interpreted as in slice notation.</p>
@@ -1221,7 +1207,7 @@ interpreted as in slice notation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strict'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.encode" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strict'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.encode" title="Link to this definition"></a></dt>
 <dd><p>Encode the string using the codec registered for encoding.</p>
 <dl class="simple">
 <dt>encoding</dt><dd><p>The encoding in which to encode the string.</p>
@@ -1237,7 +1223,7 @@ codecs.register_error that can handle UnicodeEncodeErrors.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.endswith">
-<span class="sig-name descname"><span class="pre">endswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.endswith" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">endswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.endswith" title="Link to this definition"></a></dt>
 <dd><p>Return True if S ends with the specified suffix, False otherwise.
 With optional start, test S beginning at that position.
 With optional end, stop comparing S at that position.
@@ -1246,14 +1232,14 @@ suffix can also be a tuple of strings to try.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.expandtabs">
-<span class="sig-name descname"><span class="pre">expandtabs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tabsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.expandtabs" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">expandtabs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tabsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.expandtabs" title="Link to this definition"></a></dt>
 <dd><p>Return a copy where all tab characters are expanded using spaces.</p>
 <p>If tabsize is not given, a tab size of 8 characters is assumed.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.find">
-<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.find" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.find" title="Link to this definition"></a></dt>
 <dd><p>Return the lowest index in S where substring sub is found,
 such that sub is contained within S[start:end].  Optional
 arguments start and end are interpreted as in slice notation.</p>
@@ -1262,21 +1248,21 @@ arguments start and end are interpreted as in slice notation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.format">
-<span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format" title="Link to this definition"></a></dt>
 <dd><p>Return a formatted version of S, using substitutions from args and kwargs.
 The substitutions are identified by braces ('{' and '}').</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.format_map">
-<span class="sig-name descname"><span class="pre">format_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format_map" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">format_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.format_map" title="Link to this definition"></a></dt>
 <dd><p>Return a formatted version of S, using substitutions from mapping.
 The substitutions are identified by braces ('{' and '}').</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.index">
-<span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.index" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.index" title="Link to this definition"></a></dt>
 <dd><p>Return the lowest index in S where substring sub is found,
 such that sub is contained within S[start:end].  Optional
 arguments start and end are interpreted as in slice notation.</p>
@@ -1285,7 +1271,7 @@ arguments start and end are interpreted as in slice notation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isalnum">
-<span class="sig-name descname"><span class="pre">isalnum</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalnum" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isalnum</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalnum" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is an alpha-numeric string, False otherwise.</p>
 <p>A string is alpha-numeric if all characters in the string are alpha-numeric and
 there is at least one character in the string.</p>
@@ -1293,7 +1279,7 @@ there is at least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isalpha">
-<span class="sig-name descname"><span class="pre">isalpha</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalpha" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isalpha</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isalpha" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is an alphabetic string, False otherwise.</p>
 <p>A string is alphabetic if all characters in the string are alphabetic and there
 is at least one character in the string.</p>
@@ -1301,7 +1287,7 @@ is at least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isascii">
-<span class="sig-name descname"><span class="pre">isascii</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isascii" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isascii</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isascii" title="Link to this definition"></a></dt>
 <dd><p>Return True if all characters in the string are ASCII, False otherwise.</p>
 <p>ASCII characters have code points in the range U+0000-U+007F.
 Empty string is ASCII too.</p>
@@ -1309,7 +1295,7 @@ Empty string is ASCII too.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isdecimal">
-<span class="sig-name descname"><span class="pre">isdecimal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdecimal" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isdecimal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdecimal" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a decimal string, False otherwise.</p>
 <p>A string is a decimal string if all characters in the string are decimal and
 there is at least one character in the string.</p>
@@ -1317,7 +1303,7 @@ there is at least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isdigit">
-<span class="sig-name descname"><span class="pre">isdigit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdigit" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isdigit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isdigit" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a digit string, False otherwise.</p>
 <p>A string is a digit string if all characters in the string are digits and there
 is at least one character in the string.</p>
@@ -1325,7 +1311,7 @@ is at least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isidentifier">
-<span class="sig-name descname"><span class="pre">isidentifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isidentifier" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isidentifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isidentifier" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a valid Python identifier, False otherwise.</p>
 <p>Call keyword.iskeyword(s) to test whether string s is a reserved identifier,
 such as &quot;def&quot; or &quot;class&quot;.</p>
@@ -1333,7 +1319,7 @@ such as &quot;def&quot; or &quot;class&quot;.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.islower">
-<span class="sig-name descname"><span class="pre">islower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.islower" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">islower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.islower" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a lowercase string, False otherwise.</p>
 <p>A string is lowercase if all cased characters in the string are lowercase and
 there is at least one cased character in the string.</p>
@@ -1341,7 +1327,7 @@ there is at least one cased character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isnumeric">
-<span class="sig-name descname"><span class="pre">isnumeric</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isnumeric" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isnumeric</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isnumeric" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a numeric string, False otherwise.</p>
 <p>A string is numeric if all characters in the string are numeric and there is at
 least one character in the string.</p>
@@ -1349,7 +1335,7 @@ least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isprintable">
-<span class="sig-name descname"><span class="pre">isprintable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isprintable" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isprintable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isprintable" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is printable, False otherwise.</p>
 <p>A string is printable if all of its characters are considered printable in
 repr() or if it is empty.</p>
@@ -1357,7 +1343,7 @@ repr() or if it is empty.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isspace">
-<span class="sig-name descname"><span class="pre">isspace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isspace" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isspace</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isspace" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a whitespace string, False otherwise.</p>
 <p>A string is whitespace if all characters in the string are whitespace and there
 is at least one character in the string.</p>
@@ -1365,7 +1351,7 @@ is at least one character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.istitle">
-<span class="sig-name descname"><span class="pre">istitle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.istitle" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">istitle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.istitle" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is a title-cased string, False otherwise.</p>
 <p>In a title-cased string, upper- and title-case characters may only
 follow uncased characters and lowercase characters only cased ones.</p>
@@ -1373,7 +1359,7 @@ follow uncased characters and lowercase characters only cased ones.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.isupper">
-<span class="sig-name descname"><span class="pre">isupper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isupper" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isupper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.isupper" title="Link to this definition"></a></dt>
 <dd><p>Return True if the string is an uppercase string, False otherwise.</p>
 <p>A string is uppercase if all cased characters in the string are uppercase and
 there is at least one cased character in the string.</p>
@@ -1381,7 +1367,7 @@ there is at least one cased character in the string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.join">
-<span class="sig-name descname"><span class="pre">join</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.join" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">join</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.join" title="Link to this definition"></a></dt>
 <dd><p>Concatenate any number of strings.</p>
 <p>The string whose method is called is inserted in between each given string.
 The result is returned as a new string.</p>
@@ -1390,27 +1376,27 @@ The result is returned as a new string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.ljust">
-<span class="sig-name descname"><span class="pre">ljust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ljust" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ljust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.ljust" title="Link to this definition"></a></dt>
 <dd><p>Return a left-justified string of length width.</p>
 <p>Padding is done using the specified fill character (default is a space).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.lower">
-<span class="sig-name descname"><span class="pre">lower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lower" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lower" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the string converted to lowercase.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.lstrip">
-<span class="sig-name descname"><span class="pre">lstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lstrip" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.lstrip" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the string with leading whitespace removed.</p>
 <p>If chars is given and not None, remove characters in chars instead.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.maketrans">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maketrans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.maketrans" title="Permalink to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maketrans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.maketrans" title="Link to this definition"></a></dt>
 <dd><p>Return a translation table usable for str.translate().</p>
 <p>If there is only one argument, it must be a dictionary mapping Unicode
 ordinals (integers) or characters to Unicode ordinals, strings or None.
@@ -1423,7 +1409,7 @@ must be a string, whose characters will be mapped to None in the result.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.partition">
-<span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.partition" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.partition" title="Link to this definition"></a></dt>
 <dd><p>Partition the string into three parts using the given separator.</p>
 <p>This will search for the separator in the string.  If the separator is found,
 returns a 3-tuple containing the part before the separator, the separator
@@ -1434,7 +1420,7 @@ and two empty strings.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.removeprefix">
-<span class="sig-name descname"><span class="pre">removeprefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removeprefix" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">removeprefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removeprefix" title="Link to this definition"></a></dt>
 <dd><p>Return a str with the given prefix string removed if present.</p>
 <p>If the string starts with the prefix string, return string[len(prefix):].
 Otherwise, return a copy of the original string.</p>
@@ -1442,7 +1428,7 @@ Otherwise, return a copy of the original string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.removesuffix">
-<span class="sig-name descname"><span class="pre">removesuffix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removesuffix" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">removesuffix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.removesuffix" title="Link to this definition"></a></dt>
 <dd><p>Return a str with the given suffix string removed if present.</p>
 <p>If the string ends with the suffix string and that suffix is not empty,
 return string[:-len(suffix)]. Otherwise, return a copy of the original
@@ -1451,7 +1437,7 @@ string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.replace">
-<span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.replace" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.replace" title="Link to this definition"></a></dt>
 <dd><p>Return a copy with all occurrences of substring old replaced by new.</p>
 <blockquote>
 <div><dl class="simple">
@@ -1466,7 +1452,7 @@ replaced.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rfind">
-<span class="sig-name descname"><span class="pre">rfind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rfind" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rfind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rfind" title="Link to this definition"></a></dt>
 <dd><p>Return the highest index in S where substring sub is found,
 such that sub is contained within S[start:end].  Optional
 arguments start and end are interpreted as in slice notation.</p>
@@ -1475,7 +1461,7 @@ arguments start and end are interpreted as in slice notation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rindex">
-<span class="sig-name descname"><span class="pre">rindex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rindex" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rindex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rindex" title="Link to this definition"></a></dt>
 <dd><p>Return the highest index in S where substring sub is found,
 such that sub is contained within S[start:end].  Optional
 arguments start and end are interpreted as in slice notation.</p>
@@ -1484,14 +1470,14 @@ arguments start and end are interpreted as in slice notation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rjust">
-<span class="sig-name descname"><span class="pre">rjust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rjust" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rjust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillchar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">'</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rjust" title="Link to this definition"></a></dt>
 <dd><p>Return a right-justified string of length width.</p>
 <p>Padding is done using the specified fill character (default is a space).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rpartition">
-<span class="sig-name descname"><span class="pre">rpartition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rpartition" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rpartition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rpartition" title="Link to this definition"></a></dt>
 <dd><p>Partition the string into three parts using the given separator.</p>
 <p>This will search for the separator in the string, starting at the end. If
 the separator is found, returns a 3-tuple containing the part before the
@@ -1502,7 +1488,7 @@ and the original string.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rsplit">
-<span class="sig-name descname"><span class="pre">rsplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rsplit" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rsplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rsplit" title="Link to this definition"></a></dt>
 <dd><p>Return a list of the substrings in the string, using sep as the separator string.</p>
 <blockquote>
 <div><dl>
@@ -1521,14 +1507,14 @@ empty strings from the result.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.rstrip">
-<span class="sig-name descname"><span class="pre">rstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rstrip" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rstrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.rstrip" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the string with trailing whitespace removed.</p>
 <p>If chars is given and not None, remove characters in chars instead.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.split">
-<span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.split" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxsplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.split" title="Link to this definition"></a></dt>
 <dd><p>Return a list of the substrings in the string, using sep as the separator string.</p>
 <blockquote>
 <div><dl>
@@ -1550,7 +1536,7 @@ the regular expression module.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.splitlines">
-<span class="sig-name descname"><span class="pre">splitlines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keepends</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.splitlines" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">splitlines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keepends</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.splitlines" title="Link to this definition"></a></dt>
 <dd><p>Return a list of the lines in the string, breaking at line boundaries.</p>
 <p>Line breaks are not included in the resulting list unless keepends is given and
 true.</p>
@@ -1558,7 +1544,7 @@ true.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.startswith">
-<span class="sig-name descname"><span class="pre">startswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.startswith" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">startswith</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.startswith" title="Link to this definition"></a></dt>
 <dd><p>Return True if S starts with the specified prefix, False otherwise.
 With optional start, test S beginning at that position.
 With optional end, stop comparing S at that position.
@@ -1567,20 +1553,20 @@ prefix can also be a tuple of strings to try.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.strip">
-<span class="sig-name descname"><span class="pre">strip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.strip" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">strip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.strip" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the string with leading and trailing whitespace removed.</p>
 <p>If chars is given and not None, remove characters in chars instead.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.swapcase">
-<span class="sig-name descname"><span class="pre">swapcase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.swapcase" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">swapcase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.swapcase" title="Link to this definition"></a></dt>
 <dd><p>Convert uppercase characters to lowercase and lowercase characters to uppercase.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.title">
-<span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.title" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.title" title="Link to this definition"></a></dt>
 <dd><p>Return a version of the string where each word is titlecased.</p>
 <p>More specifically, words start with uppercased characters and all remaining
 cased characters have lower case.</p>
@@ -1588,7 +1574,7 @@ cased characters have lower case.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.translate">
-<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.translate" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.translate" title="Link to this definition"></a></dt>
 <dd><p>Replace each character in the string using the given translation table.</p>
 <blockquote>
 <div><dl class="simple">
@@ -1604,13 +1590,13 @@ left untouched.  Characters mapped to None are deleted.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.upper">
-<span class="sig-name descname"><span class="pre">upper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.upper" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">upper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.upper" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the string converted to uppercase.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot.backends.problem.TerminationStatus.zfill">
-<span class="sig-name descname"><span class="pre">zfill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.zfill" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">zfill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prepshot.backends.problem.TerminationStatus.zfill" title="Link to this definition"></a></dt>
 <dd><p>Pad a numeric string with zeros on the left, to fill a field of the given width.</p>
 <p>The string is never truncated.</p>
 </dd></dl>

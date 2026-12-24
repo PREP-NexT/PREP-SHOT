@@ -1,42 +1,46 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="zh-CN" >
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="安装" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Installation.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
 <meta property="og:description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_Installation_dcaa6d45.png" />
+<meta property="og:image:alt" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
 <meta name="description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
+<meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>安装 &mdash; PREP-SHOT (latest) 简体中文文档</title>
 
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="_static/copybutton.css" type="text/css" />
-      <link rel="stylesheet" href="_static/tabs.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/algolia.css" type="text/css" />
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/custom.css?6" type="text/css" />
-    <link rel="shortcut icon" href="_static/logo.png"/>
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=c91db9e5" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="_static/doctools.js"></script>
-        <script src="_static/sphinx_highlight.js"></script>
-        <script src="_static/clipboard.min.js"></script>
-        <script src="_static/copybutton.js"></script>
-        <script src="_static/tabs.js"></script>
-        <script src="_static/translations.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script src="_static/js/custom.js?3"></script>
-        <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
-        <script defer="defer" src="_static/js/algolia.js"></script>
+    <link rel="shortcut icon" href="_static/logo.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1457c0d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="_static/tabs.js?v=3030b3cb"></script>
+      <script src="_static/js/custom.js?v=b087e124"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
+      <script defer="defer" src="_static/js/algolia.js?v=a196a698"></script>
     <script src="_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
   <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/Installation.html" />
   <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/Installation.html" />
@@ -57,20 +61,21 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-            <a href="index.html">
-            <img src="_static/SVG-03.svg" class="logo" alt="Logo"/>
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/SVG-03.svg" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                latest
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
               <p class="caption" role="heading"><span class="caption-text">快速入门</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">概述</a></li>
@@ -83,11 +88,11 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Quickstart.html">Quickstart (30 minutes)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Scenario-background">Scenario background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-1-–-Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-2-–-Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-3-–-Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-4-–-Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-5-–-Where-to-next">Step 5 – Where to next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-1----Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-2----Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-3----Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-4----Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Quickstart.html#Step-5----Where-to-next">Step 5 – Where to next</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
@@ -185,7 +190,7 @@
 <li class="toctree-l2"><a class="reference internal" href="Cambodia.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Cambodia.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Cambodia.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Cambodia.html#4.-Validation-against-PowNet’s-published-output">4. Validation against PowNet’s published output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cambodia.html#4.-Validation-against-PowNet's-published-output">4. Validation against PowNet’s published output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Cambodia.html#5.-Notes-and-caveats">5. Notes and caveats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Cambodia.html#See-also">See also</a></li>
 </ul>
@@ -614,86 +619,92 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-29-0-december-24-2026">Version 1.29.0 - December 24, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance-numerical-conditioning">Performance &amp; Numerical Conditioning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id2">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id3">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id4">Why</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#id5">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Notes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id7">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id8">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id9">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id10">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id11">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id12">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id13">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id14">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id15">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id16">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id17">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id18">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id19">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id20">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id21">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id22">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id23">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id24">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id25">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id27">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id28">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id29">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id30">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id31">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -704,91 +715,91 @@
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id32">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id33">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id34">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id35">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id36">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id37">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id38">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id39">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id40">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id41">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id42">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id43">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id44">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id45">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id46">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id47">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id48">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id49">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id50">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id51">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id52">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id54">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id55">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id56">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id57">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id58">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id59">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id60">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id61">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id62">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id64">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id65">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id66">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id67">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id68">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -798,60 +809,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id69">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id70">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id71">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id72">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id73">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id74">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id75">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id76">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id77">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id78">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id79">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id80">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id82">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id83">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id84">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id85">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id87">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id88">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id89">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id90">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id92">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id91">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id92">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id93">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id93">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id94">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Changelog.html#id95">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -884,19 +895,19 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">PREP-SHOT</a>
       </nav>
 
       <div class="wy-nav-content">
         <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+          <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
 <li>
 	<ul class="wy-breadcrumbs">
 		
-      <li><a href="index.html" class="icon icon-home"></a></li>
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">安装</li>
 	</ul>
 </li>
@@ -906,7 +917,7 @@
 	<ul>
 		
       <li class="wy-breadcrumbs-aside">
-              <a href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/Installation.rst" class="fa fa-github"> Edit on GitHub</a>
+              <a href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/Installation.rst" class="fa fa-github"> 在 GitHub 上编辑</a>
       </li>
 	</ul>
 
@@ -936,35 +947,11 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
   
-  
-<style>
-/* CSS overrides for sphinx_rtd_theme */
-
-/* 24px margin */
-.nbinput.nblast.container,
-.nboutput.nblast.container {
-    margin-bottom: 19px;  /* padding has already 5px */
-}
-
-/* ... except between code cells! */
-.nblast.container + .nbinput.container {
-    margin-top: -19px;
-}
-
-.admonition > p:before {
-    margin-right: 4px;  /* make room for the exclamation icon */
-}
-
-/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
-.math {
-    text-align: unset;
-}
-</style>
-<section id="installation">
-<span id="id1"></span><h1>安装<a class="headerlink" href="#installation" title="此标题的永久链接">¶</a></h1>
+  <section id="installation">
+<span id="id1"></span><h1>安装<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
 <p>本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a>。</p>
 <section id="step-1-download">
-<h2>第 1 步:下载<a class="headerlink" href="#step-1-download" title="此标题的永久链接">¶</a></h2>
+<h2>第 1 步:下载<a class="headerlink" href="#step-1-download" title="Link to this heading"></a></h2>
 <p>克隆代码仓库:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PREP-NexT/PREP-SHOT.git
 </pre></div>
@@ -972,7 +959,7 @@
 <p>或下载 <a class="reference external" href="https://github.com/PREP-NexT/PREP-SHOT/archive/refs/heads/main.zip">zip 压缩包</a>。</p>
 </section>
 <section id="step-2-install">
-<h2>第 2 步:安装<a class="headerlink" href="#step-2-install" title="此标题的永久链接">¶</a></h2>
+<h2>第 2 步:安装<a class="headerlink" href="#step-2-install" title="Link to this heading"></a></h2>
 <p>PREP-SHOT requires Python 3.10--3.12. A dedicated <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda environment</a>
 is recommended so the optimization-solver dependencies stay isolated:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>PREP-SHOT
@@ -984,11 +971,11 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> 会以可编辑模式安装 PREP-SHOT,并自动安装 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 中声明的所有运行时依赖。默认求解器 <a class="reference external" href="https://highs.dev/">HiGHS</a> 以 wheel 形式自动安装;商用求解器需另行安装,并在算例的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中修改 <code class="docutils literal notranslate"><span class="pre">solver</span></code> 字段。</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">HiGHS (default)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Gurobi</button><button aria-controls="panel-0-0-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-2" name="0-2" role="tab" tabindex="-1">COPT</button><button aria-controls="panel-0-0-3" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-3" name="0-3" role="tab" tabindex="-1">MOSEK</button><button aria-controls="panel-0-0-4" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-4" name="0-4" role="tab" tabindex="-1">NVIDIA cuOpt (GPU)</button><button aria-controls="panel-0-0-5" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-5" name="0-5" role="tab" tabindex="-1">Custom Plugins</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p>无需额外安装—— <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> 已经引入了 <code class="docutils literal notranslate"><span class="pre">highsbox</span></code>,它将 HiGHS 以 wheel 形式提供。可用以下命令验证:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import highsbox; print(&#39;OK&#39;)&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import highsbox; print('OK')"</span>
 </pre></div>
 </div>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;highs&quot;</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"highs"</span><span class="p">}</span>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><p>从 <a class="reference external" href="https://www.gurobi.com/features/academic-named-user-license/">gurobi.com</a> 下载并安装 Gurobi,申请学术许可证。然后执行:</p>
@@ -996,7 +983,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </pre></div>
 </div>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gurobi&quot;</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gurobi"</span><span class="p">}</span>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-0-0-2" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-2" name="0-2" role="tabpanel" tabindex="0"><p>从 <a class="reference external" href="https://www.copt.de/">copt.de</a> 下载并安装 COPT;学术许可证免费。然后执行:</p>
@@ -1004,7 +991,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </pre></div>
 </div>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copt&quot;</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copt"</span><span class="p">}</span>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-0-0-3" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-3" name="0-3" role="tabpanel" tabindex="0"><p>从 <a class="reference external" href="https://www.mosek.com/">mosek.com</a> 下载并安装 MOSEK;学术许可证免费。然后执行:</p>
@@ -1012,18 +999,18 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </pre></div>
 </div>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mosek&quot;</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mosek"</span><span class="p">}</span>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><p>Requires an NVIDIA GPU with CUDA. Install the matching cuOpt
 wheel from <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> (e.g.
 <code class="docutils literal notranslate"><span class="pre">cuopt-cu12</span></code>).</p>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;solver_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cuopt&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PDLP&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;time_limit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cuopt"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PDLP"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tol"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"time_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1033,8 +1020,8 @@ unit commitment is enabled).</p>
 </div><div aria-labelledby="tab-0-0-5" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-5" name="0-5" role="tabpanel" tabindex="0"><p>External matrix-based solvers can register themselves via the
 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> Python entry-point group in their own
 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.&quot;prepshot.solvers&quot;]</span>
-<span class="n">my_solver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my_pkg:make_driver&quot;</span>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"prepshot.solvers"</span><span class="k">]</span>
+<span class="n">my_solver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_pkg:make_driver"</span>
 </pre></div>
 </div>
 <p>Once installed, set <code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">&quot;my_solver&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">config.json</span></code>
@@ -1052,7 +1039,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </div>
 </section>
 <section id="step-3-run-a-scenario">
-<h2>第 3 步:运行算例<a class="headerlink" href="#step-3-run-a-scenario" title="此标题的永久链接">¶</a></h2>
+<h2>第 3 步:运行算例<a class="headerlink" href="#step-3-run-a-scenario" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">examples/</span></code> 下的每个子目录都是一个自包含的算例。任选其一,进入该目录运行;参见 <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a> 对 <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> 数据集的完整动手演练。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/three_zone<span class="w">   </span><span class="c1"># or southeast_asia, thailand, thailand_pcm, pjm5, ...</span>
 python<span class="w"> </span>-m<span class="w"> </span>prepshot
@@ -1072,29 +1059,29 @@ rolling-horizon PCM).</p></li>
 <p>如要运行自定义算例,可复制 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> 作为起始模板,然后编辑 <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> 与 <code class="docutils literal notranslate"><span class="pre">config.json</span></code>。</p>
 </section>
 <section id="step-4-use-prep-shot-as-a-python-library">
-<h2>第 4 步:作为 Python 库使用 PREP-SHOT<a class="headerlink" href="#step-4-use-prep-shot-as-a-python-library" title="此标题的永久链接">¶</a></h2>
+<h2>第 4 步:作为 Python 库使用 PREP-SHOT<a class="headerlink" href="#step-4-use-prep-shot-as-a-python-library" title="Link to this heading"></a></h2>
 <p>在执行 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> 之后,可以直接从你自己的 Python 代码中导入和驱动 PREP-SHOT。最简单的入口是 <code class="docutils literal notranslate"><span class="pre">prepshot.cli.main</span></code>,它与 <code class="docutils literal notranslate"><span class="pre">prepshot</span></code> 命令行脚本等价,会在含有 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 与 <code class="docutils literal notranslate"><span class="pre">params.json</span></code> 的目录上完整执行 &quot;建模—求解—保存&quot; 全过程:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">prepshot.cli</span> <span class="kn">import</span> <span class="n">main</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
 
-<span class="n">solved</span> <span class="o">=</span> <span class="n">main</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="s2">&quot;/path/to/my/scenario&quot;</span><span class="p">)</span>
+<span class="n">solved</span> <span class="o">=</span> <span class="n">main</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="s2">"/path/to/my/scenario"</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">solved</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;PREP-SHOT did not reach optimality&quot;</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"PREP-SHOT did not reach optimality"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>如需更精细的控制——同一 Python 进程中运行多个算例、求解后查看模型、跳过默认 Excel 输出——可使用更底层的函数:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">prepshot.set_up</span> <span class="kn">import</span> <span class="n">initialize_environment</span>
-<span class="kn">from</span> <span class="nn">prepshot.model</span> <span class="kn">import</span> <span class="n">create_model</span>
-<span class="kn">from</span> <span class="nn">prepshot.solver</span> <span class="kn">import</span> <span class="n">solve_model</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.set_up</span><span class="w"> </span><span class="kn">import</span> <span class="n">initialize_environment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_model</span>
 
 <span class="n">parameters</span> <span class="o">=</span> <span class="n">initialize_environment</span><span class="p">({</span>
-    <span class="s2">&quot;filepath&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/scenario&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;config_filename&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/scenario/config.json&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;params_filename&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/scenario/params.json&quot;</span><span class="p">,</span>
+    <span class="s2">"filepath"</span><span class="p">:</span> <span class="s2">"/path/to/scenario"</span><span class="p">,</span>
+    <span class="s2">"config_filename"</span><span class="p">:</span> <span class="s2">"/path/to/scenario/config.json"</span><span class="p">,</span>
+    <span class="s2">"params_filename"</span><span class="p">:</span> <span class="s2">"/path/to/scenario/params.json"</span><span class="p">,</span>
 <span class="p">})</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">create_model</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
 <span class="n">solved</span> <span class="o">=</span> <span class="n">solve_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;objective:&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Python API 在整个 v1.x 系列保持稳定,是依赖 PREP-SHOT 的下游代码推荐使用的接口。完整的稳定性政策参见 <a class="reference internal" href="Stability.html"><span class="doc">Stability policy</span></a>。</p>
@@ -1104,20 +1091,20 @@ rolling-horizon PCM).</p></li>
 
 </div>
 </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="欢迎阅读 PREP-SHOT 文档" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Quickstart.html" class="btn btn-neutral float-right" title="Quickstart (30 minutes)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="欢迎阅读 PREP-SHOT 文档" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="Quickstart.html" class="btn btn-neutral float-right" title="Quickstart (30 minutes)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)。</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
    
 
 </footer>

@@ -1,35 +1,32 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="zh-CN" >
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>prepshot.backends.drivers.cuopt &mdash; PREP-SHOT (latest) 简体中文文档</title>
 
-      <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../../../_static/copybutton.css" type="text/css" />
-      <link rel="stylesheet" href="../../../../_static/tabs.css" type="text/css" />
-      <link rel="stylesheet" href="../../../../_static/css/algolia.css" type="text/css" />
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
-      <link rel="stylesheet" href="../../../../_static/css/custom.css?6" type="text/css" />
-    <link rel="shortcut icon" href="../../../../_static/logo.png"/>
-  <!--[if lt IE 9]>
-    <script src="../../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=c91db9e5" />
+
   
-        <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
-        <script src="../../../../_static/jquery.js"></script>
-        <script src="../../../../_static/underscore.js"></script>
-        <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../../../_static/doctools.js"></script>
-        <script src="../../../../_static/sphinx_highlight.js"></script>
-        <script src="../../../../_static/clipboard.min.js"></script>
-        <script src="../../../../_static/copybutton.js"></script>
-        <script src="../../../../_static/tabs.js"></script>
-        <script src="../../../../_static/translations.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script src="../../../../_static/js/custom.js?3"></script>
-        <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
-        <script defer="defer" src="../../../../_static/js/algolia.js"></script>
+    <link rel="shortcut icon" href="../../../../_static/logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=c1457c0d"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/translations.js?v=beaddf03"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="../../../../_static/js/custom.js?v=b087e124"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
+      <script defer="defer" src="../../../../_static/js/algolia.js?v=a196a698"></script>
     <script src="../../../../_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
   <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/_modules/prepshot/backends/drivers/cuopt.html" />
   <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/_modules/prepshot/backends/drivers/cuopt.html" />
@@ -48,20 +45,21 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-            <a href="../../../../index.html">
-            <img src="../../../../_static/SVG-03.svg" class="logo" alt="Logo"/>
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/SVG-03.svg" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                latest
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
               <p class="caption" role="heading"><span class="caption-text">快速入门</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../index.html">概述</a></li>
@@ -74,11 +72,11 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Quickstart.html">Quickstart (30 minutes)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Scenario-background">Scenario background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-1-–-Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-2-–-Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-3-–-Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-4-–-Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-5-–-Where-to-next">Step 5 – Where to next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-1----Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-2----Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-3----Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-4----Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Quickstart.html#Step-5----Where-to-next">Step 5 – Where to next</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Thailand.html">Thailand (single-zone, CEM)</a><ul>
@@ -176,7 +174,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#4.-Validation-against-PowNet’s-published-output">4. Validation against PowNet’s published output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#4.-Validation-against-PowNet's-published-output">4. Validation against PowNet’s published output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#5.-Notes-and-caveats">5. Notes and caveats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Cambodia.html#See-also">See also</a></li>
 </ul>
@@ -605,86 +603,92 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Changelog.html">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-29-0-december-24-2026">Version 1.29.0 - December 24, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#performance-numerical-conditioning">Performance &amp; Numerical Conditioning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id2">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id3">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id2">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id3">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id4">Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id4">Why</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id5">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id7">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id8">Notes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id7">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id8">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id9">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id9">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id10">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id11">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id10">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id11">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id12">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id12">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id14">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id13">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id14">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id15">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id16">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id15">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id17">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id16">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id17">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id18">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id18">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id19">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id20">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id19">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id20">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id21">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id21">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id22">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id23">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id22">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id24">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id23">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id24">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id25">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id25">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id26">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id27">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id28">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id27">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id29">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id28">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id30">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id29">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id30">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id31">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id31">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id32">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id33">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -695,91 +699,91 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id32">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id34">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id33">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id34">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id36">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id35">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id36">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id38">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id37">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id38">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id40">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id39">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id40">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id42">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id41">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id42">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id43">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id43">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id44">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id45">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id44">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id45">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id46">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id47">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id46">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id48">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id47">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id48">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id49">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id49">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id50">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id51">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id50">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id51">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id52">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id52">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id53">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id54">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id54">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id56">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id55">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id56">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id57">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id57">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id58">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id59">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id58">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id60">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id59">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id60">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id61">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id61">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id62">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id63">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id62">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id64">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id64">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id66">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id65">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id66">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id67">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id67">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id68">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id69">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id68">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id70">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -789,60 +793,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id69">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id70">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id71">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id71">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id72">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id73">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id72">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id74">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id73">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id75">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id74">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id76">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id75">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id76">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id77">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id77">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id78">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id79">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id78">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id79">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id80">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id80">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id81">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id82">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id82">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id84">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id83">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id84">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id85">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id85">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id86">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id87">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id87">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id89">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id88">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id89">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id90">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id90">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id91">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id92">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id91">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id92">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id93">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id93">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id94">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#id95">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -875,19 +879,19 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../../../index.html">PREP-SHOT</a>
       </nav>
 
       <div class="wy-nav-content">
         <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+          <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
 <li>
 	<ul class="wy-breadcrumbs">
 		
-      <li><a href="../../../../index.html" class="icon icon-home"></a></li>
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">模块代码</a></li>
           <li class="breadcrumb-item"><a href="../../backends.html">prepshot.backends</a></li>
           <li class="breadcrumb-item"><a href="../drivers.html">prepshot.backends.drivers</a></li>
@@ -933,84 +937,88 @@
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;NVIDIA cuOpt GPU LP/MILP matrix solver driver.</span>
+<span class="sd">"""NVIDIA cuOpt GPU LP/MILP matrix solver driver.</span>
 
 <span class="sd">Supports LP (PDLP, Barrier, DualSimplex, Concurrent) and MILP through</span>
 <span class="sd">``cuopt.linear_programming`` with lazy imports so CPU-only installs remain</span>
 <span class="sd">lightweight.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span> <span class="nn">time</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">FrozenSet</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">FrozenSet</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span> <span class="nn">prepshot.backends.problem</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.backends.problem</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">MatrixProblem</span><span class="p">,</span>
     <span class="n">SolveResult</span><span class="p">,</span>
     <span class="n">TerminationStatus</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">_METHOD_NAMES</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;concurrent&quot;</span><span class="p">:</span> <span class="s2">&quot;Concurrent&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;pdlp&quot;</span><span class="p">:</span> <span class="s2">&quot;PDLP&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dualsimplex&quot;</span><span class="p">:</span> <span class="s2">&quot;DualSimplex&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dual_simplex&quot;</span><span class="p">:</span> <span class="s2">&quot;DualSimplex&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;simplex&quot;</span><span class="p">:</span> <span class="s2">&quot;DualSimplex&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;barrier&quot;</span><span class="p">:</span> <span class="s2">&quot;Barrier&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ipm&quot;</span><span class="p">:</span> <span class="s2">&quot;Barrier&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;unset&quot;</span><span class="p">:</span> <span class="s2">&quot;Unset&quot;</span><span class="p">,</span>
+    <span class="s2">"concurrent"</span><span class="p">:</span> <span class="s2">"Concurrent"</span><span class="p">,</span>
+    <span class="s2">"pdlp"</span><span class="p">:</span> <span class="s2">"PDLP"</span><span class="p">,</span>
+    <span class="s2">"dualsimplex"</span><span class="p">:</span> <span class="s2">"DualSimplex"</span><span class="p">,</span>
+    <span class="s2">"dual_simplex"</span><span class="p">:</span> <span class="s2">"DualSimplex"</span><span class="p">,</span>
+    <span class="s2">"simplex"</span><span class="p">:</span> <span class="s2">"DualSimplex"</span><span class="p">,</span>
+    <span class="s2">"barrier"</span><span class="p">:</span> <span class="s2">"Barrier"</span><span class="p">,</span>
+    <span class="s2">"ipm"</span><span class="p">:</span> <span class="s2">"Barrier"</span><span class="p">,</span>
+    <span class="s2">"unset"</span><span class="p">:</span> <span class="s2">"Unset"</span><span class="p">,</span>
 <span class="p">}</span>
 
 
-<span class="k">def</span> <span class="nf">_map_cuopt_status</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TerminationStatus</span><span class="p">:</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">reason</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;optimal&quot;</span><span class="p">,</span> <span class="s2">&quot;lpterminationstatus.optimal&quot;</span><span class="p">,</span> <span class="s2">&quot;mipterminationstatus.optimal&quot;</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_map_cuopt_status</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TerminationStatus</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">reason</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"optimal"</span><span class="p">,</span> <span class="s2">"lpterminationstatus.optimal"</span><span class="p">,</span> <span class="s2">"mipterminationstatus.optimal"</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">OPTIMAL</span>
-    <span class="k">if</span> <span class="s2">&quot;optimal&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">and</span> <span class="s2">&quot;sub&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">and</span> <span class="s2">&quot;infeasible&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"optimal"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">and</span> <span class="s2">"sub"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">and</span> <span class="s2">"infeasible"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">OPTIMAL</span>
-    <span class="k">if</span> <span class="s2">&quot;primalinfeasible&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;infeasible&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s2">&quot;unbounded&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;dual&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"primalinfeasible"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"infeasible"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"unbounded"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"dual"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">INFEASIBLE_OR_UNBOUNDED</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">INFEASIBLE</span>
-    <span class="k">if</span> <span class="s2">&quot;dualinfeasible&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;unbounded&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"dualinfeasible"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"unbounded"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">DUAL_INFEASIBLE</span>
-    <span class="k">if</span> <span class="s2">&quot;timelimit&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;time_limit&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"timelimit"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"time_limit"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">TIME_LIMIT</span>
-    <span class="k">if</span> <span class="s2">&quot;iterationlimit&quot;</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;iteration_limit&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"iterationlimit"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"iteration_limit"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">ITERATION_LIMIT</span>
-    <span class="k">if</span> <span class="s2">&quot;numerical&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"numerical"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">NUMERICAL_ERROR</span>
     <span class="k">return</span> <span class="n">TerminationStatus</span><span class="o">.</span><span class="n">OTHER_ERROR</span>
 
 
-<span class="k">def</span> <span class="nf">_resolve_cuopt_method</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">solver_settings_mod</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_cuopt_method</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">solver_settings_mod</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span>
-    <span class="n">enum_cls</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">solver_settings_mod</span><span class="p">,</span> <span class="s2">&quot;SolverMethod&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">enum_cls</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">solver_settings_mod</span><span class="p">,</span> <span class="s2">"SolverMethod"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">enum_cls</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">value</span>
     <span class="n">attr</span> <span class="o">=</span> <span class="n">_METHOD_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">enum_cls</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">enum_cls</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;Unsupported cuOpt method: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">. &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;Expected one of Concurrent, PDLP, DualSimplex, Barrier.&quot;</span>
+        <span class="sa">f</span><span class="s2">"Unsupported cuOpt method: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">. "</span>
+        <span class="sa">f</span><span class="s2">"Expected one of Concurrent, PDLP, DualSimplex, Barrier."</span>
     <span class="p">)</span>
 
 
-<div class="viewcode-block" id="CuOptDriver"><a class="viewcode-back" href="../../../../api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver">[文档]</a><span class="k">class</span> <span class="nc">CuOptDriver</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Solve canonical CSR LP/MILP problems on NVIDIA GPUs via ``cuOpt``.&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="CuOptDriver">
+<a class="viewcode-back" href="../../../../api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver">[文档]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CuOptDriver</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Solve canonical CSR LP/MILP problems on NVIDIA GPUs via ``cuOpt``."""</span>
 
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cuopt&quot;</span>
-    <span class="n">capabilities</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;lp&quot;</span><span class="p">,</span> <span class="s2">&quot;milp&quot;</span><span class="p">,</span> <span class="s2">&quot;duals&quot;</span><span class="p">,</span> <span class="s2">&quot;warm_start&quot;</span><span class="p">})</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cuopt"</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"lp"</span><span class="p">,</span> <span class="s2">"milp"</span><span class="p">,</span> <span class="s2">"duals"</span><span class="p">,</span> <span class="s2">"warm_start"</span><span class="p">})</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solver_path</span> <span class="o">=</span> <span class="n">solver_path</span>
 
-<div class="viewcode-block" id="CuOptDriver.solve"><a class="viewcode-back" href="../../../../api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver.solve">[文档]</a>    <span class="k">def</span> <span class="nf">solve</span><span class="p">(</span>
+<div class="viewcode-block" id="CuOptDriver.solve">
+<a class="viewcode-back" href="../../../../api/prepshot.backends.drivers.html#prepshot.backends.drivers.cuopt.CuOptDriver.solve">[文档]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">problem</span><span class="p">:</span> <span class="n">MatrixProblem</span><span class="p">,</span>
         <span class="n">options</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
@@ -1019,16 +1027,16 @@
         <span class="n">warm_start</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SolveResult</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="kn">from</span> <span class="nn">cuopt.linear_programming</span> <span class="kn">import</span> <span class="p">(</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">cuopt.linear_programming</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
                 <span class="n">data_model</span><span class="p">,</span>
                 <span class="n">solver</span><span class="p">,</span>
                 <span class="n">solver_settings</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-                <span class="s2">&quot;The &#39;cuopt&#39; driver requires NVIDIA cuOpt. &quot;</span>
-                <span class="s2">&quot;Install the matching CUDA wheel (e.g. `pip install cuopt-cu12`).&quot;</span>
-            <span class="p">)</span> <span class="kn">from</span> <span class="nn">exc</span>
+                <span class="s2">"The 'cuopt' driver requires NVIDIA cuOpt. "</span>
+                <span class="s2">"Install the matching CUDA wheel (e.g. `pip install cuopt-cu12`)."</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
         <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
         <span class="n">A</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">A</span>
@@ -1044,21 +1052,21 @@
         <span class="n">dm</span><span class="o">.</span><span class="n">set_objective_offset</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">obj_offset</span><span class="p">)</span>
         <span class="n">dm</span><span class="o">.</span><span class="n">set_variable_lower_bounds</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">l</span><span class="p">)</span>
         <span class="n">dm</span><span class="o">.</span><span class="n">set_variable_upper_bounds</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">u</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">sense</span> <span class="o">==</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">sense</span> <span class="o">==</span> <span class="s2">"max"</span><span class="p">:</span>
             <span class="n">dm</span><span class="o">.</span><span class="n">set_maximize</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">is_mip</span> <span class="ow">and</span> <span class="n">problem</span><span class="o">.</span><span class="n">is_integer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">var_types</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">)</span>
+            <span class="n">var_types</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">)</span>
             <span class="n">dm</span><span class="o">.</span><span class="n">set_variable_types</span><span class="p">(</span><span class="n">var_types</span><span class="p">)</span>
 
-        <span class="n">use_warm_start</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;warm_start&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="n">use_warm_start</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"warm_start"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">use_warm_start</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">problem</span><span class="o">.</span><span class="n">is_mip</span> <span class="ow">and</span> <span class="n">warm_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">warm_start</span>
             <span class="k">if</span> <span class="p">(</span>
                 <span class="n">x0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                 <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span> <span class="o">==</span> <span class="n">problem</span><span class="o">.</span><span class="n">n</span>
                 <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span>
-                <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="s2">&quot;set_initial_primal_solution&quot;</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="s2">"set_initial_primal_solution"</span><span class="p">)</span>
             <span class="p">):</span>
                 <span class="n">dm</span><span class="o">.</span><span class="n">set_initial_primal_solution</span><span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -1067,39 +1075,39 @@
                 <span class="n">y0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                 <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span> <span class="o">==</span> <span class="n">problem</span><span class="o">.</span><span class="n">m</span>
                 <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y0</span><span class="p">))</span>
-                <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="s2">&quot;set_initial_dual_solution&quot;</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="s2">"set_initial_dual_solution"</span><span class="p">)</span>
             <span class="p">):</span>
                 <span class="n">dm</span><span class="o">.</span><span class="n">set_initial_dual_solution</span><span class="p">(</span>
                     <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
                 <span class="p">)</span>
 
         <span class="n">ss</span> <span class="o">=</span> <span class="n">solver_settings</span><span class="o">.</span><span class="n">SolverSettings</span><span class="p">()</span>
-        <span class="k">if</span> <span class="s2">&quot;log_to_console&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
-            <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;log_to_console&quot;</span><span class="p">,</span> <span class="ow">not</span> <span class="n">silent</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"log_to_console"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"log_to_console"</span><span class="p">,</span> <span class="ow">not</span> <span class="n">silent</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;warm_start&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"warm_start"</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;tol&quot;</span><span class="p">,</span> <span class="s2">&quot;optimality_tolerance&quot;</span><span class="p">):</span>
-                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ss</span><span class="p">,</span> <span class="s2">&quot;set_optimality_tolerance&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tol"</span><span class="p">,</span> <span class="s2">"optimality_tolerance"</span><span class="p">):</span>
+                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ss</span><span class="p">,</span> <span class="s2">"set_optimality_tolerance"</span><span class="p">):</span>
                     <span class="n">ss</span><span class="o">.</span><span class="n">set_optimality_tolerance</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;absolute_primal_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;relative_primal_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;absolute_dual_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;relative_dual_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;absolute_gap_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;relative_gap_tolerance&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;method&quot;</span><span class="p">:</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"absolute_primal_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"relative_primal_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"absolute_dual_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"relative_dual_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"absolute_gap_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                    <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"relative_gap_tolerance"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"method"</span><span class="p">:</span>
                 <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span>
-                    <span class="s2">&quot;method&quot;</span><span class="p">,</span> <span class="n">_resolve_cuopt_method</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">solver_settings</span><span class="p">)</span>
+                    <span class="s2">"method"</span><span class="p">,</span> <span class="n">_resolve_cuopt_method</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">solver_settings</span><span class="p">)</span>
                 <span class="p">)</span>
-            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;mip_rel_gap&quot;</span><span class="p">:</span>
-                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;mip_relative_gap&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;threads&quot;</span><span class="p">:</span>
-                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;num_cpu_threads&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;max_iters&quot;</span><span class="p">:</span>
-                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">&quot;iteration_limit&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"mip_rel_gap"</span><span class="p">:</span>
+                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"mip_relative_gap"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"threads"</span><span class="p">:</span>
+                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"num_cpu_threads"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"max_iters"</span><span class="p">:</span>
+                <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="s2">"iteration_limit"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">ss</span><span class="o">.</span><span class="n">set_parameter</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
@@ -1121,7 +1129,7 @@
             <span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Always derive objective from (c^T x + obj_offset) when primal x is</span>
-        <span class="c1"># available: cuOpt 26.04 Barrier&#39;s get_primal_objective() omits</span>
+        <span class="c1"># available: cuOpt 26.04 Barrier's get_primal_objective() omits</span>
         <span class="c1"># obj_offset, whereas evaluating directly matches PoI across all modes.</span>
         <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">objective</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">c</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">problem</span><span class="o">.</span><span class="n">obj_offset</span><span class="p">)</span>
@@ -1141,9 +1149,9 @@
 
         <span class="n">info</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">attr_name</span><span class="p">,</span> <span class="n">info_key</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">&quot;get_solve_time&quot;</span><span class="p">,</span> <span class="s2">&quot;solver_time&quot;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;get_lp_stats&quot;</span><span class="p">,</span> <span class="s2">&quot;lp_stats&quot;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;get_milp_stats&quot;</span><span class="p">,</span> <span class="s2">&quot;milp_stats&quot;</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"get_solve_time"</span><span class="p">,</span> <span class="s2">"solver_time"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"get_lp_stats"</span><span class="p">,</span> <span class="s2">"lp_stats"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"get_milp_stats"</span><span class="p">,</span> <span class="s2">"milp_stats"</span><span class="p">),</span>
         <span class="p">):</span>
             <span class="n">getter</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sol</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">getter</span><span class="p">):</span>
@@ -1158,9 +1166,11 @@
             <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span>
             <span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span>
             <span class="n">wall_time</span><span class="o">=</span><span class="n">wall</span><span class="p">,</span>
-            <span class="n">raw_status</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">raw_reason</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_reason</span><span class="p">)),</span>
+            <span class="n">raw_status</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">raw_reason</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_reason</span><span class="p">)),</span>
             <span class="n">info</span><span class="o">=</span><span class="n">info</span><span class="p">,</span>
-        <span class="p">)</span></div></div>
+        <span class="p">)</span></div>
+</div>
+
 </pre></div>
 
 </div>
@@ -1170,12 +1180,12 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)。</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
    
 
 </footer>

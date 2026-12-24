@@ -3,6 +3,83 @@ Changelog
 
 Here, you'll find notable changes for each version of PREP-SHOT.
 
+Version 1.29.0 - December 24, 2026
+----------------------------------
+
+Large-scale 8,760-hour numerical conditioning and modeling speedups,
+``base_year`` NPV discounting with direct stage public-debt budgets,
+comprehensive P0 bug fixes across N-1 DC-OPF, PCM, hydropower, and input
+loading, plus multi-module physical consistency across UC, reserves, and
+piecewise heat-rate CO2 accounting.
+
+Added
++++++
+
+* **Configurable NPV discounting reference year (``general_parameters.base_year``):**
+  Supports discounting all cost factors (``inv_factor``,
+  ``trans_inv_factor``, ``fix_factor``, ``var_factor``) to a reference
+  year ``<= min(year)`` while keeping backward-compatible default
+  ``min(year)``. Public-debt caps in ``finance.py`` now apply directly
+  as per-stage totals without automatic stage-length scaling.
+* **Optional Excel export toggle (``general_parameters.save_excel``):**
+  Defaults to ``true``; setting ``false`` skips multi-minute ``.xlsx``
+  writes on large 8,760-hour runs while still writing NetCDF outputs.
+
+Performance & Numerical Conditioning
+++++++++++++++++++++++++++++++++++++
+
+* **Default internal unit scaling & 3-level CO2 sparse tree:** Scaled
+  ``model.storage_reservoir`` to :math:`\\text{Mm}^3` (``1e6``),
+  emission-cap / offset-cap rows to ``ktCO2`` (``1e3``) with a 3-level
+  daily -> monthly -> annual sparse reduction tree when modeling
+  ``> 48`` time steps, and public-debt caps to ``MUSD`` (``1e6``), while
+  keeping all external CSV/NetCDF outputs and expressions in physical
+  units.
+* **Eliminated :math:`O(N^2)` model-build bottlenecks:** Replaced all
+  ``tupledict.select()`` linear scans in ``cost.py``, ``co2.py``, and
+  ``finance.py`` with direct indexed sums, short-circuited zero-cost /
+  zero-emission / zero-price expressions, vectorized ``head_iteration.py``
+  lookups with NumPy arrays, and skipped redundant infinite/zero hydro
+  bounds (also fixing HiGHS 1.15+ errors on infinite RHS).
+* **Sparse 6-D reserves & ``cap_newtech``:** Built ``model.reserve`` and
+  ``model.cap_newtech`` sparsely over active eligible tuples instead of
+  dense zero-locked variables and equality rows (reducing 472-bus PCM
+  reserve variables by >5,000x).
+
+Fixed
++++++
+
+* **N-1 security-constrained DC-OPF (``is_n1_secure=True``):** Sparsified
+  ``dc_flow_cons``, ``trans_export_c``, ``dc_flow_c_cons``,
+  ``dc_cap_c_cons``, and ``demand_balance_c_rule`` over ``active_lines``
+  and neighbour lists, fixing ``KeyError`` crashes on sparse networks.
+* **Optional CSV scalar-default closure aliasing:** Early-bound default
+  scalars in ``load_data.load_excel_data`` so multiple missing optional
+  CSVs retain independent defaults.
+* **PCM rolling-horizon dispatch:** Locked ``cap_newline`` in
+  ``_lock_no_expansion``; defaulted ``run_pcm`` / CLI ``horizon_h`` and
+  ``step_h`` to ``None`` so ``config.json`` ``pcm_parameters`` take
+  effect; carried forward ``prior_outflow`` and ``prior_uc_*`` across
+  windows when lookback exceeds ``step_h``; and clamped hydro storage
+  against finite time-indexed bounds without ``NaN`` or artificial 0.1%
+  margins.
+* **Zero-price hydro water conservation:** Pinned ``model.withdraw`` to
+  ``ub=0`` (and omitted it from water balance) when ``price <= 0`` so
+  inflow cannot evaporate through an unpriced sink.
+* **Multi-module physics & reproducibility:** Bound UC online / min-down
+  limits to linear ``model.cap_existing`` (capturing retirements and new
+  builds) and scaled ``min_up`` / ``min_down`` by ``ceil(hours / dt)``;
+  gated UC spinning/regulation-up reserves on online capacity and
+  downward headroom on ``online * unit_size * p_min_pu``; weighted
+  piecewise heat-rate CO2 emissions by segment heat-rate multipliers;
+  sorted ``data_store["zone"]`` deterministically; avoided mutating
+  ``new_waterhead`` in ``compute_error``; and rejected non-positive
+  ``discount_rate`` in ``calc_inv_cost_factor``.
+* **Docs & security:** Upgraded ``doc/requirements.txt`` (clearing all 5
+  Dependabot alerts on ``setuptools`` and ``pygments``) and consolidated
+  ``.github/workflows/static.yml`` into a single atomic ``gh-pages``
+  deployment.
+
 Version 1.28.0 - December 21, 2026
 ----------------------------------
 

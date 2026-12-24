@@ -1,43 +1,46 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="zh-CN" >
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="utils" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="api/prepshot.utils.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
 <meta property="og:description" content="This module contains utility functions for the model. Here, we determine factors to covert future value to present value for costs and benefits. To account for the variable factor, fixed factor, an..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="_images/social_previews/summary_api_prepshot.utils_d330d424.png" />
+<meta property="og:image:alt" content="This module contains utility functions for the model. Here, we determine factors to covert future value to present value for costs and benefits. To account for the variable factor, fixed factor, an..." />
 <meta name="description" content="This module contains utility functions for the model. Here, we determine factors to covert future value to present value for costs and benefits. To account for the variable factor, fixed factor, an..." />
+<meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>utils &mdash; PREP-SHOT (latest) 简体中文文档</title>
 
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/tabs.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/algolia.css" type="text/css" />
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/custom.css?6" type="text/css" />
-    <link rel="shortcut icon" href="../_static/logo.png"/>
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c91db9e5" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/clipboard.min.js"></script>
-        <script src="../_static/copybutton.js"></script>
-        <script src="../_static/translations.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-        <script defer="defer" src="../_static/es5/tex-chtml.js"></script>
-        <script src="../_static/js/custom.js?3"></script>
-        <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
-        <script defer="defer" src="../_static/js/algolia.js"></script>
+    <link rel="shortcut icon" href="../_static/logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1457c0d"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../_static/es5/tex-chtml.js?v=3533191a"></script>
+      <script src="../_static/js/custom.js?v=b087e124"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js"></script>
+      <script defer="defer" src="../_static/js/algolia.js?v=a196a698"></script>
     <script src="../_static/js/theme.js"></script><meta name="theme-color" content="#3d8fcc">
   <link rel="alternate" hreflang="en" href="https://prep-next.github.io/PREP-SHOT/en/latest/api/prepshot.utils.html" />
   <link rel="alternate" hreflang="zh-cn" href="https://prep-next.github.io/PREP-SHOT/zh_CN/latest/api/prepshot.utils.html" />
@@ -58,20 +61,21 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-            <a href="../index.html">
-            <img src="../_static/SVG-03.svg" class="logo" alt="Logo"/>
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/SVG-03.svg" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                latest
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
               <p class="caption" role="heading"><span class="caption-text">快速入门</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../index.html">概述</a></li>
@@ -84,11 +88,11 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Quickstart.html">Quickstart (30 minutes)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Scenario-background">Scenario background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-1-–-Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-2-–-Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-3-–-Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-4-–-Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-5-–-Where-to-next">Step 5 – Where to next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-1----Install-(5-minutes)">Step 1 – Install (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-2----Solve-the-shipped-example-(5-minutes)">Step 2 – Solve the shipped example (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-3----Open-the-results-(10-minutes)">Step 3 – Open the results (10 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-4----Change-one-input-and-re-solve-(5-minutes)">Step 4 – Change one input and re-solve (5 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Quickstart.html#Step-5----Where-to-next">Step 5 – Where to next</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
@@ -186,7 +190,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#1.-Data-sources-and-references">1. Data sources and references</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#2.-Inventory-and-load-profile">2. Inventory and load profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#3.-Run-full-year-PCM">3. Run full-year PCM</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#4.-Validation-against-PowNet’s-published-output">4. Validation against PowNet’s published output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#4.-Validation-against-PowNet's-published-output">4. Validation against PowNet’s published output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#5.-Notes-and-caveats">5. Notes and caveats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Cambodia.html#See-also">See also</a></li>
 </ul>
@@ -615,86 +619,92 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-29-0-december-24-2026">Version 1.29.0 - December 24, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-numerical-conditioning">Performance &amp; Numerical Conditioning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-28-0-december-21-2026">Version 1.28.0 - December 21, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-27-0-may-8-2026">Version 1.27.0 - May 8, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#notes">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-26-0-may-8-2026">Version 1.26.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id2">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id3">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id4">Why</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id5">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id6">Notes</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-25-0-may-8-2026">Version 1.25.0 - May 8, 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Notes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-24-0-may-8-2026">Version 1.24.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id7">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id8">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id9">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-23-0-may-8-2026">Version 1.23.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id10">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id11">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id12">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-22-0-may-8-2026">Version 1.22.0 - May 8, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id13">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id14">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id15">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-21-0-may-7-2026">Version 1.21.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id16">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id17">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id18">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#caveats">Caveats</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-20-0-may-7-2026">Version 1.20.0 - May 7, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id19">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id20">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id21">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance">Performance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id22">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-1-may-6-2026">Version 1.19.1 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id23">Why</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id24">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id25">Why</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-19-0-may-6-2026">Version 1.19.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id26">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-heat-rate-curves-shipped">Default heat-rate curves shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#per-example-wiring">Per-example wiring</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#regression">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-18-0-may-6-2026">Version 1.18.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id27">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#implementation-notes">Implementation notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id28">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#verified">Verified</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-17-0-may-6-2026">Version 1.17.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id29">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id30">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Verified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id31">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Verified</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations">Known limitations</a></li>
 </ul>
 </li>
@@ -705,91 +715,91 @@
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#output">Output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#eligibility-defaults-shipped">Eligibility defaults shipped</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#default-requirement-values">Default requirement values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id32">Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Regression</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-15-0-may-6-2026">Version 1.15.0 - May 6, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id33">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id34">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#performance-notes">Performance notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-1-may-5-2026">Version 1.14.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id35">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id36">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Known limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-14-0-may-5-2026">Version 1.14.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id37">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id38">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#known-limitations-v1-14-0-alpha">Known limitations (v1.14.0 alpha)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-13-0-may-5-2026">Version 1.13.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id39">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id40">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-12-0-may-5-2026">Version 1.12.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id41">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id42">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id43">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-1-may-5-2026">Version 1.11.1 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id44">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id45">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#removed">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id46">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-11-0-may-5-2026">Version 1.11.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id47">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id48">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id49">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-10-0-may-5-2026">Version 1.10.0 - May 5, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id50">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id51">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id52">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-1-may-3-2026">Version 1.9.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id53">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id54">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-9-0-may-3-2026">Version 1.9.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id55">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id56">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id57">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-1-may-3-2026">Version 1.8.1 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id58">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-8-0-may-3-2026">Version 1.8.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id59">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id60">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id61">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-7-0-may-3-2026">Version 1.7.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id62">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id63">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id64">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-6-0-may-3-2026">Version 1.6.0 - May 3, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id65">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id66">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id67">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-5-0-may-2-2026">Version 1.5.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id68">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#changed-breaking">Changed (Breaking)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#annotation-columns">Annotation columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#column-renames-for-clarity">Column renames for clarity</a></li>
@@ -799,60 +809,60 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-4-0-may-2-2026">Version 1.4.0 - May 2, 2026</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#why-long-format">Why long-format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id69">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id70">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id71">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-2-may-2-2026">Version 1.3.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id72">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-1-may-2-2026">Version 1.3.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id73">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#tested-with">Tested with</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id74">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-3-0-may-2-2026">Version 1.3.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id75">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id76">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id77">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Removed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-2-0-may-2-2026">Version 1.2.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id78">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id79">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Migration notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id80">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Migration notes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-2-may-2-2026">Version 1.1.2 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id81">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id82">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-1-may-2-2026">Version 1.1.1 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id83">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id84">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id85">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-1-0-may-2-2026">Version 1.1.0 - May 2, 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id86">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id87">Changed (Breaking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Changed (Breaking)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-1-0-jul-21-2025">Version 1.0 - Jul 21, 2025</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-2-jul-22-2024">Version 0.1.2 - Jul 22, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id88">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id89">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id90">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../Changelog.html#version-0-1-1-jul-11-2024">Version 0.1.1 - Jul 11, 2024</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id91">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id92">Fixed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id93">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id94">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Changelog.html#id95">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Changelog.html#deprecated">Deprecated</a></li>
 </ul>
 </li>
@@ -885,19 +895,19 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../index.html">PREP-SHOT</a>
       </nav>
 
       <div class="wy-nav-content">
         <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+          <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
 <li>
 	<ul class="wy-breadcrumbs">
 		
-      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="prepshot.html">API Reference</a></li>
       <li class="breadcrumb-item active">utils</li>
 	</ul>
@@ -908,7 +918,7 @@
 	<ul>
 		
       <li class="wy-breadcrumbs-aside">
-              <a href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/api/prepshot.utils.rst" class="fa fa-github"> Edit on GitHub</a>
+              <a href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/doc/source/api/prepshot.utils.rst" class="fa fa-github"> 在 GitHub 上编辑</a>
       </li>
 	</ul>
 
@@ -938,32 +948,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
 <div itemprop="articleBody">
   
-  
-<style>
-/* CSS overrides for sphinx_rtd_theme */
-
-/* 24px margin */
-.nbinput.nblast.container,
-.nboutput.nblast.container {
-    margin-bottom: 19px;  /* padding has already 5px */
-}
-
-/* ... except between code cells! */
-.nblast.container + .nbinput.container {
-    margin-top: -19px;
-}
-
-.admonition > p:before {
-    margin-right: 4px;  /* make room for the exclamation icon */
-}
-
-/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
-.math {
-    text-align: unset;
-}
-</style>
-<section id="module-prepshot.utils">
-<span id="utils"></span><h1>utils<a class="headerlink" href="#module-prepshot.utils" title="此标题的永久链接">¶</a></h1>
+  <section id="module-prepshot.utils">
+<span id="utils"></span><h1>utils<a class="headerlink" href="#module-prepshot.utils" title="Link to this heading"></a></h1>
 <p>This module contains utility functions for the model.</p>
 <p>Here, we determine factors to covert future value to present value for costs
 and benefits. To account for the variable factor, fixed factor, and capital
@@ -975,7 +961,8 @@ assumed to be equal to the cost of the last modelled year preceding them.
 This allows for consistent comparison across different time periods and
 technologies.</p>
 <p><strong>Variable Factor</strong></p>
-<a class="reference internal image-reference" href="../_images/varcost.png"><img alt="Calculation of variable costs" class="align-center" src="../_images/varcost.png" style="width: 278px;" /></a>
+<a class="reference internal image-reference" href="../_images/varcost.png"><img alt="Calculation of variable costs" class="align-center" src="../_images/varcost.png" style="width: 278px;" />
+</a>
 <p>Given the following:</p>
 <ul class="simple">
 <li><p>Variable cost of modeled year: <span class="math notranslate nohighlight">\(B\)</span></p></li>
@@ -1000,7 +987,8 @@ k_{y} &amp;= y_\text{periods}
 <div class="math notranslate nohighlight">
 \[\text{factor}_{y}^\text{fix} = \text{factor}_{y}^\text{var}\]</div>
 <p><strong>Investment Factor</strong></p>
-<a class="reference internal image-reference" href="../_images/invcost.png"><img alt="Calculation of investment costs" class="align-center" src="../_images/invcost.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/invcost.png"><img alt="Calculation of investment costs" class="align-center" src="../_images/invcost.png" style="width: 400px;" />
+</a>
 <p>Given the following:</p>
 <ul class="simple">
 <li><p>Weighted Average Cost of Capital
@@ -1033,11 +1021,11 @@ horizon are summed:</p>
   \times \frac{1 - (1 + r)^{-\min(n, k)}}{r (1 + r)^{m - 1}}
 \end{align}</div><dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.calc_cost_factor">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_cost_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">discount_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeled_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_modeled_year</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_cost_factor"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_cost_factor" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_cost_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">discount_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeled_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_modeled_year</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_cost_factor"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_cost_factor" title="Link to this definition"></a></dt>
 <dd><p>Compute the variable and fixed cost factor while considering the
 multi-stage planning horizon.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>discount_rate</strong> (<em>float</em>) -- The discount rate to apply.</p></li>
 <li><p><strong>modeled_year</strong> (<em>int</em>) -- The year in which the cost occurs.</p></li>
@@ -1048,13 +1036,13 @@ discounted to this year.</p></li>
 and modeled_year and next_modeled_year is calculated.</p></li>
 </ul>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>The computed cost factor.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
 </dd>
-<dt class="field-even">抛出</dt>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> -- If <code class="docutils literal notranslate"><span class="pre">next_modeled_year</span> <span class="pre">&lt;=</span> <span class="pre">modeled_year</span></code> or
     <code class="docutils literal notranslate"><span class="pre">modeled_year</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>.</p>
 </dd>
@@ -1071,14 +1059,14 @@ year = 2020, compute present value in 2020 of the cost incurred in
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.calc_interest_rate">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_interest_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">public_debt_ratio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">private_debt_ratio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_public_debt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_private_equity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_private_debt</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_interest_rate"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_interest_rate" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_interest_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">public_debt_ratio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">private_debt_ratio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_public_debt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_private_equity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost_of_private_debt</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_interest_rate"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_interest_rate" title="Link to this definition"></a></dt>
 <dd><p>Weighted-average cost of capital for a single project.</p>
 <p>Combines public-debt, private-debt and equity tranches into a
 single project-level interest rate that the investment cost factor
 uses to discount construction outlays. Equity ratio is the
 residual <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">public_debt_ratio</span> <span class="pre">-</span> <span class="pre">private_debt_ratio</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>public_debt_ratio</strong> (<em>float</em>) -- Share of project capital financed by public debt, in [0, 1].</p></li>
 <li><p><strong>private_debt_ratio</strong> (<em>float</em>) -- Share financed by private debt, in [0, 1].</p></li>
@@ -1087,13 +1075,13 @@ residual <code class="docutils literal notranslate"><span class="pre">1</span> <
 <li><p><strong>cost_of_private_debt</strong> (<em>float</em>) -- Annual interest rate on the private-debt tranche.</p></li>
 </ul>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>Weighted-average interest rate for the project.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
 </dd>
-<dt class="field-even">抛出</dt>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> -- If any of the three ratios is negative or their sum exceeds 1.</p>
 </dd>
 </dl>
@@ -1101,12 +1089,12 @@ residual <code class="docutils literal notranslate"><span class="pre">1</span> <
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.calc_inv_cost_factor">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_inv_cost_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dep_period</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interest_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_built</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">discount_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_inv_cost_factor"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_inv_cost_factor" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_inv_cost_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dep_period</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interest_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_built</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">discount_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_inv_cost_factor"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_inv_cost_factor" title="Link to this definition"></a></dt>
 <dd><p>Compute the investment cost factor. When the depreciation period is
 greater than the planning horizon, the investment cost factor is calculated
 by only considering the period within the planning horizon.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dep_period</strong> (<em>int</em>) -- Depreciation period, in years, i.e., lifetime of the infrastructure.</p></li>
 <li><p><strong>interest_rate</strong> (<em>float</em>) -- Interest rate.</p></li>
@@ -1117,13 +1105,13 @@ configured, otherwise the first modeled year).</p></li>
 <li><p><strong>year_max</strong> (<em>int</em>) -- Maximum year, i.e., the last year of the planning horizon.</p></li>
 </ul>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>Investment cost factor.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
 </dd>
-<dt class="field-even">抛出</dt>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> -- If <code class="docutils literal notranslate"><span class="pre">year_max</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>, <code class="docutils literal notranslate"><span class="pre">year_max</span> <span class="pre">&lt;</span> <span class="pre">year_built</span></code>, or
     <code class="docutils literal notranslate"><span class="pre">year_built</span> <span class="pre">&lt;</span> <span class="pre">year_min</span></code>.</p>
 </dd>
@@ -1146,7 +1134,7 @@ for the same scenario:</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.calc_period_lengths">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_period_lengths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">years</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_period_lengths"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_period_lengths" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">calc_period_lengths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">years</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#calc_period_lengths"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.calc_period_lengths" title="Link to this definition"></a></dt>
 <dd><p>Compute the length (in years) represented by each modeled year.</p>
 <p>Each modeled year <code class="docutils literal notranslate"><span class="pre">y</span></code> represents the forward interval
 <code class="docutils literal notranslate"><span class="pre">[y,</span> <span class="pre">next_modeled_year)</span></code>, matching <code class="docutils literal notranslate"><span class="pre">calc_cost_factor</span></code>; the final
@@ -1154,13 +1142,13 @@ modeled year represents 1 year. Supports both uniform (e.g., 1-year
 or 5-year) and non-uniform planning-year grids (e.g.,
 <code class="docutils literal notranslate"><span class="pre">[2020,</span> <span class="pre">2022,</span> <span class="pre">2025,</span> <span class="pre">2030,</span> <span class="pre">2040]</span></code>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>years</strong> (<em>iterable</em><em> of </em><em>int</em>) -- Modeled planning years.</p>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>Mapping <code class="docutils literal notranslate"><span class="pre">year</span> <span class="pre">-&gt;</span> <span class="pre">delta_y</span></code> in years.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict[int, int]</p>
 </dd>
 </dl>
@@ -1168,16 +1156,16 @@ or 5-year) and non-uniform planning-year grids (e.g.,
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.cartesian_product">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">cartesian_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#cartesian_product"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.cartesian_product" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">cartesian_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#cartesian_product"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.cartesian_product" title="Link to this definition"></a></dt>
 <dd><p>Generate cartesian product of input iterables.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>args</strong> (<em>List</em><em>[</em><em>Union</em><em>[</em><em>int</em><em>, </em><em>str</em><em>]</em><em>]</em>) -- Iterables to be combined.</p>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>List of tuples representing the Cartesian product.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>List[Tuple[Union[int, str]]]</p>
 </dd>
 </dl>
@@ -1191,16 +1179,16 @@ or 5-year) and non-uniform planning-year grids (e.g.,
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.check_positive">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">check_positive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#check_positive"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.check_positive" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">check_positive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#check_positive"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.check_positive" title="Link to this definition"></a></dt>
 <dd><p>Ensure all values are greater than 0.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>values</strong> (<em>Union</em><em>[</em><em>int</em><em>, </em><em>float</em><em>]</em>) -- Values to be checked.</p>
 </dd>
-<dt class="field-even">抛出</dt>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> -- If any value is less than or equal to 0.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
 </dd>
 </dl>
@@ -1208,21 +1196,21 @@ or 5-year) and non-uniform planning-year grids (e.g.,
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.interpolate_z_by_q_or_s">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">interpolate_z_by_q_or_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zqv</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#interpolate_z_by_q_or_s"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.interpolate_z_by_q_or_s" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">interpolate_z_by_q_or_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zqv</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#interpolate_z_by_q_or_s"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.interpolate_z_by_q_or_s" title="Link to this definition"></a></dt>
 <dd><p>Interpolate forebay water level (Z) by reservoir storage (S) or tailrace
 water level (Z) by the reservoir outflow (Q).</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<em>str</em>) -- Code of the hydropower station.</p></li>
 <li><p><strong>qs</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>float</em><em>]</em>) -- Reservoir storage or outflow values.</p></li>
 <li><p><strong>zqv</strong> (<em>pandas.DataFrame</em>) -- DataFrame of ZQ or ZV values.</p></li>
 </ul>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>Interpolated values.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Union[np.ndarray, float]</p>
 </dd>
 </dl>
@@ -1230,7 +1218,7 @@ water level (Z) by the reservoir outflow (Q).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="prepshot.utils.sparse_tupledict">
-<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">sparse_tupledict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rule</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#sparse_tupledict"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.sparse_tupledict" title="永久链接至目标">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">prepshot.utils.</span></span><span class="sig-name descname"><span class="pre">sparse_tupledict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rule</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/utils.html#sparse_tupledict"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.utils.sparse_tupledict" title="Link to this definition"></a></dt>
 <dd><p>Like <code class="docutils literal notranslate"><span class="pre">poi.make_tupledict</span></code> but iterates an explicit list of
 multi-dim keys instead of a Cartesian product of axes.</p>
 <p>The stock <code class="docutils literal notranslate"><span class="pre">poi.make_tupledict(I,</span> <span class="pre">J,</span> <span class="pre">K,</span> <span class="pre">rule=...)</span></code> calls
@@ -1248,18 +1236,18 @@ Cartesian / flatten overhead. It otherwise behaves like
 <code class="docutils literal notranslate"><span class="pre">make_tupledict</span></code>: returns a <code class="docutils literal notranslate"><span class="pre">poi.tupledict</span></code> (so <code class="docutils literal notranslate"><span class="pre">.select()</span></code>
 still works), and skips entries whose rule returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">参数</dt>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>index_iter</strong> (<em>iterable</em><em> of </em><em>tuple</em>) -- Each element is a complete multi-dim key. Single-element keys
 may be passed as a bare value rather than a 1-tuple.</p></li>
 <li><p><strong>rule</strong> (<em>callable</em>) -- Called as <code class="docutils literal notranslate"><span class="pre">rule(*key)</span></code> per key.</p></li>
 </ul>
 </dd>
-<dt class="field-even">返回</dt>
+<dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>Mapping <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">-&gt;</span> <span class="pre">rule(*key)</span></code> for keys whose rule returned a
 non-None value.</p>
 </dd>
-<dt class="field-odd">返回类型</dt>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>poi.tupledict</p>
 </dd>
 </dl>
@@ -1270,20 +1258,20 @@ non-None value.</p>
 
 </div>
 </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="prepshot.pcm.html" class="btn btn-neutral float-left" title="pcm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="prepshot.output_data.html" class="btn btn-neutral float-right" title="output_data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="prepshot.pcm.html" class="btn btn-neutral float-left" title="pcm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="prepshot.output_data.html" class="btn btn-neutral float-right" title="output_data" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0).</p>
+    <p>&#169; 版权所有 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)。</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
    
 
 </footer>
