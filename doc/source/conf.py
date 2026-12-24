@@ -4,7 +4,6 @@
 import sys
 import os
 import sphinx
-import sphinx_rtd_theme
 
 # Tell Sphinx the Location of prep-shot Python Package
 sys.path.insert(0, os.path.abspath('../../'))
@@ -218,7 +217,6 @@ highlight_language = "python"
 # -- Options for HTML output ----------------------------------------------
 
 html_theme = "sphinx_rtd_theme"
-html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 if on_rtd:
     using_rtd_theme = True
 
@@ -278,14 +276,14 @@ html_extra_path = ["robots.txt"]
 html_css_files = [
     'css/algolia.css',
     'https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css',
-    "css/custom.css?6", # Increment the number at the end when the file changes to bust the cache.
+    "css/custom.css",
 ]
 
 if not is_production:
     html_css_files.append("css/dev.css")
 
 html_js_files = [
-    "js/custom.js?3", # Increment the number at the end when the file changes to bust the cache.
+    "js/custom.js",
     ('https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.js', {'defer': 'defer'}),
     ('js/algolia.js', {'defer': 'defer'})
 ]

@@ -44,7 +44,7 @@ jobs:
           DOCS_VERSION_SLUG: ${{ steps.slug.outputs.slug }}
         run: |
           rm -rf doc/build
-          sphinx-build -b html doc/source doc/build/html-en
+          sphinx-build -b html doc/source doc/build/site/en/${{ steps.slug.outputs.slug }}
 
       - name: Sphinx build (Chinese, main only)
         if: github.ref_name == 'main'
@@ -52,33 +52,12 @@ jobs:
           DOCS_VERSION_SLUG: ${{ steps.slug.outputs.slug }}
           READTHEDOCS_LANGUAGE: zh_CN
         run: |
-          sphinx-build -b html doc/source doc/build/html-zh_CN
-
-      - name: Deploy English subdir
-        if: github.event_name != 'pull_request'
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./doc/build/html-en
-          destination_dir: en/${{ steps.slug.outputs.slug }}
-          keep_files: true
-
-      - name: Deploy Chinese subdir (main only)
-        if: github.event_name != 'pull_request' && github.ref_name == 'main'
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./doc/build/html-zh_CN
-          destination_dir: zh_CN/${{ steps.slug.outputs.slug }}
-          keep_files: true
+          sphinx-build -b html doc/source doc/build/site/zh_CN/${{ steps.slug.outputs.slug }}
 
       - name: Write root redirect (main only)
         if: github.event_name != 'pull_request' && github.ref_name == 'main'
         run: |
-          mkdir -p root-out
-          cat > root-out/index.html <<'EOF'
+          cat > doc/build/site/index.html <<'EOF'
           <!doctype html>
           <html lang="en">
           <head>
@@ -92,13 +71,13 @@ jobs:
           </body>
           </html>
           EOF
-          touch root-out/.nojekyll
+          touch doc/build/site/.nojekyll
 
-      - name: Deploy root redirect (main only)
-        if: github.event_name != 'pull_request' && github.ref_name == 'main'
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Deploy docs to gh-pages (single atomic push)
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: ./root-out
+          publish_dir: ./doc/build/site
           keep_files: true
