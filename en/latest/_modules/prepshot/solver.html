@@ -1005,7 +1005,12 @@
             <span class="n">model</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">error_threshold</span><span class="p">,</span> <span class="n">iteration_number</span>
         <span class="p">)</span>
     <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
-    <span class="n">status</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">TerminationStatus</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">TerminationStatus</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+        <span class="c1"># Older pyoptinterface releases raise AttributeError(&quot;Infeasible&quot;)</span>
+        <span class="c1"># inside highs.get_terminationstatus when HiGHS reports infeasibility.</span>
+        <span class="k">return</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="n">poi</span><span class="o">.</span><span class="n">TerminationStatusCode</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>
     <span class="k">return</span> <span class="kc">True</span></div>

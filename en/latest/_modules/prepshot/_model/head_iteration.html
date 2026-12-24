@@ -1059,7 +1059,17 @@
     <span class="c1"># Solve the model and check the solution status.</span>
     <span class="n">model</span><span class="o">.</span><span class="n">set_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">Silent</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span> <span class="c1"># add log into log file</span>
-    <span class="n">status</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">TerminationStatus</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_model_attribute</span><span class="p">(</span><span class="n">poi</span><span class="o">.</span><span class="n">ModelAttribute</span><span class="o">.</span><span class="n">TerminationStatus</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="c1"># Older pyoptinterface releases raise AttributeError(&quot;Infeasible&quot;)</span>
+        <span class="c1"># inside highs.get_terminationstatus when HiGHS reports infeasibility.</span>
+        <span class="kn">import</span> <span class="nn">logging</span> <span class="k">as</span> <span class="nn">_lg</span>
+        <span class="n">_lg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">&quot;head_iteration: solver termination status lookup raised </span><span class="si">%r</span><span class="s2"> &quot;</span>
+            <span class="s2">&quot;(non-optimal/infeasible) -- returning False.&quot;</span><span class="p">,</span> <span class="n">exc</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="n">poi</span><span class="o">.</span><span class="n">TerminationStatusCode</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
         <span class="c1"># Log the actual status so CI failures are diagnostic rather</span>
         <span class="c1"># than just &quot;solve_model returned False&quot;. HiGHS occasionally</span>

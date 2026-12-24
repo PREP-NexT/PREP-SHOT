@@ -503,7 +503,9 @@ settings, grouped into top-level parameter blocks:
        discount weights across zones/years.
    * - ``general_parameters.price``
      - Unit price (``dollar/m**3``) for reservoir water-withdrawal
-       income when ``isinflow=true``.
+       income when ``isinflow=true``. Setting ``price <= 0`` disables
+       reservoir water withdrawal (``withdraw = 0``) so inflow is
+       strictly conserved through storage, turbine flow, and spillage.
    * - ``hydro_parameters.isinflow``
      - Toggles the hydropower / reservoir constraints. With ``false``,
        the model skips all reservoir math.

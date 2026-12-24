@@ -1550,7 +1550,9 @@ discount weights across zones/years.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.price</span></code></p></td>
 <td><p>Unit price (<code class="docutils literal notranslate"><span class="pre">dollar/m**3</span></code>) for reservoir water-withdrawal
-income when <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>.</p></td>
+income when <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>. Setting <code class="docutils literal notranslate"><span class="pre">price</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> disables
+reservoir water withdrawal (<code class="docutils literal notranslate"><span class="pre">withdraw</span> <span class="pre">=</span> <span class="pre">0</span></code>) so inflow is
+strictly conserved through storage, turbine flow, and spillage.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.isinflow</span></code></p></td>
 <td><p>Toggles the hydropower / reservoir constraints. With <code class="docutils literal notranslate"><span class="pre">false</span></code>,
