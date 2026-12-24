@@ -1059,6 +1059,11 @@
 
     <span class="c1"># Time-indexed key lists used by generation.py, heat_rate.py,</span>
     <span class="c1"># unit_commitment.py, demand.py, etc.</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span>
+    <span class="p">]</span>
     <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span>
@@ -1198,14 +1203,12 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
 
-    <span class="n">model</span><span class="o">.</span><span class="n">cap_newtech</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variables</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">tech</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span>
-    <span class="p">)</span>
-    <span class="c1"># Sparsify cap_newline / trans_export over real (z1, z2) lines</span>
-    <span class="c1"># only. Thai PCM goes from 222k dense pairs to ~615 lines; that</span>
-    <span class="c1"># propagates into 6 transmission constraint families and the</span>
-    <span class="c1"># demand power-balance neighbour quicksums.</span>
+    <span class="c1"># Sparsify cap_newtech / cap_newline / trans_export over active</span>
+    <span class="c1"># (z, te) and real (z1, z2) lines only. On Thai PCM 472 zones x 212</span>
+    <span class="c1"># techs, cap_newtech drops from ~100k dense vars/year to ~212, and</span>
+    <span class="c1"># line vars drop from 222k dense pairs to ~615 lines.</span>
     <span class="n">_new_var</span> <span class="o">=</span> <span class="k">lambda</span> <span class="o">*</span><span class="n">_</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">cap_newtech</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="n">_new_var</span><span class="p">)</span>
     <span class="n">model</span><span class="o">.</span><span class="n">cap_newline</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">active_yz1z2</span><span class="p">,</span> <span class="n">_new_var</span><span class="p">)</span>
     <span class="c1"># Sparsify gen / charge / storage variable creation: only build</span>
     <span class="c1"># variables for (z, te) pairs that have either existing capacity</span>

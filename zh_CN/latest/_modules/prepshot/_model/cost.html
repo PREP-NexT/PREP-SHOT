@@ -999,7 +999,9 @@
 <span class="sd">        model : object</span>
 <span class="sd">            Model to be solved.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">prepshot._model.heat_rate</span> <span class="kn">import</span> <span class="n">techs_with_heat_rate_curve</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_heat_rate_techs</span> <span class="o">=</span> <span class="n">techs_with_heat_rate_curve</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">define_objective</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="AddCostObjective.define_objective"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.define_objective">[文档]</a>    <span class="k">def</span> <span class="nf">define_objective</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1100,18 +1102,23 @@
 <span class="sd">        poi.ExprBuilder</span>
 <span class="sd">            Fuel cost at a given year, zone and technology.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">prepshot._model.heat_rate</span> <span class="kn">import</span> <span class="n">techs_with_heat_rate_curve</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="c1"># Techs with a piecewise-linear heat-rate curve are priced</span>
         <span class="c1"># through `add_heat_rate_fuel_cost` (per-segment) and must</span>
         <span class="c1"># NOT be double-counted here.</span>
-        <span class="k">if</span> <span class="n">te</span> <span class="ow">in</span> <span class="n">techs_with_heat_rate_curve</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">te</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_heat_rate_techs</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">fp</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;fuel_price&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">fp</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">vf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;var_factor&#39;</span><span class="p">][</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">w</span> <span class="o">*</span> <span class="n">fp</span> <span class="o">*</span> <span class="n">vf</span>
-            <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)))</span></div>
+        <span class="n">gen</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">fp</span> <span class="o">*</span> <span class="n">vf</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">month</span>
+            <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCostObjective.cost_var_line_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.cost_var_line_breakdown">[文档]</a>    <span class="k">def</span> <span class="nf">cost_var_line_breakdown</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">z1</span> <span class="p">:</span> <span class="nb">str</span>
@@ -1136,11 +1143,17 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">lvc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;transmission_line_variable_OM_cost&#39;</span><span class="p">][</span><span class="n">z</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">lvc</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="c1"># Source-zone discount for inter-zone transmission costs.</span>
         <span class="n">vf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;var_factor&#39;</span><span class="p">][</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">w</span> <span class="o">*</span> <span class="n">lvc</span> <span class="o">*</span> <span class="n">vf</span>
-            <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">trans_export</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">z1</span><span class="p">)))</span></div>
+        <span class="n">trans_export</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">trans_export</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">lvc</span> <span class="o">*</span> <span class="n">vf</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">trans_export</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">z1</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">month</span>
+            <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCostObjective.cost_var_tech_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.cost_var_tech_breakdown">[文档]</a>    <span class="k">def</span> <span class="nf">cost_var_tech_breakdown</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">te</span> <span class="p">:</span> <span class="nb">str</span>
@@ -1164,10 +1177,16 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">tvc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;technology_variable_OM_cost&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tvc</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">vf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;var_factor&#39;</span><span class="p">][</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">w</span> <span class="o">*</span> <span class="n">tvc</span> <span class="o">*</span> <span class="n">vf</span>
-            <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)))</span></div>
+        <span class="n">gen</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">tvc</span> <span class="o">*</span> <span class="n">vf</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">month</span>
+            <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCostObjective.cost_fix_line_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.cost.html#prepshot._model.cost.AddCostObjective.cost_fix_line_breakdown">[文档]</a>    <span class="k">def</span> <span class="nf">cost_fix_line_breakdown</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">z1</span> <span class="p">:</span> <span class="nb">str</span>
@@ -1319,13 +1338,11 @@
         <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
         <span class="c1"># Iterate sparse: (year, z, te) only over real (z, te) pairs,</span>
         <span class="c1"># (year, z, z1) only over real lines.</span>
-        <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
-                      <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_var_tech_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
-            <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_var_tech_breakdown</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_var_tech_breakdown</span>
         <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_fuel_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
-            <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuel_cost_breakdown</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuel_cost_breakdown</span>
         <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_var_line_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_yz1z2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_var_line_breakdown</span>
@@ -1357,10 +1374,8 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
-                      <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_newtech_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
-            <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_newtech_breakdown</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_newtech_breakdown</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost_newtech_breakdown</span><span class="p">)</span></div>
 
@@ -1472,10 +1487,8 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">prepshot.utils</span> <span class="kn">import</span> <span class="n">sparse_tupledict</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
-                      <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_fix_tech_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
-            <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_fix_tech_breakdown</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_fix_tech_breakdown</span>
         <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">cost_fix_line_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_yz1z2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_fix_line_breakdown</span>

@@ -506,6 +506,10 @@ settings, grouped into top-level parameter blocks:
        income when ``isinflow=true``. Setting ``price <= 0`` disables
        reservoir water withdrawal (``withdraw = 0``) so inflow is
        strictly conserved through storage, turbine flow, and spillage.
+   * - ``general_parameters.save_excel``
+     - Optional boolean (default ``true``). When ``false``, ``save_result``
+       writes only the NetCDF output (``*.nc``) and skips the ``*.xlsx``
+       export, avoiding multi-minute Excel writes on large 8,760-hour runs.
    * - ``hydro_parameters.isinflow``
      - Toggles the hydropower / reservoir constraints. With ``false``,
        the model skips all reservoir math.

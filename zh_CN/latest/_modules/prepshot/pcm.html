@@ -1156,13 +1156,10 @@
 <span class="sd">    presolve folds away.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">pyoptinterface</span> <span class="k">as</span> <span class="nn">poi</span>
-    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">te</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">tech</span><span class="p">:</span>
-                <span class="n">v</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_newtech</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
-                <span class="n">model</span><span class="o">.</span><span class="n">set_variable_attribute</span><span class="p">(</span>
-                    <span class="n">v</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">VariableAttribute</span><span class="o">.</span><span class="n">UpperBound</span><span class="p">,</span> <span class="mf">0.0</span>
-                <span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_newtech</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">set_variable_attribute</span><span class="p">(</span>
+            <span class="n">v</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">VariableAttribute</span><span class="o">.</span><span class="n">UpperBound</span><span class="p">,</span> <span class="mf">0.0</span>
+        <span class="p">)</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;cap_newline&#39;</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_newline</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="n">model</span><span class="o">.</span><span class="n">set_variable_attribute</span><span class="p">(</span>

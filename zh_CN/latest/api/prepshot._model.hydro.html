@@ -1330,7 +1330,8 @@ building the model.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.hydro.AddHydropowerConstraints.storage_low_bound_rule">
 <span class="sig-name descname"><span class="pre">storage_low_bound_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/hydro.html#AddHydropowerConstraints.storage_low_bound_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.hydro.AddHydropowerConstraints.storage_low_bound_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>Lower bound of reservoir storage (in <span class="math notranslate nohighlight">\(\text{Mm}^3\)</span>).</p>
+<dd><p>Lower bound of reservoir storage in <span class="math notranslate nohighlight">\(\text{Mm}^3\)</span>
+(skipped when <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0</span></code>, since <code class="docutils literal notranslate"><span class="pre">storage_reservoir</span></code> has <code class="docutils literal notranslate"><span class="pre">lb=0</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">
@@ -1341,10 +1342,10 @@ building the model.</p>
 </ul>
 </dd>
 <dt class="field-even">返回</dt>
-<dd class="field-even"><p>The constraint of the model.</p>
+<dd class="field-even"><p>The constraint of the model, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when redundant.</p>
 </dd>
 <dt class="field-odd">返回类型</dt>
-<dd class="field-odd"><p>poi.ConstraintIndex</p>
+<dd class="field-odd"><p>poi.ConstraintIndex or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1352,7 +1353,8 @@ building the model.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="prepshot._model.hydro.AddHydropowerConstraints.storage_up_bound_rule">
 <span class="sig-name descname"><span class="pre">storage_up_bound_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/hydro.html#AddHydropowerConstraints.storage_up_bound_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.hydro.AddHydropowerConstraints.storage_up_bound_rule" title="永久链接至目标">¶</a></dt>
-<dd><p>Upper bound of reservoir storage (in <span class="math notranslate nohighlight">\(\text{Mm}^3\)</span>).</p>
+<dd><p>Upper bound of reservoir storage in <span class="math notranslate nohighlight">\(\text{Mm}^3\)</span>
+(skipped when infinite).</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数</dt>
 <dd class="field-odd"><ul class="simple">
@@ -1363,10 +1365,10 @@ building the model.</p>
 </ul>
 </dd>
 <dt class="field-even">返回</dt>
-<dd class="field-even"><p>The constraint of the model.</p>
+<dd class="field-even"><p>The constraint of the model, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when unbounded.</p>
 </dd>
 <dt class="field-odd">返回类型</dt>
-<dd class="field-odd"><p>poi.ConstraintIndex</p>
+<dd class="field-odd"><p>poi.ConstraintIndex or None</p>
 </dd>
 </dl>
 </dd></dl>
