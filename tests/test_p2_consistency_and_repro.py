@@ -266,9 +266,11 @@ class TestMultiModulePhysicalConsistency(unittest.TestCase):
             p['min_gen_profile'] = {}
             for z in p['zone']:
                 for h in p['hour']:
-                    # Demand only at step 2 in BA1
+                    # Demand pulse at step 1 (starting from prior_uc_online=0)
+                    # makes [1, 1, 0, 0, 0] the unique optimal schedule for
+                    # mu_steps = ceil(4 / 2) = 2 (vs [1, 1, 1, 1, 0] if unscaled).
                     p['demand'][(z, y, 1, h)] = (
-                        100.0 if (z == 'BA1' and h == 2) else 0.0
+                        100.0 if (z == 'BA1' and h == 1) else 0.0
                     )
             compute_active_zone_tech(p)
 
@@ -278,8 +280,8 @@ class TestMultiModulePhysicalConsistency(unittest.TestCase):
                 round(float(m.get_value(m.online[h, 1, y, 'BA1', 'Coal'])))
                 for h in p['hour']
             ]
-            # Starts at step 2, must hold step 3 (total 4h), shuts down at step 4
-            self.assertEqual(on_seq, [0, 1, 1, 0, 0])
+            # Starts at step 1, must hold step 2 (total 4h), shuts down at step 3
+            self.assertEqual(on_seq, [1, 1, 0, 0, 0])
 
     def test_uc_plus_reserve_offline_pmin_and_online_spinning_bound(self):
         """UC+Reserve: offline p_min stays feasible; spinning needs online, non_spinning doesn't."""
