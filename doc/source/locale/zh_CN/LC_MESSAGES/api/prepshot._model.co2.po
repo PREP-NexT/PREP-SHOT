@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.co2.rst:2
 msgid "co2"
@@ -49,6 +49,30 @@ msgstr ""
 msgid "{\\rm{carbon}}_y\\le{\\overline{{\\rm{CARBON}}}}_y\\quad\\forall y"
 msgstr ""
 
+#: of prepshot._model.co2:19
+msgid ""
+"Note on internal numerical scaling and sparsity: "
+"``model.carbon_breakdown``, ``model.carbon_capacity``, ``model.carbon``, "
+"and ``model.carbon_offset`` remain in physical tonnes of CO2 (``tCO2``), "
+"so ``cost.py`` and ``output_data.py`` require no unit conversion. For "
+"numerical conditioning, emission-limit and positive-rate carbon-offset "
+"constraints are internally scaled by ``model._emission_scale = 1e3`` "
+"(``ktCO2``). When a model has more than 48 time steps (``len(hour) * "
+"len(month) > 48``), any ``(year, zone)`` participating in a finite "
+"emission cap or positive offset limit is aggregated via a 3-level sparse "
+"reduction tree (24-step daily sum -> 30-day monthly sum -> annual "
+"``raw_em_kt`` variable, all in ``ktCO2``) instead of a single ultra-dense"
+" constraint row, preserving sparse Cholesky structure for interior-point "
+"/ barrier solvers."
+msgstr ""
+
+#: of prepshot._model.co2:32
+msgid ""
+"Duals of ``model.emission_limit_cons`` are in ``USD/ktCO2`` (NPV); divide"
+" by ``model._emission_scale`` (``1e3``) to obtain shadow carbon prices in"
+" ``USD/tCO2``."
+msgstr ""
+
 #: of prepshot._model.co2.AddCo2EmissionConstraints:1
 msgid "Bases: :py:class:`object`"
 msgstr ""
@@ -57,12 +81,7 @@ msgstr ""
 msgid "Class for carbon emission constraints and calculations."
 msgstr ""
 
-#: of prepshot._model.co2.AddCo2EmissionConstraints
-#: prepshot._model.co2.AddCo2EmissionConstraints.__init__
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_breakdown
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule
+#: ../../source/api/prepshot._model.co2.rst
 msgid "Parameters"
 msgstr ""
 
@@ -74,11 +93,7 @@ msgstr ""
 msgid "Model object depending on the solver."
 msgstr ""
 
-#: of prepshot._model.co2.AddCo2EmissionConstraints.__init__
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_breakdown
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule
+#: ../../source/api/prepshot._model.co2.rst
 msgid "Return type"
 msgstr ""
 
@@ -91,7 +106,7 @@ msgid "Year."
 msgstr ""
 
 #: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_breakdown:5
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:10
+#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:13
 #: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule:6
 msgid "Zone."
 msgstr ""
@@ -100,10 +115,7 @@ msgstr ""
 msgid "Technology."
 msgstr ""
 
-#: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_breakdown
-#: prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule
-#: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule
+#: ../../source/api/prepshot._model.co2.rst
 msgid "Returns"
 msgstr ""
 
@@ -122,16 +134,19 @@ msgstr ""
 #: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:5
 msgid ""
 "where ``raw_emissions = carbon_capacity + carbon_offset`` (i.e. the "
-"emissions before offsets are deducted)."
+"emissions before offsets are deducted). When ``rate == 0``, directly "
+"constrains ``carbon_offset[y, z] <= 0`` without summing emissions. When "
+"``rate > 0``, scales the constraint to ``ktCO2`` (reusing the 3-level "
+"sparse reduction tree when active)."
 msgstr ""
 
-#: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:8
+#: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:11
 #: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule:4
 #: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule:4
 msgid "Planned year."
 msgstr ""
 
-#: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:13
+#: of prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule:16
 #: prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule:7
 msgid "A constraint of the model."
 msgstr ""
@@ -151,4 +166,10 @@ msgstr ""
 #: of prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_rule:1
 msgid "Calculation of annual carbon emission across all zones and technologies."
 msgstr ""
+
+#~ msgid ""
+#~ "where ``raw_emissions = carbon_capacity + "
+#~ "carbon_offset`` (i.e. the emissions before "
+#~ "offsets are deducted)."
+#~ msgstr ""
 

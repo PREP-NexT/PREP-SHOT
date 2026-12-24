@@ -1,0 +1,241 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/PJM5.ipynb:9
+msgid "PJM 5-bus benchmark"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:11
+msgid ""
+"PREP-SHOT validation against the canonical Hogan / PJM 5-bus DC-OPF "
+"example. This is the smallest and most-cited benchmark for nodal LMP / "
+"DC-OPF correctness in power-system modeling: 5 buses, 5 generators, 6 "
+"lines, single hour. The dataset is reproduced verbatim as MATPOWER's "
+"``case5``, which gives us a published ``runopf`` result to compare "
+"against to the dollar."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:13
+msgid "**What this notebook does:**"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:15
+msgid "Documents the data source and reference numbers."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:16
+msgid "Shows the topology and generator merit order."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:17
+msgid "Runs PREP-SHOT's PCM driver on the dataset."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:18
+msgid ""
+"Validates total cost, per-tech dispatch, and per-bus LMP against "
+"MATPOWER's published values."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:20
+msgid ""
+"Total wall time: ~1 second. Test in ```tests/test_pjm5_benchmark.py`` "
+"<https://github.com/PREP-NexT/PREP-"
+"SHOT/blob/main/tests/test_pjm5_benchmark.py>`__ wraps the validation as a"
+" regression."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:32
+msgid "1. Data source and references"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:34
+msgid ""
+"**Primary citation.** Hogan, W. W. (2002). *Financial Transmission "
+"Rights, Locational Marginal Prices, and the Theory of Spot Pricing*. The "
+"5-bus example originated as a teaching aid for FERC and PJM training "
+"material; numbers below are the canonical version reproduced in MATPOWER."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:36
+msgid ""
+"**Dataset.** ```MATPOWER/data/case5.m`` "
+"<https://github.com/MATPOWER/matpower/blob/master/data/case5.m>`__ -- "
+"single-hour, lossless DC OPF, 100 MVA base."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:38
+msgid ""
+"**Reference results.** Running MATLAB's ``runopf(case5)`` (or "
+"``rundcopf`` for the lossless version) yields:"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:41
+msgid "Quantity"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:41
+msgid "Value"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:43
+msgid "Total system cost"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:43
+msgid "$17,479.89 / hour"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:44
+msgid "Alta dispatch (bus 1)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:44
+msgid "40 MW (at upper bound)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:45
+msgid "Park City dispatch (bus 1)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:45
+msgid "170 MW (at upper bound)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:46
+msgid "Solitude dispatch (bus 3)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:46
+msgid "323.49 MW (marginal)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:47
+msgid "Sundance dispatch (bus 4)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:47
+msgid "0 MW (most expensive)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:48
+msgid "Brighton dispatch (bus 5)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:48
+msgid "466.51 MW (marginal)"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:49
+msgid "LMP at bus 3"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:49
+msgid "$30 / MWh"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:50
+msgid "LMP at bus 5"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:50
+msgid "$10 / MWh"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:51
+msgid "Binding constraint"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:51
+msgid "Line 4-5 at 240 MW"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:54
+msgid ""
+"The two anchor LMPs ($30 at bus 3, $10 at bus 5) match exactly because "
+"they're set by a marginal generator's variable-OM cost. The bus 1/2/4 "
+"LMPs depend on shift-factor weighting that varies with the DC-OPF "
+"formulation choice (reference bus, susceptance normalization), so PREP-"
+"SHOT's numbers there will differ by a few $/MWh."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:66
+msgid "2. Topology and merit order"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:222
+msgid "3. Run PCM"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:224
+msgid ""
+"The single-hour DC OPF is wrapped behind PREP-SHOT's PCM driver. Below we"
+" call it programmatically; the equivalent shell invocation is:"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:437
+msgid "4. Validation"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:589
+msgid "5. Notes"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:591
+msgid ""
+"**Why bus 1 / 2 / 4 LMPs differ.** The DC-OPF dual is unique up to a per-"
+"MWh additive constant tied to the reference bus. Different formulations "
+"(different reference, different susceptance normalization) give different"
+" bus-level LMPs but the same anchor LMPs ($30 at bus 3, $10 at bus 5) and"
+" the same total cost. PREP-SHOT uses bus 1 as reference."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:592
+msgid ""
+"**Quadratic costs dropped.** MATPOWER's ``case5.m`` defines linear costs "
+"(``gencost`` polynomial form 2 with degree 2 = quadratic, but the ``c2`` "
+"coefficients for these gens are zero). The five generators are pure "
+"linear-cost units, so PREP-SHOT's ``tech_variable_OM_cost`` "
+"representation is exact."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:593
+msgid ""
+"**Single-hour limitation.** This is a snapshot dispatch -- there's no "
+"inter-period state, so storage / hydro / UC don't apply."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:596
+msgid "See also"
+msgstr ""
+
+#: ../../source/PJM5.ipynb:598
+msgid ""
+"RTS-79 (```RTS79.ipynb`` <RTS79.ipynb>`__) -- next-tier benchmark, 24 "
+"buses + 32 gens + full-year hourly profile."
+msgstr ""
+
+#: ../../source/PJM5.ipynb:599
+msgid ""
+"RTS-96 (```RTS96.ipynb`` <RTS96.ipynb>`__) -- 3-area extension validating"
+" multi-area DC OPF."
+msgstr ""
+

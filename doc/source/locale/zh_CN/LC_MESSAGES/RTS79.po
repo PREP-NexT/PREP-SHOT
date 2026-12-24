@@ -1,0 +1,203 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/RTS79.ipynb:9
+msgid "IEEE RTS-79 benchmark (24-bus, full-year)"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:11
+msgid ""
+"PREP-SHOT validation against the IEEE Reliability Test System (single-"
+"area). RTS-79 is the canonical academic benchmark for production-cost "
+"models on a real-sized network: 24 buses, 32 generators across 9 plant "
+"types (oil, coal, nuclear, hydro), 38 transmission branches, and a "
+"documented hourly load profile spanning the full year (8 736 hours)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:13
+msgid ""
+"**Validation thesis.** At the annual peak (2 850 MW) the system's merit-"
+"order economic dispatch is unique and the total cost can be computed by "
+"hand. Across the year the dispatch follows the textbook \"baseload + "
+"cycling + peaker\" pattern, with each carrier's capacity factor falling "
+"in a well-known envelope. Both checks are derived from PREP-SHOT's ``c1``"
+" linear-cost coefficients alone (no MATLAB / external solver needed for "
+"the reference values)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:15
+msgid "**What this notebook does:**"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:17
+msgid "Documents the data sources -- topology, generators, costs, load profile."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:18
+msgid "Plots the network and merit-order curve."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:19
+msgid "Runs PCM full-year (~22 s)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:20
+msgid ""
+"Validates annual energy by carrier, capacity factors, and peak-hour "
+"dispatch against the merit-order benchmark."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:22
+msgid ""
+"Test in ```tests/test_rts79_benchmark.py`` <https://github.com/PREP-NexT"
+"/PREP-SHOT/blob/main/tests/test_rts79_benchmark.py>`__ wraps these checks"
+" as a regression."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:34
+msgid "1. Data sources and references"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:36
+msgid "**Primary citation.**"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:37
+msgid ""
+"IEEE Reliability Test System Task Force, Subcommittee on the Application "
+"of Probability Methods (1979). \"IEEE Reliability Test System.\" *IEEE "
+"Trans. Power App. Syst.*, Vol. PAS-98, No. 6, pp. 2047-2054. "
+"https://doi.org/10.1109/TPAS.1979.319398"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:39
+msgid ""
+"**MATPOWER reproduction.** ```MATPOWER/data/case24_ieee_rts.m`` "
+"<https://github.com/MATPOWER/matpower/blob/master/data/case24_ieee_rts.m>`__"
+" -- bus data, branch impedances, generator capacities all from the 1979 "
+"paper; cost coefficients from Georgia Tech PSCAL "
+"(http://pscal.ece.gatech.edu/testsys/)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:41
+msgid "**Load profile.** Tables 1-3 of the 1979 paper:"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:43
+#, python-format
+msgid ""
+"**Table 1** -- weekly peak as % of annual peak (52 weeks, peak in week "
+"51)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:44
+#, python-format
+msgid "**Table 2** -- daily peak as % of weekly peak (Mon = 93 % to Sun = 75 %)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:45
+#, python-format
+msgid ""
+"**Table 3** -- hourly peak as % of daily peak, by season (winter / summer"
+" / spring-fall) x weekday/weekend."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:47
+msgid ""
+"These give the canonical 8 736-hour load shape (52 weeks x 7 days x 24 "
+"hours) with annual peak 2 850 MW (= sum of bus Pd at peak)."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:49
+msgid ""
+"**Cost simplification.** MATPOWER's cost data is quadratic (``cost = c2 "
+"P^2 + c1 P + c0``); PREP-SHOT's ``cost_var`` is linear. We take the "
+"``c1`` coefficient as the per-MWh dispatch cost and drop the quadratic "
+"and no-load terms. The merit-order benchmark uses the same "
+"simplification, so the two should agree exactly at peak."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:61
+msgid "2. Topology and merit order"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:264
+msgid "3. Annual load profile"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:311
+msgid "4. Run full-year PCM"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:318
+msgid ""
+"Wall time ~22 s on commodity hardware. We run it programmatically below "
+"for the validation cells."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48527
+msgid "5. Validation"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48687
+msgid "6. Notes"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48689
+msgid ""
+"**Why the merit-order benchmark works.** RTS-79's plant costs span more "
+"than two orders of magnitude ($0 hydro to $130 oil peakers). At any load "
+"level the cheapest unused units fill in first. The few transmission "
+"constraints that can bind (line 7-8 outbound from the U100 cluster) don't"
+" change the carrier-level dispatch -- they only affect within-carrier "
+"unit selection."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48690
+msgid ""
+"**Peak-hour LMP.** Most buses see $48.58/MWh (= U197 marginal cost). bus "
+"7 is the exception -- LMP comes out to $43.66/MWh because line 7-8 binds "
+"outward from bus 7's U100 surplus, making the LP dual non-unique (gen "
+"upper bound and line bind together). The total cost is correct."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48691
+msgid ""
+"**U50 hydro is fixed-cost dispatchable.** We model the 6 hydro units as "
+"standard ``cost_var`` techs at $0.001/MWh, not as cascading reservoirs. "
+"RTS-79's hydro budget is small (300 MW total) and the texts treat it as "
+"flat baseload, so this matches the reference behavior."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48694
+msgid "See also"
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48696
+msgid "PJM 5-bus (```PJM5.ipynb`` <PJM5.ipynb>`__) -- minimal LMP / DC OPF check."
+msgstr ""
+
+#: ../../source/RTS79.ipynb:48697
+msgid ""
+"RTS-96 (```RTS96.ipynb`` <RTS96.ipynb>`__) -- 3-area extension on the "
+"same 24-bus topology."
+msgstr ""
+

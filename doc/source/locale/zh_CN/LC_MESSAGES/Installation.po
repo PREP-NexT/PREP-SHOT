@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/Installation.rst:4
 msgid "Installation"
@@ -50,12 +50,14 @@ msgstr "第 2 步:安装"
 
 #: ../../source/Installation.rst:25
 msgid ""
-"A dedicated `conda environment <https://conda.io/projects/conda/en/latest"
-"/user-guide/tasks/manage-environments.html>`_ is recommended so the "
-"optimization-solver dependencies stay isolated:"
+"PREP-SHOT requires Python 3.10--3.12. A dedicated `conda environment "
+"<https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-"
+"environments.html>`_ is recommended so the optimization-solver "
+"dependencies stay isolated:"
 msgstr ""
-"建议使用单独的 `conda 环境 <https://conda.io/projects/conda/en/latest/user-"
-"guide/tasks/manage-environments.html>`_,以便隔离求解器依赖:"
+"PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 `conda 环境 "
+"<https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-"
+"environments.html>`_ ，以便隔离优化求解器依赖："
 
 #: ../../source/Installation.rst:36
 msgid ""
@@ -83,6 +85,7 @@ msgstr ""
 
 #: ../../source/Installation.rst:53 ../../source/Installation.rst:69
 #: ../../source/Installation.rst:84 ../../source/Installation.rst:99
+#: ../../source/Installation.rst:111
 msgid "In ``config.json``:"
 msgstr "在 ``config.json`` 中:"
 
@@ -119,10 +122,50 @@ msgid ""
 msgstr "从 `mosek.com <https://www.mosek.com/>`_ 下载并安装 MOSEK;学术许可证免费。然后执行:"
 
 #: ../../source/Installation.rst:105
+msgid "NVIDIA cuOpt (GPU)"
+msgstr "NVIDIA cuOpt (GPU)"
+
+#: ../../source/Installation.rst:107
+msgid ""
+"Requires an NVIDIA GPU with CUDA. Install the matching cuOpt wheel from "
+"`NVIDIA cuOpt <https://docs.nvidia.com/cuopt/>`_ (e.g. ``cuopt-cu12``)."
+msgstr ""
+"需要支持 CUDA 的 NVIDIA GPU。请从 `NVIDIA cuOpt "
+"<https://docs.nvidia.com/cuopt/>`_ 安装对应的 wheel 包（例如 ``cuopt-cu12`` ）。"
+
+#: ../../source/Installation.rst:122
+msgid ""
+"Supported ``method`` values: ``\"PDLP\"``, ``\"Barrier\"``, "
+"``\"DualSimplex\"``, and ``\"Concurrent\"`` (plus MILP when integer unit "
+"commitment is enabled)."
+msgstr ""
+"支持的 ``method`` 取值包括 ``\"PDLP\"`` 、 ``\"Barrier\"`` 、 ``\"DualSimplex\"`` "
+"与 ``\"Concurrent\"`` （开启整数机组组合时亦支持 MILP）。"
+
+#: ../../source/Installation.rst:126
+msgid "Custom Plugins"
+msgstr "自定义插件"
+
+#: ../../source/Installation.rst:128
+msgid ""
+"External matrix-based solvers can register themselves via the "
+"``prepshot.solvers`` Python entry-point group in their own "
+"``pyproject.toml``:"
+msgstr "外部矩阵求解器可通过自身 ``pyproject.toml`` 中的 ``prepshot.solvers`` Python 入口点组完成自动注册："
+
+#: ../../source/Installation.rst:137
+msgid ""
+"Once installed, set ``\"solver\": \"my_solver\"`` in ``config.json`` and "
+"PREP-SHOT discovers it automatically."
+msgstr ""
+"安装完成后，在 ``config.json`` 中设置 ``\"solver\": \"my_solver\"`` ，PREP-SHOT "
+"即可自动发现并调用该求解器。"
+
+#: ../../source/Installation.rst:140
 msgid "Optional dependency groups:"
 msgstr "可选依赖组:"
 
-#: ../../source/Installation.rst:112
+#: ../../source/Installation.rst:148
 msgid ""
 "A PyPI release (``pip install prepshot``) is planned alongside the v2.0 "
 "stability promise. To pin a specific version meanwhile, install directly "
@@ -131,11 +174,11 @@ msgstr ""
 "我们计划随 v2.0 稳定性承诺一同发布 PyPI 版本 (``pip install "
 "prepshot``)。在此之前,如需锁定特定版本,可直接从 GitHub 安装:"
 
-#: ../../source/Installation.rst:122
+#: ../../source/Installation.rst:158
 msgid "Step 3: Run a scenario"
 msgstr "第 3 步:运行算例"
 
-#: ../../source/Installation.rst:124
+#: ../../source/Installation.rst:160
 msgid ""
 "Each subdirectory of ``examples/`` is a self-contained scenario. Pick one"
 " and run from inside it; see :doc:`Quickstart` for a hands-on walkthrough"
@@ -144,18 +187,33 @@ msgstr ""
 "``examples/`` 下的每个子目录都是一个自包含的算例。任选其一,进入该目录运行;参见 :doc:`Quickstart` 对 "
 "``three_zone`` 数据集的完整动手演练。"
 
-#: ../../source/Installation.rst:133
-msgid ""
-"Three scenarios ship with the repo: ``three_zone`` (synthetic 3-zone, "
-"used by :doc:`Quickstart`), ``southeast_asia`` (Lower Mekong, 5 "
-"countries, 57 reservoirs), and ``thailand`` (single-zone with 13 Mekong-"
-"basin reservoirs)."
-msgstr ""
-"仓库随附三个算例:``three_zone`` (人工合成的 3 区域算例,被 :doc:`Quickstart` "
-"使用)、``southeast_asia`` (湄公河下游,5 个国家,57 座水库)、``thailand`` (单一区域,13 "
-"座湄公河流域水库)。"
+#: ../../source/Installation.rst:174
+msgid "Ten scenarios ship with the repo:"
+msgstr "仓库随附十个开箱即用的算例："
 
-#: ../../source/Installation.rst:138
+#: ../../source/Installation.rst:176
+msgid ""
+"**Case-study & tutorial scenarios (4):** ``three_zone`` (synthetic "
+"3-zone, used by :doc:`Quickstart`), ``southeast_asia`` (Lower Mekong, 5 "
+"countries, 57 reservoirs), ``thailand`` (single-zone CEM with 13 Mekong-"
+"basin reservoirs), and ``thailand_pcm`` (full-year 472-bus rolling-"
+"horizon PCM)."
+msgstr ""
+"**案例研究与教程算例（4 个）：** ``three_zone`` （人工合成 3 区域算例，用于 :doc:`Quickstart` ）、 "
+"``southeast_asia`` （湄公河下游 5 国、57 座水库）、 ``thailand`` （单区域 CEM，含 13 "
+"座湄公河流域水库）以及 ``thailand_pcm`` （全年 472 节点滚动时域 PCM）。"
+
+#: ../../source/Installation.rst:181
+msgid ""
+"**External validation benchmarks (6):** ``pjm5`` (PJM 5-bus DC-OPF), "
+"``rts79`` (IEEE RTS-79), ``rts96`` (IEEE RTS-96), ``cambodia`` and "
+"``laos`` (PowNet ports), and ``pypsa_germany`` (PyPSA SciGRID-DE)."
+msgstr ""
+"**外部验证基准（6 个）：** ``pjm5`` （PJM 5 节点直流最优潮流）、 ``rts79`` （IEEE RTS-79）、 "
+"``rts96`` （IEEE RTS-96）、 ``cambodia`` 与 ``laos`` （PowNet 移植算例）以及 "
+"``pypsa_germany`` （PyPSA SciGRID-DE）。"
+
+#: ../../source/Installation.rst:185
 msgid ""
 "To run your own scenario, copy ``examples/three_zone/`` as a starting "
 "template and edit ``input/*.csv`` + ``config.json``."
@@ -163,11 +221,11 @@ msgstr ""
 "如要运行自定义算例,可复制 ``examples/three_zone/`` 作为起始模板,然后编辑 ``input/*.csv`` 与 "
 "``config.json``。"
 
-#: ../../source/Installation.rst:143
+#: ../../source/Installation.rst:190
 msgid "Step 4: Use PREP-SHOT as a Python library"
 msgstr "第 4 步:作为 Python 库使用 PREP-SHOT"
 
-#: ../../source/Installation.rst:145
+#: ../../source/Installation.rst:192
 msgid ""
 "After ``pip install -e .``, PREP-SHOT can be imported and driven directly"
 " from your own Python code. The simplest entry point is "
@@ -179,14 +237,14 @@ msgstr ""
 "``prepshot.cli.main``,它与 ``prepshot`` 命令行脚本等价,会在含有 ``config.json`` 与 "
 "``params.json`` 的目录上完整执行 \"建模—求解—保存\" 全过程:"
 
-#: ../../source/Installation.rst:159
+#: ../../source/Installation.rst:206
 msgid ""
 "For finer-grained control -- multiple scenarios in the same Python "
 "process, inspecting the model after solving, skipping the default Excel "
 "output -- use the lower-level functions:"
 msgstr "如需更精细的控制——同一 Python 进程中运行多个算例、求解后查看模型、跳过默认 Excel 输出——可使用更底层的函数:"
 
-#: ../../source/Installation.rst:179
+#: ../../source/Installation.rst:226
 msgid ""
 "The Python API is stable across the v1.x series; it is the recommended "
 "surface for downstream code that depends on PREP-SHOT. See "

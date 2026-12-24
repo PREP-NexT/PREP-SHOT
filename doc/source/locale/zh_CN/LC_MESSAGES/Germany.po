@@ -1,0 +1,164 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/Germany.ipynb:9
+msgid "Germany single-day dispatch (PyPSA scigrid-de)"
+msgstr ""
+
+#: ../../source/Germany.ipynb:11
+msgid ""
+"PREP-SHOT validation against PyPSA's canonical Germany example (Brown et "
+"al. 2018; PyPSA tutorial / ``examples/networks/scigrid-de/``). Single-day"
+" economic dispatch on the German power system: 585 buses, 1 423 "
+"generators, 852 transmission lines, 24-hour OPF horizon."
+msgstr ""
+
+#: ../../source/Germany.ipynb:13
+msgid ""
+"**Single-bus aggregation.** All 485 load buses collapse to one zone, all "
+"1 423 generators dispatch into that zone. Variable renewables (wind "
+"onshore / wind offshore / solar -- 982 of the 1 423 generators) are "
+"forced to PyPSA's hourly ``p_max_pu`` profile via PREP-SHOT's "
+"``tech_max_gen_profile``. Conventional generators dispatch optimally at "
+"PyPSA's ``marginal_cost``."
+msgstr ""
+
+#: ../../source/Germany.ipynb:15
+msgid ""
+"**Validation thesis.** With VRE forced and the 14-carrier merit order "
+"well known, the LP optimum is unique up to within-carrier unit-commitment"
+" ties. Per-carrier dispatch should follow:"
+msgstr ""
+
+#: ../../source/Germany.ipynb:17
+msgid "VRE (Wind, Solar) -- forced."
+msgstr ""
+
+#: ../../source/Germany.ipynb:18
+msgid ""
+"Cheap dispatchable: Run of River EUR 3 / Storage Hydro EUR 3 / Waste EUR "
+"6 / Nuclear EUR 8 / Brown Coal EUR 10 -- run flat-out."
+msgstr ""
+
+#: ../../source/Germany.ipynb:19
+msgid "Marginal: Hard Coal EUR 25 -- partial."
+msgstr ""
+
+#: ../../source/Germany.ipynb:20
+msgid "Not used at all: Gas EUR 50 / Oil EUR 100."
+msgstr ""
+
+#: ../../source/Germany.ipynb:22
+msgid "PREP-SHOT reproduces this pattern exactly."
+msgstr ""
+
+#: ../../source/Germany.ipynb:34
+msgid "1. Data sources and references"
+msgstr ""
+
+#: ../../source/Germany.ipynb:36
+msgid "**Primary citation.**"
+msgstr ""
+
+#: ../../source/Germany.ipynb:37
+msgid ""
+"Brown, T., Hoersch, J., Schlachtberger, D. (2018). \"PyPSA: Python for "
+"Power System Analysis.\" *Journal of Open Research Software*, 6: 4. "
+"https://doi.org/10.5334/jors.188"
+msgstr ""
+
+#: ../../source/Germany.ipynb:39
+msgid ""
+"**Dataset.** ```PyPSA/pypsa @ examples/networks/scigrid-de/`` "
+"<https://github.com/PyPSA/pypsa/tree/master/examples/networks/scigrid-de"
+"/scigrid-de>`__ -- the SciGRID open-data German transmission network with"
+" PyPSA's default cost / capacity assumptions. Twelve CSVs per network "
+"(buses, carriers, generators, lines, loads, transformers, snapshots, "
+"storage_units, plus per-snapshot timeseries for VRE p_max_pu and load "
+"p_set). Single-day snapshot (24 hours) of January 2011."
+msgstr ""
+
+#: ../../source/Germany.ipynb:41
+msgid ""
+"**Reference output.** PyPSA's tutorial runs ``network.lopf()`` on this "
+"same dataset and reports per-carrier dispatch in the documentation; the "
+"optimal day-cost lands around EUR 4-5 million for the 24-hour horizon "
+"depending on the linearisation choices. PREP-SHOT comes in at **EUR 4.72 "
+"M**, inside that range."
+msgstr ""
+
+#: ../../source/Germany.ipynb:53
+msgid "2. Inventory and load"
+msgstr ""
+
+#: ../../source/Germany.ipynb:201
+msgid "3. Run 24-hour PCM"
+msgstr ""
+
+#: ../../source/Germany.ipynb:208
+msgid "Wall time well under a second on commodity hardware."
+msgstr ""
+
+#: ../../source/Germany.ipynb:291
+msgid "4. Validation"
+msgstr ""
+
+#: ../../source/Germany.ipynb:469
+msgid "5. Notes"
+msgstr ""
+
+#: ../../source/Germany.ipynb:471
+msgid ""
+"**Why total cost matches PyPSA's tutorial range.** PyPSA and PREP-SHOT "
+"both solve a linear cost-minimising dispatch with the same per-carrier "
+"marginal costs, the same VRE p_max_pu profile, and the same total demand."
+" With single-bus aggregation, transmission constraints don't bind, so the"
+" LP reduces to merit-order economic dispatch. Cost lands at EUR 4.72 M, "
+"in PyPSA's published EUR 4-5 M range."
+msgstr ""
+
+#: ../../source/Germany.ipynb:472
+msgid ""
+"**Single-bus simplification.** PyPSA's tutorial uses the full 585-bus "
+"network with DC OPF. Adding the topology back is a bus-mapping exercise "
+"on top of the existing CSVs. System-level dispatch validates either way, "
+"but bus-level / line-flow details require the full topology."
+msgstr ""
+
+#: ../../source/Germany.ipynb:473
+msgid ""
+"**Single-day snapshot.** PyPSA ships a 24-hour day; the same conversion "
+"script generalises trivially to multi-day or annual if you swap in PyPSA-"
+"Eur's full-year timeseries."
+msgstr ""
+
+#: ../../source/Germany.ipynb:476
+msgid "See also"
+msgstr ""
+
+#: ../../source/Germany.ipynb:478
+msgid "PJM 5-bus / RTS-79 / RTS-96 -- analytic LP / DC-OPF benchmarks."
+msgstr ""
+
+#: ../../source/Germany.ipynb:479
+msgid "Cambodia / Laos -- hydro-thermal must-take ports."
+msgstr ""
+

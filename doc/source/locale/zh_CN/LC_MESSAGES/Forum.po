@@ -17,28 +17,28 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/Forum.rst:4
 msgid "Discussion"
-msgstr ""
+msgstr "社区讨论"
 
 #: ../../source/Forum.rst:6
 msgid ""
 "We encourage our community to actively participate and engage in "
 "discussions. The diverse perspectives and feedback from our users are "
 "valuable to us and will help us improve the model and its documentation."
-msgstr ""
+msgstr "我们鼓励社区用户积极参与交流与讨论。来自不同视角的建议和反馈非常宝贵，将持续帮助我们改进模型与文档。"
 
 #: ../../source/Forum.rst:8
 msgid ""
 "Check out the `FAQ <https://github.com/orgs/PREP-NexT/discussions/15>`_ "
 "page for answers to common questions."
-msgstr ""
+msgstr "常见问题解答请先查阅 `FAQ <https://github.com/orgs/PREP-NexT/discussions/15>`_ 页面。"
 
 #: ../../source/Forum.rst:11
 msgid "GitHub Discussions"
-msgstr ""
+msgstr "GitHub Discussions"
 
 #: ../../source/Forum.rst:13
 msgid ""
@@ -46,18 +46,24 @@ msgid ""
 "<https://github.com/orgs/PREP-NexT/discussions>`_ page in our GitHub "
 "repository."
 msgstr ""
+"欢迎前往 GitHub 组织的 `Discussions <https://github.com/orgs/PREP-"
+"NexT/discussions>`_ 板块参与公开讨论。"
 
 #: ../../source/Forum.rst:15
 msgid ""
 "Ask `questions <https://github.com/orgs/PREP-"
 "NexT/discussions/categories/q-a>`_ or seek clarifications."
 msgstr ""
+"在 `问答区 <https://github.com/orgs/PREP-NexT/discussions/categories/q-a>`_ "
+"提出疑问或寻求澄清。"
 
 #: ../../source/Forum.rst:16
 msgid ""
 "Share `ideas <https://github.com/orgs/PREP-"
 "NexT/discussions/categories/ideas>`_ or best practices."
 msgstr ""
+"在 `创意区 <https://github.com/orgs/PREP-NexT/discussions/categories/ideas>`_"
+" 分享新想法或最佳实践。"
 
 #: ../../source/Forum.rst:17
 msgid ""
@@ -65,14 +71,16 @@ msgid ""
 "and-tell>`_ how you have used the model for your projects and share your "
 "experiences."
 msgstr ""
+"在 `案例展示区 <https://github.com/orgs/PREP-NexT/discussions/categories/show-"
+"and-tell>`_ 分享你基于 PREP-SHOT 开展的项目与经验。"
 
 #: ../../source/Forum.rst:18
 msgid "Engage in constructive conversations with our community."
-msgstr ""
+msgstr "与社区成员开展富有建设性的技术交流。"
 
 #: ../../source/Forum.rst:21
 msgid "Private Queries"
-msgstr ""
+msgstr "私下联系"
 
 #: ../../source/Forum.rst:23
 msgid ""
@@ -80,4 +88,6 @@ msgid ""
 " for public discussions, you may directly reach out to `Zhanwei Liu "
 "<mailto:liuzhanwei@u.nus.edu>`_."
 msgstr ""
+"如有不便在公开渠道讨论的具体问题、反馈或合作事宜，可直接邮件联系 `Zhanwei Liu "
+"<mailto:liuzhanwei@u.nus.edu>`_ 。"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.storage.rst:2
 msgid "storage"
@@ -32,52 +32,55 @@ msgstr ""
 
 #: of prepshot._model.storage:5
 msgid ""
-"Similar to the power discharging process, the charging power of storage "
-"technology :math:`e` (:math:`{\\rm{power}}_{h,m,y,z,e}^{{c}}`) is also "
-"limited by the existing installed capacity and technical minimum charging"
-" power (:math:`{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}`) as "
-"follows:"
+"For a symmetric energy storage system sharing a single power-conversion "
+"interface, the combined grid-side charging "
+"(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging "
+"(:math:`{\\rm{gen}}_{h,m,y,z,e}`) energy in each time step cannot exceed "
+"the available installed power capacity:"
 msgstr ""
 
-#: of prepshot._model.storage:10
+#: of prepshot._model.storage:11
 msgid ""
-"{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\\times\n"
-"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}^{{c}}"
-"\n"
-"\\le {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall h,m,y,z,e\n"
-"\\in {\\mathcal{STOR}}"
-msgstr ""
-
-#: of prepshot._model.storage:17
-msgid ""
-"The charging generation (:math:`{\\rm{charge}}_{h,m,y,z,e}`) and "
-":math:`{\\rm{power}}_{h,m,y,z,e}^{c}` need to meet the following formula:"
-msgstr ""
-
-#: of prepshot._model.storage:20
-msgid ""
-"{\\rm{charge}}_{h,m,y,z,e}={\\rm{power}}_{h,m,y,z,e}^{\\rm{c}}\\times\n"
-"\\Delta h{\\times\\eta}_{y,e}^{{\\rm{in}}}\n"
+"{\\rm{charge}}_{h,m,y,z,e}+{\\rm{gen}}_{h,m,y,z,e}\\le\n"
+"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\n"
+"p^{\\max}_{e,z,y,m,h}\\times\\Delta h\n"
 "\\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}"
 msgstr ""
 
-#: of prepshot._model.storage:26
+#: of prepshot._model.storage:18
 msgid ""
 "Changes in stored electricity "
 "(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) in two successive "
 "periods should be balanced by the charging "
 "(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging "
-"(:math:`{\\rm{gen}}_{h,m,y,z,e}`) processes:"
+"(:math:`{\\rm{gen}}_{h,m,y,z,e}`) processes. Both are measured on the "
+"grid side, so the charging efficiency (:math:`\\eta_{y,e}^{\\rm{in}}`) "
+"and discharging efficiency (:math:`\\eta_{y,e}^{\\rm{out}}`) enter the "
+"balance:"
 msgstr ""
 
-#: of prepshot._model.storage:31
+#: of prepshot._model.storage:25
 msgid ""
 "{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}-\n"
 "{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}\n"
-"={\\rm{charge}}_{h,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}"
+"={\\rm{charge}}_{h,m,y,z,e}\\times\\eta_{y,e}^{\\rm{in}}\n"
+"-{\\rm{gen}}_{h,m,y,z,e}/\\eta_{y,e}^{\\rm{out}}"
 msgstr ""
 
-#: of prepshot._model.storage:37
+#: of prepshot._model.storage:32
+msgid ""
+"The energy discharged in a time step cannot exceed the energy stored at "
+"the end of the previous one:"
+msgstr ""
+
+#: of prepshot._model.storage:35
+msgid ""
+"{\\rm{gen}}_{h,m,y,z,e}/\\eta_{y,e}^{\\rm{out}}\\le\n"
+"{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}\n"
+"\\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}"
+msgstr ""
+
+#: of prepshot._model.storage:41
 msgid ""
 "In addition, the initial (when :math:`h=h_{ m{start}}`) stored "
 "electricity "
@@ -86,7 +89,7 @@ msgid ""
 " based on the proportion of the maximum storage capacity, as follows:"
 msgstr ""
 
-#: of prepshot._model.storage:43
+#: of prepshot._model.storage:47
 msgid ""
 "{\\rm{storage}}_{h=h_{\\rm{start}},m,y,z,e}^{\\rm{energy}}\n"
 "={{\\rm{STORAGE}}}_{m,y,z,e}^{\\rm{energy}}\\times{{\\rm{EP}}}_e\\times\n"
@@ -94,7 +97,7 @@ msgid ""
 "{\\mathcal{STOR}}"
 msgstr ""
 
-#: of prepshot._model.storage:50
+#: of prepshot._model.storage:54
 msgid ""
 "The instantaneous storage energy level "
 "(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) of storage "
@@ -102,7 +105,7 @@ msgid ""
 "capacity, as follows:"
 msgstr ""
 
-#: of prepshot._model.storage:54
+#: of prepshot._model.storage:58
 msgid ""
 "{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}\\le{{\\rm{EP}}}_e\\times\n"
 "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\n"
@@ -117,13 +120,8 @@ msgstr ""
 msgid "Energy storage class."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints
-#: prepshot._model.storage.AddStorageConstraints.__init__
-#: prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule
-#: prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule
+#: ../../source/api/prepshot._model.storage.rst of
+#: prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule
 msgid "Parameters"
 msgstr ""
 
@@ -135,13 +133,22 @@ msgstr ""
 msgid "Model object depending on the solver."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.__init__
-#: prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule
-#: prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule
+#: ../../source/api/prepshot._model.storage.rst of
+#: prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule
 msgid "Return type"
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule:1
+msgid "``charge[h] + gen[h] <= cap_existing * p_max_pu * dt``."
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.charge_up_bound_rule:3
+msgid ""
+"For symmetric storage sharing one bidirectional inverter / power-"
+"conversion unit, total grid-side throughput (charging plus discharging) "
+"in a single timestep cannot exceed the available installed power "
+"capacity. Tightens the previous charge-only bound and applies the same "
+"time-varying ``p_max_pu`` availability profile as ``gen_up_bound_rule``."
 msgstr ""
 
 #: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:1
@@ -149,6 +156,29 @@ msgid "End energy storage."
 msgstr ""
 
 #: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:3
+msgid ""
+"In CEM mode (``skip_end_storage`` false), enforces a cyclical equality "
+"returning storage at the final hour to the prior-hour anchor "
+"``hour_p[0]``."
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:7
+msgid "In PCM mode (``skip_end_storage`` true):"
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:9
+msgid ""
+"when ``terminal_storage_penalty > 0``, adds a soft target "
+"``storage[h_end] + storage_shortfall >= target * cap * epr`` whose "
+"shortfall is priced in ``cost.py`` (never infeasible, prevents end-of-"
+"window drawdown);"
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:13
+msgid "when ``terminal_storage_penalty == 0``, leaves terminal SOC unconstrained."
+msgstr ""
+
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:16
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:5
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:5
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:5
@@ -156,7 +186,7 @@ msgstr ""
 msgid "Month."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:5
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:18
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:7
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:7
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:7
@@ -164,7 +194,7 @@ msgstr ""
 msgid "Year."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:7
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:20
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:9
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:9
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:9
@@ -172,7 +202,7 @@ msgstr ""
 msgid "Zone."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:9
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:22
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:11
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:11
 #: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:11
@@ -180,20 +210,12 @@ msgstr ""
 msgid "Technology."
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule
-#: prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule
+#: ../../source/api/prepshot._model.storage.rst
 msgid "Returns"
 msgstr ""
 
-#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:12
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:14
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:14
-#: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:14
-#: prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule:12
-msgid "The constraint of the model."
+#: of prepshot._model.storage.AddStorageConstraints.end_energy_storage_rule:25
+msgid "The constraint of the model, or ``None`` when unconstrained."
 msgstr ""
 
 #: of
@@ -208,6 +230,14 @@ msgstr ""
 msgid "Hour."
 msgstr ""
 
+#: of
+#: prepshot._model.storage.AddStorageConstraints.energy_storage_balance_rule:14
+#: prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:14
+#: prepshot._model.storage.AddStorageConstraints.energy_storage_up_bound_rule:14
+#: prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule:12
+msgid "The constraint of the model."
+msgstr ""
+
 #: of prepshot._model.storage.AddStorageConstraints.energy_storage_gen_rule:1
 msgid "Energy storage generation."
 msgstr ""
@@ -220,4 +250,51 @@ msgstr ""
 #: of prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule:1
 msgid "Initial energy storage."
 msgstr ""
+
+#~ msgid ""
+#~ "Similar to the power discharging "
+#~ "process, the charging power of storage"
+#~ " technology :math:`e` "
+#~ "(:math:`{\\rm{power}}_{h,m,y,z,e}^{{c}}`) is also "
+#~ "limited by the existing installed "
+#~ "capacity and technical minimum charging "
+#~ "power (:math:`{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}`)"
+#~ " as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\\times\n"
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}^{{c}}"
+#~ "\n"
+#~ "\\le {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall h,m,y,z,e\n"
+#~ "\\in {\\mathcal{STOR}}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The charging generation "
+#~ "(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and "
+#~ ":math:`{\\rm{power}}_{h,m,y,z,e}^{c}` need to meet"
+#~ " the following formula:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{charge}}_{h,m,y,z,e}={\\rm{power}}_{h,m,y,z,e}^{\\rm{c}}\\times\n"
+#~ "\\Delta h{\\times\\eta}_{y,e}^{{\\rm{in}}}\n"
+#~ "\\quad\\forall h,m,y,z,e\\in {\\mathcal{STOR}}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Changes in stored electricity "
+#~ "(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) in "
+#~ "two successive periods should be "
+#~ "balanced by the charging "
+#~ "(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging "
+#~ "(:math:`{\\rm{gen}}_{h,m,y,z,e}`) processes:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}-\n"
+#~ "{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}\n"
+#~ "={\\rm{charge}}_{h,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}"
+#~ msgstr ""
 

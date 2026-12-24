@@ -1,0 +1,260 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/RTS96.ipynb:9
+msgid "IEEE RTS-96 benchmark (3-area, 73-bus, full-year)"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:11
+msgid ""
+"PREP-SHOT validation against the IEEE Reliability Test System 1996 update"
+" -- the three-area extension of RTS-79. 73 buses, 96 generators, 107 "
+"unique intra-area lines, plus 5 inter-area tie lines from Table V of the "
+"1999 paper."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:13
+msgid ""
+"**Validation thesis.** Each of the 3 areas is built as a verbatim replica"
+" of RTS-79 (same 32 gens, same 24 buses, same load profile). Each area's "
+"nameplate (3 405 MW) is well above its peak load (2 850 MW), so no inter-"
+"area tie should bind. The system dispatch should then be exactly **3 x "
+"RTS-79** at every hour. Any deviation is a smoking gun that the multi-"
+"area DC-OPF wiring is wrong."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:15
+msgid "**What this notebook does:**"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:17
+msgid "Documents the 1999 paper data sources and the three-area extension."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:18
+msgid "Visualises the 3-area topology with the 5 tie lines highlighted."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:19
+msgid "Runs full-year PCM (~100 s)."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:20
+msgid ""
+"Validates that annual energy by carrier and peak-hour dispatch are "
+"exactly 3 x the RTS-79 numbers."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:22
+msgid ""
+"Test in ```tests/test_rts96_benchmark.py`` <https://github.com/PREP-NexT"
+"/PREP-SHOT/blob/main/tests/test_rts96_benchmark.py>`__ wraps the "
+"validation as a regression."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:34
+msgid "1. Data sources and references"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:36
+msgid "**Primary citation.**"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:37
+msgid ""
+"IEEE Reliability Test System Task Force of the Application of Probability"
+" Methods Subcommittee (1999). \"The IEEE Reliability Test System -- "
+"1996.\" *IEEE Trans. Power Systems*, Vol. 14, No. 3, pp. 1010-1020. "
+"https://doi.org/10.1109/59.780914"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:39
+msgid ""
+"**Per-area data.** Each of the three areas is the full RTS-79 (24 buses, "
+"32 generators, 38 branches) with bus numbers area-prefixed: 101..124 in "
+"area 1, 201..224 in area 2, 301..324 in area 3. Topology and "
+"generator/cost data are from ```MATPOWER/data/case24_ieee_rts.m`` "
+"<https://github.com/MATPOWER/matpower/blob/master/data/case24_ieee_rts.m>`__;"
+" see also ```RTS79.ipynb`` <RTS79.ipynb>`__."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:41
+msgid "**Inter-area ties.** Table V of the 1999 paper:"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:44
+msgid "From"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:44
+msgid "To"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:44
+msgid "Rate (MW)"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:44
+msgid "x (pu)"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:46
+msgid "107"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:46
+msgid "203"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:46
+msgid "175"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:46 ../../source/RTS96.ipynb:48
+msgid "0.0476"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:47
+msgid "113"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:47
+msgid "215"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:47 ../../source/RTS96.ipynb:48
+#: ../../source/RTS96.ipynb:49 ../../source/RTS96.ipynb:50
+msgid "500"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:47
+msgid "0.0418"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:48
+msgid "123"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:48
+msgid "217"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:49
+msgid "223"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:49
+msgid "318"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:49
+msgid "0.0966"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:50
+msgid "325"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:50
+msgid "121"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:50
+msgid "0.0865"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:53
+msgid ""
+"Bus 325 is a tie-only node in area 3 (no load, no gen) -- this is why the"
+" bus count is 73 rather than 72. Cross-checked against NREL's "
+"```MATPOWER/data/case_RTS_GMLC.m`` "
+"<https://github.com/MATPOWER/matpower/blob/master/data/case_RTS_GMLC.m>`__."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:55
+msgid ""
+"**Load profile.** Same Tables 1-3 of the 1979 paper as in RTS-79, applied"
+" identically to all three areas (canonical RTS-96 = no load diversity)."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:67
+msgid "2. Topology and inventory"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:221
+msgid "3. Run full-year PCM (3 areas)"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:228
+msgid ""
+"Wall time ~100 s on commodity hardware. We use cached parquet output if "
+"it exists to keep this notebook fast on re-runs."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:319
+msgid "4. Validation: dispatch is exactly 3 x RTS-79"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:495
+msgid "5. Notes"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:497
+msgid ""
+"**No tie binds.** Each area can serve its own peak from its own gen (3 "
+"405 MW Pmax vs 2 850 MW peak load). The 5 inter-area ties stay slack -- "
+"the LP optimum is exactly 3 independent RTS-79 dispatches stitched "
+"together."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:498
+msgid ""
+"**Why this is still useful.** The validation confirms the multi-area DC "
+"OPF wiring is correct: same gen costs and demand profiles, but topology "
+"is different. If the LP couldn't handle the inter-area Kirchhoff "
+"constraints properly, the dispatch would diverge from 3 x RTS-79 (some "
+"areas would shed, others would over-dispatch). Getting exactly 3 x is "
+"non-trivial sanity."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:499
+msgid ""
+"**Stress tests (future).** To make the ties bind: (a) apply different "
+"load profiles to the 3 areas (winter peaking vs summer peaking -- the "
+"canonical \"diversity\" scenario), or (b) tighten the tie capacity, or "
+"(c) shift gen capacity between areas. Each is a 5-line change to the "
+"build script."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:502
+msgid "See also"
+msgstr ""
+
+#: ../../source/RTS96.ipynb:504
+msgid ""
+"RTS-79 (```RTS79.ipynb`` <RTS79.ipynb>`__) -- single-area equivalent and "
+"reference numbers."
+msgstr ""
+
+#: ../../source/RTS96.ipynb:505
+msgid "PJM 5-bus (```PJM5.ipynb`` <PJM5.ipynb>`__) -- minimal LMP / DC OPF check."
+msgstr ""
+

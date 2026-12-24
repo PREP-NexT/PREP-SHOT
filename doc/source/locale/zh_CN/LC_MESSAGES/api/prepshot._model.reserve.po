@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.reserve.rst:2
 msgid "reserve"
@@ -86,7 +86,7 @@ msgid ""
 "\\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}\n"
 "  + \\text{gen}_{h,m,y,z,t}\n"
 "\\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h\n"
-"\\quad (d = \\text{up})"
+"\\quad (d = \\text{up},\\ t \\notin \\mathcal{STOR})"
 msgstr ""
 
 #: of prepshot._model.reserve:39
@@ -94,51 +94,89 @@ msgid ""
 "\\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}\n"
 "\\le \\text{gen}_{h,m,y,z,t}\n"
 "  - \\text{cap}_{y,z,t} \\cdot p^{\\min}_{t,z,y,m,h} \\cdot \\Delta h\n"
-"\\quad (d = \\text{down})"
+"\\quad (d = \\text{down},\\ t \\notin \\mathcal{STOR})"
 msgstr ""
 
 #: of prepshot._model.reserve:46
+#, python-brace-format
+msgid ""
+"For symmetric storage technologies (:math:`t \\in \\mathcal{STOR}`), "
+"reserves can be supplied bidirectionally by adjusting both charging and "
+"discharging (reducing charge / increasing discharge for upward reserve, "
+"and reducing discharge / increasing charge for downward reserve), and "
+"must remain energy-feasible within the available state of charge "
+"(:math:`S_{h-1} \\in [0, \\text{cap} \\cdot \\text{EP}]`):"
+msgstr ""
+
+#: of prepshot._model.reserve:53
+msgid ""
+"\\sum_{p \\in \\text{products}_{\\text{up}}} "
+"\\text{reserve}_{h,m,y,z,t,p}\n"
+"  + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}\n"
+"\\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h"
+msgstr ""
+
+#: of prepshot._model.reserve:59
+msgid ""
+"\\sum_{p \\in \\text{products}_{\\text{down}}} "
+"\\text{reserve}_{h,m,y,z,t,p}\n"
+"  + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}\n"
+"\\le \\text{cap}_{y,z,t} \\cdot p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h"
+msgstr ""
+
+#: of prepshot._model.reserve:65
+msgid ""
+"\\sum_{p \\in \\text{products}_{\\text{up}}} "
+"\\text{reserve}_{h,m,y,z,t,p}\n"
+"  + \\text{gen}_{h,m,y,z,t} - \\text{charge}_{h,m,y,z,t}\n"
+"\\le \\eta^{\\text{out}}_{y,t} \\cdot S_{h-1,m,y,z,t}"
+msgstr ""
+
+#: of prepshot._model.reserve:71
+msgid ""
+"\\eta^{\\text{in}}_{y,t} \\left(\n"
+"  \\sum_{p \\in \\text{products}_{\\text{down}}} "
+"\\text{reserve}_{h,m,y,z,t,p}\n"
+"  + \\text{charge}_{h,m,y,z,t} - \\text{gen}_{h,m,y,z,t}\n"
+"\\right)\n"
+"\\le \\text{cap}_{y,z,t} \\cdot \\text{EP}_t - S_{h-1,m,y,z,t}"
+msgstr ""
+
+#: of prepshot._model.reserve:79
 msgid "Per ``(h, m, y, z, p)`` zonal requirement:"
 msgstr ""
 
-#: of prepshot._model.reserve:48
+#: of prepshot._model.reserve:81
+#, python-brace-format
 msgid ""
 "\\sum_{t} \\text{reserve}_{h,m,y,z,t,p}\n"
 "\\ge \\text{REQ}_{z,y,p} \\cdot \\Delta h"
 msgstr ""
 
-#: of prepshot._model.reserve:53
+#: of prepshot._model.reserve:86
 msgid ""
 "Non-eligible (tech, product) cells are forced to zero. Products with no "
 "eligible techs in a zone produce a non-binding requirement."
 msgstr ""
 
-#: of prepshot._model.reserve:57
+#: of prepshot._model.reserve:90
 msgid "Inputs"
 msgstr ""
 
-#: of prepshot._model.reserve:59
+#: of prepshot._model.reserve:92
 msgid ""
 "``tech_reserve_eligible.csv`` -- columns ``tech, product, eligible``. "
 "Missing rows default to ``eligible=0``. v1.12 files (cols ``tech, "
-"eligible``) are NOT readable by this module; migrate by:"
+"eligible``) are NOT readable by this module; migrate by::"
 msgstr ""
 
-#: of prepshot._model.reserve:63
-msgid "old:  Coal,1 new:  Coal,regulation_up,1"
-msgstr ""
-
-#: of prepshot._model.reserve:65
-msgid "Coal,regulation_down,1 Coal,spinning,1 Coal,non_spinning,1"
-msgstr ""
-
-#: of prepshot._model.reserve:69
+#: of prepshot._model.reserve:102
 msgid ""
 "``reserve_requirement.csv`` -- columns ``zone, year, product, unit, "
 "value``. Missing rows default to 0 (non-binding)."
 msgstr ""
 
-#: of prepshot._model.reserve:72
+#: of prepshot._model.reserve:105
 msgid ""
 "Module is gated by ``config.json.reserve_parameters.is_reserve``; when "
 "off, no variables / constraints are built."
@@ -152,20 +190,37 @@ msgstr ""
 msgid "Granular operating-reserve constraints (multi-product)."
 msgstr ""
 
-#: of prepshot._model.reserve.AddReserveConstraints
+#: ../../source/api/prepshot._model.reserve.rst
 msgid "Parameters"
 msgstr ""
 
 #: of prepshot._model.reserve.AddReserveConstraints.headroom_down_rule:1
-msgid "``sum_{p in down} reserve[..., p] <= gen - cap * p_min * dt``."
+msgid "Power headroom for downward reserves."
+msgstr ""
+
+#: of prepshot._model.reserve.AddReserveConstraints.headroom_down_rule:3
+#, python-brace-format
+msgid ""
+"Generators (non-UC): ``sum_{p in down} reserve[..., p] <= gen - cap * "
+"p_min * dt``. Generators (UC-eligible): ``sum_{p in down} reserve[..., p]"
+" <= gen - online * unit_size * p_min * dt`` so offline units (``online = "
+"0, gen = 0``) stay feasible when ``p_min > 0``. Storage (bidirectional): "
+"``sum_{p in down} reserve[..., p] + charge - gen <= cap * p_max * dt`` "
+"(reducing scheduled discharging and/or increasing charging up to the "
+"inverter limit)."
 msgstr ""
 
 #: of prepshot._model.reserve.AddReserveConstraints.headroom_up_rule:1
-msgid "``sum_{p in up} reserve[..., p] + gen <= cap * p_max * dt``."
+msgid "Power headroom for upward reserves."
 msgstr ""
 
-#: of prepshot._model.reserve.AddReserveConstraints.non_eligible_zero_rule:1
-msgid "Force ``reserve[..., te, p] = 0`` when (te, p) isn't eligible."
+#: of prepshot._model.reserve.AddReserveConstraints.headroom_up_rule:3
+#, python-brace-format
+msgid ""
+"Generators: ``sum_{p in up} reserve[..., p] + gen <= cap * p_max * dt``. "
+"Storage (bidirectional): ``sum_{p in up} reserve[..., p] + gen - charge "
+"<= cap * p_max * dt`` (reducing scheduled charging also frees upward net-"
+"injection headroom)."
 msgstr ""
 
 #: of prepshot._model.reserve.AddReserveConstraints.requirement_rule:1
@@ -178,4 +233,83 @@ msgid ""
 "unit, value``. Missing rows -> 0 (the constraint becomes ``0 >= 0`` and "
 "is skipped here for solver cleanliness)."
 msgstr ""
+
+#: of prepshot._model.reserve.AddReserveConstraints.storage_soc_down_rule:1
+msgid "SOC energy feasibility for downward storage reserves."
+msgstr ""
+
+#: of prepshot._model.reserve.AddReserveConstraints.storage_soc_down_rule:3
+#, python-brace-format
+msgid ""
+"``ce * (sum_{p in down} reserve[..., p] + charge - gen) <= cap_existing *"
+" epr - storage[h-1]``: if downward reserve is deployed over the step, the"
+" unit first curtails scheduled discharging (up to ``gen``) and charges "
+"any remainder without exceeding ``cap_existing * epr``."
+msgstr ""
+
+#: of prepshot._model.reserve.AddReserveConstraints.storage_soc_up_rule:1
+msgid "SOC energy feasibility for upward storage reserves."
+msgstr ""
+
+#: of prepshot._model.reserve.AddReserveConstraints.storage_soc_up_rule:3
+#, python-brace-format
+msgid ""
+"``sum_{p in up} reserve[..., p] + gen - charge <= de * storage[h-1]``: if"
+" upward reserve is deployed over the step, the unit first curtails "
+"scheduled charging (up to ``charge``) and discharges any remainder from "
+"``storage[h-1]`` without dropping below zero."
+msgstr ""
+
+#: of
+#: prepshot._model.reserve.AddReserveConstraints.uc_online_headroom_up_rule:1
+msgid "Online upward reserve headroom for UC-eligible thermal techs."
+msgstr ""
+
+#: of
+#: prepshot._model.reserve.AddReserveConstraints.uc_online_headroom_up_rule:3
+#, python-brace-format
+msgid ""
+"``sum_{p in up_online} reserve[..., p] + gen <= online * unit_size * "
+"p_max_pu * dt``. Ensures offline units cannot supply spinning or "
+"regulation_up reserves while still allowing ``non_spinning`` up to "
+"installed capacity via ``headroom_up_rule``."
+msgstr ""
+
+#~ msgid ""
+#~ "\\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}\n"
+#~ "  + \\text{gen}_{h,m,y,z,t}\n"
+#~ "\\le \\text{cap}_{y,z,t} \\cdot "
+#~ "p^{\\max}_{t,z,y,m,h} \\cdot \\Delta h\n"
+#~ "\\quad (d = \\text{up})"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\sum_{p \\in \\text{products}_d} \\text{reserve}_{h,m,y,z,t,p}\n"
+#~ "\\le \\text{gen}_{h,m,y,z,t}\n"
+#~ "  - \\text{cap}_{y,z,t} \\cdot p^{\\min}_{t,z,y,m,h} \\cdot \\Delta h\n"
+#~ "\\quad (d = \\text{down})"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``tech_reserve_eligible.csv`` -- columns ``tech, "
+#~ "product, eligible``. Missing rows default "
+#~ "to ``eligible=0``. v1.12 files (cols "
+#~ "``tech, eligible``) are NOT readable by"
+#~ " this module; migrate by:"
+#~ msgstr ""
+
+#~ msgid "old:  Coal,1 new:  Coal,regulation_up,1"
+#~ msgstr ""
+
+#~ msgid "Coal,regulation_down,1 Coal,spinning,1 Coal,non_spinning,1"
+#~ msgstr ""
+
+#~ msgid "``sum_{p in down} reserve[..., p] <= gen - cap * p_min * dt``."
+#~ msgstr ""
+
+#~ msgid "``sum_{p in up} reserve[..., p] + gen <= cap * p_max * dt``."
+#~ msgstr ""
+
+#~ msgid "Force ``reserve[..., te, p] = 0`` when (te, p) isn't eligible."
+#~ msgstr ""
 

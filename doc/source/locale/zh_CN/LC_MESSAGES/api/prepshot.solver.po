@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,48 +17,53 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.solver.rst:2
 msgid "solver"
 msgstr ""
 
 #: of prepshot.solver:1
-msgid "This module contains the definition of the solver class."
+msgid ""
+"This module contains solver creation, parameter binding, and solve "
+"entrypoints."
 msgstr ""
 
 #: of prepshot.solver.get_solver:1
-msgid "Retrieve the solver object based on parameters."
+msgid "Retrieve a solver factory (providing ``.Model()``) based on parameters."
 msgstr ""
 
-#: of prepshot.solver.get_solver prepshot.solver.set_solver_parameters
-#: prepshot.solver.solve_model
+#: ../../source/api/prepshot.solver.rst
 msgid "Parameters"
 msgstr ""
 
 #: of prepshot.solver.get_solver:3
-msgid "Configuration dictionary with solver details."
+msgid ""
+"Configuration dictionary with ``params['solver']`` details. Supports "
+"``PyOptInterface`` solvers (``highs``, ``gurobi``, ``copt``, ``mosek``, "
+"``xpress``) as well as matrix-native solvers (``cuopt``, "
+"``highs_matrix``, ``scipy``, or installed ``prepshot.solvers`` plugins) "
+"via ``backend=\"auto\" | \"poi\" | \"matrix\"``."
 msgstr ""
 
-#: of prepshot.solver.get_solver prepshot.solver.solve_model
+#: ../../source/api/prepshot.solver.rst
 msgid "Returns"
 msgstr ""
 
-#: of prepshot.solver.get_solver:6
-msgid "Solver object based on the configuration."
+#: of prepshot.solver.get_solver:10
+msgid "Solver factory exposing ``.Model()``."
 msgstr ""
 
-#: of prepshot.solver.get_solver prepshot.solver.set_solver_parameters
-#: prepshot.solver.solve_model
+#: ../../source/api/prepshot.solver.rst
 msgid "Return type"
 msgstr ""
 
 #: of prepshot.solver.set_solver_parameters:1
-msgid "Set the solver-specific parameters for the model."
+msgid "Set solver-specific parameters for the model."
 msgstr ""
 
 #: of prepshot.solver.set_solver_parameters:3
-msgid "Model to configurable."
+msgid "Model to configure."
 msgstr ""
 
 #: of prepshot.solver.solve_model:1
@@ -76,4 +81,22 @@ msgstr ""
 #: of prepshot.solver.solve_model:8
 msgid "True if the model is solved optimally, False otherwise."
 msgstr ""
+
+#~ msgid "This module contains the definition of the solver class."
+#~ msgstr ""
+
+#~ msgid "Retrieve the solver object based on parameters."
+#~ msgstr ""
+
+#~ msgid "Configuration dictionary with solver details."
+#~ msgstr ""
+
+#~ msgid "Solver object based on the configuration."
+#~ msgstr ""
+
+#~ msgid "Set the solver-specific parameters for the model."
+#~ msgstr ""
+
+#~ msgid "Model to configurable."
+#~ msgstr ""
 

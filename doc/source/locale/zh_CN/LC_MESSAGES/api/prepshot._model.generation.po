@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.generation.rst:2
 msgid "generation"
@@ -135,10 +135,9 @@ msgstr ""
 
 #: of prepshot._model.generation:81
 msgid ""
-"where :math:`{{R}}_e^{\\rm{up}}$/${{R}}_e^{\\rm{down}}` is the allowed "
-"maximum/minimum ramping up/down capacity of technology :math:`e` in two "
-"successive periods, expressed as a percentage of the existing capacity of"
-" storage technology :math:`e`."
+"where :math:`R_e^{\\rm{up}}` and :math:`R_e^{\\rm{down}}` are the allowed"
+" maximum ramping up and down rates of technology :math:`e` per hour, "
+"expressed as a fraction of the existing capacity of technology :math:`e`."
 msgstr ""
 
 #: of prepshot._model.generation.AddGenerationConstraints:1
@@ -149,12 +148,9 @@ msgstr ""
 msgid "Add constraints for generation in the model."
 msgstr ""
 
-#: of prepshot._model.generation.AddGenerationConstraints
-#: prepshot._model.generation.AddGenerationConstraints.__init__
+#: ../../source/api/prepshot._model.generation.rst of
 #: prepshot._model.generation.AddGenerationConstraints.gen_low_bound_rule
 #: prepshot._model.generation.AddGenerationConstraints.gen_up_bound_rule
-#: prepshot._model.generation.AddGenerationConstraints.ramping_down_rule
-#: prepshot._model.generation.AddGenerationConstraints.ramping_up_rule
 msgid "Parameters"
 msgstr ""
 
@@ -166,11 +162,9 @@ msgstr ""
 msgid "Model object depending on the solver."
 msgstr ""
 
-#: of prepshot._model.generation.AddGenerationConstraints.__init__
+#: ../../source/api/prepshot._model.generation.rst of
 #: prepshot._model.generation.AddGenerationConstraints.gen_low_bound_rule
 #: prepshot._model.generation.AddGenerationConstraints.gen_up_bound_rule
-#: prepshot._model.generation.AddGenerationConstraints.ramping_down_rule
-#: prepshot._model.generation.AddGenerationConstraints.ramping_up_rule
 msgid "Return type"
 msgstr ""
 
@@ -183,6 +177,15 @@ msgid ""
 "Defaults to p_min_pu = 0 (no minimum) when the tech has no entry in "
 "tech_min_gen_profile.csv. Set p_min_pu > 0 for must-run plants with a "
 "minimum stable load."
+msgstr ""
+
+#: of prepshot._model.generation.AddGenerationConstraints.gen_low_bound_rule:7
+msgid ""
+"Skipped when the tech is UC-eligible -- in that case the commitment-gated"
+" rule in unit_commitment.gen_low_uc_rule (gen >= online * unit_size * "
+"p_min_pu * dt) is the authoritative lower bound, and adding this "
+"cap_existing-based version would force gen >= cap_existing * p_min_pu "
+"regardless of the online state, defeating shutdowns."
 msgstr ""
 
 #: of prepshot._model.generation.AddGenerationConstraints.gen_up_bound_rule:1
@@ -226,8 +229,7 @@ msgstr ""
 msgid "Technology."
 msgstr ""
 
-#: of prepshot._model.generation.AddGenerationConstraints.ramping_down_rule
-#: prepshot._model.generation.AddGenerationConstraints.ramping_up_rule
+#: ../../source/api/prepshot._model.generation.rst
 msgid "Returns"
 msgstr ""
 
@@ -239,4 +241,13 @@ msgstr ""
 #: of prepshot._model.generation.AddGenerationConstraints.ramping_up_rule:1
 msgid "Ramping up limits."
 msgstr ""
+
+#~ msgid ""
+#~ "where :math:`{{R}}_e^{\\rm{up}}$/${{R}}_e^{\\rm{down}}` is"
+#~ " the allowed maximum/minimum ramping "
+#~ "up/down capacity of technology :math:`e` "
+#~ "in two successive periods, expressed as"
+#~ " a percentage of the existing "
+#~ "capacity of storage technology :math:`e`."
+#~ msgstr ""
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.unit_commitment.rst:2
 msgid "unit_commitment"
@@ -82,12 +82,14 @@ msgid ""
 msgstr ""
 
 #: of prepshot._model.unit_commitment:30
+#, python-brace-format
 msgid ""
 "**Minimum up time** (``online >= sum of recent startups``): ``online[h] "
 ">= sum_{i=0..MinUp-1} startup[h-i]``"
 msgstr ""
 
 #: of prepshot._model.unit_commitment:32
+#, python-brace-format
 msgid ""
 "**Minimum down time** (``offline >= sum of recent shutdowns``): "
 "``(N_units - online[h]) >= sum_{i=0..MinDown-1} shutdown[h-i]``"
@@ -178,7 +180,7 @@ msgstr ""
 msgid "Clustered unit-commitment constraints + cost terms."
 msgstr ""
 
-#: of prepshot._model.unit_commitment.AddUnitCommitmentConstraints
+#: ../../source/api/prepshot._model.unit_commitment.rst
 msgid "Parameters"
 msgstr ""
 
@@ -194,29 +196,68 @@ msgstr ""
 
 #: of
 #: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_down_rule:1
-msgid "``(N_units - online[h]) >= sum_{i=0..MinDown-1} shutdown[h-i]``."
+#, python-brace-format
+msgid ""
+"``unit_size * (online[h] + sum_{i=0..MinDownSteps-1} shutdown[h-i]) <= "
+"cap_existing[y, z, te]``."
+msgstr ""
+
+#: of
+#: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_down_rule:4
+msgid ""
+"Symmetric to ``min_up_rule``: the lookback over ``ceil(MinDown / dt)`` "
+"steps pulls in-window shutdowns from ``model.shutdown`` and pre-window "
+"shutdowns from ``params['prior_uc_shutdown'][(z, te, h_abs)]``."
 msgstr ""
 
 #: of
 #: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_up_rule:1
+#, python-brace-format
 msgid ""
-"``online[h] >= sum_{i=0..MinUp-1} startup[h-i]`` -- if a unit started in "
-"any of the last MinUp hours, it must be online now."
+"``online[h] >= sum_{i=0..MinUpSteps-1} startup[h-i]`` -- if a unit "
+"started in any of the last ``ceil(MinUp / dt)`` steps, it must be online "
+"now."
+msgstr ""
+
+#: of
+#: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.min_up_rule:5
+msgid ""
+"The lookback spans absolute steps ``[h - mu_steps + 1, h]``. Steps that "
+"fall inside the current window pull ``model.startup[h_abs, ...]``; steps "
+"that fall before the window's first step pull the carried-over count from"
+" ``params['prior_uc_startup'][(z, te, h_abs)]`` (populated by the "
+"previous PCM window's ``_extract_window_state``). Missing prior values "
+"default to 0, equivalent to \"no startup recorded that step\" -- a safe "
+"under-count that only affects very early steps of the first run."
 msgstr ""
 
 #: of
 #: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.n_unit_bound_rule:1
+msgid "``unit_size * online[h] <= cap_existing[y, z, te]``."
+msgstr ""
+
+#: of
+#: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.n_unit_bound_rule:3
 msgid ""
-"``online[h] <= N_units`` and force online=startup=shutdown=0 for non-"
-"eligible (z, te) cells."
+"Binding against ``model.cap_existing`` (a linear expression of in-service"
+" existing fleet plus newly built ``cap_newtech``) keeps UC consistent "
+"with both plant retirements and capacity expansion."
 msgstr ""
 
 #: of
 #: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.state_evolution_rule:1
+msgid "``online[h] - online[h-1] = startup[h] - shutdown[h]``."
+msgstr ""
+
+#: of
+#: prepshot._model.unit_commitment.AddUnitCommitmentConstraints.state_evolution_rule:3
 msgid ""
-"``online[h] - online[h-1] = startup[h] - shutdown[h]`` for every hour "
-"after the first in the modelled set. The first hour's online state is "
-"free (initialised by the LP optimum)."
+"At the first hour of a window, ``online[h-1]`` does not exist in this LP,"
+" so the rule consults ``params['prior_uc_online'][(z, te)]`` (terminal "
+"online count from the previous PCM window).  When that lookup is missing "
+"(very first window of the run, or non-PCM CEM model) the boundary "
+"condition degenerates to \"online[h0] free, no startup / shutdown "
+"linkage\" -- same behaviour as before."
 msgstr ""
 
 #: of prepshot._model.unit_commitment.add_uc_cost_terms:1
@@ -235,4 +276,28 @@ msgstr ""
 #: of prepshot._model.unit_commitment.add_uc_cost_terms
 msgid "Return type"
 msgstr ""
+
+#~ msgid "``(N_units - online[h]) >= sum_{i=0..MinDown-1} shutdown[h-i]``."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``online[h] >= sum_{i=0..MinUp-1} startup[h-i]`` "
+#~ "-- if a unit started in any "
+#~ "of the last MinUp hours, it must"
+#~ " be online now."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``online[h] <= N_units`` and force "
+#~ "online=startup=shutdown=0 for non-eligible (z,"
+#~ " te) cells."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``online[h] - online[h-1] = startup[h] -"
+#~ " shutdown[h]`` for every hour after "
+#~ "the first in the modelled set. The"
+#~ " first hour's online state is free"
+#~ " (initialised by the LP optimum)."
+#~ msgstr ""
 

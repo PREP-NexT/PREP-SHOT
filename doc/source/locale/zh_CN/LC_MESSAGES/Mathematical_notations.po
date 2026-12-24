@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/Mathematical_notations.rst:2
 msgid "Mathematical Notation"
@@ -115,8 +115,10 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:220
 #: ../../source/Mathematical_notations.rst:224
 #: ../../source/Mathematical_notations.rst:320
+#: ../../source/Mathematical_notations.rst:324
 #: ../../source/Mathematical_notations.rst:328
 #: ../../source/Mathematical_notations.rst:332
+#: ../../source/Mathematical_notations.rst:336
 msgid "MW"
 msgstr ""
 
@@ -194,8 +196,6 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:105
 #: ../../source/Mathematical_notations.rst:109
 #: ../../source/Mathematical_notations.rst:113
-#: ../../source/Mathematical_notations.rst:324
-#: ../../source/Mathematical_notations.rst:336
 #: ../../source/Mathematical_notations.rst:340
 #: ../../source/Mathematical_notations.rst:344
 #: ../../source/Mathematical_notations.rst:388
@@ -220,6 +220,7 @@ msgid "Set"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:67
+#, python-brace-format
 msgid ":math:`e \\in \\mathcal{E}`"
 msgstr ""
 
@@ -238,6 +239,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:79
+#, python-brace-format
 msgid ":math:`m \\in \\rm \\mathcal{M}`"
 msgstr ""
 
@@ -286,6 +288,7 @@ msgid "Subset of hydropower stations located in zone :math:`z`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:103
+#, python-brace-format
 msgid ":math:`\\mathcal{DISP} \\in \\mathcal{E}`"
 msgstr ""
 
@@ -294,6 +297,7 @@ msgid "Subset of dispatchable technology"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:107
+#, python-brace-format
 msgid ":math:`\\mathcal{NDISP} \\in \\mathcal{E}`"
 msgstr ""
 
@@ -302,6 +306,7 @@ msgid "Subset of non-dispatchable technology"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:111
+#, python-brace-format
 msgid ":math:`\\mathcal{STOR} \\in \\mathcal{E}`"
 msgstr ""
 
@@ -380,7 +385,7 @@ msgstr ""
 
 #: ../../source/Mathematical_notations.rst:156
 msgid ""
-"Fuel cost of technologies in the modelled year:math:`y` (the present "
+"Fuel cost of technologies in the modelled year :math:`y` (the present "
 "value of modelled year :math:`y`)."
 msgstr ""
 
@@ -458,6 +463,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:185
+#, python-brace-format
 msgid ":math:`\\text{m}^\\text{3}`"
 msgstr ""
 
@@ -572,6 +578,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:230
+#, python-brace-format
 msgid ":math:`\\rm{carbon}_{\\it y}`"
 msgstr ""
 
@@ -596,6 +603,7 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:244
 #: ../../source/Mathematical_notations.rst:248
 #: ../../source/Mathematical_notations.rst:252
+#, python-brace-format
 msgid ":math:`\\text{m}^\\text{3}/\\text{s}`"
 msgstr ""
 
@@ -684,13 +692,13 @@ msgid "Parameter List"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:282
-msgid ":math:`{{C}}_{\\it{y,z,e}}^{{\\rm{vartech}}}`"
+msgid ":math:`{{C}}_{\\it{y,e}}^{{\\rm{vartech}}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:283
 msgid ""
 "Variable O&M cost per unit power generation from technology :math:`e` in "
-"year :math:`y` in zone :math:`z`."
+"year :math:`y`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:284
@@ -700,42 +708,40 @@ msgid "dollar/MWh"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:286
-msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{fuel}}`"
+msgid ":math:`{{C}}_{\\it{y,e}}^{\\rm{fuel}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:287
 msgid ""
 "Fuel cost per unit power generation from technology :math:`e` in year "
-":math:`y` in zone :math:`z`."
+":math:`y`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:290
-msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{fixtech}}`"
+msgid ":math:`{{C}}_{\\it{y,e}}^{\\rm{fixtech}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:291
 msgid ""
 "Fixed O&M cost per year per unit existing capacity of technology "
-":math:`e` in year :math:`y` in zone :math:`z`."
+":math:`e` in year :math:`y`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:292
-#: ../../source/Mathematical_notations.rst:304
 msgid "dollar/MW-yr"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:294
-msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{invtech}}`"
+msgid ":math:`{{C}}_{\\it{y,e}}^{\\rm{invtech}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:295
 msgid ""
 "Capital cost per unit installed capacity of technology :math:`e` in year "
-":math:`y` in zone :math:`z`."
+":math:`y`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:296
-#: ../../source/Mathematical_notations.rst:308
 msgid "dollar/MW"
 msgstr ""
 
@@ -755,9 +761,13 @@ msgstr ""
 
 #: ../../source/Mathematical_notations.rst:303
 msgid ""
-"Fixed O&M cost per year per unit existing capacity of transmission line "
-"from zone :math:`z_{\\rm{from}}` to zone :math:`z_{\\rm{to}}` in year "
-":math:`y`."
+"Fixed O&M cost per year per unit existing capacity per unit length of "
+"transmission line from zone :math:`z_{\\rm{from}}` to zone "
+":math:`z_{\\rm{to}}` in year :math:`y`."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:304
+msgid "dollar/MW-km-yr"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:306
@@ -766,18 +776,23 @@ msgstr ""
 
 #: ../../source/Mathematical_notations.rst:307
 msgid ""
-"Capital cost per unit expansion of transmission line from zone "
-":math:`z_{\\rm{from}}` to zone :math:`z_{\\rm{to}}` in year :math:`y`."
+"Capital cost per unit capacity per unit length of transmission line from "
+"zone :math:`z_{\\rm{from}}` to zone :math:`z_{\\rm{to}}` in year "
+":math:`y`."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:308
+msgid "dollar/MW-km"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:310
-msgid ":math:`{\\rm{CARBON}}_{\\it{y,z,e}}`"
+msgid ":math:`{\\rm{CARBON}}_{\\it{y,e}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:311
 msgid ""
 "Carbon dioxide equivalent emission per unit power generation from "
-"technology :math:`e` in year :math:`y` in zone :math:`z`."
+"technology :math:`e` in year :math:`y`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:312
@@ -785,6 +800,7 @@ msgid "tonne/MWh"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:314
+#, python-brace-format
 msgid ":math:`\\overline{{\\rm{CARBON}}}_{y}`"
 msgstr ""
 
@@ -795,6 +811,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:318
+#, python-brace-format
 msgid ":math:`{{\\rm{DEMAND}}}_{h,m,y,z}`"
 msgstr ""
 
@@ -805,23 +822,23 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:322
-msgid ":math:`{{\\rm{CAP}}}_{\\rm{age},{\\it{z,e}}}^{{\\rm{inittech}}}`"
+msgid ":math:`{{\\rm{CAP}}}_{{\\it{cy}},{\\it{z,e}}}^{{\\rm{inittech}}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:323
 msgid ""
-"Initial installed capacity of technology :math:`e` with the operation "
-"time of :math:`\\rm{age}` years in zone :math:`z`."
+"Existing installed capacity of technology :math:`e` commissioned in year "
+":math:`cy` in zone :math:`z`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:326
-msgid ":math:`{{\\rm{CAP}}}_{\\rm{age},{\\it{z}}_{\\rm{from}},{\\it{z}}_{\\rm{to}}}^{\\rm{initline}}`"
+msgid ":math:`{{\\rm{CAP}}}_{{\\it{cy}},{\\it{z}}_{\\rm{from}},{\\it{z}}_{\\rm{to}}}^{\\rm{initline}}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:327
 msgid ""
-"Initial installed capacity of transmission lines with the operation time "
-"of :math:`\\rm{age}` years from zone :math:`z_{\\rm{from}}` to zone "
+"Existing installed capacity of transmission lines commissioned in year "
+":math:`cy` from zone :math:`z_{\\rm{from}}` to zone "
 ":math:`{\\it{z}}_{\\rm{to}}`."
 msgstr ""
 
@@ -870,8 +887,8 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:347
 msgid ""
 "Allowed maximum ramping up capacity of technology :math:`e` in two "
-"successive periods, expressed as a percentage of the existing capacity of"
-" storage technology :math:`e`."
+"successive periods, expressed as a fraction of the existing capacity of "
+"technology :math:`e`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:348
@@ -886,8 +903,8 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:351
 msgid ""
 "Allowed maximum ramping down capacity of technology :math:`e` in two "
-"successive periods, expressed as a percentage of the existing capacity of"
-" storage technology :math:`e`."
+"successive periods, expressed as a fraction of the existing capacity of "
+"technology :math:`e`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:354
@@ -904,6 +921,7 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:360
 #: ../../source/Mathematical_notations.rst:364
 #: ../../source/Mathematical_notations.rst:368
+#, python-brace-format
 msgid ":math:`{\\rm m}^{\\rm 3}`"
 msgstr ""
 
@@ -951,6 +969,7 @@ msgstr ""
 #: ../../source/Mathematical_notations.rst:376
 #: ../../source/Mathematical_notations.rst:380
 #: ../../source/Mathematical_notations.rst:384
+#, python-brace-format
 msgid ":math:`{\\rm m}^{\\rm 3}/{\\rm s}`"
 msgstr ""
 
@@ -965,22 +984,22 @@ msgid ""
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:378
-msgid ":math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`"
+msgid ":math:`{\\overline{{\\rm{OUTFLOW}}}}_s`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:379
 msgid ""
-"Maximum outflow that can be released through spillway of reservoir "
-"corresponding to hydropower station :math:`s`."
+"Maximum total outflow (generation plus spillage) that can be released "
+"from reservoir :math:`s`."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:382
-msgid ":math:`{\\rm{OUTFLOW}}_s`"
+msgid ":math:`{\\underline{{\\rm{OUTFLOW}}}}_s`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:383
 msgid ""
-"Minimum outflow of reservoir corresponding to hydropower station "
+"Minimum total outflow of reservoir corresponding to hydropower station "
 ":math:`s` to meet water supply, environmental flow requirements, flood "
 "management, and others."
 msgstr ""
@@ -1004,6 +1023,7 @@ msgid "Density of water."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:392
+#, python-brace-format
 msgid ":math:`\\rm{kg}/\\rm{m}^\\text{3}`"
 msgstr ""
 
@@ -1016,6 +1036,7 @@ msgid "Acceleration of gravity."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:396
+#, python-brace-format
 msgid ":math:`\\rm{m}/\\rm{s}^\\text{2}`"
 msgstr ""
 
@@ -1083,6 +1104,7 @@ msgid "Discount rate."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:426
+#, python-brace-format
 msgid ":math:`{T}_e`"
 msgstr ""
 
@@ -1103,7 +1125,9 @@ msgid ":math:`{\\rm{EP}}_e`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:435
-msgid "Power to energy ratio of storage technology :math:`e`."
+msgid ""
+"Energy-to-power ratio of storage technology :math:`e` (MWh of storage "
+"capacity per MW of power capacity)."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:439
@@ -1127,57 +1151,66 @@ msgstr ""
 msgid "The cost equations are defined as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:-1
+#: ../../source/Mathematical_notations.rst:448
 msgid "Calculation of system-wide total cost"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:453
 msgid ""
 "\\rm{cost}_{\\rm{tech}}^{\\rm{var}} &= "
-"\\frac{\\sum_{h,m,y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-var}}\\times "
+"\\sum_{h,m,y,z,\\rm{e}}\\frac{C_{y,\\rm{e}}^{\\rm{tech-var}}\\times "
 "\\rm{gen}_{h,m,y,z,\\rm{e}}}{\\omega} \\times "
-"\\rm{factor}_{y}^{\\rm{var}}\n"
+"\\rm{factor}_{y,z}^{\\rm{var}}\n"
 "\\\\\n"
 "\\\\\n"
 "\\rm{cost}_{\\rm{line}}^{\\rm{var}} &= "
-"\\frac{\\sum_{h,m,y,z_s,z_o}C_{y,z}^{\\rm{line-var}}\\times "
+"\\sum_{h,m,y,z_s,z_o}\\frac{C_{y,z_s,z_o}^{\\rm{line-var}}\\times "
 "\\rm{export}_{h,m,y,z_s,z_o}}{\\omega} \\times "
-"\\rm{factor}_{y}^{\\rm{var}}\n"
+"\\rm{factor}_{y,z_s}^{\\rm{var}}\n"
 "\\\\\n"
 "\\\\\n"
 "\\rm{cost}^{\\rm{fuel}} & = "
-"\\frac{\\sum_{h,m,y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{fuel}}\\times "
+"\\sum_{h,m,y,z,\\rm{e}}\\frac{C_{y,\\rm{e}}^{\\rm{fuel}}\\times "
 "\\rm{gen}_{h,m,y,z,\\rm{e}}}{\\omega} \\times "
-"\\rm{factor}_{y}^{\\rm{var}}\n"
+"\\rm{factor}_{y,z}^{\\rm{var}}\n"
 "\\\\\n"
 "\\\\\n"
 "\\rm{cost}_{\\rm{tech}}^{\\rm{fix}} &= "
-"\\sum_{y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-fix}}\\times "
+"\\sum_{y,z,\\rm{e}}C_{y,\\rm{e}}^{\\rm{tech-fix}}\\times "
 "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{existing-tech}}\\times "
-"\\rm{factor}_{y}^{\\rm{fix}} \\\\\n"
+"\\rm{factor}_{y,z}^{\\rm{fix}} \\\\\n"
 "\\\\\n"
 "\\rm{cost}_{\\rm{line}}^{\\rm{fix}} &= "
 "\\sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\\rm{line-fix}}\\times "
-"\\rm{cap}_{y,z_s,z_o}^{\\rm{existing-line}}\\times "
-"\\rm{factor}_{y}^{\\rm{fix}} \\\\\n"
+"\\rm{cap}_{y,z_s,z_o}^{\\rm{existing-line}}\\times L_{z_s,z_o}\\times "
+"\\rm{factor}_{y,z_s}^{\\rm{fix}} \\times 0.5 \\\\\n"
 "\\\\\n"
 "\\rm{cost}_{\\rm{tech}}^{\\rm{inv}} &=  "
-"\\sum_{y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times "
+"\\sum_{y,z,\\rm{e}}C_{y,\\rm{e}}^{\\rm{tech-inv}}\\times "
 "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times "
-"\\rm{factor}_{y}^{\\rm{inv}} \\\\\n"
+"\\rm{factor}_{y,z,\\rm{e}}^{\\rm{inv}} \\\\\n"
 "\\\\\n"
 "\\\\\n"
 "\\rm{cost}_{\\rm{line}}^{\\rm{inv}} &= "
 "\\sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\\rm{line-inv}}\\times "
-"\\rm{cap}_{y,z_s,z_o}^{\\rm{line-inv}}\\times "
-"\\rm{factor}_{y}^{\\rm{inv}} \\times 0.5"
+"\\rm{cap}_{y,z_s,z_o}^{\\rm{line-inv}}\\times L_{z_s,z_o}\\times "
+"\\rm{factor}_{y,z_s}^{\\rm{inv}} \\times 0.5"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:474
-msgid "Factors"
+#: ../../source/Mathematical_notations.rst:473
+#, python-brace-format
+msgid ""
+"where :math:`L_{z_s,z_o}` is the length of the line. The fixed O&M cost "
+"and the capital cost of a line are multiplied by 0.5 because each line "
+"has one entry for each direction. The variable O&M cost applies to the "
+"flow in each direction, and has no such factor."
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:476
+msgid "Factors"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:478
 msgid ""
 "To account for the variable factor, fixed factor, and capital factor, we "
 "need to convert all future costs to their net present value. This means "
@@ -1185,7 +1218,7 @@ msgid ""
 "terms of today's dollars."
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:478
+#: ../../source/Mathematical_notations.rst:480
 msgid ""
 "We also assume that variable cost and fixed cost for non-modelled years "
 "are assumed to be equal to the cost of the last modelled year preceding "
@@ -1193,253 +1226,248 @@ msgid ""
 " and technologies."
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:480
+#: ../../source/Mathematical_notations.rst:482
 msgid "**Variable Factor**"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:-1
+#: ../../source/Mathematical_notations.rst:484
 msgid "Calculation of variable costs"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:487
-#: ../../source/Mathematical_notations.rst:525
+#: ../../source/Mathematical_notations.rst:489
+#: ../../source/Mathematical_notations.rst:527
 msgid "Given the following:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:489
+#: ../../source/Mathematical_notations.rst:491
 msgid "Variable cost of modeled year: :math:`B`"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:490
-#: ../../source/Mathematical_notations.rst:528
+#: ../../source/Mathematical_notations.rst:492
+#: ../../source/Mathematical_notations.rst:530
 msgid "Discount rate: :math:`r`"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:491
-#: ../../source/Mathematical_notations.rst:529
-msgid ":math:`m`-th modeled year: :math:`m = y - y_\\text{min}`"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:492
-msgid "Depreciation periods: :math:`n`"
+#: ../../source/Mathematical_notations.rst:493
+#, python-brace-format
+msgid ""
+"Offset from the NPV discounting base year (:math:`y_\\text{min} = "
+"y_\\text{base}` when ``general_parameters.base_year`` is set, otherwise "
+"the first modeled year): :math:`m_y = y - y_\\text{min}`"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:494
-#: ../../source/Mathematical_notations.rst:532
-msgid "The total present value can be calculated as follows:"
+msgid ""
+"Stage length represented by modeled year :math:`y`: :math:`k_y = \\Delta "
+"Y_y` (the interval :math:`[y, y_\\text{next})` to the next modeled year, "
+"supporting both uniform and non-uniform planning-year grids, with "
+":math:`\\Delta Y_{y_\\text{max}} = 1`)"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:496
-msgid ""
-"\\text{total present value} &= \\frac{B}{(1+r)^m} + "
-"\\frac{B}{(1+r)^{m+1}} + \\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\\n"
-"\\\\\n"
-"&= B(1+r)^{(1-m)}\\frac{1-(1+r)^{-k}}{r}"
+msgid "The total present value can be calculated as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:502
-msgid "And we can calculate the variable factor as follows:"
+#: ../../source/Mathematical_notations.rst:498
+msgid ""
+"\\text{total present value} &= \\frac{B}{(1+r)^{m_y}} + "
+"\\frac{B}{(1+r)^{m_y+1}} + \\cdots + \\frac{B}{(1+r)^{m_y+k_y-1}} \\\\\n"
+"\\\\\n"
+"&= B(1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r}"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:504
+msgid "And we can calculate the variable factor as follows:"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:506
 msgid ""
 "\\text{factor}_{y}^\\text{var} &= (1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r} "
 "\\\\\n"
 "\\\\\n"
 "m_{y} &= y - y_\\text{min} \\\\\n"
 "\\\\\n"
-"k_{y} &= y_\\text{periods}"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:512
-msgid "**Fixed Factor**"
+"k_{y} &= \\Delta Y_y"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:514
-msgid "We can equate the fixed factor with the variable factor as follows:"
+msgid "**Fixed Factor**"
 msgstr ""
 
 #: ../../source/Mathematical_notations.rst:516
+msgid "We can equate the fixed factor with the variable factor as follows:"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:518
+#, python-brace-format
 msgid ""
 "\\text{factor}_{y}^\\text{fix} = \\text{factor}_{y}^\\text{var}\n"
 "\n"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:518
+#: ../../source/Mathematical_notations.rst:520
 msgid "**Investment Factor**"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:-1
+#: ../../source/Mathematical_notations.rst:522
 msgid "Calculation of investment costs"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:527
+#: ../../source/Mathematical_notations.rst:529
 msgid ""
 "Weighted Average Cost of Capital (WACC, or otherwise known as the "
 "interest rate): :math:`i`"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:530
-msgid "Length of :math:`m`-th planning periods: :math:`k`"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:534
+#: ../../source/Mathematical_notations.rst:531
+#, python-brace-format
 msgid ""
-"\\text{total present value} &= \\frac{P}{(1+r)^m} \\\\\n"
-"\\\\\n"
-"&= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} + \\cdots + "
-"\\frac{A}{(1+i)^n}}{(1+r)^m} \\\\\n"
-"\\\\\n"
-"&= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}"
+"Offset from the NPV discounting base year (:math:`y_\\text{min} = "
+"y_\\text{base}` when ``general_parameters.base_year`` is set, otherwise "
+"the first modeled year): :math:`m = y - y_\\text{min}`"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:542
+#: ../../source/Mathematical_notations.rst:532
+msgid "Depreciation period (asset lifetime): :math:`n`"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:533
+#, python-brace-format
 msgid ""
-"From the above, we can solve for the annualized cost of depreciation "
-"periods, :math:`A`, as:"
+"Remaining horizon length from :math:`y` through :math:`y_\\text{max}` "
+"(inclusive): :math:`k = y_\\text{max} - y + 1`"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:544
-msgid "A = P\\frac{i}{1-(1+i)^{-n}}"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:548
-msgid "The capital recovery factor is then calculated as:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:550
-msgid "\\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:554
+#: ../../source/Mathematical_notations.rst:535
 msgid ""
-"Let's focus on the time periods that fall within the modelled time "
-"horizon (indicated in black colour). We can calculate the length of time "
-"periods, :math:`k`, as follows:"
+"An upfront capital outlay :math:`P` is amortized over its lifetime "
+":math:`n` at rate :math:`i` into an equal annual payment :math:`A` using "
+"the capital recovery factor (CRF):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:556
-msgid "k = y_\\text{max} - y"
+#: ../../source/Mathematical_notations.rst:537
+msgid "A = P \\cdot \\text{CRF}(i, n) = P\\frac{i}{1-(1+i)^{-n}}"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:560
-msgid "Using :math:`k`, we can calculate the net present value as follows:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:562
+#: ../../source/Mathematical_notations.rst:541
 msgid ""
-"\\text{net present value} = \\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} "
-"+ \\cdots + \\frac{A}{(1+r)^{\\text{min}(n, k)}}}{(1+r)^m} = A \\times "
-"\\frac{1-(1+r)^{-\\text{min}(n,k)}}{r(1+r)^m}"
+"To keep investment annuities on the exact same discounting grid as annual"
+" operational and fixed costs (where calendar year :math:`\\tau` carries "
+"discount weight :math:`(1+r)^{-(\\tau - y_\\text{min})}` and the base "
+"year :math:`y_\\text{min}` has weight 1), only the :math:`H = \\min(n, "
+"k)` annual payments falling within the planning horizon :math:`[y, "
+"y_\\text{max}]` are summed:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:567
+#: ../../source/Mathematical_notations.rst:543
+msgid ""
+"\\text{net present value} = \\sum_{\\tau = y}^{y + H - 1} "
+"\\frac{A}{(1+r)^{\\tau - y_\\text{min}}} = A (1+r)^{1-m} "
+"\\frac{1-(1+r)^{-H}}{r}"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:547
 msgid "And we can calculate the investment factor as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:569
+#: ../../source/Mathematical_notations.rst:549
 msgid ""
 "\\text{factor}_{y}^\\text{inv} = "
-"\\frac{i}{1-(1+i)^{-n}}\\times\\frac{1-(1+r)^{-\\text{min}(n,k)}}{r(1+r)^m}"
+"\\frac{i}{1-(1+i)^{-n}}\\times\\frac{1-(1+r)^{-\\min(n,k)}}{r(1+r)^{m-1}}"
 " \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:575
+#: ../../source/Mathematical_notations.rst:555
 msgid "Constraints"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:578
+#: ../../source/Mathematical_notations.rst:558
 msgid "Retirement"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:580
+#: ../../source/Mathematical_notations.rst:560
 msgid ""
-"The model computes the retirement of each technology and transmission "
-"line with these considerations:"
+"Existing capacity blocks are indexed by commissioning year :math:`cy` (in"
+" ``tech_existing.csv`` and ``transmission_existing.csv``) and retire once"
+" :math:`y \\ge cy + T_{e,cy}` (or :math:`y \\ge cy + T_{\\rm{line}}`). "
+"Newly built capacity added in modeled year :math:`y_{\\rm{pre}}` remains "
+"in service while :math:`y_{\\rm{pre}} \\le y < y_{\\rm{pre}} + T`."
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:582
-msgid ""
-"The historical capacity of the technology and transmission line is based "
-"on its capacity ratio."
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:583
-msgid "Each planning and scheduling period is based on the existing capacity."
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:585
+#: ../../source/Mathematical_notations.rst:562
 msgid ""
 "The existing capacity for each year, in each zone, for each technology, "
 "is as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:587
+#: ../../source/Mathematical_notations.rst:564
 msgid ""
-"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}=\\sum_{{\\rm{age}}=1}^{{{T}}_e-(y-y_{\\rm{start}})}{{\\rm{CAP}}}_{{\\rm{age}},z,e}^{\\rm{inittech}}+\\sum_{y_{\\rm{pre}}={\\max}(y_{\\rm{start}},"
-" "
-"y-{{T}}_e)}^{y}{{\\rm{cap}}_{y_{\\rm{pre}},z,e}^{\\rm{invtech}}}\\quad\\forall"
+"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}=\\sum_{cy:\\, cy \\le y < cy + "
+"T_{e,cy}}{{\\rm{CAP}}}_{cy,z,e}^{\\rm{inittech}}+\\sum_{y_{\\rm{pre}} "
+"\\le y:\\, y < y_{\\rm{pre}} + "
+"T_{e,y_{\\rm{pre}}}}{{\\rm{cap}}_{y_{\\rm{pre}},z,e}^{\\rm{invtech}}}\\quad\\forall"
 " y,z,e \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:592
+#: ../../source/Mathematical_notations.rst:569
 msgid ""
 "The existing capacity of the transmission lines for each year, from "
-":math:`z_{\\rm{from}}` zone to :math:`z_{\\rm{to}}`-th zone, is as "
-"follows:"
+":math:`z_{\\rm{from}}` zone to :math:`z_{\\rm{to}}` zone, is as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:594
+#: ../../source/Mathematical_notations.rst:571
 msgid ""
-"{\\rm{cap}}_{y,z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{existingline}}=\\sum_{{\\rm{age}}=1}^{{T}_{\\rm{line}}-(y-y_{\\rm{start}})}{{\\rm{CAP}}}_{{\\rm{age}},z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{initline}}+\\sum_{y_{\\rm{pre}}={\\max}(y_{\\rm{start}},"
-" "
-"y-{{T}}_{\\rm{line}})}^{y}{{\\rm{cap}}_{y_{\\rm{pre}},z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{invline}}}\\quad\\forall"
+"{\\rm{cap}}_{y,z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{existingline}}=\\sum_{cy:\\,"
+" cy \\le y < cy + "
+"T_{\\rm{line}}}{{\\rm{CAP}}}_{cy,z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{initline}}+\\sum_{y_{\\rm{pre}}"
+" \\le y:\\, y < y_{\\rm{pre}} + "
+"T_{\\rm{line}}}{{\\rm{cap}}_{y_{\\rm{pre}},z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{invline}}}\\quad\\forall"
 " y,z_{\\rm{from}}\\neq z_{\\rm{to}}\\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:600
+#: ../../source/Mathematical_notations.rst:577
 msgid "Carbon Emission"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:602
+#: ../../source/Mathematical_notations.rst:579
 msgid ""
 "The model computes the carbon emissions for each year, based on the sum "
 "of carbon emissions from each zone, and from each technology as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:604
+#: ../../source/Mathematical_notations.rst:581
 msgid ""
-"{\\rm{carbon}}_y=\\sum_{e\\in\\mathcal{E}}\\sum_{z\\in\\mathcal{Z}}\\sum_{m\\in\\mathcal{M}}\\sum_{h\\in\\mathcal{H}}\\left({{\\rm{CARBON}}}_{y,z,e}\\times"
+"{\\rm{carbon}}_y=\\sum_{e\\in\\mathcal{E}}\\sum_{z\\in\\mathcal{Z}}\\sum_{m\\in\\mathcal{M}}\\sum_{h\\in\\mathcal{H}}\\left({{\\rm{CARBON}}}_{y,e}\\times"
 " {\\rm{gen}}_{h,m,y,z,e}\\right)\\quad\\forall y \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:610
+#: ../../source/Mathematical_notations.rst:587
 msgid ""
 "The calculated carbon emission for each year lower than its upper bound, "
 "as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:612
+#: ../../source/Mathematical_notations.rst:589
 msgid ""
 "{\\rm{carbon}}_y\\le{\\overline{{\\rm{CARBON}}}}_y\\quad\\forall y \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:618
+#: ../../source/Mathematical_notations.rst:595
 msgid "Power Balance"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:620
+#: ../../source/Mathematical_notations.rst:597
 msgid ""
 "The model computes the power balance for each hour, in each time period, "
 "for each year, and in each zone, as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:622
+#: ../../source/Mathematical_notations.rst:599
 msgid ""
 "{{\\rm{DEMAND}}}_{h,m,y,z}\\times\\Delta h = \\sum_{z_{\\rm{from}}\\in "
 "{\\mathcal{Z}}\\backslash{\\{z\\}}}{{\\rm{import}}_{h,m,y,z_{\\rm{from}},z}}"
@@ -1452,11 +1480,11 @@ msgid ""
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:630
+#: ../../source/Mathematical_notations.rst:607
 msgid "Transmission"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:632
+#: ../../source/Mathematical_notations.rst:609
 msgid ""
 "We simplify the transmission of electricity as a transportation model. "
 "The model computes the transmission loss for each hour, in each time "
@@ -1464,21 +1492,21 @@ msgid ""
 ":math:`z_{\\rm{to}}` zone, as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:634
+#: ../../source/Mathematical_notations.rst:611
 msgid ""
 "{\\rm{import}}_{h,m,y,z_{\\rm{from}},z_{\\rm{to}}}={\\rm{export}}_{h,m,y,z_{\\rm{from}},z_{\\rm{to}}}\\times\\eta_{z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{trans}}\\quad\\forall"
 " h,m,y,z_{\\rm{from}}\\neq z_{\\rm{to}} \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:639
+#: ../../source/Mathematical_notations.rst:616
 msgid ""
 "This model assumes that the transmitted power of each transmission line "
 "is only constrained by the transmission capacity between two zones as "
 "follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:641
+#: ../../source/Mathematical_notations.rst:618
 msgid ""
 "{\\rm{import}}_{h,m,y,z_{\\rm{from}},z_{\\rm{to}}}&\\le "
 "{\\rm{cap}}_{y,z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{existingline}}\\times\\Delta"
@@ -1490,247 +1518,161 @@ msgid ""
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:649
+#: ../../source/Mathematical_notations.rst:626
 msgid "Power Output"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:651
+#: ../../source/Mathematical_notations.rst:628
 msgid ""
-"The power output of storage and each dispatchable (exclude hydropower) "
-"technology (:math:`{\\rm{power}}_{h,m,y,z,e}`) is limited by the existing"
-" installed capacity (:math:`{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}`) "
-"and minimum technical output, as follows:"
+"For non-hydropower technologies, per-timestep generation "
+"(:math:`{\\rm{gen}}_{h,m,y,z,e}`, in MWh) is bounded uniformly by the "
+"per-unit availability profiles :math:`p_{e,z,y,m,h}^{\\min}` "
+"(``tech_min_gen_profile.csv``, default 0) and "
+":math:`p_{e,z,y,m,h}^{\\max}` (``tech_max_gen_profile.csv``, default 1; "
+"capacity factor for VRE):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:653
+#: ../../source/Mathematical_notations.rst:630
 msgid ""
-"{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}\\times "
-"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}\\le"
-" {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall h,m,y,z,e\\in "
-"{\\mathcal{STOR}}\\ \\&\\ {\\mathcal{DISP}} \\\\\n"
+"p_{e,z,y,m,h}^{\\min}\\times "
+"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\\Delta "
+"h\\le{\\rm{gen}}_{h,m,y,z,e}\\le p_{e,z,y,m,h}^{\\max}\\times "
+"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\\Delta h\\quad\\forall "
+"h,m,y,z,e\\notin {\\mathcal{HYDRO}} \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:658
+#: ../../source/Mathematical_notations.rst:635
 msgid ""
-"Since hydropower processes are explicitly modelled at the plant level in "
-"PREP-SHOT, total hydropower output in zone :math:`z` "
-"(:math:`{\\rm{power}}_{h,m,y,z,e={\\rm{hydro}}}`) is the sum of the "
-"plant-level hydropower output "
-"(:math:`{\\rm{power}}_{\\it{s,h,m,y}}^{\\rm{hydro}}`):"
+"For hydropower stations (``carrier='hydro'`` with ``isinflow=true``), "
+"plant-level hydropower generation is determined through the reservoir "
+"physics and iterative water-head update, bounded between guaranteed "
+"minimum output (:math:`{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}`) and"
+" nameplate capacity (:math:`{{\\rm{CAP}}}_s^{\\rm{hydro}}`):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:660
+#: ../../source/Mathematical_notations.rst:637
 msgid ""
-"{\\rm{power}}_{h,m,y,z,e={\\rm{hydro}}}=\\sum_{s\\ "
-"\\in{\\mathcal{SZ}}_z}{\\rm{power}}_{s,h,m,y}^{\\rm{hydro}}\\quad\\forall"
-" h,m,y,z \\\\\n"
+"{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}\\times\\Delta "
+"h\\le{\\rm{gen}}_{h,m,y,z,s}\\le{{\\rm{CAP}}}_s^{\\rm{hydro}}\\times\\Delta"
+" h\\quad\\forall s,h,m,y \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:665
-msgid ""
-"Here, calculation of :math:`{\\rm{power}}^{\\rm{hydro}}_{s,h,m,y}` is "
-"obtained by external net water head simulation procedure. In addition, "
-":math:`{\\rm{power}}^{\\rm{hydro}}_{s,h,m,y}` is bounded between the "
-"guaranteed minimum output "
-"(:math:`{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}`) and the nameplate "
-"capacity (:math:`{{\\rm{CAP}}}_s^{\\rm{hydro}}`), as follows:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:667
-msgid ""
-"{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}\\le{\\rm{power}}_{s,h,m,y}^{\\rm{hydro}}\\le{{\\rm{CAP}}}_s^{\\rm{hydro}}\\quad\\forall"
-" s,h,m,y \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:672
-msgid ""
-"For VRE, their power output is constrained by the capacity factors as "
-"follows:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:674
-msgid ""
-"{\\rm{power}}_{h,m,y,z,e}\\le{{\\rm{CF}}}_{h,m,y,z,e}\\times{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall"
-" h,m,y,z,e\\in {\\mathcal{NDISP}} \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:679
-msgid ""
-"Regardless of the technology type,  actual power generation "
-"(:math:`{\\rm{gen}}_{h,m,y,z,e}`) in a corresponding period "
-":math:`\\Delta h` can be calculated based on the power output "
-"(:math:`{\\rm{power}}_{h,m,y,z,e}`) and the generation efficiency "
-"(:math:`\\eta_{y,e}^{\\rm{out}}`):"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:681
-msgid ""
-"{\\rm{gen}}_{h,m,y,z,e} = {\\rm{power}}_{h,m,y,z,e}\\times\\Delta "
-"h\\times\\eta_{y,e}^{\\rm{out}}\\quad \\forall h,m,y,z,e\\in "
-"{\\mathcal{E}}\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:686
-msgid ""
-"Note that :math:`\\eta_{y,e}^{\\rm{out}}=1` when :math:`e\\in "
-"{\\mathcal{E}}\\backslash {\\mathcal{STOR}}`."
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:689
+#: ../../source/Mathematical_notations.rst:643
 msgid "Power output variation"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:691
+#: ../../source/Mathematical_notations.rst:645
 msgid ""
-"All technologies apart from non-dispatchable technology are limited by "
-"the so-called ramping capability, meaning that the variation of their "
-"power output in two successive periods is limited.  We introduce two non-"
-"negative auxiliary variables: increment "
-"(:math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}`) and decrement "
-"(:math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}`) to describe changes in "
-"power output in two successive periods (from :math:`h`-1 to :math:`h`) as"
-" follows:"
+"Generation changes across successive timesteps are constrained by per-"
+"technology ramp-up (:math:`{R}_e^{\\rm{up}}`) and ramp-down "
+"(:math:`{R}_e^{\\rm{down}}`) limits:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:693
+#: ../../source/Mathematical_notations.rst:647
 msgid ""
-"{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}-{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}={\\rm{power}}_{h,m,y,z,e}-{\\rm{power}}_{h-1,m,y,z,e}\\quad\\forall"
-" h,m,y,z,e\\ \\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}} \\\\\n"
+"{\\rm{gen}}_{h,m,y,z,e}-{\\rm{gen}}_{h-1,m,y,z,e}&\\le{{R}}_e^{\\rm{up}}\\times\\Delta"
+" h\\times {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\\Delta "
+"h\\quad\\forall h>h_{\\rm{start}},m,y,z,e \\\\\n"
+"\\\\\n"
+"{\\rm{gen}}_{h-1,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}&\\le{{R}}_e^{\\rm{down}}\\times\\Delta"
+" h\\times {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times\\Delta "
+"h\\quad\\forall h>h_{\\rm{start}},m,y,z,e \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:698
+#: ../../source/Mathematical_notations.rst:654
 msgid ""
-"When the power plant ramps up from :math:`h`-1 to :math:`h`, the minimum "
-"of :math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}` is obtained when "
-":math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}` becomes zero. Similarly, "
-"when the power plant ramps down from :math:`h`-1 to :math:`h`, the "
-"minimum of :math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}` is obtained "
-"when :math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}` becomes zero. "
-"Therefore, we can constrain the maximum ramping up and down respectively,"
-" as follows:"
+"where :math:`R_e^{\\rm{up}}` and :math:`R_e^{\\rm{down}}` are the allowed"
+" maximum ramping up and down rates of technology :math:`e` per hour, "
+"expressed as a fraction of the existing installed capacity of technology "
+":math:`e`."
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:700
-msgid ""
-"{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}&\\le{{R}}_e^{\\rm{up}}\\times\\Delta"
-" h\\times {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
-"h,m,y,z,e\\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}} \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:705
-msgid ""
-"{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}&\\le{{R}}_e^{\\rm{down}}\\times\\Delta"
-" h\\times {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
-"h,m,y,z,e\\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}} \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:710
-msgid ""
-"where :math:`{{R}}_e^{\\rm{up}}$/${{R}}_e^{\\rm{down}}` is the allowed "
-"maximum/minimum ramping up/down capacity of technology :math:`e` in two "
-"successive periods, expressed as a percentage of the existing capacity of"
-" storage technology :math:`e`."
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:713
+#: ../../source/Mathematical_notations.rst:657
 msgid "Energy storage"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:715
+#: ../../source/Mathematical_notations.rst:659
 msgid ""
-"Similar to the power discharging process, the charging power of storage "
-"technology :math:`e` (:math:`{\\rm{power}}_{h,m,y,z,e}^{{c}}`) is also "
-"limited by the existing installed capacity and technical minimum charging"
-" power (:math:`{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}`) as "
-"follows:"
+"For a symmetric energy storage technology :math:`e\\in{\\mathcal{STOR}}` "
+"sharing a single bidirectional inverter / power-conversion interface, the"
+" combined grid-side charging (:math:`{\\rm{charge}}_{h,m,y,z,e}`) and "
+"discharging (:math:`{\\rm{gen}}_{h,m,y,z,e}`) throughput in each timestep"
+" cannot exceed the available installed power capacity:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:717
+#: ../../source/Mathematical_notations.rst:661
 msgid ""
-"{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\\times "
-"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}^{{c}}\\le"
-" {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall h,m,y,z,e\\in "
+"{\\rm{charge}}_{h,m,y,z,e}+{\\rm{gen}}_{h,m,y,z,e}\\le "
+"{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\times "
+"p_{e,z,y,m,h}^{\\max}\\times\\Delta h\\quad\\forall h,m,y,z,e\\in "
 "{\\mathcal{STOR}} \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:722
-msgid ""
-"The charging generation (:math:`{\\rm{charge}}_{h,m,y,z,e}`) and "
-":math:`{\\rm{power}}_{h,m,y,z,e}^{c}` need to meet the following formula:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:724
-msgid ""
-"{\\rm{charge}}_{h,m,y,z,e}={\\rm{power}}_{h,m,y,z,e}^{\\rm{c}}\\times\\Delta"
-" h{\\times\\eta}_{y,e}^{{\\rm{in}}}\\quad\\forall h,m,y,z,e\\in "
-"{\\mathcal{STOR}} \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:729
+#: ../../source/Mathematical_notations.rst:666
 msgid ""
 "Changes in stored electricity "
-"(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`)\\  in two successive"
-" periods should be balanced by the charging "
-"(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging "
-"(:math:`{\\rm{gen}}_{h,m,y,z,e}`) processes:"
+"(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) across successive "
+"periods are balanced by grid-side charging and discharging, accounting "
+"for charging efficiency (:math:`\\eta_{y,e}^{\\rm{in}}`) and discharging "
+"efficiency (:math:`\\eta_{y,e}^{\\rm{out}}`), and discharging cannot "
+"exceed the energy stored at the end of the previous timestep:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:731
+#: ../../source/Mathematical_notations.rst:668
 msgid ""
-"{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}-\\ "
-"{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}={\\rm{charge}}_{h,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}"
-" \\\\\n"
-"\\\\"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:736
-msgid ""
-"In addition, the initial (when :math:`h=h_{\\rm{start}}`) stored "
-"electricity  "
-"(:math:`{\\rm{storage}}_{h=h_{\\rm{start}},m,y,z,e}^{\\rm{energy}}`) of "
-"storage technology :math:`e` in each month of each year can be calculated"
-" based on the proportion of the maximum storage capacity, as follows:"
-msgstr ""
-
-#: ../../source/Mathematical_notations.rst:738
-msgid ""
-"{\\rm{storage}}_{h=h_{\\rm{start}},m,y,z,e}^{\\rm{energy}}={{\\rm{STORAGE}}}_{m,y,z,e}^{\\rm{energy}}\\times{{\\rm{EP}}}_e\\times"
-" {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall m,y,z,e\\in "
+"{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}-{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}&={\\rm{charge}}_{h,m,y,z,e}\\times\\eta_{y,e}^{\\rm{in}}-{\\rm{gen}}_{h,m,y,z,e}/\\eta_{y,e}^{\\rm{out}}\\quad\\forall"
+" h,m,y,z,e\\in {\\mathcal{STOR}} \\\\\n"
+"\\\\\n"
+"{\\rm{gen}}_{h,m,y,z,e}/\\eta_{y,e}^{\\rm{out}}&\\le "
+"{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}\\quad\\forall h,m,y,z,e\\in "
 "{\\mathcal{STOR}} \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:743
+#: ../../source/Mathematical_notations.rst:675
 msgid ""
-"The instantaneous storage energy level "
-"(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) of storage "
-"technology :math:`e` should not exceed the maximum energy storage "
-"capacity, as follows:"
+"The initial stored electricity at the prior-hour anchor (:math:`h=h_0`) "
+"is set as a fraction (:math:`{{\\rm{STORAGE}}}_{m,y,z,e}^{\\rm{energy}}`)"
+" of maximum energy capacity, and instantaneous storage cannot exceed "
+"maximum energy capacity:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:745
+#: ../../source/Mathematical_notations.rst:677
 msgid ""
-"{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}\\le{{\\rm{EP}}}_e\\times "
+"{\\rm{storage}}_{h_0,m,y,z,e}^{\\rm{energy}}&={{\\rm{STORAGE}}}_{m,y,z,e}^{\\rm{energy}}\\times{{\\rm{EP}}}_e\\times"
+" {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall m,y,z,e\\in "
+"{\\mathcal{STOR}} \\\\\n"
+"\\\\\n"
+"{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}&\\le{{\\rm{EP}}}_e\\times "
 "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall h,m,y,z,e\\in "
 "{\\mathcal{STOR}} \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:751
+#: ../../source/Mathematical_notations.rst:684
+msgid ""
+"In capacity-expansion mode (CEM), cyclical terminal storage enforces "
+":math:`{\\rm{storage}}_{h_{\\rm{end}},m,y,z,e}^{\\rm{energy}} = "
+"{\\rm{storage}}_{h_0,m,y,z,e}^{\\rm{energy}}`. In rolling-horizon "
+"production cost modeling (PCM), when "
+"``pcm_parameters.terminal_storage_penalty`` :math:`> 0`, a non-negative "
+"shortfall slack :math:`{\\rm{shortfall}}_{m,y,z,e}` enforces the soft "
+"terminal target "
+":math:`{\\rm{storage}}_{h_{\\rm{end}},m,y,z,e}^{\\rm{energy}} + "
+"{\\rm{shortfall}}_{m,y,z,e} \\ge "
+"{{\\rm{STORAGE}}}^{\\rm{target}}_{z,e}\\times{{\\rm{EP}}}_e\\times{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}`"
+" priced in the objective to prevent artificial end-of-window drawdown."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:687
 msgid "Water balance"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:753
+#: ../../source/Mathematical_notations.rst:689
 msgid ""
 "Similar to the storage technologies, changes in reservoir storage "
 "(:math:`{\\rm{storage}}_{s,h,m,y}^{\\rm{reservoir}}`) in two successive "
@@ -1739,7 +1681,7 @@ msgid ""
 "(:math:`{\\rm{outflow}}_{s,h,m,y}^{\\rm{total}}`):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:755
+#: ../../source/Mathematical_notations.rst:691
 msgid ""
 "{\\rm{storage}}_{s,h,m,y}^{\\rm{reservoir}}-{\\rm{storage}}_{s,h-1,m,y}^{\\rm{reservoir}}=\\Delta"
 " "
@@ -1748,7 +1690,7 @@ msgid ""
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:760
+#: ../../source/Mathematical_notations.rst:696
 msgid ""
 "Here :math:`{\\rm{inflow}}_{s,h,m,y}^{\\rm{total}}` consists of two "
 "parts: the total outflow received from all immediate upstream reservoirs "
@@ -1760,7 +1702,7 @@ msgid ""
 "as follows:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:762
+#: ../../source/Mathematical_notations.rst:698
 msgid ""
 "{\\rm{inflow}}_{s,h,m,y}^{\\rm{total}}={{\\rm{INFLOW}}}_{s,h,m,y}^{\\rm{net}}+\\sum_{{\\rm{su}}\\in"
 " "
@@ -1769,7 +1711,7 @@ msgid ""
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:767
+#: ../../source/Mathematical_notations.rst:703
 msgid ""
 "Note that PREP-SHOT assumes a constant water travel (or propagation) time"
 " (:math:`{\\tau}_{{\\rm{su}},s}`). The total outflow of each reservoir "
@@ -1782,47 +1724,43 @@ msgid ""
 "(:math:`{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}`):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:769
+#: ../../source/Mathematical_notations.rst:705
 msgid ""
 "{\\rm{outflow}}_{s,h,m,y}^{\\rm{total}}={\\rm{outflow}}_{s,h,m,y}^{\\rm{withdraw}}+{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}+{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\quad\\forall"
 " s,h,m,y \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:775
+#: ../../source/Mathematical_notations.rst:711
 msgid "Reservoir outflow"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:777
+#: ../../source/Mathematical_notations.rst:713
 msgid ""
-"The generation flow and spillage flow of the reservoir are limited by the"
-" maximum outflow capacity of turbines "
-"(:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`) and spillway "
-"(:math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`), respectively. The sum of "
-"these two parts also needs to meet the minimum outflow required "
-"(:math:`{{\\rm{OUTFLOW}}}_s`) for other purposes (e.g., ecological flow, "
-"shipping flow). These constraints are summarized as:"
+"The turbine generation flow is limited by the maximum turbine flow "
+"capacity (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`), while total reservoir "
+"outflow (generation plus spillage) must stay between the minimum required"
+" outflow (:math:`{\\underline{{\\rm{OUTFLOW}}}}_s`, e.g., ecological or "
+"navigation flow) and the maximum total outflow capacity "
+"(:math:`{\\overline{{\\rm{OUTFLOW}}}}_s`):"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:779
+#: ../../source/Mathematical_notations.rst:715
 msgid ""
 "{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}&\\le{\\rm{OUTFLOW}}_s^{\\rm{gen}}\\quad\\forall"
 " s,h,m,y\\\\\n"
 "\\\\\n"
-"{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}&\\le{\\rm{OUTFLOW}}_s^{\\rm{spillage}}\\quad\\forall"
-" s,h,m,y\\\\\n"
-"\\\\\n"
-"{{\\rm{OUTFLOW}}}_s & \\le "
-"{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}+{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\quad\\forall"
+"{\\underline{{\\rm{OUTFLOW}}}}_s &\\le "
+"{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}+{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\le{\\overline{{\\rm{OUTFLOW}}}}_s\\quad\\forall"
 " s,h,m,y \\\\\n"
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:789
+#: ../../source/Mathematical_notations.rst:723
 msgid "Reservoir storage"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:791
+#: ../../source/Mathematical_notations.rst:725
 msgid ""
 "The initial (when :math:`h=h_{\\rm{start}}`) and terminal (when "
 ":math:`h=h_{\\rm{end}}`) storage "
@@ -1831,7 +1769,7 @@ msgid ""
 "hydropower reservoir in each month of each year should be assigned as:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:793
+#: ../../source/Mathematical_notations.rst:727
 msgid ""
 "{\\rm{storage}}_{s,h=h_{\\rm{start}},m,y}^{\\rm{reservoir}}={{\\rm{STORAGE}}}_{s,m,y}^{\\rm{initreservoir}}\\quad\\forall"
 " s,m,y \\\\\n"
@@ -1841,7 +1779,7 @@ msgid ""
 "\\\\"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:800
+#: ../../source/Mathematical_notations.rst:734
 msgid ""
 "The reservoir storage is bounded between the maximum "
 "(:math:`{\\overline{{\\rm{STORAGE}}}}_s^{\\rm{reservoir}}`) and minimum "
@@ -1850,11 +1788,720 @@ msgid ""
 "supply) of the reservoir:"
 msgstr ""
 
-#: ../../source/Mathematical_notations.rst:802
+#: ../../source/Mathematical_notations.rst:736
 msgid ""
 "{\\underline{{\\rm{STORAGE}}}}_s^{\\rm{reservoir}}\\le "
 "{\\rm{storage}}_{s,h,m,y}^{\\rm{reservoir}}\\le{\\overline{{\\rm{STORAGE}}}}_s^{\\rm{reservoir}}\\quad\\forall"
 " s,h,m,y\n"
 "\\\\"
 msgstr ""
+
+#: ../../source/Mathematical_notations.rst:742
+msgid "Optional Modeling Extensions"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:744
+msgid ""
+"The modules below are opt-in via ``config.json`` or optional CSV files. "
+"See :doc:`api/prepshot._model` for implementation details."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:747
+msgid "DC Optimal Power Flow and Preventive N-1 Security"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:749
+msgid ""
+"When ``dc_parameters.is_dc_flow=true``, net inter-zone flows are coupled "
+"to nodal phase angles :math:`\\theta_{h,m,y,z}\\in[-\\pi,\\pi]` (with "
+":math:`\\theta_{h,m,y,z_{\\rm{ref}}}=0`) via line susceptance "
+":math:`b_{z_1,z_2}`:"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:751
+msgid ""
+"{\\rm{export}}_{h,m,y,z_1,z_2}-{\\rm{export}}_{h,m,y,z_2,z_1}=b_{z_1,z_2}\\left(\\theta_{h,m,y,z_1}-\\theta_{h,m,y,z_2}\\right)\\Delta"
+" h"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:755
+msgid ""
+"When ``dc_parameters.is_n1_secure=true``, each contingency :math:`c` "
+"listed in ``transmission_contingencies.csv`` adds post-contingency phase "
+"angles :math:`\\theta^{(c)}` and line flows :math:`{\\rm{export}}^{(c)}` "
+"(with the outaged line forced to zero) that must satisfy DC power flow, "
+"thermal limits, and nodal power balance under the same base-case dispatch"
+" :math:`{\\rm{gen}}` and :math:`{\\rm{charge}}`."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:758
+msgid "Multi-Product Operating Reserves"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:760
+msgid ""
+"When ``reserve_parameters.is_reserve=true``, eligible technologies "
+"provide named reserve products :math:`p` (upward products and ``*_down`` "
+"downward products) meeting zonal requirements :math:`\\sum_e "
+"{\\rm{reserve}}_{h,m,y,z,e,p} \\ge {\\rm{REQ}}_{z,y,p}\\Delta h`. For "
+"non-storage technologies, headroom is shared per direction:"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:762
+msgid ""
+"\\sum_{p\\in{\\mathcal{P}}_{\\rm{up}}}{\\rm{reserve}}_{h,m,y,z,e,p}+{\\rm{gen}}_{h,m,y,z,e}&\\le{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\cdot"
+" p_{e,z,y,m,h}^{\\max}\\cdot\\Delta h \\\\\n"
+"\\sum_{p\\in{\\mathcal{P}}_{\\rm{down}}}{\\rm{reserve}}_{h,m,y,z,e,p}&\\le{\\rm{gen}}_{h,m,y,z,e}-{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\cdot"
+" p_{e,z,y,m,h}^{\\min}\\cdot\\Delta h"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:767
+msgid ""
+"For symmetric storage (:math:`e\\in{\\mathcal{STOR}}`), reserves account "
+"for bidirectional power headroom (adjusting both charging and "
+"discharging) and state-of-charge energy feasibility against "
+":math:`S_{h-1}={\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}`:"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:769
+msgid ""
+"\\sum_{p\\in{\\mathcal{P}}_{\\rm{up}}}{\\rm{reserve}}_{h,m,y,z,e,p}+{\\rm{gen}}_{h,m,y,z,e}-{\\rm{charge}}_{h,m,y,z,e}&\\le\\min\\!\\left({\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\cdot"
+" p^{\\max}\\cdot\\Delta h,\\;\\eta_{y,e}^{\\rm{out}} S_{h-1}\\right) \\\\"
+"\n"
+"\\sum_{p\\in{\\mathcal{P}}_{\\rm{down}}}{\\rm{reserve}}_{h,m,y,z,e,p}+{\\rm{charge}}_{h,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}&\\le\\min\\!\\left({\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\cdot"
+" p^{\\max}\\cdot\\Delta "
+"h,\\;\\frac{{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\cdot{\\rm{EP}}_e - "
+"S_{h-1}}{\\eta_{y,e}^{\\rm{in}}}\\right)"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:775
+msgid "Clustered Unit Commitment (MILP)"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:777
+msgid ""
+"When ``uc_parameters.is_uc=true``, each UC-eligible technology is modeled"
+" as a cluster of units of size :math:`U_e` MW with online, startup, and "
+"shutdown counts (:math:`u, v, w`; integer when "
+"``uc_relaxation=\"integer\"``, continuous when ``\"continuous\"``):"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:779
+msgid ""
+"u_h - u_{h-1} &= v_h - w_h \\\\\n"
+"u_h U_e p^{\\min}\\Delta h \\le {\\rm{gen}}_h &\\le u_h U_e "
+"p^{\\max}\\Delta h \\\\\n"
+"u_h \\ge \\sum_{i=0}^{T_e^{\\rm{up}}-1} v_{h-i}, \\qquad N^{\\rm{units}} "
+"- u_h &\\ge \\sum_{i=0}^{T_e^{\\rm{down}}-1} w_{h-i}"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:785
+msgid ""
+"Startup and no-load costs (:math:`C_e^{\\rm{su}} U_e v_h + C_e^{\\rm{nl}}"
+" U_e u_h \\Delta h`) are discounted by "
+":math:`{\\rm{factor}}_y^{\\rm{var}} / \\omega` in the objective."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:788
+msgid "Piecewise-Linear Heat Rates and Load Shedding"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:790
+msgid ""
+"**Heat rates** (``cost_parameters.is_piecewise_heat_rate=true``): "
+"generation is partitioned across convex segments :math:`{\\rm{gen}} = "
+"\\sum_k {\\rm{gen}}^{(k)}` with :math:`{\\rm{gen}}^{(k)} \\le (f_k - "
+"f_{k-1}){\\rm{cap}}^{\\rm{existingtech}}\\Delta h` and non-decreasing "
+"fuel-cost multipliers :math:`\\mu_k` (which also scale combustion CO2 "
+"emissions proportionally to fuel burn)."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:791
+msgid ""
+"**Load shedding** (``reliability_parameters.allow_load_shedding=true``): "
+"a non-negative unserved-load variable :math:`{\\rm{lns}}_{h,m,y,z} \\le "
+"{\\rm{DEMAND}}_{h,m,y,z}\\Delta h` enters the nodal power balance and is "
+"penalized at :math:`{\\rm{VOLL}}` (discounted by "
+":math:`{\\rm{factor}}_y^{\\rm{var}} / \\omega`)."
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:794
+msgid "Project Finance (WACC) and Upfront Public-Debt Caps"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:796
+msgid ""
+"When ``finance_public_debt_ratio.csv`` is supplied, each technology's "
+"capital-recovery interest rate :math:`i` is computed as the tranche-"
+"weighted average of public debt, private debt, and residual private "
+"equity (:math:`1 - r^{\\rm{pub}} - r^{\\rm{priv}}`). System-wide and per-"
+"zone borrowing caps directly constrain the total undiscounted upfront "
+"public-debt principal incurred in each modeled year :math:`y` (in the "
+"same constant real-dollar currency basis as "
+"``tech_investment_cost.csv``):"
+msgstr ""
+
+#: ../../source/Mathematical_notations.rst:798
+msgid ""
+"{\\rm{public\\_debt}}_{y,z,e} &= C_{y,e}^{\\rm{invtech}}\\times "
+"{\\rm{cap}}_{y,z,e}^{\\rm{invtech}}\\times r_e^{\\rm{pub}} \\\\\n"
+"\\sum_{z,e}{\\rm{public\\_debt}}_{y,z,e} &\\le "
+"\\overline{D_y^{\\rm{sys}}}, \\qquad "
+"\\sum_{e}{\\rm{public\\_debt}}_{y,z,e} \\le "
+"\\overline{D_{y,z}^{\\rm{zone}}}"
+msgstr ""
+
+#~ msgid ""
+#~ "Fuel cost of technologies in the "
+#~ "modelled year:math:`y` (the present value "
+#~ "of modelled year :math:`y`)."
+#~ msgstr ""
+
+#~ msgid ":math:`{{C}}_{\\it{y,z,e}}^{{\\rm{vartech}}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Variable O&M cost per unit power "
+#~ "generation from technology :math:`e` in "
+#~ "year :math:`y` in zone :math:`z`."
+#~ msgstr ""
+
+#~ msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{fuel}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Fuel cost per unit power generation "
+#~ "from technology :math:`e` in year "
+#~ ":math:`y` in zone :math:`z`."
+#~ msgstr ""
+
+#~ msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{fixtech}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Fixed O&M cost per year per unit"
+#~ " existing capacity of technology :math:`e`"
+#~ " in year :math:`y` in zone :math:`z`."
+#~ msgstr ""
+
+#~ msgid ":math:`{{C}}_{\\it{y,z,e}}^{\\rm{invtech}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Capital cost per unit installed capacity"
+#~ " of technology :math:`e` in year "
+#~ ":math:`y` in zone :math:`z`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Fixed O&M cost per year per unit"
+#~ " existing capacity of transmission line "
+#~ "from zone :math:`z_{\\rm{from}}` to zone "
+#~ ":math:`z_{\\rm{to}}` in year :math:`y`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Capital cost per unit expansion of "
+#~ "transmission line from zone "
+#~ ":math:`z_{\\rm{from}}` to zone :math:`z_{\\rm{to}}`"
+#~ " in year :math:`y`."
+#~ msgstr ""
+
+#~ msgid ":math:`{\\rm{CARBON}}_{\\it{y,z,e}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Carbon dioxide equivalent emission per "
+#~ "unit power generation from technology "
+#~ ":math:`e` in year :math:`y` in zone "
+#~ ":math:`z`."
+#~ msgstr ""
+
+#~ msgid ":math:`{{\\rm{CAP}}}_{\\rm{age},{\\it{z,e}}}^{{\\rm{inittech}}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Initial installed capacity of technology "
+#~ ":math:`e` with the operation time of "
+#~ ":math:`\\rm{age}` years in zone :math:`z`."
+#~ msgstr ""
+
+#~ msgid ":math:`{{\\rm{CAP}}}_{\\rm{age},{\\it{z}}_{\\rm{from}},{\\it{z}}_{\\rm{to}}}^{\\rm{initline}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Initial installed capacity of transmission "
+#~ "lines with the operation time of "
+#~ ":math:`\\rm{age}` years from zone "
+#~ ":math:`z_{\\rm{from}}` to zone "
+#~ ":math:`{\\it{z}}_{\\rm{to}}`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Allowed maximum ramping up capacity of"
+#~ " technology :math:`e` in two successive "
+#~ "periods, expressed as a percentage of"
+#~ " the existing capacity of storage "
+#~ "technology :math:`e`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Allowed maximum ramping down capacity of"
+#~ " technology :math:`e` in two successive "
+#~ "periods, expressed as a percentage of"
+#~ " the existing capacity of storage "
+#~ "technology :math:`e`."
+#~ msgstr ""
+
+#~ msgid ":math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Maximum outflow that can be released "
+#~ "through spillway of reservoir corresponding"
+#~ " to hydropower station :math:`s`."
+#~ msgstr ""
+
+#~ msgid ":math:`{\\rm{OUTFLOW}}_s`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Minimum outflow of reservoir corresponding "
+#~ "to hydropower station :math:`s` to meet"
+#~ " water supply, environmental flow "
+#~ "requirements, flood management, and others."
+#~ msgstr ""
+
+#~ msgid "Power to energy ratio of storage technology :math:`e`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{var}} &= "
+#~ "\\frac{\\sum_{h,m,y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-"
+#~ "var}}\\times \\rm{gen}_{h,m,y,z,\\rm{e}}}{\\omega} \\times"
+#~ " \\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{var}} &= "
+#~ "\\frac{\\sum_{h,m,y,z_s,z_o}C_{y,z}^{\\rm{line-var}}\\times "
+#~ "\\rm{export}_{h,m,y,z_s,z_o}}{\\omega} \\times "
+#~ "\\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}^{\\rm{fuel}} & = "
+#~ "\\frac{\\sum_{h,m,y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{fuel}}\\times "
+#~ "\\rm{gen}_{h,m,y,z,\\rm{e}}}{\\omega} \\times "
+#~ "\\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{fix}} &= "
+#~ "\\sum_{y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-fix}}\\times "
+#~ "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{existing-tech}}\\times "
+#~ "\\rm{factor}_{y}^{\\rm{fix}} \\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{fix}} &= "
+#~ "\\sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\\rm{line-fix}}\\times "
+#~ "\\rm{cap}_{y,z_s,z_o}^{\\rm{existing-line}}\\times "
+#~ "\\rm{factor}_{y}^{\\rm{fix}} \\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{inv}} &=  "
+#~ "\\sum_{y,z,\\rm{e}}C_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times "
+#~ "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times "
+#~ "\\rm{factor}_{y}^{\\rm{inv}} \\\\\n"
+#~ "\\\\\n"
+#~ "\\\\\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{inv}} &= "
+#~ "\\sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\\rm{line-inv}}\\times "
+#~ "\\rm{cap}_{y,z_s,z_o}^{\\rm{line-inv}}\\times "
+#~ "\\rm{factor}_{y}^{\\rm{inv}} \\times 0.5"
+#~ msgstr ""
+
+#~ msgid ":math:`m`-th modeled year: :math:`m = y - y_\\text{min}`"
+#~ msgstr ""
+
+#~ msgid "Depreciation periods: :math:`n`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{total present value} &= "
+#~ "\\frac{B}{(1+r)^m} + \\frac{B}{(1+r)^{m+1}} + "
+#~ "\\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\\n"
+#~ "\\\\\n"
+#~ "&= B(1+r)^{(1-m)}\\frac{1-(1+r)^{-k}}{r}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{factor}_{y}^\\text{var} &= "
+#~ "(1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r} \\\\\n"
+#~ "\\\\\n"
+#~ "m_{y} &= y - y_\\text{min} \\\\\n"
+#~ "\\\\\n"
+#~ "k_{y} &= y_\\text{periods}"
+#~ msgstr ""
+
+#~ msgid "Length of :math:`m`-th planning periods: :math:`k`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{total present value} &= \\frac{P}{(1+r)^m} \\\\\n"
+#~ "\\\\\n"
+#~ "&= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} "
+#~ "+ \\cdots + \\frac{A}{(1+i)^n}}{(1+r)^m} \\\\"
+#~ "\n"
+#~ "\\\\\n"
+#~ "&= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "From the above, we can solve for"
+#~ " the annualized cost of depreciation "
+#~ "periods, :math:`A`, as:"
+#~ msgstr ""
+
+#~ msgid "A = P\\frac{i}{1-(1+i)^{-n}}"
+#~ msgstr ""
+
+#~ msgid "The capital recovery factor is then calculated as:"
+#~ msgstr ""
+
+#~ msgid "\\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Let's focus on the time periods "
+#~ "that fall within the modelled time "
+#~ "horizon (indicated in black colour). We"
+#~ " can calculate the length of time "
+#~ "periods, :math:`k`, as follows:"
+#~ msgstr ""
+
+#~ msgid "k = y_\\text{max} - y"
+#~ msgstr ""
+
+#~ msgid "Using :math:`k`, we can calculate the net present value as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{net present value} = "
+#~ "\\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} + "
+#~ "\\cdots + \\frac{A}{(1+r)^{\\text{min}(n, "
+#~ "k)}}}{(1+r)^m} = A \\times "
+#~ "\\frac{1-(1+r)^{-\\text{min}(n,k)}}{r(1+r)^m}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{factor}_{y}^\\text{inv} = "
+#~ "\\frac{i}{1-(1+i)^{-n}}\\times\\frac{1-(1+r)^{-\\text{min}(n,k)}}{r(1+r)^m}"
+#~ " \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The model computes the retirement of "
+#~ "each technology and transmission line "
+#~ "with these considerations:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The historical capacity of the "
+#~ "technology and transmission line is "
+#~ "based on its capacity ratio."
+#~ msgstr ""
+
+#~ msgid "Each planning and scheduling period is based on the existing capacity."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}=\\sum_{{\\rm{age}}=1}^{{{T}}_e-(y-y_{\\rm{start}})}{{\\rm{CAP}}}_{{\\rm{age}},z,e}^{\\rm{inittech}}+\\sum_{y_{\\rm{pre}}={\\max}(y_{\\rm{start}},"
+#~ " "
+#~ "y-{{T}}_e)}^{y}{{\\rm{cap}}_{y_{\\rm{pre}},z,e}^{\\rm{invtech}}}\\quad\\forall"
+#~ " y,z,e \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The existing capacity of the "
+#~ "transmission lines for each year, from"
+#~ " :math:`z_{\\rm{from}}` zone to "
+#~ ":math:`z_{\\rm{to}}`-th zone, is as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{cap}}_{y,z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{existingline}}=\\sum_{{\\rm{age}}=1}^{{T}_{\\rm{line}}-(y-y_{\\rm{start}})}{{\\rm{CAP}}}_{{\\rm{age}},z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{initline}}+\\sum_{y_{\\rm{pre}}={\\max}(y_{\\rm{start}},"
+#~ " "
+#~ "y-{{T}}_{\\rm{line}})}^{y}{{\\rm{cap}}_{y_{\\rm{pre}},z_{\\rm{from}},z_{\\rm{to}}}^{\\rm{invline}}}\\quad\\forall"
+#~ " y,z_{\\rm{from}}\\neq z_{\\rm{to}}\\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{carbon}}_y=\\sum_{e\\in\\mathcal{E}}\\sum_{z\\in\\mathcal{Z}}\\sum_{m\\in\\mathcal{M}}\\sum_{h\\in\\mathcal{H}}\\left({{\\rm{CARBON}}}_{y,z,e}\\times"
+#~ " {\\rm{gen}}_{h,m,y,z,e}\\right)\\quad\\forall y \\\\"
+#~ "\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The power output of storage and "
+#~ "each dispatchable (exclude hydropower) "
+#~ "technology (:math:`{\\rm{power}}_{h,m,y,z,e}`) is "
+#~ "limited by the existing installed "
+#~ "capacity (:math:`{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}`) "
+#~ "and minimum technical output, as "
+#~ "follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}\\times "
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}\\le"
+#~ " {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{STOR}}\\ \\&\\ "
+#~ "{\\mathcal{DISP}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Since hydropower processes are explicitly "
+#~ "modelled at the plant level in "
+#~ "PREP-SHOT, total hydropower output in "
+#~ "zone :math:`z` "
+#~ "(:math:`{\\rm{power}}_{h,m,y,z,e={\\rm{hydro}}}`) is the"
+#~ " sum of the plant-level hydropower"
+#~ " output "
+#~ "(:math:`{\\rm{power}}_{\\it{s,h,m,y}}^{\\rm{hydro}}`):"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{power}}_{h,m,y,z,e={\\rm{hydro}}}=\\sum_{s\\ "
+#~ "\\in{\\mathcal{SZ}}_z}{\\rm{power}}_{s,h,m,y}^{\\rm{hydro}}\\quad\\forall"
+#~ " h,m,y,z \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Here, calculation of "
+#~ ":math:`{\\rm{power}}^{\\rm{hydro}}_{s,h,m,y}` is obtained"
+#~ " by external net water head "
+#~ "simulation procedure. In addition, "
+#~ ":math:`{\\rm{power}}^{\\rm{hydro}}_{s,h,m,y}` is bounded"
+#~ " between the guaranteed minimum output "
+#~ "(:math:`{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}`) and "
+#~ "the nameplate capacity "
+#~ "(:math:`{{\\rm{CAP}}}_s^{\\rm{hydro}}`), as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\underline{{\\rm{POWER}}}}_s^{\\rm{hydro}}\\le{\\rm{power}}_{s,h,m,y}^{\\rm{hydro}}\\le{{\\rm{CAP}}}_s^{\\rm{hydro}}\\quad\\forall"
+#~ " s,h,m,y \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "For VRE, their power output is "
+#~ "constrained by the capacity factors as"
+#~ " follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{power}}_{h,m,y,z,e}\\le{{\\rm{CF}}}_{h,m,y,z,e}\\times{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall"
+#~ " h,m,y,z,e\\in {\\mathcal{NDISP}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Regardless of the technology type,  "
+#~ "actual power generation "
+#~ "(:math:`{\\rm{gen}}_{h,m,y,z,e}`) in a corresponding"
+#~ " period :math:`\\Delta h` can be "
+#~ "calculated based on the power output "
+#~ "(:math:`{\\rm{power}}_{h,m,y,z,e}`) and the "
+#~ "generation efficiency (:math:`\\eta_{y,e}^{\\rm{out}}`):"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{gen}}_{h,m,y,z,e} = "
+#~ "{\\rm{power}}_{h,m,y,z,e}\\times\\Delta "
+#~ "h\\times\\eta_{y,e}^{\\rm{out}}\\quad \\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{E}}\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Note that :math:`\\eta_{y,e}^{\\rm{out}}=1` when "
+#~ ":math:`e\\in {\\mathcal{E}}\\backslash {\\mathcal{STOR}}`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "All technologies apart from non-"
+#~ "dispatchable technology are limited by "
+#~ "the so-called ramping capability, "
+#~ "meaning that the variation of their "
+#~ "power output in two successive periods"
+#~ " is limited.  We introduce two "
+#~ "non-negative auxiliary variables: increment "
+#~ "(:math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}`) and "
+#~ "decrement (:math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}`) "
+#~ "to describe changes in power output "
+#~ "in two successive periods (from "
+#~ ":math:`h`-1 to :math:`h`) as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}-{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}={\\rm{power}}_{h,m,y,z,e}-{\\rm{power}}_{h-1,m,y,z,e}\\quad\\forall"
+#~ " h,m,y,z,e\\ \\in {\\mathcal{E}}\\backslash "
+#~ "{\\mathcal{NDISP}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "When the power plant ramps up from"
+#~ " :math:`h`-1 to :math:`h`, the minimum "
+#~ "of :math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}` is "
+#~ "obtained when "
+#~ ":math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}` becomes "
+#~ "zero. Similarly, when the power plant"
+#~ " ramps down from :math:`h`-1 to "
+#~ ":math:`h`, the minimum of "
+#~ ":math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}` is obtained"
+#~ " when :math:`{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}` "
+#~ "becomes zero. Therefore, we can "
+#~ "constrain the maximum ramping up and "
+#~ "down respectively, as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{power}}_{h,m,y,z,e}^{\\rm{up}}&\\le{{R}}_e^{\\rm{up}}\\times\\Delta"
+#~ " h\\times "
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}}"
+#~ " \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{power}}_{h,m,y,z,e}^{\\rm{down}}&\\le{{R}}_e^{\\rm{down}}\\times\\Delta"
+#~ " h\\times "
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{E}}\\backslash {\\mathcal{NDISP}}"
+#~ " \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "where :math:`{{R}}_e^{\\rm{up}}$/${{R}}_e^{\\rm{down}}` is"
+#~ " the allowed maximum/minimum ramping "
+#~ "up/down capacity of technology :math:`e` "
+#~ "in two successive periods, expressed as"
+#~ " a percentage of the existing "
+#~ "capacity of storage technology :math:`e`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Similar to the power discharging "
+#~ "process, the charging power of storage"
+#~ " technology :math:`e` "
+#~ "(:math:`{\\rm{power}}_{h,m,y,z,e}^{{c}}`) is also "
+#~ "limited by the existing installed "
+#~ "capacity and technical minimum charging "
+#~ "power (:math:`{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}`)"
+#~ " as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\underline{{\\rm{POWER}}}}_{h,m,y,z,e}^{{c}}\\times "
+#~ "{\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\le{\\rm{power}}_{h,m,y,z,e}^{{c}}\\le"
+#~ " {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{STOR}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The charging generation "
+#~ "(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and "
+#~ ":math:`{\\rm{power}}_{h,m,y,z,e}^{c}` need to meet"
+#~ " the following formula:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{charge}}_{h,m,y,z,e}={\\rm{power}}_{h,m,y,z,e}^{\\rm{c}}\\times\\Delta"
+#~ " h{\\times\\eta}_{y,e}^{{\\rm{in}}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{STOR}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Changes in stored electricity "
+#~ "(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`)\\  in "
+#~ "two successive periods should be "
+#~ "balanced by the charging "
+#~ "(:math:`{\\rm{charge}}_{h,m,y,z,e}`) and discharging "
+#~ "(:math:`{\\rm{gen}}_{h,m,y,z,e}`) processes:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}-\\ "
+#~ "{\\rm{storage}}_{h-1,m,y,z,e}^{\\rm{energy}}={\\rm{charge}}_{h,m,y,z,e}-{\\rm{gen}}_{h,m,y,z,e}"
+#~ " \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "In addition, the initial (when "
+#~ ":math:`h=h_{\\rm{start}}`) stored electricity  "
+#~ "(:math:`{\\rm{storage}}_{h=h_{\\rm{start}},m,y,z,e}^{\\rm{energy}}`)"
+#~ " of storage technology :math:`e` in "
+#~ "each month of each year can be "
+#~ "calculated based on the proportion of"
+#~ " the maximum storage capacity, as "
+#~ "follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{storage}}_{h=h_{\\rm{start}},m,y,z,e}^{\\rm{energy}}={{\\rm{STORAGE}}}_{m,y,z,e}^{\\rm{energy}}\\times{{\\rm{EP}}}_e\\times"
+#~ " {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "m,y,z,e\\in {\\mathcal{STOR}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The instantaneous storage energy level "
+#~ "(:math:`{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}`) of "
+#~ "storage technology :math:`e` should not "
+#~ "exceed the maximum energy storage "
+#~ "capacity, as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{storage}}_{h,m,y,z,e}^{\\rm{energy}}\\le{{\\rm{EP}}}_e\\times"
+#~ " {\\rm{cap}}_{y,z,e}^{\\rm{existingtech}}\\quad\\forall "
+#~ "h,m,y,z,e\\in {\\mathcal{STOR}} \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The generation flow and spillage flow"
+#~ " of the reservoir are limited by "
+#~ "the maximum outflow capacity of turbines"
+#~ " (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`) and spillway"
+#~ " (:math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`), respectively."
+#~ " The sum of these two parts "
+#~ "also needs to meet the minimum "
+#~ "outflow required (:math:`{{\\rm{OUTFLOW}}}_s`) for"
+#~ " other purposes (e.g., ecological flow, "
+#~ "shipping flow). These constraints are "
+#~ "summarized as:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}&\\le{\\rm{OUTFLOW}}_s^{\\rm{gen}}\\quad\\forall"
+#~ " s,h,m,y\\\\\n"
+#~ "\\\\\n"
+#~ "{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}&\\le{\\rm{OUTFLOW}}_s^{\\rm{spillage}}\\quad\\forall"
+#~ " s,h,m,y\\\\\n"
+#~ "\\\\\n"
+#~ "{{\\rm{OUTFLOW}}}_s & \\le "
+#~ "{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}+{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\quad\\forall"
+#~ " s,h,m,y \\\\\n"
+#~ "\\\\"
+#~ msgstr ""
 

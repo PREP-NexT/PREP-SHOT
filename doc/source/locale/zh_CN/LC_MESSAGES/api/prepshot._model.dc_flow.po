@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.dc_flow.rst:2
 msgid "dc_flow"
@@ -47,6 +47,7 @@ msgid ""
 msgstr ""
 
 #: of prepshot._model.dc_flow:17
+#, python-brace-format
 msgid ""
 "\\text{trans\\_export}_{h,m,y,z_1,z_2}\n"
 "  - \\text{trans\\_export}_{h,m,y,z_2,z_1}\n"
@@ -142,7 +143,7 @@ msgstr ""
 msgid "DC linearised power-flow constraints, opt-in."
 msgstr ""
 
-#: of prepshot._model.dc_flow.AddDCFlowConstraints
+#: ../../source/api/prepshot._model.dc_flow.rst of
 #: prepshot._model.dc_flow.AddDCFlowConstraints.cap_c_rule
 #: prepshot._model.dc_flow.AddDCFlowConstraints.demand_balance_c_rule
 #: prepshot._model.dc_flow.AddDCFlowConstraints.flow_c_rule
@@ -158,9 +159,11 @@ msgstr ""
 
 #: of prepshot._model.dc_flow.AddDCFlowConstraints.cap_c_rule:3
 msgid ""
-"``trans_export_c[h, m, y, z1, z2, c] <= cap_lines_existing[y, z1, z2]``. "
-"Same numeric bound as the base case -- ``gen`` is shared between base and"
-" contingency, so capacity stays consistent."
+"``trans_export_c[h, m, y, z1, z2, c] <= cap_lines_existing[y, z1, z2] * "
+"dt``. Same numeric bound as the base case -- ``gen`` is shared between "
+"base and contingency, so capacity stays consistent. ``dt`` converts MW "
+"capacity to per-step MWh, matching ``trans_export_c`` which carries MWh "
+"per timestep."
 msgstr ""
 
 #: of prepshot._model.dc_flow.AddDCFlowConstraints.cap_c_rule
@@ -200,10 +203,11 @@ msgstr ""
 
 #: of prepshot._model.dc_flow.AddDCFlowConstraints.flow_rule:3
 msgid ""
-"Only emitted for ordered pairs ``(z1, z2)`` with ``z1 < z2`` and a "
-"positive susceptance, so each electrical line gets one constraint instead"
-" of two redundant ones. The capacity bound on each ``trans_export`` "
-"direction stays in place."
+"Only emitted for ordered pairs ``(z1, z2)`` with ``z1 < z2``, both "
+"directions present in ``model.active_lines``, and a positive susceptance,"
+" so each electrical line gets one constraint instead of two redundant "
+"ones. The capacity bound on each ``trans_export`` direction stays in "
+"place."
 msgstr ""
 
 #: of prepshot._model.dc_flow.AddDCFlowConstraints.theta_ref_c_rule:1
@@ -213,4 +217,22 @@ msgstr ""
 #: of prepshot._model.dc_flow.AddDCFlowConstraints.theta_ref_rule:1
 msgid "Pin the reference zone's phase angle to 0."
 msgstr ""
+
+#~ msgid ""
+#~ "``trans_export_c[h, m, y, z1, z2, c] "
+#~ "<= cap_lines_existing[y, z1, z2]``. Same "
+#~ "numeric bound as the base case --"
+#~ " ``gen`` is shared between base and"
+#~ " contingency, so capacity stays consistent."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Only emitted for ordered pairs ``(z1,"
+#~ " z2)`` with ``z1 < z2`` and a"
+#~ " positive susceptance, so each electrical"
+#~ " line gets one constraint instead of"
+#~ " two redundant ones. The capacity "
+#~ "bound on each ``trans_export`` direction "
+#~ "stays in place."
+#~ msgstr ""
 

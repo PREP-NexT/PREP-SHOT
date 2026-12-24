@@ -1,0 +1,203 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/Cambodia.ipynb:9
+msgid "Cambodia (must-take port)"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:11
+msgid ""
+"PREP-SHOT validation against the Cambodia case study from PowNet "
+"(Chowdhury et al. 2020). Cambodia 2016: 16 demand buses, 18 thermal "
+"units, 6 hydropower plants treated as must-take, 3 international import "
+"nodes (Vietnam, Thailand, Salabam in Laos), and an annual peak load of ~1"
+" 130 MW."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:13
+msgid ""
+"**Must-take semantics.** PowNet treats hydropower and imports as fixed "
+"exogenous dispatch profiles (computed offline from inflow data and "
+"bilateral contracts). Its UC/ED model just *honours* those MWh as inputs;"
+" it never optimises water releases. We replicate that here: hydro and "
+"imports are loaded into PREP-SHOT with ``tech_max_gen_profile = "
+"tech_min_gen_profile``, forcing the LP to dispatch them exactly as PowNet"
+" did. Thermals dispatch optimally with hourly derating."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:15
+msgid ""
+"**Validation thesis.** With hydro and imports locked, the LP's freedom is"
+" just thermal dispatch + load shedding. Total annual thermal+import "
+"generation should match the published 3.90 TWh "
+"(``out_camb_R1_2016_mwh.csv`` from the dataset's v1.3 tag) within a few "
+"percent."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:17
+msgid ""
+"**Topology simplification.** This is a single-bus aggregation: all 16 "
+"demand buses, all 18 thermal plants, the 6 hydros, and the 3 import nodes"
+" collapse onto one zone. The trade-off: we validate system-level "
+"economics (cost, per-carrier energy) exactly, but lose bus-level dispatch"
+" and DC-OPF detail. Adding the original bus topology + plant-bus mapping "
+"is a follow-up."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:29
+msgid "1. Data sources and references"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:31
+msgid "**Primary citation.**"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:32
+msgid ""
+"Chowdhury, A. F. M. K., Kern, J., Dang, T. D., Galelli, S. (2020). "
+"\"PowNet: A Network-Constrained Unit Commitment / Economic Dispatch Model"
+" for Large-Scale Power Systems Analysis.\" *Journal of Open Research "
+"Software*, 8(1): 5. https://doi.org/10.5334/jors.302"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:34
+msgid ""
+"**Dataset.** ```kamal0013/PowNet @ v2.1`` "
+"<https://github.com/kamal0013/PowNet/tree/v2.1/model_library/cambodia>`__"
+" -- the Cambodia case study, with seven input CSVs:"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:36
+msgid ""
+"``unit_param.csv`` -- 18 thermal units (oil, coal) with Pmax, Pmin, heat "
+"rate, fuel type, operation cost, ramp limits."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:37
+msgid ""
+"``demand_export.csv`` -- 8 760 hourly load values per bus across 16 "
+"demand buses."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:38
+msgid ""
+"``hydro.csv`` -- 8 760 hourly generation per hydro plant (KMCh, KIR1h, "
+"KIR3h, LRCh, ATYh, TTYh)."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:39
+msgid ""
+"``import.csv`` -- 8 760 hourly import per cross-border node (Vietnam, "
+"Thailand, Salabam)."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:40
+msgid ""
+"``fuel_price.csv`` -- per-tech hourly fuel price; we take the median for "
+"each tech as the constant ``tech_variable_OM_cost``."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:41
+msgid "``derate_factor.csv`` -- per-thermal hourly derating factor."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:42
+msgid ""
+"``transmission.csv`` -- 38 transmission lines (not used in this single-"
+"bus port)."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:44
+msgid ""
+"**Reference output.** ```Model_withdata/output/out_camb_R1_2016_mwh.csv``"
+" "
+"<https://github.com/kamal0013/PowNet/blob/v1.3/Model_withdata/output/out_camb_R1_2016_mwh.csv>`__"
+" from PowNet v1.3 -- per-generator hourly dispatch from PowNet's round-1 "
+"2016 solve. Annual total across all thermals + imports: **3.90 TWh**."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:56
+msgid "2. Inventory and load profile"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:179
+msgid "3. Run full-year PCM"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:186
+msgid ""
+"Wall time ~6 s. Output is cached at ``output/baseline_pcm/``; the cell "
+"below uses the cache if present."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:274
+msgid "4. Validation against PowNet's published output"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:450
+msgid "5. Notes and caveats"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:452
+msgid ""
+"**Must-take fidelity.** Hydro and imports dispatch exactly as in PowNet's"
+" input profiles -- to the MWh. This is the point of the must-take port."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:453
+msgid ""
+"**Augmented demand.** Cambodia 2016 has ~3 290 hours where must-take "
+"supply (hydro + imports) exceeds the original demand, totalling 0.49 TWh "
+"of implied exports. We add this excess to ``demand.csv`` so the LP's "
+"nodal-balance equality stays feasible. The interpretation: PREP-SHOT "
+"models cross-border exports as a system-internal absorption; PowNet folds"
+" them into ``demand_export.csv`` already."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:454
+msgid ""
+"**Variable cost simplification.** PowNet's ``fuel_price.csv`` has hourly "
+"resolution; PREP-SHOT's ``cost_var`` is constant per (tech, year). We use"
+" the median annual fuel price per tech. The total cost differs from "
+"PowNet by < 1 %."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:455
+msgid ""
+"**Single-bus aggregation.** PowNet's 16-bus topology and DC OPF are "
+"dropped; thermal placement at specific buses doesn't matter here. Adding "
+"the bus topology (and resolving plant->bus mapping) is a follow-up."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:458
+msgid "See also"
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:460
+msgid ""
+"PowNet Laos (```Laos.ipynb`` <Laos.ipynb>`__) -- companion case, hydro-"
+"export-dominated."
+msgstr ""
+
+#: ../../source/Cambodia.ipynb:461
+msgid "PJM 5-bus / RTS-79 / RTS-96 -- analytic LP / DC-OPF benchmarks."
+msgstr ""
+

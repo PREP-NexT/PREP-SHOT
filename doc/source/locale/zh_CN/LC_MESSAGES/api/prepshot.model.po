@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.model.rst:2
 msgid "model"
@@ -29,21 +29,50 @@ msgid ""
 "pyoptinterface library."
 msgstr ""
 
-#: of prepshot.model.create_model:1
-msgid "Create the PREP-SHOT model."
+#: of prepshot.model.check_line_symmetry:1
+msgid "Check that each existing line has the same capacity in both directions."
 msgstr ""
 
-#: of prepshot.model.create_model prepshot.model.define_basic_sets
-#: prepshot.model.define_complex_sets prepshot.model.define_constraints
-#: prepshot.model.define_model prepshot.model.define_variables
+#: of prepshot.model.check_line_symmetry:4
+msgid ""
+"A line has one entry for each direction, and the cost rules charge half "
+"of the line cost on each entry. An entry with no equal entry in the "
+"opposite direction would thus be charged incorrectly."
+msgstr ""
+
+#: ../../source/api/prepshot.model.rst of
+#: prepshot.model.define_active_zone_tech prepshot.model.define_complex_sets
 msgid "Parameters"
+msgstr ""
+
+#: of prepshot.model.check_line_symmetry:8
+msgid ""
+"``transmission_existing``, keyed ``(zone1, zone2)`` or ``(zone1, zone2, "
+"commission_year)``."
+msgstr ""
+
+#: ../../source/api/prepshot.model.rst
+msgid "Raises"
+msgstr ""
+
+#: of prepshot.model.check_line_symmetry:12
+msgid "If the capacity of a line differs between the two directions."
+msgstr ""
+
+#: ../../source/api/prepshot.model.rst of
+#: prepshot.model.define_active_zone_tech prepshot.model.define_complex_sets
+msgid "Return type"
+msgstr ""
+
+#: of prepshot.model.create_model:1
+msgid "Create the PREP-SHOT model."
 msgstr ""
 
 #: of prepshot.model.create_model:3
 msgid "Dictionary of parameters for the model."
 msgstr ""
 
-#: of prepshot.model.create_model prepshot.model.define_model
+#: ../../source/api/prepshot.model.rst
 msgid "Returns"
 msgstr ""
 
@@ -51,10 +80,20 @@ msgstr ""
 msgid "Model object."
 msgstr ""
 
-#: of prepshot.model.create_model prepshot.model.define_basic_sets
-#: prepshot.model.define_complex_sets prepshot.model.define_constraints
-#: prepshot.model.define_model prepshot.model.define_variables
-msgid "Return type"
+#: of prepshot.model.define_active_zone_tech:1
+msgid ""
+"Pull the sparse ``(zone, tech)`` set from ``model.params`` (built once at"
+" file-read time by ``load_data.compute_active_zone_tech``) and derive the"
+" time-indexed key lists used by the constraint builders."
+msgstr ""
+
+#: of prepshot.model.define_active_zone_tech:6
+msgid ""
+"The (zone, tech) set itself is data-property (depends only on "
+"``existing_fleet`` + ``expansion_candidates``), so we compute it in "
+"``load_data`` and reuse it unchanged across every PCM window. The (h, m, "
+"y, z, te) lists DO depend on the per-window time index sets, so they're "
+"materialised here."
 msgstr ""
 
 #: of prepshot.model.define_basic_sets:1
@@ -67,22 +106,22 @@ msgstr ""
 
 #: of prepshot.model.define_complex_sets:1
 msgid ""
-"Create complex sets based on simple sets and some conditations. The "
-"existing capacity between two zones is set to empty (i.e., No value is "
-"filled in the Excel cell), which means that these two zones cannot have "
-"newly built transmission lines. If you want to enable two zones which do "
-"not have any existing transmission lines, to build new transmission lines"
-" in the planning horizon, you need to set their capacity as zero "
-"explicitly."
+"Validate that every line param needed by the constraints is actually "
+"present in the loaded CSVs."
 msgstr ""
 
-#: of prepshot.model.define_complex_sets:8 prepshot.model.define_constraints:3
-#: prepshot.model.define_variables:3
-msgid "Model to be solved."
+#: of prepshot.model.define_complex_sets:4
+msgid ""
+"Refuses to silently default a missing entry. Each (active line, year) "
+"combination MUST have a row in the CSV."
 msgstr ""
 
 #: of prepshot.model.define_constraints:1
 msgid "Define constraints for the model."
+msgstr ""
+
+#: of prepshot.model.define_constraints:3 prepshot.model.define_variables:3
+msgid "Model to be solved."
 msgstr ""
 
 #: of prepshot.model.define_model:1
@@ -97,10 +136,6 @@ msgstr ""
 msgid "A pyoptinterface Model object depending on the solver"
 msgstr ""
 
-#: of prepshot.model.define_model
-msgid "Raises"
-msgstr ""
-
 #: of prepshot.model.define_model:9
 msgid "Unsupported or undefined solver"
 msgstr ""
@@ -108,4 +143,20 @@ msgstr ""
 #: of prepshot.model.define_variables:1
 msgid "Define variables for the model."
 msgstr ""
+
+#~ msgid ""
+#~ "Create complex sets based on simple "
+#~ "sets and some conditations. The existing"
+#~ " capacity between two zones is set"
+#~ " to empty (i.e., No value is "
+#~ "filled in the Excel cell), which "
+#~ "means that these two zones cannot "
+#~ "have newly built transmission lines. If"
+#~ " you want to enable two zones "
+#~ "which do not have any existing "
+#~ "transmission lines, to build new "
+#~ "transmission lines in the planning "
+#~ "horizon, you need to set their "
+#~ "capacity as zero explicitly."
+#~ msgstr ""
 

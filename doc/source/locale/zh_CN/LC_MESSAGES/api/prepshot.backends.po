@@ -1,0 +1,678 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api/prepshot.backends.rst:2
+msgid "backends"
+msgstr ""
+
+#: of prepshot.backends:1
+msgid "Pluggable solver backend routing for PREP-SHOT."
+msgstr ""
+
+#: of prepshot.backends:3
+msgid "Routes ``solver_parameters`` from ``config.json`` to either:"
+msgstr ""
+
+#: of prepshot.backends:5
+msgid ""
+"``\"poi\"``: official ``PyOptInterface`` C++ solver wrappers (``highs``, "
+"``gurobi``, ``copt``, ``mosek``, ``xpress``)."
+msgstr ""
+
+#: of prepshot.backends:7
+msgid ""
+"``\"matrix\"``: direct-CSR ``MatrixModel`` backed by a matrix solver "
+"driver (built-in ``cuopt``, ``highs_matrix``, ``scipy``, programmatic "
+"drivers via ``register_driver``, or installed ``prepshot.solvers`` entry-"
+"point plugins)."
+msgstr ""
+
+#: of prepshot.backends.MatrixSolverFactory:1
+#: prepshot.backends.matrix_model.MatrixConstraintIndex:1
+#: prepshot.backends.matrix_model.MatrixModel:1
+#: prepshot.backends.problem.MatrixProblem:1
+#: prepshot.backends.problem.SolveResult:1
+msgid "Bases: :py:class:`object`"
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixConstraintIndex:1
+msgid "Lightweight handle returned by ``MatrixModel.add_linear_constraint``."
+msgstr ""
+
+#: ../../source/api/prepshot.backends.rst of
+#: prepshot.backends.create_solver_model prepshot.backends.drivers.get_driver
+#: prepshot.backends.get_solver_backend prepshot.backends.resolve_backend
+msgid "Parameters"
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel:1
+msgid "PyOptInterface-compatible LP/MILP model assembling CSR directly."
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel:3
+msgid ""
+"Row nonzeros are accumulated straight into typed ``array.array`` buffers "
+"(``'i'`` for indices/indptr, ``'d'`` for values) and converted zero-copy "
+"to a canonical ``scipy.sparse.csr_matrix`` on ``optimize()``."
+msgstr ""
+
+#: ../../source/api/prepshot.backends.rst of
+#: prepshot.backends.MatrixSolverFactory.Model
+#: prepshot.backends.create_solver_model prepshot.backends.drivers.get_driver
+#: prepshot.backends.drivers.list_drivers prepshot.backends.get_solver_backend
+#: prepshot.backends.matrix_model.MatrixModel.to_matrix_problem
+#: prepshot.backends.resolve_backend
+msgid "Return type"
+msgstr ""
+
+#: of prepshot.backends.MatrixModel.last_result:1
+msgid "Return the raw ``SolveResult`` from the most recent ``optimize()``."
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel.to_matrix_problem:1
+msgid "Assemble and return the canonical ``MatrixProblem``."
+msgstr ""
+
+#: of prepshot.backends.problem.MatrixProblem:1
+msgid "Canonical two-sided LP/MILP in CSR format."
+msgstr ""
+
+#: of prepshot.backends.problem.MatrixProblem:3
+msgid ""
+"Formulation (for ``sense == \"min\"``; negate ``c``/``obj_offset`` for "
+"max)::"
+msgstr ""
+
+#: of prepshot.backends.problem.MatrixProblem:10
+msgid "Unbounded entries use ``-np.inf`` and ``+np.inf``."
+msgstr ""
+
+#: of prepshot.backends.MatrixProblem.is_mip:1
+msgid "True if at least one variable is constrained to be integer."
+msgstr ""
+
+#: of prepshot.backends.MatrixProblem.m:1
+msgid "Number of linear constraints."
+msgstr ""
+
+#: of prepshot.backends.MatrixProblem.n:1
+msgid "Number of decision variables."
+msgstr ""
+
+#: of prepshot.backends.MatrixProblem.nnz:1
+msgid "Number of structural nonzeros in A."
+msgstr ""
+
+#: of prepshot.backends.MatrixSolverFactory:1
+msgid "Factory matching ``PyOptInterface`` solver modules' ``.Model()`` API."
+msgstr ""
+
+#: of prepshot.backends.MatrixSolverFactory.Model:1
+msgid "Instantiate a fresh ``MatrixModel`` for the configured driver."
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:1
+msgid "Result returned by any matrix solver driver."
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:3
+msgid "Dual sign convention (for ``sense == \"min\"`` on ``c_l <= A x <= c_u``):"
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:5
+msgid "``y[i] <= 0`` when the upper constraint bound ``c_u[i]`` is active."
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:6
+msgid "``y[i] >= 0`` when the lower constraint bound ``c_l[i]`` is active."
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:7
+msgid "Reduced costs satisfy ``r = c - A^T y``."
+msgstr ""
+
+#: of prepshot.backends.problem.SolveResult:9
+msgid ""
+"This matches ``PyOptInterface`` (HiGHS/Gurobi/COPT/MOSEK), ``highspy``, "
+"and ``cuOpt`` identically so callers can extract shadow prices without "
+"backend-specific sign flips."
+msgstr ""
+
+#: of prepshot.backends.problem.TerminationStatus:1
+msgid "Bases: :py:class:`str`, :py:class:`~enum.Enum`"
+msgstr ""
+
+#: of prepshot.backends.problem.TerminationStatus:1
+msgid "Normalized solver termination status shared across all drivers."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.capitalize:1
+msgid "Return a capitalized version of the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.capitalize:3
+msgid ""
+"More specifically, make the first character have upper case and the rest "
+"lower case."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.casefold:1
+msgid "Return a version of the string suitable for caseless comparisons."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.center:1
+msgid "Return a centered string of length width."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.center:3
+#: prepshot.backends.TerminationStatus.ljust:3
+#: prepshot.backends.TerminationStatus.rjust:3
+msgid "Padding is done using the specified fill character (default is a space)."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.count:1
+msgid ""
+"Return the number of non-overlapping occurrences of substring sub in "
+"string S[start:end].  Optional arguments start and end are interpreted as"
+" in slice notation."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.encode:1
+msgid "Encode the string using the codec registered for encoding."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.encode:3
+msgid "encoding"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.encode:4
+msgid "The encoding in which to encode the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.encode:5
+msgid "errors"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.encode:6
+msgid ""
+"The error handling scheme to use for encoding errors. The default is "
+"'strict' meaning that encoding errors raise a UnicodeEncodeError.  Other "
+"possible values are 'ignore', 'replace' and 'xmlcharrefreplace' as well "
+"as any other name registered with codecs.register_error that can handle "
+"UnicodeEncodeErrors."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.endswith:1
+msgid ""
+"Return True if S ends with the specified suffix, False otherwise. With "
+"optional start, test S beginning at that position. With optional end, "
+"stop comparing S at that position. suffix can also be a tuple of strings "
+"to try."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.expandtabs:1
+msgid "Return a copy where all tab characters are expanded using spaces."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.expandtabs:3
+msgid "If tabsize is not given, a tab size of 8 characters is assumed."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.find:1
+#: prepshot.backends.TerminationStatus.index:1
+msgid ""
+"Return the lowest index in S where substring sub is found, such that sub "
+"is contained within S[start:end].  Optional arguments start and end are "
+"interpreted as in slice notation."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.find:5
+#: prepshot.backends.TerminationStatus.rfind:5
+msgid "Return -1 on failure."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.format:1
+#, python-brace-format
+msgid ""
+"Return a formatted version of S, using substitutions from args and "
+"kwargs. The substitutions are identified by braces ('{' and '}')."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.format_map:1
+#, python-brace-format
+msgid ""
+"Return a formatted version of S, using substitutions from mapping. The "
+"substitutions are identified by braces ('{' and '}')."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.index:5
+#: prepshot.backends.TerminationStatus.rindex:5
+msgid "Raises ValueError when the substring is not found."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isalnum:1
+msgid "Return True if the string is an alpha-numeric string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isalnum:3
+msgid ""
+"A string is alpha-numeric if all characters in the string are alpha-"
+"numeric and there is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isalpha:1
+msgid "Return True if the string is an alphabetic string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isalpha:3
+msgid ""
+"A string is alphabetic if all characters in the string are alphabetic and"
+" there is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isascii:1
+msgid "Return True if all characters in the string are ASCII, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isascii:3
+msgid ""
+"ASCII characters have code points in the range U+0000-U+007F. Empty "
+"string is ASCII too."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isdecimal:1
+msgid "Return True if the string is a decimal string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isdecimal:3
+msgid ""
+"A string is a decimal string if all characters in the string are decimal "
+"and there is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isdigit:1
+msgid "Return True if the string is a digit string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isdigit:3
+msgid ""
+"A string is a digit string if all characters in the string are digits and"
+" there is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isidentifier:1
+msgid "Return True if the string is a valid Python identifier, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isidentifier:3
+msgid ""
+"Call keyword.iskeyword(s) to test whether string s is a reserved "
+"identifier, such as \"def\" or \"class\"."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.islower:1
+msgid "Return True if the string is a lowercase string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.islower:3
+msgid ""
+"A string is lowercase if all cased characters in the string are lowercase"
+" and there is at least one cased character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isnumeric:1
+msgid "Return True if the string is a numeric string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isnumeric:3
+msgid ""
+"A string is numeric if all characters in the string are numeric and there"
+" is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isprintable:1
+msgid "Return True if the string is printable, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isprintable:3
+msgid ""
+"A string is printable if all of its characters are considered printable "
+"in repr() or if it is empty."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isspace:1
+msgid "Return True if the string is a whitespace string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isspace:3
+msgid ""
+"A string is whitespace if all characters in the string are whitespace and"
+" there is at least one character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.istitle:1
+msgid "Return True if the string is a title-cased string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.istitle:3
+msgid ""
+"In a title-cased string, upper- and title-case characters may only follow"
+" uncased characters and lowercase characters only cased ones."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isupper:1
+msgid "Return True if the string is an uppercase string, False otherwise."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.isupper:3
+msgid ""
+"A string is uppercase if all cased characters in the string are uppercase"
+" and there is at least one cased character in the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.join:1
+msgid "Concatenate any number of strings."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.join:3
+msgid ""
+"The string whose method is called is inserted in between each given "
+"string. The result is returned as a new string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.join:6
+msgid "Example: '.'.join(['ab', 'pq', 'rs']) -> 'ab.pq.rs'"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.ljust:1
+msgid "Return a left-justified string of length width."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.lower:1
+msgid "Return a copy of the string converted to lowercase."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.lstrip:1
+msgid "Return a copy of the string with leading whitespace removed."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.lstrip:3
+#: prepshot.backends.TerminationStatus.rstrip:3
+#: prepshot.backends.TerminationStatus.strip:3
+msgid "If chars is given and not None, remove characters in chars instead."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.maketrans:1
+msgid "Return a translation table usable for str.translate()."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.maketrans:3
+msgid ""
+"If there is only one argument, it must be a dictionary mapping Unicode "
+"ordinals (integers) or characters to Unicode ordinals, strings or None. "
+"Character keys will be then converted to ordinals. If there are two "
+"arguments, they must be strings of equal length, and in the resulting "
+"dictionary, each character in x will be mapped to the character at the "
+"same position in y. If there is a third argument, it must be a string, "
+"whose characters will be mapped to None in the result."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.partition:1
+#: prepshot.backends.TerminationStatus.rpartition:1
+msgid "Partition the string into three parts using the given separator."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.partition:3
+msgid ""
+"This will search for the separator in the string.  If the separator is "
+"found, returns a 3-tuple containing the part before the separator, the "
+"separator itself, and the part after it."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.partition:7
+msgid ""
+"If the separator is not found, returns a 3-tuple containing the original "
+"string and two empty strings."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.removeprefix:1
+msgid "Return a str with the given prefix string removed if present."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.removeprefix:3
+msgid ""
+"If the string starts with the prefix string, return string[len(prefix):]."
+" Otherwise, return a copy of the original string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.removesuffix:1
+msgid "Return a str with the given suffix string removed if present."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.removesuffix:3
+msgid ""
+"If the string ends with the suffix string and that suffix is not empty, "
+"return string[:-len(suffix)]. Otherwise, return a copy of the original "
+"string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.replace:1
+msgid "Return a copy with all occurrences of substring old replaced by new."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.replace:3
+msgid "count"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.replace:4
+msgid ""
+"Maximum number of occurrences to replace. -1 (the default value) means "
+"replace all occurrences."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.replace:7
+msgid ""
+"If the optional argument count is given, only the first count occurrences"
+" are replaced."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rfind:1
+#: prepshot.backends.TerminationStatus.rindex:1
+msgid ""
+"Return the highest index in S where substring sub is found, such that sub"
+" is contained within S[start:end].  Optional arguments start and end are "
+"interpreted as in slice notation."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rjust:1
+msgid "Return a right-justified string of length width."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rpartition:3
+msgid ""
+"This will search for the separator in the string, starting at the end. If"
+" the separator is found, returns a 3-tuple containing the part before the"
+" separator, the separator itself, and the part after it."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rpartition:7
+msgid ""
+"If the separator is not found, returns a 3-tuple containing two empty "
+"strings and the original string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:1
+#: prepshot.backends.TerminationStatus.split:1
+msgid ""
+"Return a list of the substrings in the string, using sep as the separator"
+" string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:3
+#: prepshot.backends.TerminationStatus.split:3
+msgid "sep"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:4
+#: prepshot.backends.TerminationStatus.split:4
+msgid "The separator used to split the string."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:6
+#: prepshot.backends.TerminationStatus.split:6
+msgid ""
+"When set to None (the default value), will split on any whitespace "
+"character (including \\\\n \\\\r \\\\t \\\\f and spaces) and will discard"
+" empty strings from the result."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:9
+#: prepshot.backends.TerminationStatus.split:9
+msgid "maxsplit"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:10
+#: prepshot.backends.TerminationStatus.split:10
+msgid ""
+"Maximum number of splits (starting from the left). -1 (the default value)"
+" means no limit."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rsplit:13
+msgid "Splitting starts at the end of the string and works to the front."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.rstrip:1
+msgid "Return a copy of the string with trailing whitespace removed."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.split:13
+msgid ""
+"Note, str.split() is mainly useful for data that has been intentionally "
+"delimited.  With natural text that includes punctuation, consider using "
+"the regular expression module."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.splitlines:1
+msgid "Return a list of the lines in the string, breaking at line boundaries."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.splitlines:3
+msgid ""
+"Line breaks are not included in the resulting list unless keepends is "
+"given and true."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.startswith:1
+msgid ""
+"Return True if S starts with the specified prefix, False otherwise. With "
+"optional start, test S beginning at that position. With optional end, "
+"stop comparing S at that position. prefix can also be a tuple of strings "
+"to try."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.strip:1
+msgid "Return a copy of the string with leading and trailing whitespace removed."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.swapcase:1
+msgid ""
+"Convert uppercase characters to lowercase and lowercase characters to "
+"uppercase."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.title:1
+msgid "Return a version of the string where each word is titlecased."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.title:3
+msgid ""
+"More specifically, words start with uppercased characters and all "
+"remaining cased characters have lower case."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.translate:1
+msgid "Replace each character in the string using the given translation table."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.translate:3
+msgid "table"
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.translate:4
+msgid ""
+"Translation table, which must be a mapping of Unicode ordinals to Unicode"
+" ordinals, strings, or None."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.translate:7
+msgid ""
+"The table must implement lookup/indexing via __getitem__, for instance a "
+"dictionary or list.  If this operation raises LookupError, the character "
+"is left untouched.  Characters mapped to None are deleted."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.upper:1
+msgid "Return a copy of the string converted to uppercase."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.zfill:1
+msgid ""
+"Pad a numeric string with zeros on the left, to fill a field of the given"
+" width."
+msgstr ""
+
+#: of prepshot.backends.TerminationStatus.zfill:3
+msgid "The string is never truncated."
+msgstr ""
+
+#: of prepshot.backends.create_solver_model:1
+msgid "Create and configure a solver model from ``params``."
+msgstr ""
+
+#: of prepshot.backends.drivers.get_driver:1
+msgid "Instantiate a registered matrix solver driver by name."
+msgstr ""
+
+#: of prepshot.backends.get_solver_backend:1
+msgid "Return a solver factory with ``.Model()`` for the configured backend."
+msgstr ""
+
+#: of prepshot.backends.drivers.list_drivers:1
+msgid "Return canonical names of all registered matrix solver drivers."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:1
+msgid "Register a custom matrix solver driver factory programmatically."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:3
+msgid "Canonical name used in ``solver_parameters[\"solver\"]``."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:5
+msgid "``factory(solver_path: Optional[str]) -> SolverDriver``."
+msgstr ""
+
+#: of prepshot.backends.resolve_backend:1
+msgid "Resolve ``backend`` (``'poi'`` or ``'matrix'``) from ``params['solver']``."
+msgstr ""
+

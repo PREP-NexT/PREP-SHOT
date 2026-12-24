@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/Contribution.rst:4
 msgid "Contribution"
@@ -24,9 +24,9 @@ msgstr "贡献指南"
 
 #: ../../source/Contribution.rst:6
 msgid ""
-"We welcome and appreciate contributions for the RPEP-SHOT library. Here "
+"We welcome and appreciate contributions for the PREP-SHOT library. Here "
 "are the steps to contribute:"
-msgstr "我们欢迎并感谢对 PREP-SHOT 库的贡献。贡献流程如下:"
+msgstr "我们欢迎并感谢对 PREP-SHOT 项目的贡献。贡献流程如下："
 
 #: ../../source/Contribution.rst:9
 msgid "Development Process"
@@ -79,19 +79,25 @@ msgstr "在该分支中进行修改。完成改进或 bug 修复后,使用有意
 
 #: ../../source/Contribution.rst:27
 msgid ""
-"**Run Tests** To execute all tests, navigate to the root directory of "
-"PREP-SHOT and run:"
-msgstr ""
+"**Run Tests** To run the fast unit-test suite (matching CI), navigate to "
+"the root directory of PREP-SHOT and run:"
+msgstr "**运行测试** 如需运行与 CI 一致的快速单元测试套件，请在 PREP-SHOT 仓库根目录执行："
 
 #: ../../source/Contribution.rst:34
+msgid ""
+"To run the full test suite including slow end-to-end regression and "
+"benchmark solves:"
+msgstr "如需运行包含端到端回归测试与基准算例在内的完整测试套件："
+
+#: ../../source/Contribution.rst:40
 msgid "To check your code for PEP8 compliance, run:"
 msgstr "检查代码是否符合 PEP8,运行:"
 
-#: ../../source/Contribution.rst:41
+#: ../../source/Contribution.rst:47
 msgid "**Start a Pull Request**"
 msgstr "**发起 Pull Request**"
 
-#: ../../source/Contribution.rst:43
+#: ../../source/Contribution.rst:49
 msgid ""
 "Open a `pull request <https://github.com/PREP-NexT/PREP-SHOT/pulls>`_ "
 "from your forked repository to the main PREP-SHOT repository. Describe "
@@ -100,47 +106,47 @@ msgstr ""
 "从你 fork 的仓库向主 PREP-SHOT 仓库发起 `pull request <https://github.com/PREP-NexT"
 "/PREP-SHOT/pulls>`_。在 PR 描述中说明你的修改。"
 
-#: ../../source/Contribution.rst:45
+#: ../../source/Contribution.rst:51
 msgid "**Code Review**"
 msgstr "**代码评审**"
 
-#: ../../source/Contribution.rst:47
+#: ../../source/Contribution.rst:53
 msgid ""
 "Maintainers of the PREP-SHOT project will review your code. They may ask "
 "for changes or improvements before the code is merged into the main "
 "codebase."
 msgstr "PREP-SHOT 维护者会评审你的代码。他们可能会在代码合入主分支前要求改动或改进。"
 
-#: ../../source/Contribution.rst:49
+#: ../../source/Contribution.rst:55
 msgid ""
 "Please ensure that you update tests as necessary when you're contributing"
 " code, and follow the coding conventions established in the rest of the "
 "project."
 msgstr "贡献代码时请按需更新测试,并遵循项目其他部分既有的编码规范。"
 
-#: ../../source/Contribution.rst:52
+#: ../../source/Contribution.rst:58
 msgid "Building Documentation"
 msgstr "构建文档"
 
-#: ../../source/Contribution.rst:54
+#: ../../source/Contribution.rst:60
 msgid ""
 "The documentation is built using Sphinx. To build the documentation, you "
 "need to install the required packages using the following command:"
 msgstr "文档使用 Sphinx 构建。构建前请先用以下命令安装所需包:"
 
-#: ../../source/Contribution.rst:60
+#: ../../source/Contribution.rst:67
 msgid "You can build the documentation using the following command:"
 msgstr "随后可用以下命令构建文档:"
 
-#: ../../source/Contribution.rst:69
+#: ../../source/Contribution.rst:76
 msgid "The documentation will be built in the `doc/build` directory."
 msgstr "文档将构建在 `doc/build` 目录下。"
 
-#: ../../source/Contribution.rst:72
+#: ../../source/Contribution.rst:79
 msgid "Contributing Guidelines"
 msgstr "贡献规范"
 
-#: ../../source/Contribution.rst:74
+#: ../../source/Contribution.rst:81
 msgid ""
 "PREP-SHOT is written in Python and follows the PEP8 coding standard. "
 "Please ensure that your code follows the PEP8 coding standard. You can "
@@ -150,38 +156,80 @@ msgstr ""
 "PREP-SHOT 采用 Python 编写,遵循 PEP8 编码规范。请确保你的代码符合 PEP8。可使用 `Pylint "
 "<https://pylint.readthedocs.io/en/stable/>`_ 工具检查 PEP8 合规性。"
 
-#: ../../source/Contribution.rst:78
-#, fuzzy
+#: ../../source/Contribution.rst:85
 msgid "Translating the Documentation"
-msgstr "构建文档"
+msgstr "翻译文档"
 
-#: ../../source/Contribution.rst:80
+#: ../../source/Contribution.rst:87
 msgid ""
 "Translations live in-tree at "
 "``doc/source/locale/<lang>/LC_MESSAGES/*.po`` (one ``.po`` file per RST "
-"source file). The shipped Chinese (``zh_CN``) translation is incomplete; "
-"only the :ref:`Glossary` is currently translated. Help with the rest is "
-"welcome."
+"source file). The shipped Chinese (``zh_CN``) translation is partially "
+"complete across core pages (including the overview, :ref:`Installation`, "
+":ref:`Model_input_output`, :ref:`Glossary`, :ref:`Contribution`, and "
+":doc:`how_to/index`), while reference pages and recent additions remain "
+"untranslated. Help completing and refreshing translations is welcome."
 msgstr ""
+"多语言翻译直接存放在代码仓库的 ``doc/source/locale/<lang>/LC_MESSAGES/*.po`` 中（每个 RST "
+"源文件对应一个 ``.po`` 文件）。仓库随附的简体中文（ ``zh_CN`` ）翻译已覆盖主要核心页面（包括概览、 "
+":ref:`Installation` 、 :ref:`Model_input_output` 、 :ref:`Glossary` 、 "
+":ref:`Contribution` 及 :doc:`how_to/index` ），API "
+"参考与部分新增页面仍有待补全。欢迎社区协助完善与更新翻译。"
 
-#: ../../source/Contribution.rst:85
+#: ../../source/Contribution.rst:95
 msgid "**To translate (or update) a single page:**"
-msgstr ""
+msgstr "**翻译（或更新）单个页面的步骤：**"
 
-#: ../../source/Contribution.rst:105
+#: ../../source/Contribution.rst:115
 msgid ""
 "**Adding a new language.** Pick the locale code (e.g. ``ja``, ``de``, "
 "``es``) and uncomment the entry in ``supported_languages`` in "
 "``doc/source/conf.py``. Then run step 2 above with your locale code "
 "instead of ``zh_CN``. Once at least one page is meaningfully translated, "
-"request that a maintainer create the corresponding \"translation\" "
-"project on Read the Docs so the language switcher picks it up."
+"add the build/deploy step in ``.github/workflows/static.yml`` and list "
+"the language in ``doc/source/_templates/versions.html`` so the GitHub "
+"Pages language switcher picks it up."
 msgstr ""
+"**新增语种。** 选定语言区域代码（如 ``ja`` 、 ``de`` 、 ``es`` ），在 ``doc/source/conf.py`` "
+"的 ``supported_languages`` 中取消对应注释，然后将上述第 2 步中的 ``zh_CN`` "
+"替换为该语言代码。待至少完成一个页面的有效翻译后，在 ``.github/workflows/static.yml`` 中添加构建/部署步骤，并在"
+" ``doc/source/_templates/versions.html`` 中登记该语种，以便 GitHub Pages 语言切换栏显示。"
 
-#: ../../source/Contribution.rst:113
+#: ../../source/Contribution.rst:124
 msgid ""
 "**Reviewing a translation.** Native speakers are very welcome to review "
 "translated ``.po`` files for tone and accuracy. Open a PR with your "
 "suggested changes; tag a maintainer for merging."
-msgstr ""
+msgstr "**审校翻译。** 非常欢迎母语者审校已有 ``.po`` 文件的措辞与准确性，请直接提交 Pull Request 并 @ 维护者进行合并。"
+
+#~ msgid ""
+#~ "**Run Tests** To execute all tests, "
+#~ "navigate to the root directory of "
+#~ "PREP-SHOT and run:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Translations live in-tree at "
+#~ "``doc/source/locale/<lang>/LC_MESSAGES/*.po`` (one ``.po``"
+#~ " file per RST source file). The "
+#~ "shipped Chinese (``zh_CN``) translation is "
+#~ "incomplete; only the :ref:`Glossary` is "
+#~ "currently translated. Help with the rest"
+#~ " is welcome."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Adding a new language.** Pick the "
+#~ "locale code (e.g. ``ja``, ``de``, "
+#~ "``es``) and uncomment the entry in "
+#~ "``supported_languages`` in ``doc/source/conf.py``. "
+#~ "Then run step 2 above with your"
+#~ " locale code instead of ``zh_CN``. "
+#~ "Once at least one page is "
+#~ "meaningfully translated, request that a "
+#~ "maintainer create the corresponding "
+#~ "\"translation\" project on Read the Docs"
+#~ " so the language switcher picks it"
+#~ " up."
+#~ msgstr ""
 

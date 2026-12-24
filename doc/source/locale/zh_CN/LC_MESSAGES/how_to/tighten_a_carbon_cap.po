@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/how_to/tighten_a_carbon_cap.rst:2
 msgid "Tighten a carbon cap"
@@ -64,54 +64,55 @@ msgstr "**3. 使用变体参数重新运行。**"
 
 #: ../../source/how_to/tighten_a_carbon_cap.rst:41
 msgid ""
-"Output goes to ``output/baseline_tight.nc`` (or whatever your "
-"``output_filename`` is, with ``_tight`` appended)."
+"Output goes to ``output/baseline_carbon_emission_limit_tight.nc`` (or "
+"whatever your ``output_filename`` is, with ``_<param_key>_<suffix>`` "
+"appended)."
 msgstr ""
-"结果输出至 ``output/baseline_tight.nc`` (或你定义的 ``output_filename`` 加上 "
-"``_tight``)。"
+"结果将输出至 ``output/baseline_carbon_emission_limit_tight.nc`` （即在 "
+"``output_filename`` 后自动追加 ``_<param_key>_<suffix>`` ）。"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:45
+#: ../../source/how_to/tighten_a_carbon_cap.rst:46
 msgid "Verify"
 msgstr "验证"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:47
+#: ../../source/how_to/tighten_a_carbon_cap.rst:48
 msgid "Compare baseline vs tight by total cost and by 2030 emissions:"
 msgstr "通过总成本和 2030 年排放量比较基线与收紧情景:"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:60
+#: ../../source/how_to/tighten_a_carbon_cap.rst:61
 msgid ""
 "The tight cap forces the model to either build more zero-carbon capacity,"
 " dispatch existing zero-carbon capacity harder, or import clean power "
 "from neighboring zones -- whichever is cheapest."
 msgstr "更严格的上限迫使模型要么建设更多零碳容量,要么更高强度地调度已有零碳容量,要么从邻近区域进口清洁电力—— 三者中选最便宜的一项。"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:65
+#: ../../source/how_to/tighten_a_carbon_cap.rst:66
 msgid "Custom cap regions"
 msgstr "自定义上限区域"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:67
+#: ../../source/how_to/tighten_a_carbon_cap.rst:68
 msgid ""
 "The ``zones`` column accepts any comma-separated subset. For a Vietnam-"
 "only cap:"
 msgstr "``zones`` 列可以接受任意以逗号分隔的子集。例如仅针对越南的上限:"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:75
+#: ../../source/how_to/tighten_a_carbon_cap.rst:76
 msgid ""
 "Multiple ``limit_id`` rows for the same year stack as additional "
 "constraints."
 msgstr "同一年内多行 ``limit_id`` 会叠加为附加约束。"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:79
+#: ../../source/how_to/tighten_a_carbon_cap.rst:80
 msgid "Common pitfalls"
 msgstr "常见陷阱"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:81
+#: ../../source/how_to/tighten_a_carbon_cap.rst:82
 msgid ""
 "**Quote the zones string.** A comma inside an unquoted CSV cell splits "
 "the column. Always wrap multi-zone lists in double quotes."
 msgstr "**给 zones 字符串加引号。** 未加引号的 CSV 单元中的逗号会被当作列分隔符。多区域列表务必用双引号包裹。"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:83
+#: ../../source/how_to/tighten_a_carbon_cap.rst:84
 msgid ""
 "**The CLI suffix must be a valid filename suffix.** "
 "``--carbon_emission_limit=tight`` looks for "
@@ -122,7 +123,7 @@ msgstr ""
 "``policy_carbon_emission_limit_tight.csv``,而非 "
 "``policy_carbon_emission_limit-tight.csv``。"
 
-#: ../../source/how_to/tighten_a_carbon_cap.rst:87
+#: ../../source/how_to/tighten_a_carbon_cap.rst:88
 msgid ""
 "**All cap regions must use existing zone names.** A typo silently "
 "produces a constraint that's vacuously satisfied (no zones contribute), "

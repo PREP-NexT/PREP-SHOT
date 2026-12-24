@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.utils.rst:2
 msgid "utils"
@@ -48,7 +48,7 @@ msgstr ""
 msgid "**Variable Factor**"
 msgstr ""
 
-#: of prepshot.utils:-1
+#: of prepshot.utils:16
 msgid "Calculation of variable costs"
 msgstr ""
 
@@ -64,15 +64,16 @@ msgstr ""
 msgid "Discount rate: :math:`r`"
 msgstr ""
 
-#: of prepshot.utils:25 prepshot.utils:68
+#: of prepshot.utils:25
+#, python-brace-format
 msgid ":math:`m`-th modeled year: :math:`m = y - y_\\text{min}`"
 msgstr ""
 
 #: of prepshot.utils:26
-msgid "Depreciation periods: :math:`n`"
+msgid "Stage length: :math:`k = \\Delta Y_y`"
 msgstr ""
 
-#: of prepshot.utils:28 prepshot.utils:71
+#: of prepshot.utils:28
 msgid "The total present value can be calculated as follows:"
 msgstr ""
 
@@ -81,8 +82,8 @@ msgid ""
 "\\begin{align}\n"
 "\\text{total present value} &= \\frac{B}{(1+r)^m} + "
 "\\frac{B}{(1+r)^{m+1}}\n"
-"+ \\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\\n"
-"&= B(1+r)^{(1-m)}\\frac{1-(1+r)^k}{r}\n"
+"+ \\cdots + \\frac{B}{(1+r)^{m+k-1}} \\\\\n"
+"&= B(1+r)^{1-m}\\frac{1-(1+r)^{-k}}{r}\n"
 "\\end{align}"
 msgstr ""
 
@@ -93,7 +94,8 @@ msgstr ""
 #: of prepshot.utils:41
 msgid ""
 "\\begin{align}\n"
-"\\text{factor}_{y}^{var} &= (1+r)^{1-m_y}\\frac{1-(1+r)^{k_y}}{r} \\\\\n"
+"\\text{factor}_{y}^{\\text{var}} &= "
+"(1+r)^{1-m_y}\\frac{1-(1+r)^{-k_y}}{r} \\\\\n"
 "m_{y} &= y - y_\\text{min} \\\\\n"
 "k_{y} &= y_\\text{periods}\n"
 "\\end{align}"
@@ -108,8 +110,9 @@ msgid "We can equate the fixed factor with the variable factor as follows:"
 msgstr ""
 
 #: of prepshot.utils:54
+#, python-brace-format
 msgid ""
-"\\text{factor}_{y}^\\text{fix} = factor_{y}^\\text{var}\n"
+"\\text{factor}_{y}^\\text{fix} = \\text{factor}_{y}^\\text{var}\n"
 "\n"
 msgstr ""
 
@@ -117,7 +120,7 @@ msgstr ""
 msgid "**Investment Factor**"
 msgstr ""
 
-#: of prepshot.utils:-1
+#: of prepshot.utils:58
 msgid "Calculation of investment costs"
 msgstr ""
 
@@ -127,74 +130,55 @@ msgid ""
 "interest rate): :math:`i`"
 msgstr ""
 
-#: of prepshot.utils:69
-msgid "Length of :math:`m`-th planning periods: :math:`k`"
+#: of prepshot.utils:68
+#, python-brace-format
+msgid ""
+"Offset from the NPV discounting base year (:math:`y_\\text{min}` = "
+"``general_parameters.base_year`` if set, else the first modeled year): "
+":math:`m = y - y_\\text{min}`"
 msgstr ""
 
-#: of prepshot.utils:73
+#: of prepshot.utils:71
+msgid "Depreciation period (asset lifetime): :math:`n`"
+msgstr ""
+
+#: of prepshot.utils:72
+#, python-brace-format
 msgid ""
-"\\begin{align}\n"
-"\\text{total present value} &= \\frac{P}{(1+r)^m} \\\\\n"
-"&= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} + \\cdots\n"
-"+ \\frac{A}{(1+i)^n}}{(1+r)^m} \\\\\n"
-"&= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}\n"
-"\\end{align}"
+"Remaining horizon length from :math:`y` through :math:`y_\\text{max}`: "
+":math:`k = y_\\text{max} - y + 1`"
+msgstr ""
+
+#: of prepshot.utils:75
+msgid ""
+"An upfront capital outlay :math:`P` is amortized over its lifetime "
+":math:`n` at rate :math:`i` into an equal annual payment :math:`A` using "
+"the capital recovery factor (CRF):"
+msgstr ""
+
+#: of prepshot.utils:79
+msgid "A = P \\cdot \\text{CRF}(i, n) = P \\frac{i}{1 - (1 + i)^{-n}}"
 msgstr ""
 
 #: of prepshot.utils:83
 msgid ""
-"From the above, we can solve for the annualized cost of depreciation "
-"periods, :math:`A`, as:"
-msgstr ""
-
-#: of prepshot.utils:86
-msgid "A = P\\frac{i}{1-(1+i)^{-n}}"
+"To keep investment annuities on the exact same discounting grid as annual"
+" operational and fixed costs (where year :math:`\\tau` carries discount "
+"weight :math:`(1 + r)^{-(\\tau - y_\\text{min})}` and the discounting "
+"base year :math:`y_\\text{min}` has weight 1), only the :math:`H = "
+"\\min(n, k)` annual payments falling within the planning horizon are "
+"summed:"
 msgstr ""
 
 #: of prepshot.utils:90
-msgid "The capital recovery factor is then calculated as:"
-msgstr ""
-
-#: of prepshot.utils:92
-msgid "\\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}"
-msgstr ""
-
-#: of prepshot.utils:96
 msgid ""
-"Let's focus on the time periods that fall within the modelled time "
-"horizon (indicated in black colour). We can calculate the length of time "
-"periods, :math:`k`, as follows:"
-msgstr ""
-
-#: of prepshot.utils:100
-msgid "k = y_{max} - y"
-msgstr ""
-
-#: of prepshot.utils:104
-msgid "Using :math:`k`, we can calculate the net present value as follows:"
-msgstr ""
-
-#: of prepshot.utils:106
-msgid ""
-"\\text{net present value} =\n"
-"\\begin{cases}\n"
-"\\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} + \\cdots\n"
-"+ \\frac{A}{(1+r)^{min(n, k)}}}{(1+r)^m} \\text{if} \\quad n \\le k \\\\\n"
-"\\text{total present value}\\quad \\text{if }n > k \\\\\n"
-"\\frac{A\\frac{1-(1+r)^{-k}}{r}}{(1+r)^m} = "
-"P\\frac{i}{1-(1+i)^{-n}}\\times\n"
-"\\frac{1-(1+r)^{-k}}{r(1+r)^m} & \\text{otherwise}\n"
-"\\end{cases}"
-msgstr ""
-
-#: of prepshot.utils:117
-msgid "And we can calculate the investment factor as follows:"
-msgstr ""
-
-#: of prepshot.utils:119
-msgid ""
-"factor_{y}^{inv} = \\frac{i}{1-(1+i)^{-n}}\\times\n"
-"\\frac{1-(1+r)^{-min(n,k)}}{r(1+r)^m}"
+"\\begin{align}\n"
+"\\text{present value} &= \\sum_{\\tau = y}^{y + H - 1}\n"
+"  \\frac{A}{(1 + r)^{\\tau - y_\\text{min}}}\n"
+"  = A (1 + r)^{1 - m} \\frac{1 - (1 + r)^{-H}}{r} \\\\\n"
+"\\text{factor}_{y}^{\\text{inv}} &= \\frac{i}{1 - (1 + i)^{-n}}\n"
+"  \\times \\frac{1 - (1 + r)^{-\\min(n, k)}}{r (1 + r)^{m - 1}}\n"
+"\\end{align}"
 msgstr ""
 
 #: of prepshot.utils.calc_cost_factor:1
@@ -203,9 +187,8 @@ msgid ""
 "stage planning horizon."
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor prepshot.utils.calc_interest_rate
+#: ../../source/api/prepshot.utils.rst of prepshot.utils.calc_cost_factor
 #: prepshot.utils.calc_inv_cost_factor prepshot.utils.cartesian_product
-#: prepshot.utils.check_positive prepshot.utils.interpolate_z_by_q_or_s
 msgid "Parameters"
 msgstr ""
 
@@ -219,47 +202,48 @@ msgstr ""
 
 #: of prepshot.utils.calc_cost_factor:8
 msgid ""
-"The first year of the planning horizon. All costs are discounted to this "
-"year."
+"NPV discounting reference year (``general_parameters.base_year`` if "
+"configured, otherwise the first modeled year). All costs are discounted "
+"to this year."
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor:11
+#: of prepshot.utils.calc_cost_factor:12
 msgid ""
 "The subsequent modeled year. The cost incurred bewteen modeled_year and "
 "modeled_year and next_modeled_year is calculated."
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor prepshot.utils.calc_interest_rate
+#: ../../source/api/prepshot.utils.rst of prepshot.utils.calc_cost_factor
 #: prepshot.utils.calc_inv_cost_factor prepshot.utils.cartesian_product
-#: prepshot.utils.interpolate_z_by_q_or_s
 msgid "Returns"
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor:15
+#: of prepshot.utils.calc_cost_factor:16
 msgid "The computed cost factor."
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor prepshot.utils.calc_interest_rate
+#: ../../source/api/prepshot.utils.rst of prepshot.utils.calc_cost_factor
 #: prepshot.utils.calc_inv_cost_factor prepshot.utils.cartesian_product
-#: prepshot.utils.check_positive prepshot.utils.interpolate_z_by_q_or_s
 msgid "Return type"
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor prepshot.utils.calc_interest_rate
-#: prepshot.utils.calc_inv_cost_factor prepshot.utils.check_positive
+#: ../../source/api/prepshot.utils.rst of prepshot.utils.calc_cost_factor
+#: prepshot.utils.calc_inv_cost_factor
 msgid "Raises"
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor:18
-msgid "if next_modeled_year < modeled_year."
+#: of prepshot.utils.calc_cost_factor:19
+msgid ""
+"If ``next_modeled_year <= modeled_year`` or     ``modeled_year < "
+"year_min``."
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor:21 prepshot.utils.calc_inv_cost_factor:24
+#: of prepshot.utils.calc_cost_factor:22 prepshot.utils.calc_inv_cost_factor:25
 #: prepshot.utils.cartesian_product:10
 msgid "Examples"
 msgstr ""
 
-#: of prepshot.utils.calc_cost_factor:22
+#: of prepshot.utils.calc_cost_factor:23
 msgid ""
 "Given annual cost incurred in 2025, next_modeled_year = 2030, and "
 "starting year = 2020, compute present value in 2020 of the cost incurred "
@@ -330,34 +314,57 @@ msgid "Discount rate."
 msgstr ""
 
 #: of prepshot.utils.calc_inv_cost_factor:13
-msgid "Minimum year, i.e., the first year of the planning horizon."
+msgid ""
+"NPV discounting reference year (``general_parameters.base_year`` if "
+"configured, otherwise the first modeled year)."
 msgstr ""
 
-#: of prepshot.utils.calc_inv_cost_factor:15
+#: of prepshot.utils.calc_inv_cost_factor:16
 msgid "Maximum year, i.e., the last year of the planning horizon."
 msgstr ""
 
-#: of prepshot.utils.calc_inv_cost_factor:18
+#: of prepshot.utils.calc_inv_cost_factor:19
 msgid "Investment cost factor."
 msgstr ""
 
-#: of prepshot.utils.calc_inv_cost_factor:21
+#: of prepshot.utils.calc_inv_cost_factor:22
 msgid ""
-"If year_max <= year_min, year_max < year_built, or     year_built < "
-"year_min."
+"If ``year_max < year_min``, ``year_max < year_built``, or     "
+"``year_built < year_min``."
 msgstr ""
 
-#: of prepshot.utils.calc_inv_cost_factor:25
+#: of prepshot.utils.calc_inv_cost_factor:26
 msgid ""
 "Given a depreciation period of 20 years, interest rate of 0.05, year of "
 "investment in 2025, discount rate of 0.05, planning horizon from 2020 to "
 "2050, compute the investment cost factor:"
 msgstr ""
 
-#: of prepshot.utils.calc_inv_cost_factor:32
+#: of prepshot.utils.calc_inv_cost_factor:33
 msgid ""
-"If the depreciation perios is 100 years, compute the investment cost "
+"If the depreciation period is 100 years, compute the investment cost "
 "factor for the same scenario:"
+msgstr ""
+
+#: of prepshot.utils.calc_period_lengths:1
+msgid "Compute the length (in years) represented by each modeled year."
+msgstr ""
+
+#: of prepshot.utils.calc_period_lengths:3
+msgid ""
+"Each modeled year ``y`` represents the forward interval ``[y, "
+"next_modeled_year)``, matching ``calc_cost_factor``; the final modeled "
+"year represents 1 year. Supports both uniform (e.g., 1-year or 5-year) "
+"and non-uniform planning-year grids (e.g., ``[2020, 2022, 2025, 2030, "
+"2040]``)."
+msgstr ""
+
+#: of prepshot.utils.calc_period_lengths:9
+msgid "Modeled planning years."
+msgstr ""
+
+#: of prepshot.utils.calc_period_lengths:12
+msgid "Mapping ``year -> delta_y`` in years."
 msgstr ""
 
 #: of prepshot.utils.cartesian_product:1
@@ -409,4 +416,159 @@ msgstr ""
 #: of prepshot.utils.interpolate_z_by_q_or_s:11
 msgid "Interpolated values."
 msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:1
+msgid ""
+"Like ``poi.make_tupledict`` but iterates an explicit list of multi-dim "
+"keys instead of a Cartesian product of axes."
+msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:4
+#, python-format
+msgid ""
+"The stock ``poi.make_tupledict(I, J, K, rule=...)`` calls "
+"``rule(*coord)`` over ``len(I)*len(J)*len(K)`` tuples and routes every "
+"tuple through ``flatten_tuple`` (one call) plus an ``isinstance`` check "
+"(per element). For dense, structurally full grids that's the right thing."
+" For PREP-SHOT's ``(h, m, y, z, te)``-style grids though, the (z, te) "
+"sub-axis is overwhelmingly sparse -- a thermal unit lives at exactly one "
+"bus, so 99% of the (z, te) pairs are 0-by-construction. Walking those "
+"pairs through the rule is wasted work."
+msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:14
+msgid ""
+"This helper takes a pre-built iterable of keys (each key is the full "
+"multi-dim tuple, e.g. ``(h, m, y, z, te)``) and avoids the Cartesian / "
+"flatten overhead. It otherwise behaves like ``make_tupledict``: returns a"
+" ``poi.tupledict`` (so ``.select()`` still works), and skips entries "
+"whose rule returns ``None``."
+msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:20
+msgid ""
+"Each element is a complete multi-dim key. Single-element keys may be "
+"passed as a bare value rather than a 1-tuple."
+msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:23
+msgid "Called as ``rule(*key)`` per key."
+msgstr ""
+
+#: of prepshot.utils.sparse_tupledict:26
+msgid ""
+"Mapping ``key -> rule(*key)`` for keys whose rule returned a non-None "
+"value."
+msgstr ""
+
+#~ msgid "Depreciation periods: :math:`n`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\begin{align}\n"
+#~ "\\text{total present value} &= "
+#~ "\\frac{B}{(1+r)^m} + \\frac{B}{(1+r)^{m+1}}\n"
+#~ "+ \\cdots + \\frac{B}{(1+r)^{(m+k-1)}} \\\\\n"
+#~ "&= B(1+r)^{(1-m)}\\frac{1-(1+r)^k}{r}\n"
+#~ "\\end{align}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\begin{align}\n"
+#~ "\\text{factor}_{y}^{var} &= "
+#~ "(1+r)^{1-m_y}\\frac{1-(1+r)^{k_y}}{r} \\\\\n"
+#~ "m_{y} &= y - y_\\text{min} \\\\\n"
+#~ "k_{y} &= y_\\text{periods}\n"
+#~ "\\end{align}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{factor}_{y}^\\text{fix} = factor_{y}^\\text{var}\n"
+#~ "\n"
+#~ msgstr ""
+
+#~ msgid "Length of :math:`m`-th planning periods: :math:`k`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\begin{align}\n"
+#~ "\\text{total present value} &= \\frac{P}{(1+r)^m} \\\\\n"
+#~ "&= \\frac{\\frac{A}{(1+i)} + \\frac{A}{(1+i)^2} + \\cdots\n"
+#~ "+ \\frac{A}{(1+i)^n}}{(1+r)^m} \\\\\n"
+#~ "&= A\\frac{1-(1+i)^{-n}}{i}\\times\\frac{1}{(1+r)^m}\n"
+#~ "\\end{align}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "From the above, we can solve for"
+#~ " the annualized cost of depreciation "
+#~ "periods, :math:`A`, as:"
+#~ msgstr ""
+
+#~ msgid "A = P\\frac{i}{1-(1+i)^{-n}}"
+#~ msgstr ""
+
+#~ msgid "The capital recovery factor is then calculated as:"
+#~ msgstr ""
+
+#~ msgid "\\text{capital recovery factor} = \\frac{i}{1-(1+i)^{-n}}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Let's focus on the time periods "
+#~ "that fall within the modelled time "
+#~ "horizon (indicated in black colour). We"
+#~ " can calculate the length of time "
+#~ "periods, :math:`k`, as follows:"
+#~ msgstr ""
+
+#~ msgid "k = y_{max} - y"
+#~ msgstr ""
+
+#~ msgid "Using :math:`k`, we can calculate the net present value as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "\\text{net present value} =\n"
+#~ "\\begin{cases}\n"
+#~ "\\frac{\\frac{A}{(1+r)} + \\frac{A}{(1+r)^2} + \\cdots\n"
+#~ "+ \\frac{A}{(1+r)^{min(n, k)}}}{(1+r)^m} \\text{if}"
+#~ " \\quad n \\le k \\\\\n"
+#~ "\\text{total present value}\\quad \\text{if }n > k \\\\\n"
+#~ "\\frac{A\\frac{1-(1+r)^{-k}}{r}}{(1+r)^m} = "
+#~ "P\\frac{i}{1-(1+i)^{-n}}\\times\n"
+#~ "\\frac{1-(1+r)^{-k}}{r(1+r)^m} & \\text{otherwise}\n"
+#~ "\\end{cases}"
+#~ msgstr ""
+
+#~ msgid "And we can calculate the investment factor as follows:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "factor_{y}^{inv} = \\frac{i}{1-(1+i)^{-n}}\\times\n"
+#~ "\\frac{1-(1+r)^{-min(n,k)}}{r(1+r)^m}"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The first year of the planning "
+#~ "horizon. All costs are discounted to "
+#~ "this year."
+#~ msgstr ""
+
+#~ msgid "if next_modeled_year < modeled_year."
+#~ msgstr ""
+
+#~ msgid "Minimum year, i.e., the first year of the planning horizon."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If year_max <= year_min, year_max < "
+#~ "year_built, or     year_built < year_min."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If the depreciation perios is 100 "
+#~ "years, compute the investment cost "
+#~ "factor for the same scenario:"
+#~ msgstr ""
 

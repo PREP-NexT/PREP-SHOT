@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/Laos.ipynb:9
+msgid "Laos (must-take port)"
+msgstr ""
+
+#: ../../source/Laos.ipynb:11
+msgid ""
+"PREP-SHOT validation against the Laos case study from PowNet (Chowdhury "
+"et al. 2020). Laos 2016: 69 demand buses, 5 thermal units, **30 "
+"hydropower plants** (the dominant carrier -- Laos is a regional hydro "
+"exporter), 4 international import nodes (EGAT-Sirindhorn, ChinMengLa, "
+"EGAT-Bungkan, EGAT-Mukdahan)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:13
+msgid ""
+"**Why Laos is interesting.** Cambodia's case (companion notebook) is "
+"thermal-dominated with a small hydro base; Laos is the opposite -- annual"
+" hydro generation (~24 TWh) approximately equals annual demand+export "
+"(~30 TWh of which 5+ TWh are exports). The must-take port locks all 30 "
+"hydro plants and 4 import nodes to the exogenous profiles, leaving the LP"
+" to dispatch only 5 thermals (3 coal, 2 biomass) at the margin."
+msgstr ""
+
+#: ../../source/Laos.ipynb:15
+msgid ""
+"Same conventions and caveats as ``Cambodia.ipynb``: single-bus "
+"aggregation, augmented demand for export absorption, median-of- year fuel"
+" prices."
+msgstr ""
+
+#: ../../source/Laos.ipynb:27
+msgid "1. Data sources and references"
+msgstr ""
+
+#: ../../source/Laos.ipynb:29
+msgid "**Primary citation.**"
+msgstr ""
+
+#: ../../source/Laos.ipynb:30
+msgid ""
+"Chowdhury, A. F. M. K., Kern, J., Dang, T. D., Galelli, S. (2020). "
+"\"PowNet: A Network-Constrained Unit Commitment / Economic Dispatch Model"
+" for Large-Scale Power Systems Analysis.\" *Journal of Open Research "
+"Software*, 8(1): 5. https://doi.org/10.5334/jors.302"
+msgstr ""
+
+#: ../../source/Laos.ipynb:32
+msgid ""
+"**Dataset.** ```kamal0013/PowNet @ v2.1`` "
+"<https://github.com/kamal0013/PowNet/tree/v2.1/model_library/laos>`__ "
+"with seven CSVs in the same schema as Cambodia (``unit_param``, "
+"``demand_export``, ``hydro``, ``import``, ``fuel_price``, "
+"``derate_factor``, ``transmission``, plus a ``fuel_map.csv`` Laos-"
+"specific table mapping plant -> fuel)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:34
+msgid ""
+"**Reference comparison.** No published per-generator output is shipped in"
+" the PowNet repo for Laos 2016 (unlike Cambodia, which has "
+"``out_camb_R1_2016_mwh.csv``). We validate by structural agreement with "
+"Chowdhury et al. (2020):"
+msgstr ""
+
+#: ../../source/Laos.ipynb:36
+#, python-format
+msgid "Hydro >> 80 % of total annual generation (true hydro-export system)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:37
+msgid "Imports modest (~14 %)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:38
+msgid "Thermals (coal + biomass) marginal (< 5 %)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:50
+msgid "2. Inventory and load profile"
+msgstr ""
+
+#: ../../source/Laos.ipynb:172
+msgid "3. Run full-year PCM"
+msgstr ""
+
+#: ../../source/Laos.ipynb:179
+msgid "Wall time ~13 s. Output is cached at ``output/baseline_pcm/``."
+msgstr ""
+
+#: ../../source/Laos.ipynb:267
+msgid "4. Validation"
+msgstr ""
+
+#: ../../source/Laos.ipynb:449
+msgid "5. Notes"
+msgstr ""
+
+#: ../../source/Laos.ipynb:451
+#, python-format
+msgid ""
+"**Hydro dominance.** With 30 plants totalling several GW of nameplate "
+"against 1.9 GW thermal, Laos is the textbook hydro- export system. PREP-"
+"SHOT correctly reproduces hydro at ~80 % of annual generation -- nothing "
+"the LP can do but route must-take hydro through the system."
+msgstr ""
+
+#: ../../source/Laos.ipynb:452
+msgid ""
+"**Augmented demand.** ~5.54 TWh of implied exports added to the demand "
+"profile to absorb hydro+import surplus during wet-season hours. This is "
+"the bulk of Laos's actual export commitments to Thailand and Vietnam "
+"(matches the Chowdhury et al. discussion of Laos as a hydro-export hub)."
+msgstr ""
+
+#: ../../source/Laos.ipynb:453
+msgid ""
+"**Single-bus.** Same caveat as Cambodia: 69 buses + transmission topology"
+" dropped. Adding it back is a plant-bus mapping exercise on top of the "
+"input data."
+msgstr ""
+
+#: ../../source/Laos.ipynb:456
+msgid "See also"
+msgstr ""
+
+#: ../../source/Laos.ipynb:458
+msgid ""
+"PowNet Cambodia (```Cambodia.ipynb`` <Cambodia.ipynb>`__) -- companion "
+"case, thermal-dominated."
+msgstr ""
+

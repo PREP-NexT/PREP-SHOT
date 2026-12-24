@@ -1,0 +1,75 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api/prepshot.backends.matrix_model.rst:2
+msgid "matrix_model"
+msgstr ""
+
+#: of prepshot.backends.matrix_model:1
+msgid "Direct-CSR ``MatrixModel`` duck-typed to the PyOptInterface Model API."
+msgstr ""
+
+#: of prepshot.backends.matrix_model:3
+msgid ""
+"Allows every PREP-SHOT physical modelling module in ``prepshot/_model/``,"
+" ``prepshot/pcm.py``, and ``prepshot/output_data.py`` to build and solve "
+"models on any matrix-native backend (``cuopt``, ``highs_matrix``, "
+"``scipy``, or external ``prepshot.solvers`` plugins) without modifying a "
+"single physical constraint or forking ``PyOptInterface``."
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixConstraintIndex:1
+#: prepshot.backends.matrix_model.MatrixModel:1
+msgid "Bases: :py:class:`object`"
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixConstraintIndex:1
+msgid "Lightweight handle returned by ``MatrixModel.add_linear_constraint``."
+msgstr ""
+
+#: ../../source/api/prepshot.backends.matrix_model.rst
+msgid "Parameters"
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel:1
+msgid "PyOptInterface-compatible LP/MILP model assembling CSR directly."
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel:3
+msgid ""
+"Row nonzeros are accumulated straight into typed ``array.array`` buffers "
+"(``'i'`` for indices/indptr, ``'d'`` for values) and converted zero-copy "
+"to a canonical ``scipy.sparse.csr_matrix`` on ``optimize()``."
+msgstr ""
+
+#: ../../source/api/prepshot.backends.matrix_model.rst of
+#: prepshot.backends.matrix_model.MatrixModel.to_matrix_problem
+msgid "Return type"
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel.last_result:1
+msgid "Return the raw ``SolveResult`` from the most recent ``optimize()``."
+msgstr ""
+
+#: of prepshot.backends.matrix_model.MatrixModel.to_matrix_problem:1
+msgid "Assemble and return the canonical ``MatrixProblem``."
+msgstr ""
+

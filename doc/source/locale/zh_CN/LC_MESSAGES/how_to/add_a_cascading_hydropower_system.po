@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/how_to/add_a_cascading_hydropower_system.rst:2
 msgid "Add a cascading hydropower system"
@@ -110,13 +110,13 @@ msgstr "**7. 分段函数。** 还有两个文件用长格式按电站描述非�
 msgid ""
 "``reservoir_forebay_level_volume_function.csv`` -- forebay elevation as a"
 " function of reservoir volume."
-msgstr ""
+msgstr "``reservoir_forebay_level_volume_function.csv`` —— 库容-坝前水位函数。"
 
 #: ../../source/how_to/add_a_cascading_hydropower_system.rst:84
 msgid ""
 "``reservoir_tailrace_level_discharge_function.csv`` -- tailrace elevation"
 " as a function of total discharge."
-msgstr ""
+msgstr "``reservoir_tailrace_level_discharge_function.csv`` —— 总出库流量-尾水位函数。"
 
 #: ../../source/how_to/add_a_cascading_hydropower_system.rst:87
 msgid "PREP-SHOT linearizes these inside the head-iteration loop."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-06 13:42+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot.pcm.rst:2
 msgid "pcm"
@@ -38,136 +38,123 @@ msgstr ""
 
 #: of prepshot.pcm:11
 msgid ""
-"**v1.14.1 status (alpha).** The rolling driver is wired end-to-end with "
-"single-window solves working cleanly. Multi-window rolling has TWO known "
-"limitations:"
+"**Multi-window rolling state.** Cross-window carry-over is implemented "
+"for storage state-of-charge (with optional soft "
+"``terminal_storage_penalty``), hydro reservoir levels, cascading hydro "
+"upstream release lookback (``prior_outflow`` over ``max_delay`` hours), "
+"thermal generation ramps (``prior_gen``), and clustered unit-commitment "
+"online/uptime/downtime states."
 msgstr ""
 
-#: of prepshot.pcm:15
+#: of prepshot.pcm:18
 msgid ""
-"**Cascading hydro cross-window state**: at the start of any non-first "
-"window, downstream stations see only their natural (incremental) inflow "
-"because the upstream's outflow during the lookback period (``hour[0] - "
-"delay .. hour[0]``) is in the previous window's solve and is not yet "
-"carried forward. When the downstream's ``min_outflow`` exceeds its "
-"natural inflow, water balance can drain storage below ``storage_min`` -> "
-"the sub-problem is infeasible. v1.15+ will add cross-window cascade state"
-" (carry the upstream's last ``max_delay`` outflow values into the next "
-"window's ``inflow_rule`` lookup)."
+"**Known limitation -- annual carbon caps in multi-window rolling:** "
+"``policy_carbon_emission_limit.csv`` is filtered by year and applied as-"
+"is to each rolling window rather than rescaled by ``window_hours / "
+"hours_in_year``. For multi-window PCM runs with binding annual carbon "
+"caps, rely on a carbon price (``policy_carbon_tax.csv``) or run a single "
+"full-period window."
 msgstr ""
 
-#: of prepshot.pcm:25
-msgid ""
-"**Carbon cap rescaling**: the cap from ``policy_carbon_emission_ "
-"limit.csv`` is annual (full-year tonneCO2) but each window only covers a "
-"fraction of the year. The naive filter applies the full annual cap to a "
-"48-hour window -- not binding for our small examples but wrong on "
-"principle. Will rescale by ``window_hours / hours_in_year`` in v1.15."
-msgstr ""
-
-#: of prepshot.pcm:32
-msgid ""
-"For now, recommend ``--horizon == --step == period_length`` (single-"
-"window PCM = fixed-capacity dispatch validation). Multi-window rolling "
-"works on scenarios *without* binding min-outflow constraints on cascaded "
-"hydro."
-msgstr ""
-
-#: of prepshot.pcm:38
+#: of prepshot.pcm:26
 msgid "Why rolling horizon?"
 msgstr ""
 
-#: of prepshot.pcm:40
+#: of prepshot.pcm:28
 msgid ""
 "Solving dispatch on the full 8760-hour annual MILP/LP at once is "
 "intractable for realistic networks. Rolling horizon decomposes the "
-"problem into a sequence of short, overlapping subproblems:"
+"problem into a sequence of short, overlapping subproblems::"
 msgstr ""
 
-#: of prepshot.pcm:50
-msgid "while t < 8760:"
-msgstr ""
-
-#: of prepshot.pcm:45
-msgid ""
-"build LP for hours [t, t + horizon) pin initial state (storage SOC, hydro"
-" reservoir level) from the"
-msgstr ""
-
-#: of prepshot.pcm:47
-msgid "previous window's terminal solution"
-msgstr ""
-
-#: of prepshot.pcm:48
-msgid "solve persist dispatch decisions for [t, t + step) advance t by step"
-msgstr ""
-
-#: of prepshot.pcm:52
+#: of prepshot.pcm:41
 msgid ""
 "Each window's lookahead (``horizon - step``) absorbs the end-of-window "
 "distortion. PowNet uses ``horizon = 48 h, step = 24 h``; we default to "
 "the same."
 msgstr ""
 
-#: of prepshot.pcm:57
+#: of prepshot.pcm:46
 msgid "Capacity source"
 msgstr ""
 
-#: of prepshot.pcm:59
+#: of prepshot.pcm:48
 msgid "Two formats are accepted via ``--cap-source PATH``:"
 msgstr ""
 
-#: of prepshot.pcm:61
+#: of prepshot.pcm:50
 msgid ""
 "``.nc`` -- a CEM ``baseline.nc`` written by ``run.py``. The ``install`` "
 "data array (dims ``year x zone x tech``) is selected for the chosen year."
 msgstr ""
 
-#: of prepshot.pcm:64
+#: of prepshot.pcm:53
 msgid ""
 "``.csv`` -- a tidy table with columns ``zone, tech, year, capacity`` "
 "(MW). Useful when running PCM standalone, no CEM needed."
 msgstr ""
 
-#: of prepshot.pcm:67
+#: of prepshot.pcm:56
 msgid ""
 "If neither is supplied, the existing fleet from ``tech_existing.csv`` is "
 "used as-is (no expansion). This is the \"validate-the-existing-build\" "
 "mode."
 msgstr ""
 
-#: of prepshot.pcm:72
+#: of prepshot.pcm:61
 msgid "Config"
 msgstr ""
 
-#: of prepshot.pcm:74
+#: of prepshot.pcm:63
 msgid "Add a ``pcm_parameters`` block to ``config.json``::"
 msgstr ""
 
-#: of prepshot.pcm:82
+#: of prepshot.pcm:73
 msgid "Or pass as CLI flags. CLI overrides config."
 msgstr ""
 
-#: of prepshot.pcm:85
+#: of prepshot.pcm:75
+msgid ""
+"``terminal_storage_penalty`` (optional, default ``50.0`` $/MWh; set to "
+"``0`` to disable) prices any terminal storage shortfall below the "
+"dataset's initial storage level (``storage[h_last] + short >= target``) "
+"so storage is not drawn down for free at the end of a window. The penalty"
+" is kept separate and excluded when window objectives are summed into the"
+" annual cost."
+msgstr ""
+
+#: of prepshot.pcm:82
+msgid ""
+"``total_h`` (optional) caps how many hours from ``hour[0]`` are simulated"
+" -- useful as a smoke test on large nodal models, where a single 48 h "
+"window can take tens of minutes to build. Omit (or set ``null``) to run "
+"the full year."
+msgstr ""
+
+#: of prepshot.pcm:88
 msgid "Output"
 msgstr ""
 
-#: of prepshot.pcm:87
+#: of prepshot.pcm:90
 msgid ""
-"PCM dispatch lands in ``output/baseline_pcm.nc`` (and "
-"``baseline_pcm.xlsx``) with ``hour`` running from 1 to 8760 in the chosen"
-" year. The companion CEM ``baseline.nc`` is left untouched."
+"PCM dispatch lands in ``output/baseline_pcm/`` -- one Parquet sidecar per"
+" output variable (``gen.parquet``, ``trans_export.parquet``, "
+"``lns.parquet``, ...), keyed in long format so the file size scales with "
+"non-zero entries (not the dense (h, m, y, z, ...) product). A "
+"``manifest.json`` next to the Parquets records the schema. The companion "
+"CEM ``baseline.nc`` is left untouched."
 msgstr ""
 
-#: of prepshot.pcm:92
+#: of prepshot.pcm:98
 msgid "CLI"
 msgstr ""
 
-#: of prepshot.pcm:99
+#: of prepshot.pcm:108
 msgid "Or programmatically::"
 msgstr ""
 
 #: of prepshot.pcm.load_fixed_capacity:1
+#, python-brace-format
 msgid "Return ``{(zone, tech): capacity_MW}`` for ``target_year``."
 msgstr ""
 
@@ -189,11 +176,12 @@ msgstr ""
 msgid "Relative paths are resolved against ``scenario_dir``."
 msgstr ""
 
-#: of prepshot.pcm.load_fixed_capacity prepshot.pcm.run_pcm
+#: ../../source/api/prepshot.pcm.rst of prepshot.pcm.load_fixed_capacity
 msgid "Parameters"
 msgstr ""
 
-#: of prepshot.pcm.load_fixed_capacity prepshot.pcm.main prepshot.pcm.run_pcm
+#: ../../source/api/prepshot.pcm.rst of prepshot.pcm.load_fixed_capacity
+#: prepshot.pcm.main
 msgid "Return type"
 msgstr ""
 
@@ -216,16 +204,141 @@ msgid ""
 msgstr ""
 
 #: of prepshot.pcm.run_pcm:8
-msgid "Window length in hours. Defaults to 48."
-msgstr ""
-
-#: of prepshot.pcm.run_pcm:10
-msgid "Window advance in hours (committed segment). Defaults to 24."
+msgid ""
+"Window length in hours. Overrides ``pcm_parameters.horizon_h`` from "
+"``config.json`` when set; falls back to 48 when neither is specified."
 msgstr ""
 
 #: of prepshot.pcm.run_pcm:12
 msgid ""
+"Window advance in hours (committed segment). Overrides "
+"``pcm_parameters.step_h`` from ``config.json`` when set; falls back to 24"
+" when neither is specified."
+msgstr ""
+
+#: of prepshot.pcm.run_pcm:16
+msgid ""
 "Path to a CEM ``baseline.nc`` or capacity CSV. If omitted, the CEM-"
 "shipped existing fleet is used unchanged."
 msgstr ""
+
+#: of prepshot.pcm.run_pcm:19
+msgid ""
+"Cap on the number of hours simulated from ``hour[0]``. Useful as a smoke "
+"test on large nodal models where the full year is intractable. Defaults "
+"to ``None`` (run all hours)."
+msgstr ""
+
+#: of prepshot.pcm.run_pcm:23
+msgid ""
+"Allow non-negative slack (``lns``) on every nodal power balance, priced "
+"at ``voll`` in the objective. Lets PCM windows complete even when the "
+"dispatch can't physically meet demand at some (hour, zone). Overrides "
+"``reliability_parameters.allow_load_shedding`` from ``config.json`` when "
+"set."
+msgstr ""
+
+#: of prepshot.pcm.run_pcm:30
+msgid ""
+"Value of lost load (USD/MWh) for the load-shedding penalty. Overrides "
+"``reliability_parameters.voll`` from ``config.json`` when set. Defaults "
+"to 10000."
+msgstr ""
+
+#: of prepshot.pcm.run_pcm:34
+msgid ""
+"Soft penalty (USD/MWh) applied to terminal storage shortfall below the "
+"dataset's initial level at the last step of each window. Overrides "
+"``pcm_parameters.terminal_storage_penalty`` from ``config.json`` when "
+"set. Defaults to ``50.0``; set to ``0`` to disable."
+msgstr ""
+
+#~ msgid ""
+#~ "**v1.14.1 status (alpha).** The rolling "
+#~ "driver is wired end-to-end with"
+#~ " single-window solves working cleanly. "
+#~ "Multi-window rolling has TWO known "
+#~ "limitations:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Cascading hydro cross-window state**: "
+#~ "at the start of any non-first "
+#~ "window, downstream stations see only "
+#~ "their natural (incremental) inflow because "
+#~ "the upstream's outflow during the "
+#~ "lookback period (``hour[0] - delay .."
+#~ " hour[0]``) is in the previous "
+#~ "window's solve and is not yet "
+#~ "carried forward. When the downstream's "
+#~ "``min_outflow`` exceeds its natural inflow,"
+#~ " water balance can drain storage "
+#~ "below ``storage_min`` -> the sub-problem"
+#~ " is infeasible. v1.15+ will add "
+#~ "cross-window cascade state (carry the "
+#~ "upstream's last ``max_delay`` outflow values"
+#~ " into the next window's ``inflow_rule`` "
+#~ "lookup)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Carbon cap rescaling**: the cap from"
+#~ " ``policy_carbon_emission_ limit.csv`` is annual"
+#~ " (full-year tonneCO2) but each window"
+#~ " only covers a fraction of the "
+#~ "year. The naive filter applies the "
+#~ "full annual cap to a 48-hour "
+#~ "window -- not binding for our "
+#~ "small examples but wrong on principle."
+#~ " Will rescale by ``window_hours / "
+#~ "hours_in_year`` in v1.15."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "For now, recommend ``--horizon == --step"
+#~ " == period_length`` (single-window PCM "
+#~ "= fixed-capacity dispatch validation). "
+#~ "Multi-window rolling works on scenarios "
+#~ "*without* binding min-outflow constraints "
+#~ "on cascaded hydro."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Solving dispatch on the full 8760-hour"
+#~ " annual MILP/LP at once is "
+#~ "intractable for realistic networks. Rolling"
+#~ " horizon decomposes the problem into "
+#~ "a sequence of short, overlapping "
+#~ "subproblems:"
+#~ msgstr ""
+
+#~ msgid "while t < 8760:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "build LP for hours [t, t + "
+#~ "horizon) pin initial state (storage SOC,"
+#~ " hydro reservoir level) from the"
+#~ msgstr ""
+
+#~ msgid "previous window's terminal solution"
+#~ msgstr ""
+
+#~ msgid "solve persist dispatch decisions for [t, t + step) advance t by step"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "PCM dispatch lands in "
+#~ "``output/baseline_pcm.nc`` (and ``baseline_pcm.xlsx``) "
+#~ "with ``hour`` running from 1 to "
+#~ "8760 in the chosen year. The "
+#~ "companion CEM ``baseline.nc`` is left "
+#~ "untouched."
+#~ msgstr ""
+
+#~ msgid "Window length in hours. Defaults to 48."
+#~ msgstr ""
+
+#~ msgid "Window advance in hours (committed segment). Defaults to 24."
+#~ msgstr ""
 

@@ -1,0 +1,133 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api/prepshot.backends.drivers.rst:2
+msgid "drivers"
+msgstr ""
+
+#: of prepshot.backends.drivers:1
+msgid "Pluggable driver registry for matrix-based LP/MILP solvers."
+msgstr ""
+
+#: of prepshot.backends.drivers:3
+msgid ""
+"External or custom solver packages can register drivers automatically via"
+" the standard Python entry-point group ``\"prepshot.solvers\"`` in their "
+"``pyproject.toml``::"
+msgstr ""
+
+#: of prepshot.backends.drivers:10
+msgid ""
+"Each entry point must resolve to a factory callable with signature "
+"``factory(solver_path: Optional[str] = None) -> SolverDriver``."
+msgstr ""
+
+#: of prepshot.backends.drivers.SolverDriver:1
+msgid "Bases: :py:class:`~typing.Protocol`"
+msgstr ""
+
+#: of prepshot.backends.drivers.SolverDriver:1
+msgid "Protocol implemented by all matrix solver drivers."
+msgstr ""
+
+#: of prepshot.backends.drivers.SolverDriver.solve:1
+msgid "Solve a canonical ``MatrixProblem`` and return a ``SolveResult``."
+msgstr ""
+
+#: ../../source/api/prepshot.backends.drivers.rst of
+#: prepshot.backends.drivers.SolverDriver.solve
+#: prepshot.backends.drivers.get_driver prepshot.backends.drivers.has_driver
+#: prepshot.backends.drivers.normalize_driver_name
+msgid "Parameters"
+msgstr ""
+
+#: ../../source/api/prepshot.backends.drivers.rst of
+#: prepshot.backends.drivers.SolverDriver.solve
+#: prepshot.backends.drivers.get_driver prepshot.backends.drivers.has_driver
+#: prepshot.backends.drivers.list_drivers
+#: prepshot.backends.drivers.normalize_driver_name
+#: prepshot.backends.drivers.refresh_entry_points
+msgid "Return type"
+msgstr ""
+
+#: of prepshot.backends.drivers.get_driver:1
+msgid "Instantiate a registered matrix solver driver by name."
+msgstr ""
+
+#: of prepshot.backends.drivers.has_driver:1
+msgid "Return True if ``name`` (or one of its aliases) maps to a driver."
+msgstr ""
+
+#: of prepshot.backends.drivers.list_drivers:1
+msgid "Return canonical names of all registered matrix solver drivers."
+msgstr ""
+
+#: of prepshot.backends.drivers.normalize_driver_name:1
+msgid "Normalize a user-supplied solver/driver name to its canonical key."
+msgstr ""
+
+#: of prepshot.backends.drivers.refresh_entry_points:1
+msgid "Force re-scanning installed ``prepshot.solvers`` entry points."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:1
+msgid "Register a custom matrix solver driver factory programmatically."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:3
+msgid "Canonical name used in ``solver_parameters[\"solver\"]``."
+msgstr ""
+
+#: of prepshot.backends.drivers.register_driver:5
+msgid "``factory(solver_path: Optional[str]) -> SolverDriver``."
+msgstr ""
+
+#: of prepshot.backends.drivers.cuopt:1
+msgid "NVIDIA cuOpt GPU LP/MILP matrix solver driver."
+msgstr ""
+
+#: of prepshot.backends.drivers.cuopt:3
+msgid ""
+"Supports LP (PDLP, Barrier, DualSimplex, Concurrent) and MILP through "
+"``cuopt.linear_programming`` with lazy imports so CPU-only installs "
+"remain lightweight."
+msgstr ""
+
+#: of prepshot.backends.drivers.cuopt.CuOptDriver:1
+msgid "Solve canonical CSR LP/MILP problems on NVIDIA GPUs via ``cuOpt``."
+msgstr ""
+
+#: of prepshot.backends.drivers.highs_matrix:1
+msgid "Direct CSR driver for HiGHS via ``highspy``."
+msgstr ""
+
+#: of prepshot.backends.drivers.highs_matrix.HighsMatrixDriver:1
+msgid "Solve canonical CSR problems directly with ``highspy``."
+msgstr ""
+
+#: of prepshot.backends.drivers.scipy_driver:1
+msgid "Zero-extra-dependency matrix driver backed by ``scipy.optimize``."
+msgstr ""
+
+#: of prepshot.backends.drivers.scipy_driver.ScipyDriver:1
+msgid "Solve canonical LP/MILP problems via ``scipy.optimize.linprog``/``milp``."
+msgstr ""
+

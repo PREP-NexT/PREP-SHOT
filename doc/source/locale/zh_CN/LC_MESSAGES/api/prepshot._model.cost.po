@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PREP-SHOT latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 13:00+0800\n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/api/prepshot._model.cost.rst:2
 msgid "cost"
@@ -37,7 +37,7 @@ msgstr ""
 msgid "The cost equations are defined as follows:"
 msgstr ""
 
-#: of prepshot._model.cost:-1
+#: of prepshot._model.cost:9
 msgid "Calculation of system-wide total cost"
 msgstr ""
 
@@ -64,7 +64,7 @@ msgid ""
 "\\rm{cost}_{\\rm{line}}^{\\rm{fix}} &= \\sum_{y,z_s,z_o}\n"
 "C_{y,z_s,z_o}^{\\rm{line-fix}}\\times\n"
 "\\rm{cap}_{y,z_s,z_o}^{\\rm{existing-line}}\\times\n"
-"\\rm{factor}_{y}^{\\rm{fix}}\n"
+"L_{z_s,z_o}\\times \\rm{factor}_{y}^{\\rm{fix}} \\times 0.5\n"
 "\n"
 "\\rm{cost}_{\\rm{tech}}^{\\rm{inv}} &=  \\sum_{y,z,\\rm{e}}\n"
 "C_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times\n"
@@ -74,7 +74,16 @@ msgid ""
 "\\rm{cost}_{\\rm{line}}^{\\rm{inv}} &= \\sum_{y,z_s,z_o}\n"
 "C_{y,z_s,z_o}^{\\rm{line-inv}}\\times\n"
 "\\rm{cap}_{y,z_s,z_o}^{\\rm{line-inv}}\\times\n"
-"\\rm{factor}_{y}^{\\rm{inv}} \\times 0.5"
+"L_{z_s,z_o}\\times \\rm{factor}_{y}^{\\rm{inv}} \\times 0.5"
+msgstr ""
+
+#: of prepshot._model.cost:48
+#, python-brace-format
+msgid ""
+"where :math:`L_{z_s,z_o}` is the length of the line. The fixed O&M cost "
+"and the capital cost of a line are multiplied by 0.5 because each line "
+"has one entry for each direction. The variable O&M cost applies to the "
+"flow in each direction, and has no such factor."
 msgstr ""
 
 #: of prepshot._model.cost.AddCostObjective:1
@@ -85,17 +94,7 @@ msgstr ""
 msgid "Objective function class to determine the total cost of the model."
 msgstr ""
 
-#: of prepshot._model.cost.AddCostObjective
-#: prepshot._model.cost.AddCostObjective.__init__
-#: prepshot._model.cost.AddCostObjective.carbon_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.carbon_offset_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_fix_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_fix_tech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newline_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newtech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_tech_breakdown
-#: prepshot._model.cost.AddCostObjective.fuel_cost_breakdown
+#: ../../source/api/prepshot._model.cost.rst
 msgid "Parameters"
 msgstr ""
 
@@ -107,24 +106,10 @@ msgstr ""
 msgid "Model to be solved."
 msgstr ""
 
-#: of prepshot._model.cost.AddCostObjective.__init__
-#: prepshot._model.cost.AddCostObjective.carbon_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.carbon_cost_rule
-#: prepshot._model.cost.AddCostObjective.carbon_offset_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.carbon_offset_cost_rule
-#: prepshot._model.cost.AddCostObjective.cost_fix_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_fix_tech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newline_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newtech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_tech_breakdown
+#: ../../source/api/prepshot._model.cost.rst of
 #: prepshot._model.cost.AddCostObjective.define_objective
-#: prepshot._model.cost.AddCostObjective.fix_cost_rule
-#: prepshot._model.cost.AddCostObjective.fuel_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.income_rule
-#: prepshot._model.cost.AddCostObjective.newline_cost_rule
-#: prepshot._model.cost.AddCostObjective.newtech_cost_rule
-#: prepshot._model.cost.AddCostObjective.var_cost_rule
+#: prepshot._model.cost.AddCostObjective.lns_cost_rule
+#: prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule
 msgid "Return type"
 msgstr ""
 
@@ -165,22 +150,7 @@ msgstr ""
 msgid "Zone."
 msgstr ""
 
-#: of prepshot._model.cost.AddCostObjective.carbon_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.carbon_cost_rule
-#: prepshot._model.cost.AddCostObjective.carbon_offset_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.carbon_offset_cost_rule
-#: prepshot._model.cost.AddCostObjective.cost_fix_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_fix_tech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newline_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_newtech_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_line_breakdown
-#: prepshot._model.cost.AddCostObjective.cost_var_tech_breakdown
-#: prepshot._model.cost.AddCostObjective.fix_cost_rule
-#: prepshot._model.cost.AddCostObjective.fuel_cost_breakdown
-#: prepshot._model.cost.AddCostObjective.income_rule
-#: prepshot._model.cost.AddCostObjective.newline_cost_rule
-#: prepshot._model.cost.AddCostObjective.newtech_cost_rule
-#: prepshot._model.cost.AddCostObjective.var_cost_rule
+#: ../../source/api/prepshot._model.cost.rst
 msgid "Returns"
 msgstr ""
 
@@ -309,6 +279,16 @@ msgstr ""
 msgid "Income from water withdrawal."
 msgstr ""
 
+#: of prepshot._model.cost.AddCostObjective.lns_cost_rule:1
+msgid "VOLL penalty on the load-not-served slack, discounted to NPV."
+msgstr ""
+
+#: of prepshot._model.cost.AddCostObjective.lns_cost_rule:3
+msgid ""
+"Returns a zero ExprBuilder when ``allow_load_shedding`` is false, so "
+"callers can add it unconditionally."
+msgstr ""
+
 #: of prepshot._model.cost.AddCostObjective.newline_cost_rule:1
 msgid "Total investment cost of new transmission lines."
 msgstr ""
@@ -327,6 +307,18 @@ msgid ""
 "technologies."
 msgstr ""
 
+#: of prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule:1
+msgid "Soft penalty on terminal storage shortfall below target."
+msgstr ""
+
+#: of prepshot._model.cost.AddCostObjective.terminal_storage_penalty_rule:3
+msgid ""
+"Prices each MWh of ``model.storage_shortfall`` at "
+"``terminal_storage_penalty`` ($/MWh), discounted by ``var_factor[y, z] / "
+"weight`` to match ``cost_var`` and ``cost_lns``. Returns a zero "
+"ExprBuilder when disabled or in CEM mode."
+msgstr ""
+
 #: of prepshot._model.cost.AddCostObjective.var_cost_rule:1
 msgid ""
 "Calculate total variable cost, which is sum of the fuel cost of "
@@ -337,4 +329,40 @@ msgstr ""
 #: of prepshot._model.cost.AddCostObjective.var_cost_rule:5
 msgid "Total variable cost across all years, zones and technologies."
 msgstr ""
+
+#~ msgid ""
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{var}} &= \\frac{\\sum_{h,m,y,z,\\rm{e}}\n"
+#~ "C_{y,z,\\rm{e}}^{\\rm{tech-var}}\\times \\rm{gen}_{h,m,y,z,\\rm{e}}}\n"
+#~ "{\\omega} \\times \\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{var}} &= \\frac{\\sum_{h,m,y,z_s,z_o}\n"
+#~ "C_{y,z}^{\\rm{line-var}}\\times "
+#~ "\\rm{export}_{h,m,y,z_s,z_o}}{\\omega}\n"
+#~ "\\times \\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\n"
+#~ "\\rm{cost}^{\\rm{fuel}} & = \\frac{\\sum_{h,m,y,z,\\rm{e}}\n"
+#~ "C_{y,z,\\rm{e}}^{\\rm{fuel}}\\times "
+#~ "\\rm{gen}_{h,m,y,z,\\rm{e}}}{\\omega}\n"
+#~ "\\times \\rm{factor}_{y}^{\\rm{var}}\n"
+#~ "\n"
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{fix}} &= \\sum_{y,z,\\rm{e}}\n"
+#~ "C_{y,z,\\rm{e}}^{\\rm{tech-fix}}\\times\n"
+#~ "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{existing-tech}}\\times\n"
+#~ "\\rm{factor}_{y}^{\\rm{fix}}\n"
+#~ "\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{fix}} &= \\sum_{y,z_s,z_o}\n"
+#~ "C_{y,z_s,z_o}^{\\rm{line-fix}}\\times\n"
+#~ "\\rm{cap}_{y,z_s,z_o}^{\\rm{existing-line}}\\times\n"
+#~ "\\rm{factor}_{y}^{\\rm{fix}}\n"
+#~ "\n"
+#~ "\\rm{cost}_{\\rm{tech}}^{\\rm{inv}} &=  \\sum_{y,z,\\rm{e}}\n"
+#~ "C_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times\n"
+#~ "\\rm{cap}_{y,z,\\rm{e}}^{\\rm{tech-inv}}\\times\n"
+#~ "\\rm{factor}_{y}^{\\rm{inv}}\n"
+#~ "\n"
+#~ "\\rm{cost}_{\\rm{line}}^{\\rm{inv}} &= \\sum_{y,z_s,z_o}\n"
+#~ "C_{y,z_s,z_o}^{\\rm{line-inv}}\\times\n"
+#~ "\\rm{cap}_{y,z_s,z_o}^{\\rm{line-inv}}\\times\n"
+#~ "\\rm{factor}_{y}^{\\rm{inv}} \\times 0.5"
+#~ msgstr ""
 

@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023-2026, Zhanwei Liu and Xiaogang He (GPL-3.0)
+# This file is distributed under the same license as the PREP-SHOT package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PREP-SHOT 1.29.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api/prepshot.backends.poi_backend.rst:2
+msgid "poi_backend"
+msgstr ""
+
+#: of prepshot.backends.poi_backend:1
+msgid "Official PyOptInterface solver loader (zero-fork wrapper)."
+msgstr ""
+
+#: of prepshot.backends.poi_backend.load_poi_solver:1
+msgid "Load and return the requested PyOptInterface solver module."
+msgstr ""
+
+#: of prepshot.backends.poi_backend.load_poi_solver
+msgid "Parameters"
+msgstr ""
+
+#: of prepshot.backends.poi_backend.load_poi_solver
+msgid "Return type"
+msgstr ""
+
