@@ -11,8 +11,11 @@ Use v1.x for active research; pin to a specific git tag or commit for
 any reproducible study.
 
 * The Python entry point ``prepshot.model.create_model(params)`` (also
-  re-exported at the top level as ``prepshot.create_model(params)``) is
-  **stable**; arguments and return type will not change in v1.x.
+  re-exported lazily at the top level alongside
+  ``initialize_environment``, ``solve_model``, ``save_result``,
+  ``extract_results_non_hydro``, ``extract_results_hydro``, ``run_cem``,
+  ``run_pcm``, and ``init_scenario``) is **stable**; ``create_model``
+  arguments and return type will not change in v1.x.
 * The ``params.json`` input schema is **evolving** and tracked by
   ``_schema_version`` (currently ``2``). Breaking changes can land on
   minor version bumps within v1.x. See the Changelog page for each bump.

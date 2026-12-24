@@ -22,7 +22,7 @@ Or download a `zip archive <https://github.com/PREP-NexT/PREP-SHOT/archive/refs/
 Step 2: Install
 +++++++++++++++
 
-PREP-SHOT requires Python 3.10--3.12. A dedicated `conda environment
+PREP-SHOT requires Python 3.10--3.13. A dedicated `conda environment
 <https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html>`_
 is recommended so the optimization-solver dependencies stay isolated:
 
@@ -182,36 +182,52 @@ Ten scenarios ship with the repo:
   ``rts79`` (IEEE RTS-79), ``rts96`` (IEEE RTS-96), ``cambodia`` and
   ``laos`` (PowNet ports), and ``pypsa_germany`` (PyPSA SciGRID-DE).
 
-To run your own scenario, copy ``examples/three_zone/`` as a starting
-template and edit ``input/*.csv`` + ``config.json``.
+To scaffold a minimal, runnable 2-zone starter scenario anywhere
+without copying ``examples/`` (useful after installing from PyPI or a
+git tag):
+
+.. code-block:: bash
+
+    prepshot init my_case
+    cd my_case
+    prepshot                     # capacity expansion (CEM)
+    python -m prepshot.pcm .     # rolling-horizon dispatch (PCM)
+
+To run your own scenario from a full multi-zone template, copy
+``examples/three_zone/`` and edit ``input/*.csv`` + ``config.json``.
 
 
 Step 4: Use PREP-SHOT as a Python library
 +++++++++++++++++++++++++++++++++++++++++
 
-After ``pip install -e .``, PREP-SHOT can be imported and driven
-directly from your own Python code. The simplest entry point is
-``prepshot.cli.main``, which mirrors the ``prepshot`` console script
-and runs a full build-solve-save cycle on a directory containing
-``config.json`` and ``params.json``:
+After installing PREP-SHOT, top-level entry points can be imported
+directly from ``prepshot`` (lazily loaded so ``import prepshot`` stays
+fast). The high-level helpers run a full CEM or rolling PCM workflow on
+any scenario directory:
 
 .. code-block:: python
 
-    from prepshot.cli import main
+    from prepshot import init_scenario, run_cem, run_pcm
 
-    solved = main(root_dir="/path/to/my/scenario")
+    scenario = init_scenario("my_case")
+    solved = run_cem(root_dir=str(scenario))
     if not solved:
         raise RuntimeError("PREP-SHOT did not reach optimality")
 
-For finer-grained control -- multiple scenarios in the same Python
-process, inspecting the model after solving, skipping the default
-Excel output -- use the lower-level functions:
+    run_pcm(str(scenario), year=2025, horizon_h=24, step_h=24)
+
+For finer-grained control -- parameter sweeps in memory, inspecting the
+model after solving, or extracting an ``xarray.Dataset`` directly
+without writing Excel files -- use the lower-level functions:
 
 .. code-block:: python
 
-    from prepshot.set_up import initialize_environment
-    from prepshot.model import create_model
-    from prepshot.solver import solve_model
+    from prepshot import (
+        initialize_environment,
+        create_model,
+        solve_model,
+        extract_results_non_hydro,
+    )
 
     parameters = initialize_environment({
         "filepath": "/path/to/scenario",
@@ -221,7 +237,8 @@ Excel output -- use the lower-level functions:
 
     model = create_model(parameters)
     solved = solve_model(model, parameters)
-    print("objective:", model.get_value(model.cost))
+    ds = extract_results_non_hydro(model)
+    print("objective:", float(ds["cost"]))
 
 The Python API is stable across the v1.x series; it is the recommended
 surface for downstream code that depends on PREP-SHOT. See

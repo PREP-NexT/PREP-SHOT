@@ -291,7 +291,12 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.set_up.html">set_up</a><ul>
@@ -1130,10 +1135,10 @@
 </li>
       <li><a href="api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule">carbon_offset_limit_rule() (prepshot._model.co2.AddCo2EmissionConstraints method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Glossary.html#term-carrier"><strong>carrier</strong></a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/prepshot.utils.html#prepshot.utils.cartesian_product">cartesian_product() (in module prepshot.utils)</a>
 </li>
       <li><a href="Glossary.html#term-cascading-hydropower"><strong>cascading hydropower</strong></a>
@@ -1157,6 +1162,8 @@
       <li><a href="api/prepshot.utils.html#prepshot.utils.check_positive">check_positive() (in module prepshot.utils)</a>
 </li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.check_schema">check_schema() (in module prepshot.load_data)</a>
+</li>
+      <li><a href="api/prepshot.cli.html#prepshot.cli.cli_main">cli_main() (in module prepshot.cli)</a>
 </li>
       <li><a href="Glossary.html#term-commission-year"><strong>commission year</strong></a>
 </li>
@@ -1452,6 +1459,8 @@
       </ul></li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule">init_energy_storage_rule() (prepshot._model.storage.AddStorageConstraints method)</a>
 </li>
+      <li><a href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario">init_scenario() (in module prepshot.scaffold)</a>
+</li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.init_storage_rule">init_storage_rule() (prepshot._model.hydro.AddHydropowerConstraints method)</a>
 </li>
       <li><a href="api/prepshot.set_up.html#prepshot.set_up.initialize_environment">initialize_environment() (in module prepshot.set_up)</a>
@@ -1746,6 +1755,8 @@
 </li>
         <li><a href="api/prepshot.pcm.html#module-prepshot.pcm">prepshot.pcm</a>
 </li>
+        <li><a href="api/prepshot.scaffold.html#module-prepshot.scaffold">prepshot.scaffold</a>
+</li>
         <li><a href="api/prepshot.set_up.html#module-prepshot.set_up">prepshot.set_up</a>
 </li>
         <li><a href="api/prepshot.solver.html#module-prepshot.solver">prepshot.solver</a>
@@ -2010,8 +2021,6 @@
         <li><a href="api/prepshot._model.unit_commitment.html#module-prepshot._model.unit_commitment">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     prepshot.backends
 
@@ -2019,6 +2028,8 @@
         <li><a href="api/prepshot.backends.html#module-prepshot.backends">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     prepshot.backends.drivers
 
@@ -2108,6 +2119,13 @@
 
       <ul>
         <li><a href="api/prepshot.pcm.html#module-prepshot.pcm">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.scaffold
+
+      <ul>
+        <li><a href="api/prepshot.scaffold.html#module-prepshot.scaffold">module</a>
 </li>
       </ul></li>
       <li>

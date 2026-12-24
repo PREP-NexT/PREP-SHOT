@@ -10,6 +10,7 @@ API Reference
     :maxdepth: 2
 
     prepshot.cli.rst
+    prepshot.scaffold.rst
     prepshot.set_up.rst
     prepshot.logs.rst
     prepshot.load_data.rst

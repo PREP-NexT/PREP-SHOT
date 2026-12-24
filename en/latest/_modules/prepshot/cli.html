@@ -291,7 +291,12 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/prepshot.set_up.html">set_up</a><ul>
@@ -937,31 +942,64 @@
 
 <span class="sd">Run as a console script after ``pip install``::</span>
 
-<span class="sd">    prepshot</span>
+<span class="sd">    prepshot                           # solve CEM in current directory</span>
+<span class="sd">    prepshot --demand=high             # override input/demand_high.csv</span>
+<span class="sd">    prepshot init my_scenario          # scaffold a minimal starter scenario</span>
+<span class="sd">    prepshot --version                 # print installed version</span>
 
 <span class="sd">Or as a Python module::</span>
 
 <span class="sd">    python -m prepshot</span>
+<span class="sd">    python -m prepshot init my_scenario</span>
 
 <span class="sd">Both forms look for ``config.json`` and ``params.json`` in the current</span>
 <span class="sd">working directory by default. The legacy entry point (``python run.py``)</span>
 <span class="sd">remains supported and reads those files relative to ``run.py`` instead.</span>
 <span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.set_up</span><span class="w"> </span><span class="kn">import</span> <span class="n">initialize_environment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.output_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_result</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.scaffold</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_scenario</span>
 
 <span class="n">CONFIG_FILENAME</span> <span class="o">=</span> <span class="s1">'config.json'</span>
 <span class="n">PARAMS_FILENAME</span> <span class="o">=</span> <span class="s1">'params.json'</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_handle_init_cli</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse and run ``prepshot init [target_dir] [--force]``."""</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">prog</span><span class="o">=</span><span class="s2">"prepshot init"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Create a minimal, runnable 2-zone PREP-SHOT starter scenario."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"target_dir"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"?"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"prepshot_scenario"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Destination directory (default: ./prepshot_scenario)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--force"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Allow writing into an existing non-empty directory."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">created</span> <span class="o">=</span> <span class="n">init_scenario</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">force</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Created PREP-SHOT starter scenario at: </span><span class="si">{</span><span class="n">created</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Next steps:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  cd </span><span class="si">{</span><span class="n">created</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  prepshot                     # capacity expansion (CEM)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  python -m prepshot.pcm .     # rolling-horizon dispatch (PCM)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
 <div class="viewcode-block" id="main">
 <a class="viewcode-back" href="../../api/prepshot.cli.html#prepshot.cli.main">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">root_dir</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run a full PREP-SHOT solve.</span>
+<span class="w">    </span><span class="sd">"""Run a full PREP-SHOT solve (or handle CLI subcommands).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -972,9 +1010,24 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    bool</span>
-<span class="sd">        ``True`` if the model solved to optimality and results were saved,</span>
-<span class="sd">        ``False`` otherwise.</span>
+<span class="sd">        ``True`` if the model solved to optimality and results were saved</span>
+<span class="sd">        (or a CLI utility command succeeded), ``False`` otherwise.</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">root_dir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="s2">"-V"</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"prepshot </span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"init"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_handle_init_cli</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+
+    <span class="c1"># Lazy-import solver/modeling stack so `--version` and `init` stay fast</span>
+    <span class="c1"># and do not probe native solver libraries unnecessarily.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.set_up</span><span class="w"> </span><span class="kn">import</span> <span class="n">initialize_environment</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_model</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_model</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.output_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_result</span>
+
     <span class="k">if</span> <span class="n">root_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">root_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
     <span class="n">config_files</span> <span class="o">=</span> <span class="p">{</span>
@@ -991,8 +1044,16 @@
 
 
 
+<div class="viewcode-block" id="cli_main">
+<a class="viewcode-back" href="../../api/prepshot.cli.html#prepshot.cli.cli_main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Console-script entry point translating ``main()`` bool to POSIX exit code."""</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">main</span><span class="p">()</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-    <span class="n">main</span><span class="p">()</span>
+    <span class="n">cli_main</span><span class="p">()</span>
 </pre></div>
 
 </div>

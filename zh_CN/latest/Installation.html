@@ -8,12 +8,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Installation.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
+<meta property="og:description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.13。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Installation_f9215532.png" />
-<meta property="og:image:alt" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
-<meta name="description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
+<meta property="og:image" content="_images/social_previews/summary_Installation_1055c0ca.png" />
+<meta property="og:image:alt" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.13。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
+<meta name="description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.13。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
 <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>安装 &mdash; PREP-SHOT (latest) 简体中文文档</title>
@@ -308,7 +308,12 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.set_up.html">set_up</a><ul>
@@ -960,7 +965,7 @@
 </section>
 <section id="step-2-install">
 <h2>第 2 步:安装<a class="headerlink" href="#step-2-install" title="Link to this heading"></a></h2>
-<p>PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda 环境</a> ，以便隔离优化求解器依赖：</p>
+<p>PREP-SHOT 需要 Python 3.10--3.13。建议使用单独的 <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda 环境</a> ，以便隔离优化求解器依赖：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>PREP-SHOT
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>prep-shot<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>prep-shot
@@ -1047,22 +1052,35 @@ python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class=
 <li><p><strong>案例研究与教程算例（4 个）：</strong> <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> （人工合成 3 区域算例，用于 <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a> ）、 <code class="docutils literal notranslate"><span class="pre">southeast_asia</span></code> （湄公河下游 5 国、57 座水库）、 <code class="docutils literal notranslate"><span class="pre">thailand</span></code> （单区域 CEM，含 13 座湄公河流域水库）以及 <code class="docutils literal notranslate"><span class="pre">thailand_pcm</span></code> （全年 472 节点滚动时域 PCM）。</p></li>
 <li><p><strong>外部验证基准（6 个）：</strong> <code class="docutils literal notranslate"><span class="pre">pjm5</span></code> （PJM 5 节点直流最优潮流）、 <code class="docutils literal notranslate"><span class="pre">rts79</span></code> （IEEE RTS-79）、 <code class="docutils literal notranslate"><span class="pre">rts96</span></code> （IEEE RTS-96）、 <code class="docutils literal notranslate"><span class="pre">cambodia</span></code> 与 <code class="docutils literal notranslate"><span class="pre">laos</span></code> （PowNet 移植算例）以及 <code class="docutils literal notranslate"><span class="pre">pypsa_germany</span></code> （PyPSA SciGRID-DE）。</p></li>
 </ul>
-<p>如要运行自定义算例,可复制 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> 作为起始模板,然后编辑 <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> 与 <code class="docutils literal notranslate"><span class="pre">config.json</span></code>。</p>
+<p>如需在不复制 <code class="docutils literal notranslate"><span class="pre">examples/</span></code> 目录的情况下于任意位置生成一个最小可运行的 2 区域入门算例（从 PyPI 或 git 标签安装后尤为便捷）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prepshot<span class="w"> </span>init<span class="w"> </span>my_case
+<span class="nb">cd</span><span class="w"> </span>my_case
+prepshot<span class="w">                     </span><span class="c1"># capacity expansion (CEM)</span>
+python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class="w"> </span>.<span class="w">     </span><span class="c1"># rolling-horizon dispatch (PCM)</span>
+</pre></div>
+</div>
+<p>如需基于完整多区域模板构建自定义算例，可复制 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> 并修改其中的 <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> 与 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 。</p>
 </section>
 <section id="step-4-use-prep-shot-as-a-python-library">
 <h2>第 4 步:作为 Python 库使用 PREP-SHOT<a class="headerlink" href="#step-4-use-prep-shot-as-a-python-library" title="Link to this heading"></a></h2>
-<p>在执行 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> 之后,可以直接从你自己的 Python 代码中导入和驱动 PREP-SHOT。最简单的入口是 <code class="docutils literal notranslate"><span class="pre">prepshot.cli.main</span></code>,它与 <code class="docutils literal notranslate"><span class="pre">prepshot</span></code> 命令行脚本等价,会在含有 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 与 <code class="docutils literal notranslate"><span class="pre">params.json</span></code> 的目录上完整执行 &quot;建模—求解—保存&quot; 全过程:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+<p>安装 PREP-SHOT 后，可直接从顶层包 <code class="docutils literal notranslate"><span class="pre">prepshot</span></code> 导入常用入口函数（采用懒加载机制，确保 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">prepshot</span></code> 保持轻量快速）。高层接口可在任意算例目录上运行完整的 CEM 或滚动 PCM 流程：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_scenario</span><span class="p">,</span> <span class="n">run_cem</span><span class="p">,</span> <span class="n">run_pcm</span>
 
-<span class="n">solved</span> <span class="o">=</span> <span class="n">main</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="s2">"/path/to/my/scenario"</span><span class="p">)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">init_scenario</span><span class="p">(</span><span class="s2">"my_case"</span><span class="p">)</span>
+<span class="n">solved</span> <span class="o">=</span> <span class="n">run_cem</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">scenario</span><span class="p">))</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">solved</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"PREP-SHOT did not reach optimality"</span><span class="p">)</span>
+
+<span class="n">run_pcm</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">scenario</span><span class="p">),</span> <span class="n">year</span><span class="o">=</span><span class="mi">2025</span><span class="p">,</span> <span class="n">horizon_h</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">step_h</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>如需更精细的控制——同一 Python 进程中运行多个算例、求解后查看模型、跳过默认 Excel 输出——可使用更底层的函数:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.set_up</span><span class="w"> </span><span class="kn">import</span> <span class="n">initialize_environment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_model</span>
+<p>如需更精细的控制——例如在内存中做参数扫描、求解后检查模型内部状态，或直接提取 <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> 而跳过 Excel 写盘——可使用底层分步接口：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">initialize_environment</span><span class="p">,</span>
+    <span class="n">create_model</span><span class="p">,</span>
+    <span class="n">solve_model</span><span class="p">,</span>
+    <span class="n">extract_results_non_hydro</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="n">parameters</span> <span class="o">=</span> <span class="n">initialize_environment</span><span class="p">({</span>
     <span class="s2">"filepath"</span><span class="p">:</span> <span class="s2">"/path/to/scenario"</span><span class="p">,</span>
@@ -1072,7 +1090,8 @@ python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class=
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">create_model</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
 <span class="n">solved</span> <span class="o">=</span> <span class="n">solve_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">extract_results_non_hydro</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"cost"</span><span class="p">]))</span>
 </pre></div>
 </div>
 <p>Python API 在整个 v1.x 系列保持稳定,是依赖 PREP-SHOT 的下游代码推荐使用的接口。完整的稳定性政策参见 <a class="reference internal" href="Stability.html"><span class="doc">稳定性策略</span></a>。</p>

@@ -292,7 +292,12 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.set_up.html">set_up</a><ul>
@@ -1146,6 +1151,8 @@
 </li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.check_schema">check_schema()（在 prepshot.load_data 模块中）</a>
 </li>
+      <li><a href="api/prepshot.cli.html#prepshot.cli.cli_main">cli_main()（在 prepshot.cli 模块中）</a>
+</li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.compute_active_lines">compute_active_lines()（在 prepshot.load_data 模块中）</a>
 </li>
       <li><a href="api/prepshot.load_data.html#prepshot.load_data.compute_active_zone_tech">compute_active_zone_tech()（在 prepshot.load_data 模块中）</a>
@@ -1386,6 +1393,8 @@
 </li>
       <li><a href="api/prepshot._model.storage.html#prepshot._model.storage.AddStorageConstraints.init_energy_storage_rule">init_energy_storage_rule() （prepshot._model.storage.AddStorageConstraints 方法）</a>
 </li>
+      <li><a href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario">init_scenario()（在 prepshot.scaffold 模块中）</a>
+</li>
       <li><a href="api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.init_storage_rule">init_storage_rule() （prepshot._model.hydro.AddHydropowerConstraints 方法）</a>
 </li>
       <li><a href="api/prepshot.set_up.html#prepshot.set_up.initialize_environment">initialize_environment()（在 prepshot.set_up 模块中）</a>
@@ -1406,10 +1415,10 @@
 </li>
       <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalnum">isalnum() （prepshot.backends.TerminationStatus 方法）</a>
 </li>
-      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isalpha">isalpha() （prepshot.backends.problem.TerminationStatus 方法）</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isalpha">isalpha() （prepshot.backends.problem.TerminationStatus 方法）</a>
+</li>
       <li><a href="api/prepshot.backends.html#prepshot.backends.TerminationStatus.isalpha">isalpha() （prepshot.backends.TerminationStatus 方法）</a>
 </li>
       <li><a href="api/prepshot.backends.problem.html#prepshot.backends.problem.TerminationStatus.isascii">isascii() （prepshot.backends.problem.TerminationStatus 方法）</a>
@@ -1613,6 +1622,8 @@
         <li><a href="api/prepshot.output_data.html#module-prepshot.output_data">prepshot.output_data</a>
 </li>
         <li><a href="api/prepshot.pcm.html#module-prepshot.pcm">prepshot.pcm</a>
+</li>
+        <li><a href="api/prepshot.scaffold.html#module-prepshot.scaffold">prepshot.scaffold</a>
 </li>
         <li><a href="api/prepshot.set_up.html#module-prepshot.set_up">prepshot.set_up</a>
 </li>
@@ -1858,8 +1869,6 @@
         <li><a href="api/prepshot._model.unit_commitment.html#module-prepshot._model.unit_commitment">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     prepshot.backends
 
@@ -1867,6 +1876,8 @@
         <li><a href="api/prepshot.backends.html#module-prepshot.backends">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     prepshot.backends.drivers
 
@@ -1956,6 +1967,13 @@
 
       <ul>
         <li><a href="api/prepshot.pcm.html#module-prepshot.pcm">module</a>
+</li>
+      </ul></li>
+      <li>
+    prepshot.scaffold
+
+      <ul>
+        <li><a href="api/prepshot.scaffold.html#module-prepshot.scaffold">module</a>
 </li>
       </ul></li>
       <li>

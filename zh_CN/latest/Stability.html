@@ -8,12 +8,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Stability.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
+<meta property="og:description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （与 initialize_environment 、 so..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
 <meta property="og:image" content="_images/social_previews/summary_Stability_503555a4.png" />
-<meta property="og:image:alt" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
-<meta name="description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
+<meta property="og:image:alt" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （与 initialize_environment 、 so..." />
+<meta name="description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （与 initialize_environment 、 so..." />
 <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>稳定性策略 &mdash; PREP-SHOT (latest) 简体中文文档</title>
@@ -306,7 +306,12 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.set_up.html">set_up</a><ul>
@@ -952,7 +957,7 @@
 <h2>v1.x —— 研究 / 演进期（当前版本）<a class="headerlink" href="#v1-x-research-evolving-current" title="Link to this heading"></a></h2>
 <p>v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。</p>
 <ul class="simple">
-<li><p>Python 入口函数 <code class="docutils literal notranslate"><span class="pre">prepshot.model.create_model(params)</span></code> （同时在顶层导出为 <code class="docutils literal notranslate"><span class="pre">prepshot.create_model(params)</span></code> ）保持 <strong>稳定</strong> ；其参数与返回类型在 v1.x 期间不会变更。</p></li>
+<li><p>Python 入口函数 <code class="docutils literal notranslate"><span class="pre">prepshot.model.create_model(params)</span></code> （与 <code class="docutils literal notranslate"><span class="pre">initialize_environment</span></code> 、 <code class="docutils literal notranslate"><span class="pre">solve_model</span></code> 、 <code class="docutils literal notranslate"><span class="pre">save_result</span></code> 、 <code class="docutils literal notranslate"><span class="pre">extract_results_non_hydro</span></code> 、 <code class="docutils literal notranslate"><span class="pre">extract_results_hydro</span></code> 、 <code class="docutils literal notranslate"><span class="pre">run_cem</span></code> 、 <code class="docutils literal notranslate"><span class="pre">run_pcm</span></code> 及 <code class="docutils literal notranslate"><span class="pre">init_scenario</span></code> 一同在顶层懒加载导出）保持 <strong>稳定</strong> ； <code class="docutils literal notranslate"><span class="pre">create_model</span></code> 的参数与返回类型在 v1.x 期间不会变更。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">params.json</span></code> 输入模式处于 <strong>演进期</strong> ，通过 <code class="docutils literal notranslate"><span class="pre">_schema_version</span></code> （当前为 <code class="docutils literal notranslate"><span class="pre">2</span></code> ）进行版本追踪。v1.x 的次版本更新可能引入破坏性模式变更，详见更新日志（Changelog）。</p></li>
 <li><p>可插拔矩阵求解器扩展接口（ <code class="docutils literal notranslate"><span class="pre">prepshot.backends</span></code> 与 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> 入口点组）在 v1.x 期间处于 <strong>演进期</strong> 。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">prepshot/_model/</span></code> 子包内部实现（约束类与规则方法）属于 <strong>内部接口</strong> ，可能在不另行通知的情况下调整。</p></li>

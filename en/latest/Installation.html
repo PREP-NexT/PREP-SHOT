@@ -307,7 +307,12 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/prepshot.html">API Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.cli.html">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/prepshot.cli.html#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="api/prepshot.set_up.html">set_up</a><ul>
@@ -960,7 +965,7 @@ solve, see <a class="reference internal" href="Quickstart.html"><span class="doc
 </section>
 <section id="step-2-install">
 <h2>Step 2: Install<a class="headerlink" href="#step-2-install" title="Link to this heading"></a></h2>
-<p>PREP-SHOT requires Python 3.10--3.12. A dedicated <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda environment</a>
+<p>PREP-SHOT requires Python 3.10--3.13. A dedicated <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda environment</a>
 is recommended so the optimization-solver dependencies stay isolated:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>PREP-SHOT
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>prep-shot<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
@@ -1073,29 +1078,43 @@ rolling-horizon PCM).</p></li>
 <code class="docutils literal notranslate"><span class="pre">rts79</span></code> (IEEE RTS-79), <code class="docutils literal notranslate"><span class="pre">rts96</span></code> (IEEE RTS-96), <code class="docutils literal notranslate"><span class="pre">cambodia</span></code> and
 <code class="docutils literal notranslate"><span class="pre">laos</span></code> (PowNet ports), and <code class="docutils literal notranslate"><span class="pre">pypsa_germany</span></code> (PyPSA SciGRID-DE).</p></li>
 </ul>
-<p>To run your own scenario, copy <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> as a starting
-template and edit <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> + <code class="docutils literal notranslate"><span class="pre">config.json</span></code>.</p>
+<p>To scaffold a minimal, runnable 2-zone starter scenario anywhere
+without copying <code class="docutils literal notranslate"><span class="pre">examples/</span></code> (useful after installing from PyPI or a
+git tag):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prepshot<span class="w"> </span>init<span class="w"> </span>my_case
+<span class="nb">cd</span><span class="w"> </span>my_case
+prepshot<span class="w">                     </span><span class="c1"># capacity expansion (CEM)</span>
+python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class="w"> </span>.<span class="w">     </span><span class="c1"># rolling-horizon dispatch (PCM)</span>
+</pre></div>
+</div>
+<p>To run your own scenario from a full multi-zone template, copy
+<code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> and edit <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> + <code class="docutils literal notranslate"><span class="pre">config.json</span></code>.</p>
 </section>
 <section id="step-4-use-prep-shot-as-a-python-library">
 <h2>Step 4: Use PREP-SHOT as a Python library<a class="headerlink" href="#step-4-use-prep-shot-as-a-python-library" title="Link to this heading"></a></h2>
-<p>After <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>, PREP-SHOT can be imported and driven
-directly from your own Python code. The simplest entry point is
-<code class="docutils literal notranslate"><span class="pre">prepshot.cli.main</span></code>, which mirrors the <code class="docutils literal notranslate"><span class="pre">prepshot</span></code> console script
-and runs a full build-solve-save cycle on a directory containing
-<code class="docutils literal notranslate"><span class="pre">config.json</span></code> and <code class="docutils literal notranslate"><span class="pre">params.json</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+<p>After installing PREP-SHOT, top-level entry points can be imported
+directly from <code class="docutils literal notranslate"><span class="pre">prepshot</span></code> (lazily loaded so <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">prepshot</span></code> stays
+fast). The high-level helpers run a full CEM or rolling PCM workflow on
+any scenario directory:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_scenario</span><span class="p">,</span> <span class="n">run_cem</span><span class="p">,</span> <span class="n">run_pcm</span>
 
-<span class="n">solved</span> <span class="o">=</span> <span class="n">main</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="s2">"/path/to/my/scenario"</span><span class="p">)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">init_scenario</span><span class="p">(</span><span class="s2">"my_case"</span><span class="p">)</span>
+<span class="n">solved</span> <span class="o">=</span> <span class="n">run_cem</span><span class="p">(</span><span class="n">root_dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">scenario</span><span class="p">))</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">solved</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"PREP-SHOT did not reach optimality"</span><span class="p">)</span>
+
+<span class="n">run_pcm</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">scenario</span><span class="p">),</span> <span class="n">year</span><span class="o">=</span><span class="mi">2025</span><span class="p">,</span> <span class="n">horizon_h</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">step_h</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>For finer-grained control -- multiple scenarios in the same Python
-process, inspecting the model after solving, skipping the default
-Excel output -- use the lower-level functions:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.set_up</span><span class="w"> </span><span class="kn">import</span> <span class="n">initialize_environment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_model</span>
+<p>For finer-grained control -- parameter sweeps in memory, inspecting the
+model after solving, or extracting an <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> directly
+without writing Excel files -- use the lower-level functions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">initialize_environment</span><span class="p">,</span>
+    <span class="n">create_model</span><span class="p">,</span>
+    <span class="n">solve_model</span><span class="p">,</span>
+    <span class="n">extract_results_non_hydro</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="n">parameters</span> <span class="o">=</span> <span class="n">initialize_environment</span><span class="p">({</span>
     <span class="s2">"filepath"</span><span class="p">:</span> <span class="s2">"/path/to/scenario"</span><span class="p">,</span>
@@ -1105,7 +1124,8 @@ Excel output -- use the lower-level functions:</p>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">create_model</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
 <span class="n">solved</span> <span class="o">=</span> <span class="n">solve_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">extract_results_non_hydro</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"cost"</span><span class="p">]))</span>
 </pre></div>
 </div>
 <p>The Python API is stable across the v1.x series; it is the recommended

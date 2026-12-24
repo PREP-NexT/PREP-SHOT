@@ -48,7 +48,7 @@
   
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="set_up" href="prepshot.set_up.html" />
+    <link rel="next" title="scaffold" href="prepshot.scaffold.html" />
     <link rel="prev" title="API Reference" href="prepshot.html" />
 <meta name="doc_version" content="latest">
 
@@ -306,7 +306,12 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="prepshot.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">cli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prepshot.cli.cli_main"><code class="docutils literal notranslate"><span class="pre">cli_main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#prepshot.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prepshot.scaffold.html">scaffold</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prepshot.scaffold.html#prepshot.scaffold.init_scenario"><code class="docutils literal notranslate"><span class="pre">init_scenario()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prepshot.set_up.html">set_up</a><ul>
@@ -950,28 +955,43 @@
 <span id="cli"></span><h1>cli<a class="headerlink" href="#module-prepshot.cli" title="Link to this heading"></a></h1>
 <p>Command-line entry point for PREP-SHOT.</p>
 <p>Run as a console script after <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prepshot</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prepshot</span>                           <span class="c1"># solve CEM in current directory</span>
+<span class="n">prepshot</span> <span class="o">--</span><span class="n">demand</span><span class="o">=</span><span class="n">high</span>             <span class="c1"># override input/demand_high.csv</span>
+<span class="n">prepshot</span> <span class="n">init</span> <span class="n">my_scenario</span>          <span class="c1"># scaffold a minimal starter scenario</span>
+<span class="n">prepshot</span> <span class="o">--</span><span class="n">version</span>                 <span class="c1"># print installed version</span>
 </pre></div>
 </div>
 <p>Or as a Python module:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">prepshot</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">prepshot</span> <span class="n">init</span> <span class="n">my_scenario</span>
 </pre></div>
 </div>
 <p>Both forms look for <code class="docutils literal notranslate"><span class="pre">config.json</span></code> and <code class="docutils literal notranslate"><span class="pre">params.json</span></code> in the current
 working directory by default. The legacy entry point (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)
 remains supported and reads those files relative to <code class="docutils literal notranslate"><span class="pre">run.py</span></code> instead.</p>
 <dl class="py function">
+<dt class="sig sig-object py" id="prepshot.cli.cli_main">
+<span class="sig-prename descclassname"><span class="pre">prepshot.cli.</span></span><span class="sig-name descname"><span class="pre">cli_main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/cli.html#cli_main"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.cli.cli_main" title="Link to this definition"></a></dt>
+<dd><p>Console-script entry point translating <code class="docutils literal notranslate"><span class="pre">main()</span></code> bool to POSIX exit code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="prepshot.cli.main">
 <span class="sig-prename descclassname"><span class="pre">prepshot.cli.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/cli.html#main"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot.cli.main" title="Link to this definition"></a></dt>
-<dd><p>Run a full PREP-SHOT solve.</p>
+<dd><p>Run a full PREP-SHOT solve (or handle CLI subcommands).</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>root_dir</strong> (<em>str</em><em>, </em><em>optional</em>) -- Directory containing <code class="docutils literal notranslate"><span class="pre">config.json</span></code> and <code class="docutils literal notranslate"><span class="pre">params.json</span></code>. Defaults
 to the current working directory.</p>
 </dd>
 <dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the model solved to optimality and results were saved,
-<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the model solved to optimality and results were saved
+(or a CLI utility command succeeded), <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
 </dd>
 <dt class="field-odd">返回类型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
@@ -986,7 +1006,7 @@ to the current working directory.</p>
 </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="prepshot.html" class="btn btn-neutral float-left" title="API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="prepshot.set_up.html" class="btn btn-neutral float-right" title="set_up" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="prepshot.scaffold.html" class="btn btn-neutral float-right" title="scaffold" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
