@@ -18,7 +18,7 @@
     "3. Runs PCM full-year (~22 s).\n",
     "4. Validates annual energy by carrier, capacity factors, and peak-hour dispatch against the merit-order benchmark.\n",
     "\n",
-    "Test in [`tests/test_rts79_benchmark.py`](../../tests/test_rts79_benchmark.py) wraps these checks as a regression."
+    "Test in [`tests/test_rts79_benchmark.py`](https://github.com/PREP-NexT/PREP-SHOT/blob/main/tests/test_rts79_benchmark.py) wraps these checks as a regression."
    ]
   },
   {
@@ -28793,8 +28793,8 @@
     "\n",
     "## See also\n",
     "\n",
-    "* PJM 5-bus ([`PJM5.ipynb`](../pjm5/PJM5.ipynb)) -- minimal LMP / DC OPF check.\n",
-    "* RTS-96 ([`RTS96.ipynb`](../rts96/RTS96.ipynb)) -- 3-area extension on the same 24-bus topology."
+    "* PJM 5-bus ([`PJM5.ipynb`](PJM5.ipynb)) -- minimal LMP / DC OPF check.\n",
+    "* RTS-96 ([`RTS96.ipynb`](RTS96.ipynb)) -- 3-area extension on the same 24-bus topology."
    ]
   }
  ],

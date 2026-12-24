@@ -151,7 +151,7 @@ directly from GitHub:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>   # e.g. v1.11.1 or main
+    pip install git+https://github.com/PREP-NexT/PREP-SHOT@<tag>   # e.g. v1.29.0 or main
 
 
 Step 3: Run a scenario
@@ -163,8 +163,13 @@ walkthrough on the ``three_zone`` dataset.
 
 .. code-block:: bash
 
-    cd examples/three_zone   # or southeast_asia, thailand, thailand_pcm, pjm5, ...
+    # Capacity expansion (CEM): three_zone, southeast_asia, thailand
+    cd examples/three_zone
     python -m prepshot
+
+    # Rolling-horizon PCM: thailand_pcm, pjm5, rts79, rts96, cambodia, laos, pypsa_germany
+    cd examples/pjm5
+    python -m prepshot.pcm .
 
 Ten scenarios ship with the repo:
 

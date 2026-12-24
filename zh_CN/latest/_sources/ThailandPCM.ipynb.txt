@@ -7,7 +7,7 @@
    "source": [
     "# Thailand (full-nodal, PCM)\n",
     "\n",
-    "PREP-SHOT in **production-cost-model (PCM) mode** on the full Thai grid: every one of the 472 buses stays a separate PREP-SHOT zone, every thermal unit is its own tech, the 615 transmission lines carry their full electrical parameters (reactance, susceptance, thermal limit), and the 8760-hour 2023 load profile is dispatched window-by-window via [prepshot.pcm](../../prepshot/pcm.py).\n",
+    "PREP-SHOT in **production-cost-model (PCM) mode** on the full Thai grid: every one of the 472 buses stays a separate PREP-SHOT zone, every thermal unit is its own tech, the 615 transmission lines carry their full electrical parameters (reactance, susceptance, thermal limit), and the 8760-hour 2023 load profile is dispatched window-by-window via [prepshot.pcm](https://github.com/PREP-NexT/PREP-SHOT/blob/main/prepshot/pcm.py).\n",
     "\n",
     "**No spatial aggregation.** Where the [Thailand](Thailand.ipynb) example collapses the country to a single zone, this one keeps every node and every electrical line. It's the highest-fidelity PREP-SHOT scenario shipped.\n",
     "\n",
@@ -990,7 +990,7 @@
    "source": [
     "## 8. Knobs to flip on for higher fidelity\n",
     "\n",
-    "All available, all gated by config flags in [config.json](config.json):\n",
+    "All available, all gated by config flags in [config.json](https://github.com/PREP-NexT/PREP-SHOT/blob/main/examples/thailand_pcm/config.json):\n",
     "\n",
     "| Flag | Effect | Cost |\n",
     "|------|--------|------|\n",

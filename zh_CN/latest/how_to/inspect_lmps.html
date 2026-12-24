@@ -11,7 +11,7 @@
 <meta property="og:description" content="目标。 读取 PREP-SHOT 的 LMP 输出,用以诊断起作用的约束、比较区域差异、回溯批发电价轨迹。 LMP 是节点功率平衡约束的对偶变量——在每个(hour, month, year, zone) 处多供一兆瓦时需求的边际成本。自 v1.9.1 起,PREP-SHOT 将其作为 shadow_price_demand 写入结果 NetCDF。 做法: 符号约定: shadow_pri..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_how_to_inspect_lmps_bed59573.png" />
+<meta property="og:image" content="_images/social_previews/summary_how_to_inspect_lmps_079ac813.png" />
 <meta property="og:image:alt" content="目标。 读取 PREP-SHOT 的 LMP 输出,用以诊断起作用的约束、比较区域差异、回溯批发电价轨迹。 LMP 是节点功率平衡约束的对偶变量——在每个(hour, month, year, zone) 处多供一兆瓦时需求的边际成本。自 v1.9.1 起,PREP-SHOT 将其作为 shadow_price_demand 写入结果 NetCDF。 做法: 符号约定: shadow_pri..." />
 <meta name="description" content="目标。 读取 PREP-SHOT 的 LMP 输出,用以诊断起作用的约束、比较区域差异、回溯批发电价轨迹。 LMP 是节点功率平衡约束的对偶变量——在每个(hour, month, year, zone) 处多供一兆瓦时需求的边际成本。自 v1.9.1 起,PREP-SHOT 将其作为 shadow_price_demand 写入结果 NetCDF。 做法: 符号约定: shadow_pri..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">如何做(How-To)</a><ul class="current">
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../References.html">References</a></li>
@@ -979,11 +979,7 @@
 </section>
 <section id="npv-vs-real-year-prices">
 <h2>净现值 vs 实际年度价格<a class="headerlink" href="#npv-vs-real-year-prices" title="Link to this heading"></a></h2>
-<p>LMPs in <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> are written in <strong>NPV-discounted USD per
-MWh</strong>, scaled by the representative-period annualization weight
-<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">weight</span></code> (where <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code>).
-To recover undiscounted real-year prices, multiply by <code class="docutils literal notranslate"><span class="pre">weight</span></code> and
-divide by the variable-cost factor for that year and zone:</p>
+<p><code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> 中的节点边际电价以 <strong>净现值折现的美元/MWh</strong> 写入，并包含代表期年化权重因子 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">weight</span></code> （其中 <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code> ）。如需还原为未折现的实际年度电价，请先乘以 <code class="docutils literal notranslate"><span class="pre">weight</span></code> 再除以对应年份和区域的可变成本折现系数：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prepshot.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_cost_factor</span><span class="p">,</span> <span class="n">calc_period_lengths</span>
 
 <span class="c1"># weight = (hour * month * dt) / hours_in_year</span>

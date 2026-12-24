@@ -11,7 +11,7 @@
 <meta property="og:description" content="This page provides a detailed description of the mathematical notations used for formulating the model&#x27;s objective function and constraints( Liu and He, 2023). Unit List: The description of th..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Mathematical_notations_0fed0c97.png" />
+<meta property="og:image" content="_images/social_previews/summary_Mathematical_notations_8b6a334f.png" />
 <meta property="og:image:alt" content="This page provides a detailed description of the mathematical notations used for formulating the model&#x27;s objective function and constraints( Liu and He, 2023). Unit List: The description of th..." />
 <meta name="description" content="This page provides a detailed description of the mathematical notations used for formulating the model&#x27;s objective function and constraints( Liu and He, 2023). Unit List: The description of th..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -97,7 +97,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -1245,20 +1245,20 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,z,e}}^{{\rm{vartech}}}\)</span></p></td>
-<td><p>Variable O&amp;M cost per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,e}}^{{\rm{vartech}}}\)</span></p></td>
+<td><p>Variable O&amp;M cost per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>dollar/MWh</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,z,e}}^{\rm{fuel}}\)</span></p></td>
-<td><p>Fuel cost per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,e}}^{\rm{fuel}}\)</span></p></td>
+<td><p>Fuel cost per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>dollar/MWh</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,z,e}}^{\rm{fixtech}}\)</span></p></td>
-<td><p>Fixed O&amp;M cost per year per unit existing capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,e}}^{\rm{fixtech}}\)</span></p></td>
+<td><p>Fixed O&amp;M cost per year per unit existing capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>dollar/MW-yr</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,z,e}}^{\rm{invtech}}\)</span></p></td>
-<td><p>Capital cost per unit installed capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({{C}}_{\it{y,e}}^{\rm{invtech}}\)</span></p></td>
+<td><p>Capital cost per unit installed capacity of technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>dollar/MW</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({{C}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{varline}}\)</span></p></td>
@@ -1273,8 +1273,8 @@
 <td><p>Capital cost per unit capacity per unit length of transmission line from zone <span class="math notranslate nohighlight">\(z_{\rm{from}}\)</span> to zone <span class="math notranslate nohighlight">\(z_{\rm{to}}\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>dollar/MW-km</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\rm{CARBON}}_{\it{y,z,e}}\)</span></p></td>
-<td><p>Carbon dioxide equivalent emission per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span> in zone <span class="math notranslate nohighlight">\(z\)</span>.</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\rm{CARBON}}_{\it{y,e}}\)</span></p></td>
+<td><p>Carbon dioxide equivalent emission per unit power generation from technology <span class="math notranslate nohighlight">\(e\)</span> in year <span class="math notranslate nohighlight">\(y\)</span>.</p></td>
 <td><p>tonne/MWh</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\overline{{\rm{CARBON}}}_{y}\)</span></p></td>
@@ -1341,12 +1341,12 @@
 <td><p>Maximum outflow that can be released through turbines of hydropower station <span class="math notranslate nohighlight">\(s\)</span>.</p></td>
 <td><p><span class="math notranslate nohighlight">\({\rm m}^{\rm 3}/{\rm s}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\rm{OUTFLOW}}_s^{\rm{spillage}}\)</span></p></td>
-<td><p>Maximum outflow that can be released through spillway of reservoir corresponding to hydropower station <span class="math notranslate nohighlight">\(s\)</span>.</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\overline{{\rm{OUTFLOW}}}}_s\)</span></p></td>
+<td><p>Maximum total outflow (generation plus spillage) that can be released from reservoir <span class="math notranslate nohighlight">\(s\)</span>.</p></td>
 <td><p><span class="math notranslate nohighlight">\({\rm m}^{\rm 3}/{\rm s}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\rm{OUTFLOW}}_s\)</span></p></td>
-<td><p>Minimum outflow of reservoir corresponding to hydropower station <span class="math notranslate nohighlight">\(s\)</span> to meet water supply, environmental flow requirements, flood management, and others.</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\underline{{\rm{OUTFLOW}}}}_s\)</span></p></td>
+<td><p>Minimum total outflow of reservoir corresponding to hydropower station <span class="math notranslate nohighlight">\(s\)</span> to meet water supply, environmental flow requirements, flood management, and others.</p></td>
 <td><p><span class="math notranslate nohighlight">\({\rm m}^{\rm 3}/{\rm s}\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\omega\)</span></p></td>
@@ -1413,23 +1413,23 @@
 <a class="reference internal image-reference" href="_images/cost_eq.png"><img alt="Calculation of system-wide total cost" class="align-center" src="_images/cost_eq.png" style="width: 700px;" />
 </a>
 <div class="math notranslate nohighlight">
-\[\begin{split}\rm{cost}_{\rm{tech}}^{\rm{var}} &amp;= \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
+\[\begin{split}\rm{cost}_{\rm{tech}}^{\rm{var}} &amp;= \sum_{h,m,y,z,\rm{e}}\frac{C_{y,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y,z}^{\rm{var}}
 \\
 \\
-\rm{cost}_{\rm{line}}^{\rm{var}} &amp;= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
+\rm{cost}_{\rm{line}}^{\rm{var}} &amp;= \sum_{h,m,y,z_s,z_o}\frac{C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y,z_s}^{\rm{var}}
 \\
 \\
-\rm{cost}^{\rm{fuel}} &amp; = \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}}
+\rm{cost}^{\rm{fuel}} &amp; = \sum_{h,m,y,z,\rm{e}}\frac{C_{y,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y,z}^{\rm{var}}
 \\
 \\
-\rm{cost}_{\rm{tech}}^{\rm{fix}} &amp;= \sum_{y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-fix}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{existing-tech}}\times \rm{factor}_{y}^{\rm{fix}} \\
+\rm{cost}_{\rm{tech}}^{\rm{fix}} &amp;= \sum_{y,z,\rm{e}}C_{y,\rm{e}}^{\rm{tech-fix}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{existing-tech}}\times \rm{factor}_{y,z}^{\rm{fix}} \\
 \\
-\rm{cost}_{\rm{line}}^{\rm{fix}} &amp;= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-fix}}\times \rm{cap}_{y,z_s,z_o}^{\rm{existing-line}}\times L_{z_s,z_o}\times \rm{factor}_{y}^{\rm{fix}} \times 0.5 \\
+\rm{cost}_{\rm{line}}^{\rm{fix}} &amp;= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-fix}}\times \rm{cap}_{y,z_s,z_o}^{\rm{existing-line}}\times L_{z_s,z_o}\times \rm{factor}_{y,z_s}^{\rm{fix}} \times 0.5 \\
 \\
-\rm{cost}_{\rm{tech}}^{\rm{inv}} &amp;=  \sum_{y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{factor}_{y}^{\rm{inv}} \\
+\rm{cost}_{\rm{tech}}^{\rm{inv}} &amp;=  \sum_{y,z,\rm{e}}C_{y,\rm{e}}^{\rm{tech-inv}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{factor}_{y,z,\rm{e}}^{\rm{inv}} \\
 \\
 \\
-\rm{cost}_{\rm{line}}^{\rm{inv}} &amp;= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-inv}}\times \rm{cap}_{y,z_s,z_o}^{\rm{line-inv}}\times L_{z_s,z_o}\times \rm{factor}_{y}^{\rm{inv}} \times 0.5\end{split}\]</div>
+\rm{cost}_{\rm{line}}^{\rm{inv}} &amp;= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-inv}}\times \rm{cap}_{y,z_s,z_o}^{\rm{line-inv}}\times L_{z_s,z_o}\times \rm{factor}_{y,z_s}^{\rm{inv}} \times 0.5\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(L_{z_s,z_o}\)</span> is the length of the line. The fixed O&amp;M cost and the capital cost of a line are multiplied by 0.5 because each line has one entry for each direction. The variable O&amp;M cost applies to the flow in each direction, and has no such factor.</p>
 </section>
 <section id="factors">
@@ -1503,7 +1503,7 @@ k_{y} &amp;= \Delta Y_y\end{split}\]</div>
 <h3>Carbon Emission<a class="headerlink" href="#carbon-emission" title="Link to this heading"></a></h3>
 <p>The model computes the carbon emissions for each year, based on the sum of carbon emissions from each zone, and from each technology as follows:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{carbon}}_y=\sum_{e\in\mathcal{E}}\sum_{z\in\mathcal{Z}}\sum_{m\in\mathcal{M}}\sum_{h\in\mathcal{H}}\left({{\rm{CARBON}}}_{y,z,e}\times {\rm{gen}}_{h,m,y,z,e}\right)\quad\forall y \\
+\[\begin{split}{\rm{carbon}}_y=\sum_{e\in\mathcal{E}}\sum_{z\in\mathcal{Z}}\sum_{m\in\mathcal{M}}\sum_{h\in\mathcal{H}}\left({{\rm{CARBON}}}_{y,e}\times {\rm{gen}}_{h,m,y,z,e}\right)\quad\forall y \\
 \\\end{split}\]</div>
 <p>The calculated carbon emission for each year lower than its upper bound, as follows:</p>
 <div class="math notranslate nohighlight">
@@ -1590,13 +1590,11 @@ k_{y} &amp;= \Delta Y_y\end{split}\]</div>
 </section>
 <section id="reservoir-outflow">
 <h3>Reservoir outflow<a class="headerlink" href="#reservoir-outflow" title="Link to this heading"></a></h3>
-<p>The generation flow and spillage flow of the reservoir are limited by the maximum outflow capacity of turbines (<span class="math notranslate nohighlight">\({\rm{OUTFLOW}}_s^{\rm{gen}}\)</span>) and spillway (<span class="math notranslate nohighlight">\({\rm{OUTFLOW}}_s^{\rm{spillage}}\)</span>), respectively. The sum of these two parts also needs to meet the minimum outflow required (<span class="math notranslate nohighlight">\({{\rm{OUTFLOW}}}_s\)</span>) for other purposes (e.g., ecological flow, shipping flow). These constraints are summarized as:</p>
+<p>The turbine generation flow is limited by the maximum turbine flow capacity (<span class="math notranslate nohighlight">\({\rm{OUTFLOW}}_s^{\rm{gen}}\)</span>), while total reservoir outflow (generation plus spillage) must stay between the minimum required outflow (<span class="math notranslate nohighlight">\({\underline{{\rm{OUTFLOW}}}}_s\)</span>, e.g., ecological or navigation flow) and the maximum total outflow capacity (<span class="math notranslate nohighlight">\({\overline{{\rm{OUTFLOW}}}}_s\)</span>):</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}{\rm{outflow}}_{s,h,m,y}^{\rm{gen}}&amp;\le{\rm{OUTFLOW}}_s^{\rm{gen}}\quad\forall s,h,m,y\\
 \\
-{\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}&amp;\le{\rm{OUTFLOW}}_s^{\rm{spillage}}\quad\forall s,h,m,y\\
-\\
-{{\rm{OUTFLOW}}}_s &amp; \le {\rm{outflow}}_{s,h,m,y}^{\rm{gen}}+{\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}\quad\forall s,h,m,y \\
+{\underline{{\rm{OUTFLOW}}}}_s &amp;\le {\rm{outflow}}_{s,h,m,y}^{\rm{gen}}+{\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}\le{\overline{{\rm{OUTFLOW}}}}_s\quad\forall s,h,m,y \\
 \\\end{split}\]</div>
 </section>
 <section id="reservoir-storage">
@@ -1646,7 +1644,7 @@ u_h \ge \sum_{i=0}^{T_e^{\rm{up}}-1} v_{h-i}, \qquad N^{\rm{units}} - u_h &amp;\
 <section id="piecewise-linear-heat-rates-and-load-shedding">
 <h3>Piecewise-Linear Heat Rates and Load Shedding<a class="headerlink" href="#piecewise-linear-heat-rates-and-load-shedding" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Heat rates</strong> (<code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate=true</span></code>): generation is partitioned across convex segments <span class="math notranslate nohighlight">\({\rm{gen}} = \sum_k {\rm{gen}}^{(k)}\)</span> with <span class="math notranslate nohighlight">\({\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h\)</span> and non-decreasing fuel-cost multipliers <span class="math notranslate nohighlight">\(\mu_k\)</span>.</p></li>
+<li><p><strong>Heat rates</strong> (<code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate=true</span></code>): generation is partitioned across convex segments <span class="math notranslate nohighlight">\({\rm{gen}} = \sum_k {\rm{gen}}^{(k)}\)</span> with <span class="math notranslate nohighlight">\({\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h\)</span> and non-decreasing fuel-cost multipliers <span class="math notranslate nohighlight">\(\mu_k\)</span> (which also scale combustion CO2 emissions proportionally to fuel burn).</p></li>
 <li><p><strong>Load shedding</strong> (<code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding=true</span></code>): a non-negative unserved-load variable <span class="math notranslate nohighlight">\({\rm{lns}}_{h,m,y,z} \le {\rm{DEMAND}}_{h,m,y,z}\Delta h\)</span> enters the nodal power balance and is penalized at <span class="math notranslate nohighlight">\({\rm{VOLL}}\)</span> (discounted by <span class="math notranslate nohighlight">\({\rm{factor}}_y^{\rm{var}} / \omega\)</span>).</p></li>
 </ul>
 </section>
@@ -1654,7 +1652,7 @@ u_h \ge \sum_{i=0}^{T_e^{\rm{up}}-1} v_{h-i}, \qquad N^{\rm{units}} - u_h &amp;\
 <h3>Project Finance (WACC) and Upfront Public-Debt Caps<a class="headerlink" href="#project-finance-wacc-and-upfront-public-debt-caps" title="Link to this heading"></a></h3>
 <p>When <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> is supplied, each technology's capital-recovery interest rate <span class="math notranslate nohighlight">\(i\)</span> is computed as the tranche-weighted average of public debt, private debt, and residual private equity (<span class="math notranslate nohighlight">\(1 - r^{\rm{pub}} - r^{\rm{priv}}\)</span>). System-wide and per-zone borrowing caps directly constrain the total undiscounted upfront public-debt principal incurred in each modeled year <span class="math notranslate nohighlight">\(y\)</span> (in the same constant real-dollar currency basis as <code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}{\rm{public\_debt}}_{y,z,e} &amp;= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
+\[\begin{split}{\rm{public\_debt}}_{y,z,e} &amp;= C_{y,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
 \sum_{z,e}{\rm{public\_debt}}_{y,z,e} &amp;\le \overline{D_y^{\rm{sys}}}, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}\end{split}\]</div>
 </section>
 </section>

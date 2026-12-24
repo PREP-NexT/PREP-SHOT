@@ -4,19 +4,19 @@
 <html class="writer-html5" lang="zh-CN" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Stability policy" />
+<meta property="og:title" content="稳定性策略" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Stability.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="PREP-SHOT&#x27;s stability surface evolves across major versions. Each major version makes a different promise about what is allowed to break. v1.x -- research / evolving (current): Use v1.x for ac..." />
+<meta property="og:description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Stability_2181cd45.png" />
-<meta property="og:image:alt" content="PREP-SHOT&#x27;s stability surface evolves across major versions. Each major version makes a different promise about what is allowed to break. v1.x -- research / evolving (current): Use v1.x for ac..." />
-<meta name="description" content="PREP-SHOT&#x27;s stability surface evolves across major versions. Each major version makes a different promise about what is allowed to break. v1.x -- research / evolving (current): Use v1.x for ac..." />
+<meta property="og:image" content="_images/social_previews/summary_Stability_503555a4.png" />
+<meta property="og:image:alt" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
+<meta name="description" content="PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。 v1.x —— 研究 / 演进期（当前版本）: v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。 Python 入口函数 prepshot.model.create_model(params) （同时在顶层导出为 prepshot.create_mode..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Stability policy &mdash; PREP-SHOT (latest) 简体中文文档</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>稳定性策略 &mdash; PREP-SHOT (latest) 简体中文文档</title>
 
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="how_to/index.html">如何做(How-To)</a><ul>
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="References.html">References</a></li>
@@ -906,7 +906,7 @@
 	<ul class="wy-breadcrumbs">
 		
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Stability policy</li>
+      <li class="breadcrumb-item active">稳定性策略</li>
 	</ul>
 </li>
 
@@ -946,35 +946,25 @@
 <div itemprop="articleBody">
   
   <section id="stability-policy">
-<h1>Stability policy<a class="headerlink" href="#stability-policy" title="Link to this heading"></a></h1>
-<p>PREP-SHOT's stability surface evolves across major versions. Each major
-version makes a different promise about what is allowed to break.</p>
+<h1>稳定性策略<a class="headerlink" href="#stability-policy" title="Link to this heading"></a></h1>
+<p>PREP-SHOT 的接口稳定性承诺随主版本演进，每个主版本明确界定哪些变更允许破坏向后兼容。</p>
 <section id="v1-x-research-evolving-current">
-<h2>v1.x -- research / evolving (current)<a class="headerlink" href="#v1-x-research-evolving-current" title="Link to this heading"></a></h2>
-<p>Use v1.x for active research; pin to a specific git tag or commit for
-any reproducible study.</p>
+<h2>v1.x —— 研究 / 演进期（当前版本）<a class="headerlink" href="#v1-x-research-evolving-current" title="Link to this heading"></a></h2>
+<p>v1.x 面向前沿研究使用；任何需要严格可复现的研究请固定到具体的 git 标签或提交哈希。</p>
 <ul class="simple">
-<li><p>The Python entry point <code class="docutils literal notranslate"><span class="pre">prepshot.model.create_model(params)</span></code> (also
-re-exported at the top level as <code class="docutils literal notranslate"><span class="pre">prepshot.create_model(params)</span></code>) is
-<strong>stable</strong>; arguments and return type will not change in v1.x.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">params.json</span></code> input schema is <strong>evolving</strong> and tracked by
-<code class="docutils literal notranslate"><span class="pre">_schema_version</span></code> (currently <code class="docutils literal notranslate"><span class="pre">2</span></code>). Breaking changes can land on
-minor version bumps within v1.x. See the Changelog page for each bump.</p></li>
-<li><p>The pluggable matrix-solver extension surface
-(<code class="docutils literal notranslate"><span class="pre">prepshot.backends</span></code> and the <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> entry-point group)
-is <strong>evolving</strong> within v1.x.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">prepshot/_model/</span></code> sub-package internals (constraint classes, rule
-methods) are <strong>internal</strong>; they may change without notice.</p></li>
+<li><p>Python 入口函数 <code class="docutils literal notranslate"><span class="pre">prepshot.model.create_model(params)</span></code> （同时在顶层导出为 <code class="docutils literal notranslate"><span class="pre">prepshot.create_model(params)</span></code> ）保持 <strong>稳定</strong> ；其参数与返回类型在 v1.x 期间不会变更。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">params.json</span></code> 输入模式处于 <strong>演进期</strong> ，通过 <code class="docutils literal notranslate"><span class="pre">_schema_version</span></code> （当前为 <code class="docutils literal notranslate"><span class="pre">2</span></code> ）进行版本追踪。v1.x 的次版本更新可能引入破坏性模式变更，详见更新日志（Changelog）。</p></li>
+<li><p>可插拔矩阵求解器扩展接口（ <code class="docutils literal notranslate"><span class="pre">prepshot.backends</span></code> 与 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> 入口点组）在 v1.x 期间处于 <strong>演进期</strong> 。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prepshot/_model/</span></code> 子包内部实现（约束类与规则方法）属于 <strong>内部接口</strong> ，可能在不另行通知的情况下调整。</p></li>
 </ul>
 </section>
 <section id="v2-0-stable-planned">
-<h2>v2.0 -- stable (planned)<a class="headerlink" href="#v2-0-stable-planned" title="Link to this heading"></a></h2>
-<p>When the input schema and Python API both feel right:</p>
+<h2>v2.0 —— 稳定版（规划中）<a class="headerlink" href="#v2-0-stable-planned" title="Link to this heading"></a></h2>
+<p>待输入模式与 Python API 均趋于成熟后：</p>
 <ul class="simple">
-<li><p>Both surfaces will be promised stable.</p></li>
-<li><p>Breaking changes will require a major version bump.</p></li>
-<li><p>A migration registry (<code class="docutils literal notranslate"><span class="pre">prepshot/migrations/</span></code>) will be in place so that
-future schema bumps come with automated migrations.</p></li>
+<li><p>输入模式与 Python API 均提供长期稳定性承诺。</p></li>
+<li><p>任何破坏性变更均需升级主版本号。</p></li>
+<li><p>将引入迁移注册表（ <code class="docutils literal notranslate"><span class="pre">prepshot/migrations/</span></code> ），为后续输入模式升级提供自动迁移支持。</p></li>
 </ul>
 </section>
 </section>

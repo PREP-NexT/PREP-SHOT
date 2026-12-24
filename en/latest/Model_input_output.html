@@ -11,7 +11,7 @@
 <meta property="og:description" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Model_input_output_5acba6a2.png" />
+<meta property="og:image" content="_images/social_previews/summary_Model_input_output_a3aec0a1.png" />
 <meta property="og:image:alt" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
 <meta name="description" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -967,10 +967,10 @@ like:</p>
 </div>
 <p>Table-format (&quot;Group 3&quot;) lookups (such as carbon emission limits,
 generation and transmission expansion candidates, piecewise reservoir
-functions, water delay matrix, technology registry, piecewise heat-rate
-curves, and N-1 transmission contingencies) remain wide tables loaded as
-DataFrames -- they have multiple value columns and the model code slices
-them by name.</p>
+functions, cascading water-delay edge lists, technology registry,
+piecewise heat-rate curves, and N-1 transmission contingencies) are
+loaded as DataFrames because they carry multiple structured columns
+sliced by name.</p>
 <p>The current input-file schema version is stamped at the top of
 <code class="docutils literal notranslate"><span class="pre">params.json</span></code> as <code class="docutils literal notranslate"><span class="pre">&quot;_schema_version&quot;:</span> <span class="pre">2</span></code>. See <code class="docutils literal notranslate"><span class="pre">Stability.rst</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Changelog.rst</span></code> for migration notes from older releases.</p>
@@ -1062,7 +1062,7 @@ year, so a unit built in <code class="docutils literal notranslate"><span class=
 <td><p>tech_fuel_price</p></td>
 </tr>
 <tr class="row-odd"><td><p>tech emission factor [tCO2/MWh]</p></td>
-<td><p>Emission factor per tech, year, and zone.</p></td>
+<td><p>Emission factor per tech and year.</p></td>
 <td><p>tech_emission_factor</p></td>
 </tr>
 <tr class="row-even"><td><p>tech ramp up / ramp down [fraction of capacity per hour]</p></td>
@@ -1151,7 +1151,9 @@ the rest of the model.</p>
 <td><p>reservoir_inflow</p></td>
 </tr>
 <tr class="row-even"><td><p>reservoir water delay time [hr]</p></td>
-<td><p>Travel time matrix between connected reservoirs (table format).</p></td>
+<td><p>Directed edge list <code class="docutils literal notranslate"><span class="pre">(upstream_tech,</span> <span class="pre">downstream_tech,</span> <span class="pre">delay)</span></code>
+giving water travel time between connected reservoirs (table
+format).</p></td>
 <td><p>reservoir_water_delay_time</p></td>
 </tr>
 <tr class="row-odd"><td><p>reservoir coefficient</p></td>
@@ -1240,8 +1242,9 @@ Default: <code class="docutils literal notranslate"><span class="pre">0</span></
 <td><p>Per-zone, per-year offset price. Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
 <td><p>policy_carbon_offset_price</p></td>
 </tr>
-<tr class="row-even"><td><p>policy carbon offset limit [tCO2]</p></td>
-<td><p>Per-zone, per-year limit on offsets that may be purchased.
+<tr class="row-even"><td><p>policy carbon offset limit [fraction]</p></td>
+<td><p>Per-zone, per-year maximum fraction of gross zonal emissions
+that may be offset (<code class="docutils literal notranslate"><span class="pre">carbon_offset</span> <span class="pre">&lt;=</span> <span class="pre">rate</span> <span class="pre">*</span> <span class="pre">raw_emissions</span></code>).
 Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
 <td><p>policy_carbon_offset_limit</p></td>
 </tr>
@@ -1600,10 +1603,11 @@ applied to <code class="docutils literal notranslate"><span class="pre">lns</spa
 hours, commit step in hours, and optional capacity source).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code></p></td>
-<td><p>Soft penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">0</span></code>) on end-of-window
-storage shortfall below the target state of charge in rolling
-PCM mode, preventing artificial window-end drawdown without
-risking infeasibility.</p></td>
+<td><p>Soft penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">50.0</span></code> in rolling PCM
+mode via <a class="reference internal" href="api/prepshot.pcm.html#module-prepshot.pcm" title="prepshot.pcm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">prepshot.pcm</span></code></a>; set to <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable; inactive
+in CEM mode) on end-of-window storage shortfall below the target
+state of charge, preventing artificial window-end drawdown
+without risking infeasibility.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver</span></code></p></td>
 <td><p>Optimization solver: PyOptInterface solvers (<code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>,

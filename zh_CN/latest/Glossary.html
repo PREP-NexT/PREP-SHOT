@@ -8,12 +8,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Glossary.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 Terminology: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, is..." />
+<meta property="og:description" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 术语表: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, isinflow, ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Glossary_70aa966f.png" />
-<meta property="og:image:alt" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 Terminology: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, is..." />
-<meta name="description" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 Terminology: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, is..." />
+<meta property="og:image" content="_images/social_previews/summary_Glossary_96efe44a.png" />
+<meta property="og:image:alt" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 术语表: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, isinflow, ..." />
+<meta name="description" content="PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。 术语表: gen, 模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 ds.gen 输出。,, HiGHS, 一款开源线性规划求解器。PREP-SHOT 的默认求解器;由 highsbox 包以 wheel 形式提供,无需单独安装。,, isinflow, ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>术语表 &mdash; PREP-SHOT (latest) 简体中文文档</title>
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="how_to/index.html">如何做(How-To)</a><ul>
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="References.html">References</a></li>
@@ -949,7 +949,7 @@
 <span id="id1"></span><h1>术语表<a class="headerlink" href="#glossary" title="Link to this heading"></a></h1>
 <p>PREP-SHOT 中使用的能源建模、水电运行与优化相关术语的参考。</p>
 <section id="terminology">
-<h2>Terminology<a class="headerlink" href="#terminology" title="Link to this heading"></a></h2>
+<h2>术语表<a class="headerlink" href="#terminology" title="Link to this heading"></a></h2>
 <dl class="simple glossary">
 <dt id="term-gen">gen<a class="headerlink" href="#term-gen" title="Link to this term"></a></dt><dd><p>模型的主要决策变量:按技术、区域、小时、月份、年份的发电量 (单位为每时段 MWh)。在结果 NetCDF 中通过 <code class="docutils literal notranslate"><span class="pre">ds.gen</span></code> 输出。</p>
 </dd>
@@ -963,23 +963,13 @@
 </dd>
 <dt id="term-p_min_pu">p_min_pu<a class="headerlink" href="#term-p_min_pu" title="Link to this term"></a></dt><dd><p>发电机调度的标幺值下限 (PyPSA 约定)。用于建模必发出力约束。PREP-SHOT 从 <code class="docutils literal notranslate"><span class="pre">tech_min_gen_profile.csv</span></code> 读取;默认值为 0。</p>
 </dd>
-<dt id="term-PyOptInterface">PyOptInterface<a class="headerlink" href="#term-PyOptInterface" title="Link to this term"></a></dt><dd><p>The Python wrapper around HiGHS / Gurobi / COPT / MOSEK / Xpress
-that PREP-SHOT uses as its default CPU modeling layer. Faster and
-lower-memory than Pyomo for the same problem class. PREP-SHOT also
-provides a direct-CSR <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code> layer (<code class="docutils literal notranslate"><span class="pre">prepshot.backends</span></code>)
-for GPU solvers such as NVIDIA cuOpt and external
-<code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> plugins.</p>
+<dt id="term-PyOptInterface">PyOptInterface<a class="headerlink" href="#term-PyOptInterface" title="Link to this term"></a></dt><dd><p>PREP-SHOT 默认 CPU 建模层所采用的 Python 求解器封装，支持 HiGHS / Gurobi / COPT / MOSEK / Xpress，在同类问题上比 Pyomo 更快且内存占用更低。此外，PREP-SHOT 还提供直出 CSR 矩阵的 <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code> 层（ <code class="docutils literal notranslate"><span class="pre">prepshot.backends</span></code> ），用于接入 NVIDIA cuOpt 等 GPU 求解器及外部 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> 插件。</p>
 </dd>
 <dt id="term-tech_registry">tech_registry<a class="headerlink" href="#term-tech_registry" title="Link to this term"></a></dt><dd><p>列出每种被建模技术的 CSV 文件,字段包含 <code class="docutils literal notranslate"><span class="pre">carrier</span></code>、<code class="docutils literal notranslate"><span class="pre">is_storage</span></code> 标志位、以及供人阅读的 <code class="docutils literal notranslate"><span class="pre">name</span></code>。是某算例中技术存在性的唯一权威。</p>
 </dd>
 <dt id="term-VRE">VRE<a class="headerlink" href="#term-VRE" title="Link to this term"></a></dt><dd><p>参见 <a class="reference internal" href="#term-variable-renewable-energy"><span class="xref std std-term">variable renewable energy</span></a>。</p>
 </dd>
-<dt id="term-WACC">WACC<a class="headerlink" href="#term-WACC" title="Link to this term"></a></dt><dd><p>Weighted-average cost of capital. The blended financing rate
-across a project's public-debt, private-debt, and equity tranches.
-Active when the finance module is enabled (<code class="docutils literal notranslate"><span class="pre">finance_*.csv</span></code> files
-present); sets the capital-recovery interest rate used to amortize
-new-tech capital outlays, while the zonal <a class="reference internal" href="#term-discount-factor"><span class="xref std std-term">discount factor</span></a>
-continues to discount annual payments to NPV.</p>
+<dt id="term-WACC">WACC<a class="headerlink" href="#term-WACC" title="Link to this term"></a></dt><dd><p>加权平均资本成本（Weighted-Average Cost of Capital），即项目公共债务、私人债务与股权三类融资渠道的加权融资利率。当启用金融模块（提供 <code class="docutils literal notranslate"><span class="pre">finance_*.csv</span></code> 文件）时生效，用于计算新增技术资本支出的资本回收系数（年化利率），而各年度现金流仍按区域 <a class="reference internal" href="#term-discount-factor"><span class="xref std std-term">discount factor</span></a> 折现为净现值。</p>
 </dd>
 <dt id="term-storage">储能 (storage)<a class="headerlink" href="#term-storage" title="Link to this term"></a></dt><dd><p>在某些时段吸收能量、在另一些时段释放能量的技术 (电池、抽水蓄能)。PREP-SHOT 在 <code class="docutils literal notranslate"><span class="pre">tech_registry.csv</span></code> 中以 <code class="docutils literal notranslate"><span class="pre">is_storage=True</span></code> 标识;模型按小时跟踪荷电状态并考虑充放电效率。</p>
 </dd>
@@ -997,14 +987,7 @@ continues to discount annual payments to NPV.</p>
 </dd>
 <dt id="term-dispatchable-technology">可调度技术 (dispatchable technology)<a class="headerlink" href="#term-dispatchable-technology" title="Link to this term"></a></dt><dd><p>在爬坡约束范围内可按需控制出力的发电机——煤电、燃气、燃油、生物质、带水库的水电等。与 <a class="reference internal" href="#term-variable-renewable-energy"><span class="xref std std-term">variable renewable energy</span></a> (VRE) 相对。</p>
 </dd>
-<dt id="term-reserve-margin">备用容量 (reserve margin)<a class="headerlink" href="#term-reserve-margin" title="Link to this term"></a></dt><dd><p>The fraction of peak demand by which installed capacity must
-exceed peak demand to absorb forecast errors and unplanned
-outages (a long-term <em>planning</em> adequacy metric). <em>Planning
-reserve margin is not currently modeled in PREP-SHOT;</em> legacy v1.4
-data carried a <code class="docutils literal notranslate"><span class="pre">reserve_margin</span></code> file that is no longer read.
-Short-term <em>operating reserves</em> (<code class="docutils literal notranslate"><span class="pre">regulation_up</span></code>,
-<code class="docutils literal notranslate"><span class="pre">regulation_down</span></code>, <code class="docutils literal notranslate"><span class="pre">spinning</span></code>, <code class="docutils literal notranslate"><span class="pre">non_spinning</span></code>) <strong>are</strong>
-modeled when <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>.</p>
+<dt id="term-reserve-margin">备用容量 (reserve margin)<a class="headerlink" href="#term-reserve-margin" title="Link to this term"></a></dt><dd><p>装机容量需超出峰值负荷的比例，用于应对负荷预测误差与非计划停运（长期 <em>规划</em> 充裕度指标）。 <em>PREP-SHOT 当前不建模规划备用裕度；</em> v1.4 遗留数据中的 <code class="docutils literal notranslate"><span class="pre">reserve_margin</span></code> 文件已不再读取。短期 <em>运行备用</em> （ <code class="docutils literal notranslate"><span class="pre">regulation_up</span></code> 、 <code class="docutils literal notranslate"><span class="pre">regulation_down</span></code> 、 <code class="docutils literal notranslate"><span class="pre">spinning</span></code> 、 <code class="docutils literal notranslate"><span class="pre">non_spinning</span></code> ）在 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时 <strong>已完整建模</strong> 。</p>
 </dd>
 <dt id="term-capacity-expansion">容量扩展规划 (capacity expansion)<a class="headerlink" href="#term-capacity-expansion" title="Link to this term"></a></dt><dd><p>在多年规划期内决定新建多少发电、储能和输电容量的优化问题,受需求、燃料、排放与预算约束。PREP-SHOT 求解的是多区域、多年的线性容量扩展问题。</p>
 </dd>
@@ -1036,18 +1019,11 @@ modeled when <code class="docutils literal notranslate"><span class="pre">reserv
 </dd>
 <dt id="term-demand">电力需求 (demand)<a class="headerlink" href="#term-demand" title="Link to this term"></a></dt><dd><p>每个区域必须满足的小时级电力负荷。输入文件 <code class="docutils literal notranslate"><span class="pre">demand.csv</span></code> 单位为 MW (瞬时功率);PREP-SHOT 内部乘以时间步长 <code class="docutils literal notranslate"><span class="pre">dt</span></code> 转换为每时段 MWh,与输出中的 <code class="docutils literal notranslate"><span class="pre">gen</span></code> 和 <code class="docutils literal notranslate"><span class="pre">charge</span></code> 单位一致。</p>
 </dd>
-<dt id="term-carbon-offset">碳抵消 (carbon offset)<a class="headerlink" href="#term-carbon-offset" title="Link to this term"></a></dt><dd><p>通过购买信用额度来抵消排放,使发电方可以付费超越显式的排放上限。PREP-SHOT 同时建模抵消价格 (每吨) 和年度采购量上限 (按区域、按年度)。</p>
+<dt id="term-carbon-offset">碳抵消 (carbon offset)<a class="headerlink" href="#term-carbon-offset" title="Link to this term"></a></dt><dd><p>通过购买碳抵消信用额度来冲抵排放，使系统可付费超出显式碳排放上限。PREP-SHOT 同时建模抵消价格（美元/吨）与抵消上限（按区域、按年度，以该区域总排放量的比例表示）。</p>
 </dd>
 <dt id="term-carbon-cap">碳排放上限 (carbon cap)<a class="headerlink" href="#term-carbon-cap" title="Link to this term"></a></dt><dd><p>整个系统二氧化碳排放的上限,通常随时间递减。PREP-SHOT 支持在 <code class="docutils literal notranslate"><span class="pre">policy_carbon_emission_limit.csv</span></code> 中按区域设定上限:每行的 <code class="docutils literal notranslate"><span class="pre">zones</span></code> 字段以逗号分隔,定义该上限覆盖的地理范围。</p>
 </dd>
-<dt id="term-linear-programming">线性规划 (linear programming)<a class="headerlink" href="#term-linear-programming" title="Link to this term"></a></dt><dd><p>An optimization problem with a linear objective and linear
-constraints. PREP-SHOT's default capacity-expansion and dispatch
-formulation is an LP (no integer or quadratic terms), which keeps
-solve times tractable for multi-year, multi-zone models. When
-clustered unit commitment is enabled (<code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code>
-with <code class="docutils literal notranslate"><span class="pre">uc_relaxation=&quot;integer&quot;</span></code>), PREP-SHOT switches to a
-mixed-integer linear program (MILP) with integer commitment,
-startup, and no-load costs.</p>
+<dt id="term-linear-programming">线性规划 (linear programming)<a class="headerlink" href="#term-linear-programming" title="Link to this term"></a></dt><dd><p>目标函数和约束均为线性的优化问题。PREP-SHOT 默认的容量扩展与调度模型为 LP（不含整数或二次项），确保多年、多区域模型的求解时间可控。当开启聚类机组组合（ <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code> 且 <code class="docutils literal notranslate"><span class="pre">uc_relaxation=&quot;integer&quot;</span></code> ）时，模型切换为含整数启停状态、启动成本与空载成本的混合整数线性规划（MILP）。</p>
 </dd>
 <dt id="term-carrier">能源载体 (carrier)<a class="headerlink" href="#term-carrier" title="Link to this term"></a></dt><dd><p>标识技术能源载体 (燃料类型) 的自由格式字符串。PREP-SHOT 沿用 PyPSA 的约定;示例包括 <code class="docutils literal notranslate"><span class="pre">coal</span></code>, <code class="docutils literal notranslate"><span class="pre">gas</span></code>, <code class="docutils literal notranslate"><span class="pre">hydro</span></code>, <code class="docutils literal notranslate"><span class="pre">solar</span></code>, <code class="docutils literal notranslate"><span class="pre">wind</span></code>, <code class="docutils literal notranslate"><span class="pre">biomass</span></code>。<code class="docutils literal notranslate"><span class="pre">hydro</span></code> 载体是特殊处理的,模型会自动施加水库约束。在 <code class="docutils literal notranslate"><span class="pre">tech_registry.csv</span></code> 中定义。</p>
 </dd>
@@ -1055,13 +1031,7 @@ startup, and no-load costs.</p>
 </dd>
 <dt id="term-dispatch">调度 (dispatch)<a class="headerlink" href="#term-dispatch" title="Link to this term"></a></dt><dd><p>在装机容量给定的前提下,以最小成本满足电力需求的小时级发电机与储能运行决策。PREP-SHOT 联合优化投资 (容量扩展) 与调度。</p>
 </dd>
-<dt id="term-transmission-expansion">输电扩展 (transmission expansion)<a class="headerlink" href="#term-transmission-expansion" title="Link to this term"></a></dt><dd><p>Building new transmission capacity between zones, with bounds
-controlled by <code class="docutils literal notranslate"><span class="pre">transmission_candidates.csv</span></code>. By default
-PREP-SHOT uses a transport (&quot;pipe&quot;) representation; when
-<code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow=true</span></code>, it enforces linearised DC
-optimal power flow (Kirchhoff phase-angle / susceptance
-constraints) and optional preventive N-1 security constraints
-(<code class="docutils literal notranslate"><span class="pre">is_n1_secure=true</span></code>).</p>
+<dt id="term-transmission-expansion">输电扩展 (transmission expansion)<a class="headerlink" href="#term-transmission-expansion" title="Link to this term"></a></dt><dd><p>在区域之间新建输电容量，其上下界由 <code class="docutils literal notranslate"><span class="pre">transmission_candidates.csv</span></code> 控制。默认采用管流（transport/&quot;pipe&quot;）模型；当 <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow=true</span></code> 时，启用线性化直流最优潮流（基尔霍夫相角与电纳约束）及可选的 N-1 预防性安全约束（ <code class="docutils literal notranslate"><span class="pre">is_n1_secure=true</span></code> ）。</p>
 </dd>
 <dt id="term-long-format-CSV">长格式 CSV (long-format CSV)<a class="headerlink" href="#term-long-format-CSV" title="Link to this term"></a></dt><dd><p>自 v1.5 起 PREP-SHOT 输入采用的 &quot;整洁数据&quot; CSV 约定:一行一个观测,维度列在前、值列在后。替代了 v1.4 时代的宽格式 Excel 布局。</p>
 </dd>
@@ -1070,31 +1040,13 @@ constraints) and optional preventive N-1 security constraints
 </dl>
 </section>
 <section id="further-reading">
-<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading"></a></h2>
-<p>Excellent free primers from NREL and DOE, useful as orientation if
-the terminology above is new. Read in order: model families first,
-then how to read model output, then real-grid grounding.</p>
+<h2>延伸阅读<a class="headerlink" href="#further-reading" title="Link to this heading"></a></h2>
+<p>以下来自 NREL 和美国能源部（DOE）的免费入门读物非常有助于理解上述术语。建议按顺序阅读：先了解模型谱系，再学习如何解读模型输出，最后对照真实电网运行。</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://www.energy.gov/sites/prod/files/2016/02/f30/EPSA_Power_Sector_Modeling_FINAL_021816_0.pdf">Power Sector Modeling 101</a>
-(US DOE EPSA, 2016) -- conceptual tour of the model families
-PREP-SHOT belongs to: capacity expansion vs production cost vs
-unit commitment, what each is for, where their assumptions break.</p></li>
-<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy24osti/87105.pdf">Beginner's Guide to Understanding Power System Model Results for
-Long-Term Resource Plans</a>
-(NREL, 2023) -- companion to PREP-SHOT's output: how to read a
-capacity-expansion result, what the buildouts and dispatch curves
-mean, common pitfalls when interpreting them.</p></li>
-<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy24osti/88337.pdf">Advanced Guide to Understanding Power System Model Results for
-Long-Term Resource Plans</a>
-(NREL, 2024) -- deeper sequel: reliability metrics, reserve
-margin reasoning, transmission congestion interpretation, and
-what differing capacity-expansion studies typically disagree
-about.</p></li>
-<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy25osti/91864.pdf">Electric Grid and Markets 101</a>
-(NREL, 2024) -- how the bulk power system actually works:
-generation, transmission, ISOs/RTOs, day-ahead vs real-time
-markets, ancillary services. Real-world grounding for the
-modeled abstractions.</p></li>
+<li><p><a class="reference external" href="https://www.energy.gov/sites/prod/files/2016/02/f30/EPSA_Power_Sector_Modeling_FINAL_021816_0.pdf">Power Sector Modeling 101</a> （US DOE EPSA, 2016）——系统梳理 PREP-SHOT 所属的模型类别：容量扩展、生产成本模型与机组组合各自的定位及假设局限。</p></li>
+<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy24osti/87105.pdf">Beginner's Guide to Understanding Power System Model Results for Long-Term Resource Plans</a> （NREL, 2023）——解读 PREP-SHOT 输出结果的实用指南：装机扩展方案、调度曲线含义及常见解读误区。</p></li>
+<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy24osti/88337.pdf">Advanced Guide to Understanding Power System Model Results for Long-Term Resource Plans</a> （NREL, 2024）——进阶续篇：可靠性指标、备用裕度逻辑、输电阻塞解读以及不同容量扩展研究间常见分歧。</p></li>
+<li><p><a class="reference external" href="https://docs.nrel.gov/docs/fy25osti/91864.pdf">Electric Grid and Markets 101</a> （NREL, 2024）——真实大电网与电力市场的运作方式：发电、输电、ISO/RTO、日前与实时市场、辅助服务，帮助理解模型抽象的物理背景。</p></li>
 </ul>
 </section>
 </section>

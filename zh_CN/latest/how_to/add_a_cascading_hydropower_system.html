@@ -11,7 +11,7 @@
 <meta property="og:description" content="目标。 在算例中引入一个多站点的梯级水电系统 (如新的流域),包含按电站建立的水库物理过程和站间水流延迟路由。 这是 &quot;新增技术&quot; 中最重的秘籍,因为在 PREP-SHOT 中每个水电站都是一等技术 (而非聚合在一起)。每个电站在 tech_registry.csv 中占一行,并在约 10 个水库相关文件中各占一行。完整示例可参阅随仓库提供的湄公河下游算例 ( examp..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_how_to_add_a_cascading_hydropower_system_7378783b.png" />
+<meta property="og:image" content="_images/social_previews/summary_how_to_add_a_cascading_hydropower_system_ac9876ff.png" />
 <meta property="og:image:alt" content="目标。 在算例中引入一个多站点的梯级水电系统 (如新的流域),包含按电站建立的水库物理过程和站间水流延迟路由。 这是 &quot;新增技术&quot; 中最重的秘籍,因为在 PREP-SHOT 中每个水电站都是一等技术 (而非聚合在一起)。每个电站在 tech_registry.csv 中占一行,并在约 10 个水库相关文件中各占一行。完整示例可参阅随仓库提供的湄公河下游算例 ( examp..." />
 <meta name="description" content="目标。 在算例中引入一个多站点的梯级水电系统 (如新的流域),包含按电站建立的水库物理过程和站间水流延迟路由。 这是 &quot;新增技术&quot; 中最重的秘籍,因为在 PREP-SHOT 中每个水电站都是一等技术 (而非聚合在一起)。每个电站在 tech_registry.csv 中占一行,并在约 10 个水库相关文件中各占一行。完整示例可参阅随仓库提供的湄公河下游算例 ( examp..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">如何做(How-To)</a><ul class="current">
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../References.html">References</a></li>
@@ -991,10 +991,8 @@ Middle_Dam,Lower_Dam,4
 <p>延迟单位为小时。无下游条目的电站为末端 (水流离开建模系统)。</p>
 <p><strong>7. 分段函数。</strong> 还有两个文件用长格式按电站描述非线性水电物理:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">reservoir_forebay_level_volume_function.csv</span></code> -- forebay
-elevation as a function of reservoir volume.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">reservoir_tailrace_level_discharge_function.csv</span></code> -- tailrace
-elevation as a function of total discharge.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reservoir_forebay_level_volume_function.csv</span></code> —— 库容-坝前水位函数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reservoir_tailrace_level_discharge_function.csv</span></code> —— 总出库流量-尾水位函数。</p></li>
 </ul>
 <p>PREP-SHOT 在水头迭代循环中将其线性化。</p>
 <p><strong>8. 已有装机 (可选)。</strong> 若梯级中部分电站已建成:</p>

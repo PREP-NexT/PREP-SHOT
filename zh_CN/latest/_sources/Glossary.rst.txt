@@ -39,7 +39,8 @@ Terminology
       A credit purchased to compensate for emissions, allowing
       generators to exceed an explicit emission cap by paying for
       offsets. PREP-SHOT models offset price (per tonne) and an
-      offset purchase limit (per zone, per year).
+      offset limit (per zone, per year, as a fraction of gross zonal
+      emissions).
 
    carrier
       A free-form string identifying the energy carrier (fuel type)

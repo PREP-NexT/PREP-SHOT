@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -944,43 +944,32 @@
 
 <span class="sd">.. note::</span>
 
-<span class="sd">   **v1.14.1 status (alpha).** The rolling driver is wired end-to-end</span>
-<span class="sd">   with single-window solves working cleanly. Multi-window rolling</span>
-<span class="sd">   has TWO known limitations:</span>
+<span class="sd">   **Multi-window rolling state.** Cross-window carry-over is implemented</span>
+<span class="sd">   for storage state-of-charge (with optional soft</span>
+<span class="sd">   ``terminal_storage_penalty``), hydro reservoir levels, cascading hydro</span>
+<span class="sd">   upstream release lookback (``prior_outflow`` over ``max_delay`` hours),</span>
+<span class="sd">   thermal generation ramps (``prior_gen``), and clustered unit-commitment</span>
+<span class="sd">   online/uptime/downtime states.</span>
 
-<span class="sd">   1. **Cascading hydro cross-window state**: at the start of any</span>
-<span class="sd">      non-first window, downstream stations see only their natural</span>
-<span class="sd">      (incremental) inflow because the upstream's outflow during the</span>
-<span class="sd">      lookback period (``hour[0] - delay .. hour[0]``) is in the</span>
-<span class="sd">      previous window's solve and is not yet carried forward. When</span>
-<span class="sd">      the downstream's ``min_outflow`` exceeds its natural inflow,</span>
-<span class="sd">      water balance can drain storage below ``storage_min`` -&gt; the</span>
-<span class="sd">      sub-problem is infeasible. v1.15+ will add cross-window cascade</span>
-<span class="sd">      state (carry the upstream's last ``max_delay`` outflow values</span>
-<span class="sd">      into the next window's ``inflow_rule`` lookup).</span>
-<span class="sd">   2. **Carbon cap rescaling**: the cap from ``policy_carbon_emission_</span>
-<span class="sd">      limit.csv`` is annual (full-year tonneCO2) but each window</span>
-<span class="sd">      only covers a fraction of the year. The naive filter applies</span>
-<span class="sd">      the full annual cap to a 48-hour window -- not binding for our</span>
-<span class="sd">      small examples but wrong on principle. Will rescale by</span>
-<span class="sd">      ``window_hours / hours_in_year`` in v1.15.</span>
-
-<span class="sd">   For now, recommend ``--horizon == --step == period_length``</span>
-<span class="sd">   (single-window PCM = fixed-capacity dispatch validation).</span>
-<span class="sd">   Multi-window rolling works on scenarios *without* binding</span>
-<span class="sd">   min-outflow constraints on cascaded hydro.</span>
+<span class="sd">   **Known limitation -- annual carbon caps in multi-window rolling:**</span>
+<span class="sd">   ``policy_carbon_emission_limit.csv`` is filtered by year and applied</span>
+<span class="sd">   as-is to each rolling window rather than rescaled by</span>
+<span class="sd">   ``window_hours / hours_in_year``. For multi-window PCM runs with</span>
+<span class="sd">   binding annual carbon caps, rely on a carbon price</span>
+<span class="sd">   (``policy_carbon_tax.csv``) or run a single full-period window.</span>
 
 <span class="sd">Why rolling horizon?</span>
 <span class="sd">====================</span>
 
 <span class="sd">Solving dispatch on the full 8760-hour annual MILP/LP at once is</span>
 <span class="sd">intractable for realistic networks. Rolling horizon decomposes the</span>
-<span class="sd">problem into a sequence of short, overlapping subproblems:</span>
+<span class="sd">problem into a sequence of short, overlapping subproblems::</span>
 
 <span class="sd">  while t &lt; 8760:</span>
 <span class="sd">      build LP for hours [t, t + horizon)</span>
-<span class="sd">      pin initial state (storage SOC, hydro reservoir level) from the</span>
-<span class="sd">        previous window's terminal solution</span>
+<span class="sd">      pin initial state (storage SOC, hydro reservoir level,</span>
+<span class="sd">        cascade lookback, thermal ramp/UC state) from the previous</span>
+<span class="sd">        window's terminal solution</span>
 <span class="sd">      solve</span>
 <span class="sd">      persist dispatch decisions for [t, t + step)</span>
 <span class="sd">      advance t by step</span>

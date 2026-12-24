@@ -14,7 +14,7 @@ if (themeFlyoutDisplay === "attached") {
 
     const languagesHTML = `
       <dl>
-        <dt>Languages</dt>
+        <dt>语言</dt>
         ${languages
           .map(
             (translation) => `
@@ -93,12 +93,12 @@ if (themeFlyoutDisplay === "attached") {
             ${renderVersions(config)}
             ${renderDownloads(config)}
             <dl>
-              <dt>托管于 Read the Docs</dt>
+              <dt>在 Read the Docs 上</dt>
               <dd>
                 <a href="${config.projects.current.urls.home}">项目主页</a>
               </dd>
               <dd>
-                <a href="${config.projects.current.urls.builds}">构建</a>
+                <a href="${config.projects.current.urls.builds}">构建记录</a>
               </dd>
               <dd>
                 <a href="${config.projects.current.urls.downloads}">下载</a>

@@ -11,7 +11,7 @@
 <meta property="og:description" content="Production-cost-model (PCM) mode with rolling horizon. Companion mode to the default capacity-expansion (CEM) flow in run.py. PCM takes a fixed fleet (from a prior CEM solve, or a user-supplied cap..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_api_prepshot.pcm_b7229f5e.png" />
+<meta property="og:image" content="_images/social_previews/summary_api_prepshot.pcm_26af9e4d.png" />
 <meta property="og:image:alt" content="Production-cost-model (PCM) mode with rolling horizon. Companion mode to the default capacity-expansion (CEM) flow in run.py. PCM takes a fixed fleet (from a prior CEM solve, or a user-supplied cap..." />
 <meta name="description" content="Production-cost-model (PCM) mode with rolling horizon. Companion mode to the default capacity-expansion (CEM) flow in run.py. PCM takes a fixed fleet (from a prior CEM solve, or a user-supplied cap..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -955,50 +955,34 @@ year, hour-by-hour, in overlapping windows -- the same machinery that
 PowNet and PyPSA's <code class="docutils literal notranslate"><span class="pre">optimize_with_rolling_horizon</span></code> use.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>v1.14.1 status (alpha).</strong> The rolling driver is wired end-to-end
-with single-window solves working cleanly. Multi-window rolling
-has TWO known limitations:</p>
-<ol class="arabic simple">
-<li><p><strong>Cascading hydro cross-window state</strong>: at the start of any
-non-first window, downstream stations see only their natural
-(incremental) inflow because the upstream's outflow during the
-lookback period (<code class="docutils literal notranslate"><span class="pre">hour[0]</span> <span class="pre">-</span> <span class="pre">delay</span> <span class="pre">..</span> <span class="pre">hour[0]</span></code>) is in the
-previous window's solve and is not yet carried forward. When
-the downstream's <code class="docutils literal notranslate"><span class="pre">min_outflow</span></code> exceeds its natural inflow,
-water balance can drain storage below <code class="docutils literal notranslate"><span class="pre">storage_min</span></code> -&gt; the
-sub-problem is infeasible. v1.15+ will add cross-window cascade
-state (carry the upstream's last <code class="docutils literal notranslate"><span class="pre">max_delay</span></code> outflow values
-into the next window's <code class="docutils literal notranslate"><span class="pre">inflow_rule</span></code> lookup).</p></li>
-<li><p><strong>Carbon cap rescaling</strong>: the cap from <code class="docutils literal notranslate"><span class="pre">policy_carbon_emission_</span>
-<span class="pre">limit.csv</span></code> is annual (full-year tonneCO2) but each window
-only covers a fraction of the year. The naive filter applies
-the full annual cap to a 48-hour window -- not binding for our
-small examples but wrong on principle. Will rescale by
-<code class="docutils literal notranslate"><span class="pre">window_hours</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code> in v1.15.</p></li>
-</ol>
-<p>For now, recommend <code class="docutils literal notranslate"><span class="pre">--horizon</span> <span class="pre">==</span> <span class="pre">--step</span> <span class="pre">==</span> <span class="pre">period_length</span></code>
-(single-window PCM = fixed-capacity dispatch validation).
-Multi-window rolling works on scenarios <em>without</em> binding
-min-outflow constraints on cascaded hydro.</p>
+<p><strong>Multi-window rolling state.</strong> Cross-window carry-over is implemented
+for storage state-of-charge (with optional soft
+<code class="docutils literal notranslate"><span class="pre">terminal_storage_penalty</span></code>), hydro reservoir levels, cascading hydro
+upstream release lookback (<code class="docutils literal notranslate"><span class="pre">prior_outflow</span></code> over <code class="docutils literal notranslate"><span class="pre">max_delay</span></code> hours),
+thermal generation ramps (<code class="docutils literal notranslate"><span class="pre">prior_gen</span></code>), and clustered unit-commitment
+online/uptime/downtime states.</p>
+<p><strong>Known limitation -- annual carbon caps in multi-window rolling:</strong>
+<code class="docutils literal notranslate"><span class="pre">policy_carbon_emission_limit.csv</span></code> is filtered by year and applied
+as-is to each rolling window rather than rescaled by
+<code class="docutils literal notranslate"><span class="pre">window_hours</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code>. For multi-window PCM runs with
+binding annual carbon caps, rely on a carbon price
+(<code class="docutils literal notranslate"><span class="pre">policy_carbon_tax.csv</span></code>) or run a single full-period window.</p>
 </div>
 <section id="why-rolling-horizon">
 <h2>Why rolling horizon?<a class="headerlink" href="#why-rolling-horizon" title="Link to this heading"></a></h2>
 <p>Solving dispatch on the full 8760-hour annual MILP/LP at once is
 intractable for realistic networks. Rolling horizon decomposes the
 problem into a sequence of short, overlapping subproblems:</p>
-<blockquote>
-<div><dl>
-<dt>while t &lt; 8760:</dt><dd><p>build LP for hours [t, t + horizon)
-pin initial state (storage SOC, hydro reservoir level) from the</p>
-<blockquote>
-<div><p>previous window's terminal solution</p>
-</div></blockquote>
-<p>solve
-persist dispatch decisions for [t, t + step)
-advance t by step</p>
-</dd>
-</dl>
-</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="mi">8760</span><span class="p">:</span>
+    <span class="n">build</span> <span class="n">LP</span> <span class="k">for</span> <span class="n">hours</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span> <span class="o">+</span> <span class="n">horizon</span><span class="p">)</span>
+    <span class="n">pin</span> <span class="n">initial</span> <span class="n">state</span> <span class="p">(</span><span class="n">storage</span> <span class="n">SOC</span><span class="p">,</span> <span class="n">hydro</span> <span class="n">reservoir</span> <span class="n">level</span><span class="p">,</span>
+      <span class="n">cascade</span> <span class="n">lookback</span><span class="p">,</span> <span class="n">thermal</span> <span class="n">ramp</span><span class="o">/</span><span class="n">UC</span> <span class="n">state</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">previous</span>
+      <span class="n">window</span><span class="s1">'s terminal solution</span>
+    <span class="n">solve</span>
+    <span class="n">persist</span> <span class="n">dispatch</span> <span class="n">decisions</span> <span class="k">for</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span> <span class="o">+</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">advance</span> <span class="n">t</span> <span class="n">by</span> <span class="n">step</span>
+</pre></div>
+</div>
 <p>Each window's lookahead (<code class="docutils literal notranslate"><span class="pre">horizon</span> <span class="pre">-</span> <span class="pre">step</span></code>) absorbs the end-of-window
 distortion. PowNet uses <code class="docutils literal notranslate"><span class="pre">horizon</span> <span class="pre">=</span> <span class="pre">48</span> <span class="pre">h,</span> <span class="pre">step</span> <span class="pre">=</span> <span class="pre">24</span> <span class="pre">h</span></code>; we default to
 the same.</p>

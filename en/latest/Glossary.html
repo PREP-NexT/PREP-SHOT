@@ -11,7 +11,7 @@
 <meta property="og:description" content="A reference for the energy-modeling, hydropower, and optimization terminology used throughout PREP-SHOT. Terminology: capacity expansion, The optimization problem of deciding what new generation, s..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Glossary_af48d7bb.png" />
+<meta property="og:image" content="_images/social_previews/summary_Glossary_2c705cfe.png" />
 <meta property="og:image:alt" content="A reference for the energy-modeling, hydropower, and optimization terminology used throughout PREP-SHOT. Terminology: capacity expansion, The optimization problem of deciding what new generation, s..." />
 <meta name="description" content="A reference for the energy-modeling, hydropower, and optimization terminology used throughout PREP-SHOT. Terminology: capacity expansion, The optimization problem of deciding what new generation, s..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -974,7 +974,8 @@ jurisdiction.</p>
 <dt id="term-carbon-offset">carbon offset<a class="headerlink" href="#term-carbon-offset" title="Link to this term"></a></dt><dd><p>A credit purchased to compensate for emissions, allowing
 generators to exceed an explicit emission cap by paying for
 offsets. PREP-SHOT models offset price (per tonne) and an
-offset purchase limit (per zone, per year).</p>
+offset limit (per zone, per year, as a fraction of gross zonal
+emissions).</p>
 </dd>
 <dt id="term-carrier">carrier<a class="headerlink" href="#term-carrier" title="Link to this term"></a></dt><dd><p>A free-form string identifying the energy carrier (fuel type)
 of a technology. PREP-SHOT borrows this convention from PyPSA;

@@ -11,7 +11,7 @@
 <meta property="og:description" content="目标。 量化基线与反事实情景之间的差异——总成本、装机结构、按载体的发电量、LMP。 结果 NetCDF 让并排比较变得简单:每个文件都是一个 xarray.Dataset,变量名一致,因此可以直接做减法和 groupby 。 准备: 使用后缀参数运行两个情景 (参见 收紧碳排放上限): 做法: 绘制装机重组: 常见陷阱: 维度不一致。 如果两个情景的 hour 或 month 设置不同,`..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_how_to_compare_two_scenarios_05e25ae5.png" />
+<meta property="og:image" content="_images/social_previews/summary_how_to_compare_two_scenarios_c3ab46f5.png" />
 <meta property="og:image:alt" content="目标。 量化基线与反事实情景之间的差异——总成本、装机结构、按载体的发电量、LMP。 结果 NetCDF 让并排比较变得简单:每个文件都是一个 xarray.Dataset,变量名一致,因此可以直接做减法和 groupby 。 准备: 使用后缀参数运行两个情景 (参见 收紧碳排放上限): 做法: 绘制装机重组: 常见陷阱: 维度不一致。 如果两个情景的 hour 或 month 设置不同,`..." />
 <meta name="description" content="目标。 量化基线与反事实情景之间的差异——总成本、装机结构、按载体的发电量、LMP。 结果 NetCDF 让并排比较变得简单:每个文件都是一个 xarray.Dataset,变量名一致,因此可以直接做减法和 groupby 。 准备: 使用后缀参数运行两个情景 (参见 收紧碳排放上限): 做法: 绘制装机重组: 常见陷阱: 维度不一致。 如果两个情景的 hour 或 month 设置不同,`..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">如何做(How-To)</a><ul class="current">
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="../Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../References.html">References</a></li>
@@ -1019,17 +1019,10 @@ python<span class="w"> </span>-m<span class="w"> </span>prepshot<span class="w">
 <h2>常见陷阱<a class="headerlink" href="#common-pitfalls" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>维度不一致。</strong> 如果两个情景的 <code class="docutils literal notranslate"><span class="pre">hour</span></code> 或 <code class="docutils literal notranslate"><span class="pre">month</span></code> 设置不同,``ds_a - ds_b`` 会因广播错误而失败。比较时请保持配置一致。</p></li>
-<li><p><strong>NPV-discounted vs nominal.</strong> <code class="docutils literal notranslate"><span class="pre">ds.cost</span></code> is NPV; <code class="docutils literal notranslate"><span class="pre">ds.gen</span></code>
-is in MWh per timestep. To convert <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> to
-undiscounted real-year prices, multiply by <code class="docutils literal notranslate"><span class="pre">weight</span></code> and divide by
-<code class="docutils literal notranslate"><span class="pre">var_factor[year,</span> <span class="pre">zone]</span></code> (see <a class="reference internal" href="inspect_lmps.html"><span class="doc">查看节点边际电价 (LMP)</span></a>).</p></li>
-<li><p><strong>One-hot scenarios.</strong> For more than two variants, lift the
-pattern into a dict comprehension over a list of suffixes:
-<code class="docutils literal notranslate"><span class="pre">{s:</span> <span class="pre">xr.open_dataset(f&quot;output/baseline_carbon_emission_limit_{s}.nc&quot;)</span> <span class="pre">for</span> <span class="pre">s</span> <span class="pre">in</span> <span class="pre">suffixes}</span></code>.</p></li>
+<li><p><strong>净现值 vs 名义值。</strong> <code class="docutils literal notranslate"><span class="pre">ds.cost</span></code> 为折现后的净现值； <code class="docutils literal notranslate"><span class="pre">ds.gen</span></code> 单位为每时段 MWh。如需将 <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> 还原为未折现的实际年度电价，请先乘以 <code class="docutils literal notranslate"><span class="pre">weight</span></code> 再除以 <code class="docutils literal notranslate"><span class="pre">var_factor[year,</span> <span class="pre">zone]</span></code> （详见 <a class="reference internal" href="inspect_lmps.html"><span class="doc">查看节点边际电价 (LMP)</span></a> ）。</p></li>
+<li><p><strong>多情景批量处理。</strong> 当对比方案超过两个时，可改写为针对后缀列表的字典推导式： <code class="docutils literal notranslate"><span class="pre">{s:</span> <span class="pre">xr.open_dataset(f&quot;output/baseline_carbon_emission_limit_{s}.nc&quot;)</span> <span class="pre">for</span> <span class="pre">s</span> <span class="pre">in</span> <span class="pre">suffixes}</span></code> 。</p></li>
 </ul>
-<p>For a worked end-to-end comparison see
-<a class="reference internal" href="../SoutheastAsia.html"><span class="doc">Southeast Asia (Lower Mekong, 5 zones, CEM)</span></a> (the SoutheastAsia
-notebook walks through this exact pattern in cells 18-20).</p>
+<p>完整的端到端情景对比示例参见 <a class="reference internal" href="../SoutheastAsia.html"><span class="doc">Southeast Asia (Lower Mekong, 5 zones, CEM)</span></a> （SoutheastAsia 笔记本第 18–20 个单元格演示了这一完整流程）。</p>
 </section>
 </section>
 

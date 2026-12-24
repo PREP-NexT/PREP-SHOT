@@ -11,7 +11,7 @@
 <meta property="og:description" content="This page covers PREP-SHOT setup and library use. For a hands-on first solve, see Quickstart (30 minutes). Step 1: Download: Clone the repository: Or download a zip archive. Step 2: Install: PREP-S..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Installation_5a5ffb96.png" />
+<meta property="og:image" content="_images/social_previews/summary_Installation_781664d8.png" />
 <meta property="og:image:alt" content="This page covers PREP-SHOT setup and library use. For a hands-on first solve, see Quickstart (30 minutes). Step 1: Download: Clone the repository: Or download a zip archive. Step 2: Install: PREP-S..." />
 <meta name="description" content="This page covers PREP-SHOT setup and library use. For a hands-on first solve, see Quickstart (30 minutes). Step 1: Download: Clone the repository: Or download a zip archive. Step 2: Install: PREP-S..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -97,7 +97,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -1044,7 +1044,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <p>A PyPI release (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">prepshot</span></code>) is planned alongside the v2.0
 stability promise. To pin a specific version meanwhile, install
 directly from GitHub:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/PREP-NexT/PREP-SHOT@&lt;tag&gt;<span class="w">   </span><span class="c1"># e.g. v1.11.1 or main</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/PREP-NexT/PREP-SHOT@&lt;tag&gt;<span class="w">   </span><span class="c1"># e.g. v1.29.0 or main</span>
 </pre></div>
 </div>
 </section>
@@ -1053,8 +1053,13 @@ directly from GitHub:</p>
 <p>Each subdirectory of <code class="docutils literal notranslate"><span class="pre">examples/</span></code> is a self-contained scenario. Pick
 one and run from inside it; see <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a> for a hands-on
 walkthrough on the <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> dataset.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/three_zone<span class="w">   </span><span class="c1"># or southeast_asia, thailand, thailand_pcm, pjm5, ...</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Capacity expansion (CEM): three_zone, southeast_asia, thailand</span>
+<span class="nb">cd</span><span class="w"> </span>examples/three_zone
 python<span class="w"> </span>-m<span class="w"> </span>prepshot
+
+<span class="c1"># Rolling-horizon PCM: thailand_pcm, pjm5, rts79, rts96, cambodia, laos, pypsa_germany</span>
+<span class="nb">cd</span><span class="w"> </span>examples/pjm5
+python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class="w"> </span>.
 </pre></div>
 </div>
 <p>Ten scenarios ship with the repo:</p>

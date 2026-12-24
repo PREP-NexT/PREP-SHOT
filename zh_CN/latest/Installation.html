@@ -8,12 +8,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Installation.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
+<meta property="og:description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Installation_dcaa6d45.png" />
-<meta property="og:image:alt" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
-<meta name="description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT requires Python 3.10--3.12. A dedicated conda environment is recom..." />
+<meta property="og:image" content="_images/social_previews/summary_Installation_f9215532.png" />
+<meta property="og:image:alt" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
+<meta name="description" content="本页讲解 PREP-SHOT 的安装和作为 Python 库的使用方式。若想直接动手完成一次求解,请参阅 Quickstart (30 minutes) 。 第 1 步:下载: 克隆代码仓库: 或下载 zip 压缩包 。 第 2 步:安装: PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 conda 环境 ，以便隔离优化求解器依赖： pip install -e..." />
 <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>安装 &mdash; PREP-SHOT (latest) 简体中文文档</title>
@@ -98,7 +98,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -156,7 +156,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -263,8 +263,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="how_to/index.html">如何做(How-To)</a><ul>
@@ -613,9 +613,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
@@ -872,20 +872,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="References.html">References</a></li>
@@ -960,8 +960,7 @@
 </section>
 <section id="step-2-install">
 <h2>第 2 步:安装<a class="headerlink" href="#step-2-install" title="Link to this heading"></a></h2>
-<p>PREP-SHOT requires Python 3.10--3.12. A dedicated <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda environment</a>
-is recommended so the optimization-solver dependencies stay isolated:</p>
+<p>PREP-SHOT 需要 Python 3.10--3.12。建议使用单独的 <a class="reference external" href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">conda 环境</a> ，以便隔离优化求解器依赖：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>PREP-SHOT
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>prep-shot<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>prep-shot
@@ -1002,9 +1001,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mosek"</span><span class="p">}</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><p>Requires an NVIDIA GPU with CUDA. Install the matching cuOpt
-wheel from <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> (e.g.
-<code class="docutils literal notranslate"><span class="pre">cuopt-cu12</span></code>).</p>
+</div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><p>需要支持 CUDA 的 NVIDIA GPU。请从 <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> 安装对应的 wheel 包（例如 <code class="docutils literal notranslate"><span class="pre">cuopt-cu12</span></code> ）。</p>
 <p>在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"solver_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cuopt"</span><span class="p">,</span>
@@ -1014,18 +1011,13 @@ wheel from <a class="reference external" href="https://docs.nvidia.com/cuopt/">N
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Supported <code class="docutils literal notranslate"><span class="pre">method</span></code> values: <code class="docutils literal notranslate"><span class="pre">&quot;PDLP&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Barrier&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;DualSimplex&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;Concurrent&quot;</span></code> (plus MILP when integer
-unit commitment is enabled).</p>
-</div><div aria-labelledby="tab-0-0-5" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-5" name="0-5" role="tabpanel" tabindex="0"><p>External matrix-based solvers can register themselves via the
-<code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> Python entry-point group in their own
-<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<p>支持的 <code class="docutils literal notranslate"><span class="pre">method</span></code> 取值包括 <code class="docutils literal notranslate"><span class="pre">&quot;PDLP&quot;</span></code> 、 <code class="docutils literal notranslate"><span class="pre">&quot;Barrier&quot;</span></code> 、 <code class="docutils literal notranslate"><span class="pre">&quot;DualSimplex&quot;</span></code> 与 <code class="docutils literal notranslate"><span class="pre">&quot;Concurrent&quot;</span></code> （开启整数机组组合时亦支持 MILP）。</p>
+</div><div aria-labelledby="tab-0-0-5" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-5" name="0-5" role="tabpanel" tabindex="0"><p>外部矩阵求解器可通过自身 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> Python 入口点组完成自动注册：</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"prepshot.solvers"</span><span class="k">]</span>
 <span class="n">my_solver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_pkg:make_driver"</span>
 </pre></div>
 </div>
-<p>Once installed, set <code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">&quot;my_solver&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">config.json</span></code>
-and PREP-SHOT discovers it automatically.</p>
+<p>安装完成后，在 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中设置 <code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">&quot;my_solver&quot;</span></code> ，PREP-SHOT 即可自动发现并调用该求解器。</p>
 </div></div>
 <p>可选依赖组:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>highs-matrix<span class="o">]</span><span class="w">  </span><span class="c1"># highspy direct-CSR matrix driver</span>
@@ -1034,27 +1026,26 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </pre></div>
 </div>
 <p>我们计划随 v2.0 稳定性承诺一同发布 PyPI 版本 (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">prepshot</span></code>)。在此之前,如需锁定特定版本,可直接从 GitHub 安装:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/PREP-NexT/PREP-SHOT@&lt;tag&gt;<span class="w">   </span><span class="c1"># e.g. v1.11.1 or main</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/PREP-NexT/PREP-SHOT@&lt;tag&gt;<span class="w">   </span><span class="c1"># e.g. v1.29.0 or main</span>
 </pre></div>
 </div>
 </section>
 <section id="step-3-run-a-scenario">
 <h2>第 3 步:运行算例<a class="headerlink" href="#step-3-run-a-scenario" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">examples/</span></code> 下的每个子目录都是一个自包含的算例。任选其一,进入该目录运行;参见 <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a> 对 <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> 数据集的完整动手演练。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/three_zone<span class="w">   </span><span class="c1"># or southeast_asia, thailand, thailand_pcm, pjm5, ...</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Capacity expansion (CEM): three_zone, southeast_asia, thailand</span>
+<span class="nb">cd</span><span class="w"> </span>examples/three_zone
 python<span class="w"> </span>-m<span class="w"> </span>prepshot
+
+<span class="c1"># Rolling-horizon PCM: thailand_pcm, pjm5, rts79, rts96, cambodia, laos, pypsa_germany</span>
+<span class="nb">cd</span><span class="w"> </span>examples/pjm5
+python<span class="w"> </span>-m<span class="w"> </span>prepshot.pcm<span class="w"> </span>.
 </pre></div>
 </div>
-<p>Ten scenarios ship with the repo:</p>
+<p>仓库随附十个开箱即用的算例：</p>
 <ul class="simple">
-<li><p><strong>Case-study &amp; tutorial scenarios (4):</strong> <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> (synthetic
-3-zone, used by <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a>), <code class="docutils literal notranslate"><span class="pre">southeast_asia</span></code> (Lower Mekong,
-5 countries, 57 reservoirs), <code class="docutils literal notranslate"><span class="pre">thailand</span></code> (single-zone CEM with 13
-Mekong-basin reservoirs), and <code class="docutils literal notranslate"><span class="pre">thailand_pcm</span></code> (full-year 472-bus
-rolling-horizon PCM).</p></li>
-<li><p><strong>External validation benchmarks (6):</strong> <code class="docutils literal notranslate"><span class="pre">pjm5</span></code> (PJM 5-bus DC-OPF),
-<code class="docutils literal notranslate"><span class="pre">rts79</span></code> (IEEE RTS-79), <code class="docutils literal notranslate"><span class="pre">rts96</span></code> (IEEE RTS-96), <code class="docutils literal notranslate"><span class="pre">cambodia</span></code> and
-<code class="docutils literal notranslate"><span class="pre">laos</span></code> (PowNet ports), and <code class="docutils literal notranslate"><span class="pre">pypsa_germany</span></code> (PyPSA SciGRID-DE).</p></li>
+<li><p><strong>案例研究与教程算例（4 个）：</strong> <code class="docutils literal notranslate"><span class="pre">three_zone</span></code> （人工合成 3 区域算例，用于 <a class="reference internal" href="Quickstart.html"><span class="doc">Quickstart (30 minutes)</span></a> ）、 <code class="docutils literal notranslate"><span class="pre">southeast_asia</span></code> （湄公河下游 5 国、57 座水库）、 <code class="docutils literal notranslate"><span class="pre">thailand</span></code> （单区域 CEM，含 13 座湄公河流域水库）以及 <code class="docutils literal notranslate"><span class="pre">thailand_pcm</span></code> （全年 472 节点滚动时域 PCM）。</p></li>
+<li><p><strong>外部验证基准（6 个）：</strong> <code class="docutils literal notranslate"><span class="pre">pjm5</span></code> （PJM 5 节点直流最优潮流）、 <code class="docutils literal notranslate"><span class="pre">rts79</span></code> （IEEE RTS-79）、 <code class="docutils literal notranslate"><span class="pre">rts96</span></code> （IEEE RTS-96）、 <code class="docutils literal notranslate"><span class="pre">cambodia</span></code> 与 <code class="docutils literal notranslate"><span class="pre">laos</span></code> （PowNet 移植算例）以及 <code class="docutils literal notranslate"><span class="pre">pypsa_germany</span></code> （PyPSA SciGRID-DE）。</p></li>
 </ul>
 <p>如要运行自定义算例,可复制 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> 作为起始模板,然后编辑 <code class="docutils literal notranslate"><span class="pre">input/*.csv</span></code> 与 <code class="docutils literal notranslate"><span class="pre">config.json</span></code>。</p>
 </section>
@@ -1084,7 +1075,7 @@ rolling-horizon PCM).</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"objective:"</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Python API 在整个 v1.x 系列保持稳定,是依赖 PREP-SHOT 的下游代码推荐使用的接口。完整的稳定性政策参见 <a class="reference internal" href="Stability.html"><span class="doc">Stability policy</span></a>。</p>
+<p>Python API 在整个 v1.x 系列保持稳定,是依赖 PREP-SHOT 的下游代码推荐使用的接口。完整的稳定性政策参见 <a class="reference internal" href="Stability.html"><span class="doc">稳定性策略</span></a>。</p>
 </section>
 </section>
 

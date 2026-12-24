@@ -8,12 +8,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="Model_input_output.html" />
 <meta property="og:site_name" content="PREP-SHOT documentation" />
-<meta property="og:description" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
+<meta property="og:description" content="PREP-SHOT 从 CSV 文件夹读取输入数据，并将求解结果写入 NetCDF 文件（同时可选输出 Excel 工作簿）。位于算例目录（例如 examples/three_zone/ ）下的 params.json 将每个模型参数映射到对应的 CSV 文件名，声明该文件是否必需，并在可选文件缺失时提供默认值。 输入文件格式: 自 v1.5.0 起,所有输入采用 长格式 (&quot;整洁..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_Model_input_output_e239c10c.png" />
-<meta property="og:image:alt" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
-<meta name="description" content="PREP-SHOT loads its inputs from a folder of CSV files and writes its results to a NetCDF file (plus an Excel workbook). params.json(in the scenario directory, e.g. examples/three_zone/) maps each m..." />
+<meta property="og:image" content="_images/social_previews/summary_Model_input_output_1d623a5e.png" />
+<meta property="og:image:alt" content="PREP-SHOT 从 CSV 文件夹读取输入数据，并将求解结果写入 NetCDF 文件（同时可选输出 Excel 工作簿）。位于算例目录（例如 examples/three_zone/ ）下的 params.json 将每个模型参数映射到对应的 CSV 文件名，声明该文件是否必需，并在可选文件缺失时提供默认值。 输入文件格式: 自 v1.5.0 起,所有输入采用 长格式 (&quot;整洁..." />
+<meta name="description" content="PREP-SHOT 从 CSV 文件夹读取输入数据，并将求解结果写入 NetCDF 文件（同时可选输出 Excel 工作簿）。位于算例目录（例如 examples/three_zone/ ）下的 params.json 将每个模型参数映射到对应的 CSV 文件名，声明该文件是否必需，并在可选文件缺失时提供默认值。 输入文件格式: 自 v1.5.0 起,所有输入采用 长格式 (&quot;整洁..." />
 <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>模型输入与输出 &mdash; PREP-SHOT (latest) 简体中文文档</title>
@@ -96,7 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -154,7 +154,7 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Validation Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">验证基准算例</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="PJM5.html">PJM 5-bus benchmark</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="PJM5.html#1.-Data-source-and-references">1. Data source and references</a></li>
@@ -261,8 +261,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Glossary.html">术语表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">Terminology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">Further reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#terminology">术语表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Glossary.html#further-reading">延伸阅读</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="how_to/index.html">如何做(How-To)</a><ul>
@@ -611,9 +611,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Stability.html">Stability policy</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x -- research / evolving (current)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 -- stable (planned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Stability.html">稳定性策略</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v1-x-research-evolving-current">v1.x —— 研究 / 演进期（当前版本）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Stability.html#v2-0-stable-planned">v2.0 —— 稳定版（规划中）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Changelog.html">Changelog</a><ul>
@@ -870,20 +870,20 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">社区</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Forum.html">Discussion</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="Forum.html">社区讨论</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Forum.html#github-discussions">GitHub Discussions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">Private Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Forum.html#private-queries">私下联系</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Contribution.html">贡献指南</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#development-process">开发流程</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#building-documentation">构建文档</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Contribution.html#contributing-guidelines">贡献规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">Translating the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Contribution.html#translating-the-documentation">翻译文档</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Citations.html">Citation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">Publications by Topic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Citations.html">引用指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Citations.html#publications-by-topic">按研究主题分类的文献</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="References.html">References</a></li>
@@ -947,11 +947,7 @@
   
   <section id="model-inputs-outputs">
 <span id="model-input-output"></span><h1>模型输入与输出<a class="headerlink" href="#model-inputs-outputs" title="Link to this heading"></a></h1>
-<p>PREP-SHOT loads its inputs from a folder of CSV files and writes its
-results to a NetCDF file (plus an Excel workbook). <code class="docutils literal notranslate"><span class="pre">params.json</span></code> (in
-the scenario directory, e.g. <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code>) maps each model
-parameter to its CSV file name, declares whether the file is required,
-and supplies a default value when an optional file is absent.</p>
+<p>PREP-SHOT 从 CSV 文件夹读取输入数据，并将求解结果写入 NetCDF 文件（同时可选输出 Excel 工作簿）。位于算例目录（例如 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> ）下的 <code class="docutils literal notranslate"><span class="pre">params.json</span></code> 将每个模型参数映射到对应的 CSV 文件名，声明该文件是否必需，并在可选文件缺失时提供默认值。</p>
 <section id="input-file-format">
 <h2>输入文件格式<a class="headerlink" href="#input-file-format" title="Link to this heading"></a></h2>
 <p>自 v1.5.0 起,所有输入采用 <strong>长格式 (&quot;整洁&quot;) CSV</strong>——每个索引一列维度,加上末尾的单列 <code class="docutils literal notranslate"><span class="pre">value</span></code>。名为 <code class="docutils literal notranslate"><span class="pre">unit</span></code>、<code class="docutils literal notranslate"><span class="pre">name</span></code>、<code class="docutils literal notranslate"><span class="pre">commodity</span></code>、<code class="docutils literal notranslate"><span class="pre">comment</span></code>、<code class="docutils literal notranslate"><span class="pre">note</span></code>、<code class="docutils literal notranslate"><span class="pre">label</span></code> 或以 <code class="docutils literal notranslate"><span class="pre">_name</span></code> 结尾的列被视为文档注释,加载器会忽略它们。典型的二维文件形如:</p>
@@ -961,12 +957,7 @@ and supplies a default value when an optional file is absent.</p>
 <span class="n">BA2</span><span class="p">,</span><span class="mi">2020</span><span class="p">,</span><span class="n">USD</span><span class="o">/</span><span class="n">tonneCO2</span><span class="p">,</span><span class="mi">0</span>
 </pre></div>
 </div>
-<p>Table-format (&quot;Group 3&quot;) lookups (such as carbon emission limits,
-generation and transmission expansion candidates, piecewise reservoir
-functions, water delay matrix, technology registry, piecewise heat-rate
-curves, and N-1 transmission contingencies) remain wide tables loaded as
-DataFrames -- they have multiple value columns and the model code slices
-them by name.</p>
+<p>表格型（&quot;Group 3&quot;）查找表（如碳排放上限、电源与输电扩展候选、分段水库曲线、梯级水流延迟边表、技术注册表、分段热耗曲线以及 N-1 输电故障清单）包含多个结构化数据列，因此以 DataFrame 形式加载并按列名切片读取。</p>
 <p>当前输入文件的 schema 版本号写在 <code class="docutils literal notranslate"><span class="pre">params.json</span></code> 顶部,值为 <code class="docutils literal notranslate"><span class="pre">&quot;_schema_version&quot;:</span> <span class="pre">2</span></code>。从更早版本迁移的说明参见 <code class="docutils literal notranslate"><span class="pre">Stability.rst</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Changelog.rst</span></code>。</p>
 <p>文件名前缀按领域对输入分组:</p>
 <ul class="simple">
@@ -974,7 +965,7 @@ them by name.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">economic_</span></code> —— 折现因子</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">finance_</span></code> —— (可选) WACC 与公共债务核算</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">policy_</span></code> —— 碳排放上限、碳税、碳抵消</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">reserve_</span></code> -- operating-reserve requirements</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reserve_</span></code> —— 运行备用需求</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reservoir_</span></code> —— 按站点的水库参数</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_</span></code> —— 储能技术参数</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tech_</span></code> —— 技术注册表、成本、容量、运行曲线</p></li>
@@ -1043,12 +1034,11 @@ them by name.</p>
 <td><p>tech_fuel_price</p></td>
 </tr>
 <tr class="row-odd"><td><p>技术排放系数 [tCO2/MWh]</p></td>
-<td><p>按技术、年份和区域的排放系数。</p></td>
+<td><p>按技术与年份划分的碳排放因子。</p></td>
 <td><p>tech_emission_factor</p></td>
 </tr>
-<tr class="row-even"><td><p>tech ramp up / ramp down [fraction of capacity per hour]</p></td>
-<td><p>Hourly ramp limits per tech: the largest change in power output
-over one hour, as a fraction of installed capacity.</p></td>
+<tr class="row-even"><td><p>技术爬坡 / 减荷速率 [每小时占装机容量的比例]</p></td>
+<td><p>各技术的逐时爬坡限制：一小时内允许的最大出力变化量占已装机容量的比例。</p></td>
 <td><p>tech_ramp_up,
 tech_ramp_down</p></td>
 </tr>
@@ -1074,7 +1064,7 @@ storage_discharge_efficiency</p></td>
 <td><p>transmission_candidates</p></td>
 </tr>
 <tr class="row-even"><td><p>输电距离 [km]</p></td>
-<td><p>Inter-zone distance (drives investment and fixed O&amp;M cost).</p></td>
+<td><p>区域间距离（用于计算输电投资成本与固定运维成本）。</p></td>
 <td><p>transmission_distance</p></td>
 </tr>
 <tr class="row-odd"><td><p>输电效率 [比例]</p></td>
@@ -1085,16 +1075,13 @@ storage_discharge_efficiency</p></td>
 <td><p>按线路的投资成本 (再乘以距离)。</p></td>
 <td><p>transmission_investment_cost</p></td>
 </tr>
-<tr class="row-odd"><td><p>transmission fixed OM cost [dollar/MW/km/yr] / variable OM cost
-[dollar/MWh]</p></td>
-<td><p>Per-line fixed O&amp;M cost (multiplied by distance) and variable
-O&amp;M cost (charged on the flow in each direction).</p></td>
+<tr class="row-odd"><td><p>输电固定运维成本 [美元/MW/km/年] / 可变运维成本 [美元/MWh]</p></td>
+<td><p>按线路的固定运维成本（按距离相乘）与可变运维成本（按双向传输电量分别计费）。</p></td>
 <td><p>transmission_fixed_OM_cost,
 transmission_variable_OM_cost</p></td>
 </tr>
 <tr class="row-even"><td><p>输电寿命 [年]</p></td>
-<td><p>Per-line lifetime; controls retirements of both existing and
-newly built transmission lines.</p></td>
+<td><p>按线路的服役寿命，同时控制既有线路与新建输电线路的退役。</p></td>
 <td><p>transmission_lifetime</p></td>
 </tr>
 </tbody>
@@ -1124,8 +1111,8 @@ newly built transmission lines.</p></td>
 <td><p>按站点的小时入流。</p></td>
 <td><p>reservoir_inflow</p></td>
 </tr>
-<tr class="row-even"><td><p>reservoir water delay time [hr]</p></td>
-<td><p>相连水库之间的水流时间矩阵 (宽表格式)。</p></td>
+<tr class="row-even"><td><p>水库水流延迟时间 [小时]</p></td>
+<td><p>有向边表 <code class="docutils literal notranslate"><span class="pre">(upstream_tech,</span> <span class="pre">downstream_tech,</span> <span class="pre">delay)</span></code> ，定义相邻梯级水库间的水流传播时间（表格格式）。</p></td>
 <td><p>reservoir_water_delay_time</p></td>
 </tr>
 <tr class="row-odd"><td><p>水库系数</p></td>
@@ -1207,8 +1194,8 @@ reservoir_final_storage_level</p></td>
 <td><p>按区域、按年份的抵消价格。默认值:<code class="docutils literal notranslate"><span class="pre">0</span></code>。</p></td>
 <td><p>policy_carbon_offset_price</p></td>
 </tr>
-<tr class="row-even"><td><p>碳抵消上限 [tCO2]</p></td>
-<td><p>按区域、按年份可购买抵消的上限。默认值:<code class="docutils literal notranslate"><span class="pre">0</span></code>。</p></td>
+<tr class="row-even"><td><p>碳抵消上限比例 [比例]</p></td>
+<td><p>按区域与年份设置的碳抵消最大比例（占该区域总排放量，即 <code class="docutils literal notranslate"><span class="pre">carbon_offset</span> <span class="pre">&lt;=</span> <span class="pre">rate</span> <span class="pre">*</span> <span class="pre">raw_emissions</span></code> ）。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> 。</p></td>
 <td><p>policy_carbon_offset_limit</p></td>
 </tr>
 <tr class="row-odd"><td><p>公共 / 私人债务占比 [比例]</p></td>
@@ -1223,69 +1210,46 @@ finance_cost_of_private_debt,
 finance_cost_of_private_equity</p></td>
 </tr>
 <tr class="row-odd"><td><p>公共债务系统 / 区域上限 [美元]</p></td>
-<td><p>System-wide and per-zone <strong>total</strong> caps on upfront public-debt
-principal taken on for new-tech investments in each modeled year
-(undiscounted, in the same constant real-dollar currency basis as
-<code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code>, with no automatic stage-length
-scaling -- consistent with <code class="docutils literal notranslate"><span class="pre">tech_candidates.csv</span></code>). <code class="docutils literal notranslate"><span class="pre">inf</span></code> (or
-a missing entry) disables the cap.</p></td>
+<td><p>各建模年全系统及分区域新增技术投资所承担的 <strong>总</strong> 前置公共债务本金上限（不折现，与 <code class="docutils literal notranslate"><span class="pre">tech_investment_cost.csv</span></code> 同为不变价美元口径，不按阶段长度自动缩放，与 <code class="docutils literal notranslate"><span class="pre">tech_candidates.csv</span></code> 保持一致）。填写 <code class="docutils literal notranslate"><span class="pre">inf</span></code> 或留空表示不设上限。</p></td>
 <td><p>finance_public_debt_max_system,
 finance_public_debt_max_zone</p></td>
 </tr>
-<tr class="row-even"><td><p>transmission susceptance [MW/rad]</p></td>
-<td><p>Line electrical susceptance per unordered <code class="docutils literal notranslate"><span class="pre">(zone1,</span> <span class="pre">zone2)</span></code> pair
-for linearised DC optimal power flow (active when
-<code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow=true</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">0</span></code> (no DC line
-constraint).</p></td>
+<tr class="row-even"><td><p>输电线路电纳 [MW/rad]</p></td>
+<td><p>用于线性化直流最优潮流的无序节点对 <code class="docutils literal notranslate"><span class="pre">(zone1,</span> <span class="pre">zone2)</span></code> 线路电纳（ <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow=true</span></code> 时生效）。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> （不施加直流潮流约束）。</p></td>
 <td><p>transmission_susceptance</p></td>
 </tr>
-<tr class="row-odd"><td><p>transmission contingencies [N/A]</p></td>
-<td><p>List of <code class="docutils literal notranslate"><span class="pre">(zone1,</span> <span class="pre">zone2)</span></code> lines protected under preventive N-1
-security (table format; active when <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow</span></code>
-and <code class="docutils literal notranslate"><span class="pre">is_n1_secure</span></code> are <code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></td>
+<tr class="row-odd"><td><p>输电 N-1 故障清单 [无量纲]</p></td>
+<td><p>需满足预防性 N-1 安全约束的 <code class="docutils literal notranslate"><span class="pre">(zone1,</span> <span class="pre">zone2)</span></code> 线路清单（表格格式；当 <code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow</span></code> 与 <code class="docutils literal notranslate"><span class="pre">is_n1_secure</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">true</span></code> 时生效）。</p></td>
 <td><p>transmission_contingencies</p></td>
 </tr>
-<tr class="row-even"><td><p>tech reserve eligible [N/A]</p></td>
-<td><p>Boolean eligibility per <code class="docutils literal notranslate"><span class="pre">(tech,</span> <span class="pre">product)</span></code> for multi-product
-operating reserves (e.g. <code class="docutils literal notranslate"><span class="pre">regulation_up</span></code>, <code class="docutils literal notranslate"><span class="pre">regulation_down</span></code>,
-<code class="docutils literal notranslate"><span class="pre">spinning</span></code>, <code class="docutils literal notranslate"><span class="pre">non_spinning</span></code>; active when
-<code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+<tr class="row-even"><td><p>技术备用参与资格 [无量纲]</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(tech,</span> <span class="pre">product)</span></code> 标记各类运行备用产品（如 <code class="docutils literal notranslate"><span class="pre">regulation_up</span></code> 、 <code class="docutils literal notranslate"><span class="pre">regulation_down</span></code> 、 <code class="docutils literal notranslate"><span class="pre">spinning</span></code> 、 <code class="docutils literal notranslate"><span class="pre">non_spinning</span></code> ）的参与资格（ <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时生效）。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> 。</p></td>
 <td><p>tech_reserve_eligible</p></td>
 </tr>
-<tr class="row-odd"><td><p>reserve requirement [MW]</p></td>
-<td><p>Zonal operating-reserve requirement per <code class="docutils literal notranslate"><span class="pre">(zone,</span> <span class="pre">year,</span> <span class="pre">product)</span></code>
-(active when <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>). Default:
-<code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+<tr class="row-odd"><td><p>运行备用需求 [MW]</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(zone,</span> <span class="pre">year,</span> <span class="pre">product)</span></code> 定义的区域运行备用需求（ <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时生效）。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> 。</p></td>
 <td><p>reserve_requirement</p></td>
 </tr>
-<tr class="row-even"><td><p>tech UC eligible [N/A]</p></td>
-<td><p>Boolean flag marking technologies included in the clustered
-unit-commitment overlay (active when <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code>).
-Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+<tr class="row-even"><td><p>技术机组组合资格 [无量纲]</p></td>
+<td><p>标记哪些技术纳入聚类机组组合约束的布尔标志（ <code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc=true</span></code> 时生效）。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> 。</p></td>
 <td><p>tech_uc_eligible</p></td>
 </tr>
-<tr class="row-odd"><td><p>tech unit size [MW]</p></td>
-<td><p>Individual unit nameplate size for clustered unit commitment.
-Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
+<tr class="row-odd"><td><p>单机装机容量 [MW]</p></td>
+<td><p>聚类机组组合中的单台机组铭牌容量。默认值： <code class="docutils literal notranslate"><span class="pre">1</span></code> 。</p></td>
 <td><p>tech_unit_size</p></td>
 </tr>
-<tr class="row-even"><td><p>tech min up / down time [hr]</p></td>
-<td><p>Minimum online and offline durations for UC-eligible technologies.
-Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
+<tr class="row-even"><td><p>最小连续开机 / 停机时间 [小时]</p></td>
+<td><p>参与机组组合技术的最小连续运行与停机时长。默认值： <code class="docutils literal notranslate"><span class="pre">1</span></code> 。</p></td>
 <td><p>tech_min_up_time,
 tech_min_down_time</p></td>
 </tr>
-<tr class="row-odd"><td><p>tech startup / no-load cost [dollar/MW, dollar/MW/hr]</p></td>
-<td><p>Startup cost per MW started and no-load cost per online MW-hour
-for UC-eligible technologies. Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+<tr class="row-odd"><td><p>启动成本 / 空载成本 [美元/MW, 美元/MW/小时]</p></td>
+<td><p>参与机组组合技术的单位开机容量启动成本与单位在线容量小时空载成本。默认值： <code class="docutils literal notranslate"><span class="pre">0</span></code> 。</p></td>
 <td><p>tech_startup_cost,
 tech_no_load_cost</p></td>
 </tr>
-<tr class="row-even"><td><p>tech heat rate [N/A]</p></td>
-<td><p>Convex piecewise-linear heat-rate curve per <code class="docutils literal notranslate"><span class="pre">(tech,</span> <span class="pre">segment)</span></code>
-with columns <code class="docutils literal notranslate"><span class="pre">frac_max</span></code> and non-decreasing <code class="docutils literal notranslate"><span class="pre">multiplier</span></code>
-(table format; active when
-<code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate=true</span></code>).</p></td>
+<tr class="row-even"><td><p>分段热耗曲线 [无量纲]</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(tech,</span> <span class="pre">segment)</span></code> 定义的凸分段线性热耗曲线，包含 <code class="docutils literal notranslate"><span class="pre">frac_max</span></code> 与单调不减的 <code class="docutils literal notranslate"><span class="pre">multiplier</span></code> 列（表格格式； <code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate=true</span></code> 时生效）。</p></td>
 <td><p>tech_heat_rate</p></td>
 </tr>
 </tbody>
@@ -1296,24 +1260,14 @@ with columns <code class="docutils literal notranslate"><span class="pre">frac_m
 <li><p>值单元格中的 <code class="docutils literal notranslate"><span class="pre">inf</span></code> 意味着 &quot;无上界&quot;——模型会跳过对应约束。</p></li>
 <li><p>对声明为 <code class="docutils literal notranslate"><span class="pre">&quot;drop_na&quot;:</span> <span class="pre">true</span></code> 的文件,空单元格 (NaN) 会被加载器丢弃。</p></li>
 <li><p>金融模块仅在提供 <code class="docutils literal notranslate"><span class="pre">finance_public_debt_ratio.csv</span></code> 时启用。未启用时,``inv_factor`` 退回为区域折现率——所以未提供金融输入的全新部署的目标值与 v1.8.x 完全一致。</p></li>
-<li><p>Internally, PREP-SHOT normalizes reservoir storage to <code class="docutils literal notranslate"><span class="pre">Mm**3</span></code>
-(<code class="docutils literal notranslate"><span class="pre">model._storage_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>), carbon-cap rows to <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code>
-(<code class="docutils literal notranslate"><span class="pre">model._emission_scale</span> <span class="pre">=</span> <span class="pre">1e3</span></code>, with a 3-level sparse reduction
-tree when <code class="docutils literal notranslate"><span class="pre">len(hour)</span> <span class="pre">*</span> <span class="pre">len(month)</span> <span class="pre">&gt;</span> <span class="pre">48</span></code>), and public-debt cap
-rows to <code class="docutils literal notranslate"><span class="pre">MUSD</span></code> (<code class="docutils literal notranslate"><span class="pre">model._finance_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code>) for LP numerical
-conditioning. All input CSVs, NetCDF/Excel outputs, and
-<code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> remain in their documented physical units.</p></li>
+<li><p>在求解器内部，PREP-SHOT 会自动将水库库容归一化至 <code class="docutils literal notranslate"><span class="pre">Mm**3</span></code> （ <code class="docutils literal notranslate"><span class="pre">model._storage_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code> ）、碳排放上限约束归一化至 <code class="docutils literal notranslate"><span class="pre">ktCO2</span></code> （ <code class="docutils literal notranslate"><span class="pre">model._emission_scale</span> <span class="pre">=</span> <span class="pre">1e3</span></code> ，且当 <code class="docutils literal notranslate"><span class="pre">len(hour)</span> <span class="pre">*</span> <span class="pre">len(month)</span> <span class="pre">&gt;</span> <span class="pre">48</span></code> 时构建 3 层稀疏归约树）、公共债务上限约束归一化至 <code class="docutils literal notranslate"><span class="pre">MUSD</span></code> （ <code class="docutils literal notranslate"><span class="pre">model._finance_scale</span> <span class="pre">=</span> <span class="pre">1e6</span></code> ），以改善 LP 数值条件数与矩阵稀疏度。所有输入 CSV、NetCDF/Excel 输出及 <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span></code> 均保持文档所述的物理单位不变。</p></li>
 </ul>
 </div>
 </section>
 </section>
 <section id="outputs">
 <h2>输出<a class="headerlink" href="#outputs" title="Link to this heading"></a></h2>
-<p>Results are written to a NetCDF file (<code class="docutils literal notranslate"><span class="pre">year.nc</span></code> by default; see
-<code class="docutils literal notranslate"><span class="pre">output_filename</span></code> in <code class="docutils literal notranslate"><span class="pre">config.json</span></code>) alongside an Excel workbook
-(<code class="docutils literal notranslate"><span class="pre">year.xlsx</span></code>). Use <a class="reference external" href="https://docs.xarray.dev/en/stable/">xarray</a> to read the NetCDF file; this
-<a class="reference external" href="https://xiaoganghe.github.io/python-climate-visuals/chapters/data-analytics/xarray-basic.html">tutorial</a>
-is a good entry point.</p>
+<p>求解结果写入 NetCDF 文件（默认为 <code class="docutils literal notranslate"><span class="pre">year.nc</span></code> ；见 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">output_filename</span></code> ）以及配套的 Excel 工作簿（ <code class="docutils literal notranslate"><span class="pre">year.xlsx</span></code> ）。可使用 <a class="reference external" href="https://docs.xarray.dev/en/stable/">xarray</a> 读取 NetCDF 文件；此 <a class="reference external" href="https://xiaoganghe.github.io/python-climate-visuals/chapters/data-analytics/xarray-basic.html">教程</a> 是很好的入门资料。</p>
 <table class="docutils align-default" id="id3">
 <caption><span class="caption-text">输出变量</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
 <colgroup>
@@ -1330,12 +1284,11 @@ is a good entry point.</p>
 <tbody>
 <tr class="row-even"><td><p>trans_export</p></td>
 <td><p>每时段 MWh</p></td>
-<td><p>Power dispatched from <code class="docutils literal notranslate"><span class="pre">zone1</span></code> toward <code class="docutils literal notranslate"><span class="pre">zone2</span></code> per
-<code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone1,</span> <span class="pre">zone2)</span></code>, before transmission losses.</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone1,</span> <span class="pre">zone2)</span></code> 记录从 <code class="docutils literal notranslate"><span class="pre">zone1</span></code> 送往 <code class="docutils literal notranslate"><span class="pre">zone2</span></code> 的电量（扣除输电损耗前）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>gen</p></td>
 <td><p>每时段 MWh</p></td>
-<td><p>Generation per <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code>.</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 记录的发电量。</p></td>
 </tr>
 <tr class="row-even"><td><p>install</p></td>
 <td><p>MW</p></td>
@@ -1343,13 +1296,11 @@ is a good entry point.</p>
 </tr>
 <tr class="row-odd"><td><p>charge</p></td>
 <td><p>每时段 MWh</p></td>
-<td><p>Storage charging energy per <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code>.</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 记录的储能充电电量。</p></td>
 </tr>
 <tr class="row-even"><td><p>reserve <a class="footnote-reference brackets" href="#res" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
 <td><p>每时段 MWh</p></td>
-<td><p>Operating-reserve allocation per
-<code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech,</span> <span class="pre">product)</span></code>. Emitted only when
-<code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>.</p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone,</span> <span class="pre">tech,</span> <span class="pre">product)</span></code> 记录的运行备用分配量。仅在 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时输出。</p></td>
 </tr>
 <tr class="row-odd"><td><p>carbon, carbon_breakdown</p></td>
 <td><p>tCO2</p></td>
@@ -1361,9 +1312,7 @@ is a good entry point.</p>
 </tr>
 <tr class="row-odd"><td><p>cost_var, cost_var_breakdown, cost_fuel_breakdown</p></td>
 <td><p>美元</p></td>
-<td><p>Variable O&amp;M + fuel cost (total and per-(year, zone, tech)),
-plus the per-(year, zone, tech) fuel cost component on its own
-(including piecewise heat-rate fuel costs when enabled).</p></td>
+<td><p>可变运维成本与燃料成本之和（总计及按 <code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 明细），以及单独拆出的按 <code class="docutils literal notranslate"><span class="pre">(year,</span> <span class="pre">zone,</span> <span class="pre">tech)</span></code> 燃料成本明细（启用分段热耗曲线时含分段燃料成本）。</p></td>
 </tr>
 <tr class="row-even"><td><p>cost_fix, cost_fix_breakdown</p></td>
 <td><p>美元</p></td>
@@ -1379,22 +1328,11 @@ plus the per-(year, zone, tech) fuel cost component on its own
 </tr>
 <tr class="row-odd"><td><p>shadow_price_demand</p></td>
 <td><p>美元/MWh (NPV)</p></td>
-<td><p>Locational marginal price -- the marginal cost of meeting one
-extra MWh of demand at each <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code>.
-Because operational costs in the objective are scaled by
-<code class="docutils literal notranslate"><span class="pre">var_factor[year,</span> <span class="pre">zone]</span> <span class="pre">/</span> <span class="pre">weight</span></code> (where
-<code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code>), recover
-undiscounted real-year prices via
-<code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span> <span class="pre">*</span> <span class="pre">weight</span> <span class="pre">/</span> <span class="pre">var_factor[year,</span> <span class="pre">zone]</span></code>.
-Sign flipped from the raw dual so positive means &quot;more expensive
-to serve more demand&quot;. Skipped (with a warning logged) if the
-solver does not return duals (e.g. MIP).</p></td>
+<td><p>节点边际电价——在每个 <code class="docutils literal notranslate"><span class="pre">(hour,</span> <span class="pre">month,</span> <span class="pre">year,</span> <span class="pre">zone)</span></code> 多供应 1 MWh 需求的边际成本。由于目标函数中的运行成本乘以了 <code class="docutils literal notranslate"><span class="pre">var_factor[year,</span> <span class="pre">zone]</span> <span class="pre">/</span> <span class="pre">weight</span></code> （其中 <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code> ），可通过 <code class="docutils literal notranslate"><span class="pre">shadow_price_demand</span> <span class="pre">*</span> <span class="pre">weight</span> <span class="pre">/</span> <span class="pre">var_factor[year,</span> <span class="pre">zone]</span></code> 还原为未折现的实际年度电价。符号已相对原始对偶值取反，正值表示&quot;满足更多需求成本更高&quot;。若求解器未返回对偶值（如 MILP），将在记录警告后跳过该变量。</p></td>
 </tr>
 <tr class="row-even"><td><p>public_debt_newtech <a class="footnote-reference brackets" href="#opt" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
 <td><p>美元</p></td>
-<td><p>Undiscounted upfront public-debt principal incurred by new-tech
-investments (<code class="docutils literal notranslate"><span class="pre">tic</span> <span class="pre">*</span> <span class="pre">cap_newtech</span> <span class="pre">*</span> <span class="pre">public_debt_ratio</span></code>). Emitted
-only when the v1.9.0 finance module is active.</p></td>
+<td><p>新增技术投资产生的未折现前置公共债务本金（ <code class="docutils literal notranslate"><span class="pre">tic</span> <span class="pre">*</span> <span class="pre">cap_newtech</span> <span class="pre">*</span> <span class="pre">public_debt_ratio</span></code> ）。仅在启用 v1.9.0 金融模块时输出。</p></td>
 </tr>
 <tr class="row-odd"><td><p>income</p></td>
 <td><p>美元</p></td>
@@ -1413,55 +1351,42 @@ only when the v1.9.0 finance module is active.</p></td>
 </aside>
 <aside class="footnote brackets" id="res" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">2</a><span class="fn-bracket">]</span></span>
-<p>Optional output -- present in the NetCDF file only when
-<code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code>.</p>
+<p>可选输出——仅在 <code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve=true</span></code> 时出现在 NetCDF 文件中。</p>
 </aside>
 </aside>
 </section>
 <section id="running-scenarios">
 <h2>运行情景<a class="headerlink" href="#running-scenarios" title="Link to this heading"></a></h2>
-<p>You can swap any single input file at the command line via
-<code class="docutils literal notranslate"><span class="pre">--&lt;param_key&gt;=&lt;suffix&gt;</span></code> (or <code class="docutils literal notranslate"><span class="pre">--&lt;param_key&gt;</span> <span class="pre">&lt;suffix&gt;</span></code>). PREP-SHOT
-appends <code class="docutils literal notranslate"><span class="pre">_&lt;suffix&gt;</span></code> to the parameter's <code class="docutils literal notranslate"><span class="pre">file_name</span></code> and loads the
-resulting CSV instead. Output filenames receive <code class="docutils literal notranslate"><span class="pre">_&lt;param_key&gt;_&lt;suffix&gt;</span></code>
-so baseline results are never overwritten. For example, to run a &quot;low
-demand&quot; scenario, prepare <code class="docutils literal notranslate"><span class="pre">input/demand_low.csv</span></code> inside the scenario
-directory and invoke:</p>
+<p>可以通过 <code class="docutils literal notranslate"><span class="pre">--&lt;param_key&gt;=&lt;suffix&gt;</span></code> （或 <code class="docutils literal notranslate"><span class="pre">--&lt;param_key&gt;</span> <span class="pre">&lt;suffix&gt;</span></code> ）在命令行替换任意单个输入文件。PREP-SHOT 会把 <code class="docutils literal notranslate"><span class="pre">_&lt;suffix&gt;</span></code> 追加到该参数的 <code class="docutils literal notranslate"><span class="pre">file_name</span></code> 后并加载对应 CSV，同时在输出文件名中追加 <code class="docutils literal notranslate"><span class="pre">_&lt;param_key&gt;_&lt;suffix&gt;</span></code> 以免覆盖基准结果。例如，要运行&quot;低需求&quot;情景，只需在算例目录下准备 <code class="docutils literal notranslate"><span class="pre">input/demand_low.csv</span></code> 并执行:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">examples</span><span class="o">/</span><span class="n">three_zone</span>
 <span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">prepshot</span> <span class="o">--</span><span class="n">demand</span><span class="o">=</span><span class="n">low</span>
 <span class="c1"># or from anywhere: python /path/to/run.py examples/three_zone --demand=low</span>
 </pre></div>
 </div>
-<p>This writes <code class="docutils literal notranslate"><span class="pre">output/year_demand_low.nc</span></code> (and <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>). CLI flags are
-registered by <strong>param key</strong> (the dict key in <code class="docutils literal notranslate"><span class="pre">params.json</span></code>), not by
-file name -- the two can diverge after a file rename.</p>
+<p>该命令将写出 <code class="docutils literal notranslate"><span class="pre">output/year_demand_low.nc</span></code> （及 <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> ）。命令行参数按 <strong>参数键名</strong> （ <code class="docutils literal notranslate"><span class="pre">params.json</span></code> 中的字典键）而非文件名注册——文件改名后两者可能不同。</p>
 </section>
 <section id="setting-global-parameters">
 <h2>设置全局参数<a class="headerlink" href="#setting-global-parameters" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">config.json</span></code> (in each scenario directory) holds the model-wide
-settings, grouped into top-level parameter blocks:</p>
+<p>各算例目录下的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 存放全模型配置，按顶层参数块分组：</p>
 <table class="docutils align-left">
 <colgroup>
 <col style="width: 32.0%" />
 <col style="width: 68.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Setting (section.key)</p></th>
+<tr class="row-odd"><th class="head"><p>配置项（分组.键名）</p></th>
 <th class="head"><p>说明</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.input_folder</span></code></p></td>
-<td><p>Folder containing the input CSVs (relative to the scenario
-directory).</p></td>
+<td><p>存放输入 CSV 文件的目录（相对于算例目录）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.output_folder</span></code></p></td>
-<td><p>Folder where NetCDF and Excel outputs are written (relative to
-the current working directory, default <code class="docutils literal notranslate"><span class="pre">output</span></code>).</p></td>
+<td><p>写入 NetCDF 与 Excel 结果文件的输出目录（相对于当前工作目录，默认 <code class="docutils literal notranslate"><span class="pre">output</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.output_filename</span></code></p></td>
-<td><p>Base name (without extension) of the result files written under
-<code class="docutils literal notranslate"><span class="pre">output_folder</span></code>.</p></td>
+<td><p>写入 <code class="docutils literal notranslate"><span class="pre">output_folder</span></code> 下的结果文件基础名（不含扩展名）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.hour</span></code></p></td>
 <td><p>每个时段的典型小时数。</p></td>
@@ -1473,30 +1398,16 @@ the current working directory, default <code class="docutils literal notranslate
 <td><p>每个时段对应的小时数。<code class="docutils literal notranslate"><span class="pre">demand</span></code> 单位为 MW;平衡约束会乘以 <code class="docutils literal notranslate"><span class="pre">dt</span></code> 转换为每时段 MWh。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.hours_in_year</span></code></p></td>
-<td><p>Hours-per-year scalar used for representative-period scaling
-(<code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code>, typically 8760).</p></td>
+<td><p>用于代表期年化缩放的全年小时数标量（ <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">hour</span> <span class="pre">*</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">dt</span> <span class="pre">/</span> <span class="pre">hours_in_year</span></code> ，通常为 8760）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.base_year</span></code></p></td>
-<td><p>Optional positive integer (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">min(year)</span></code>) setting the NPV
-discounting reference year <code class="docutils literal notranslate"><span class="pre">y_min</span></code> used across all cost factors
-(<code class="docutils literal notranslate"><span class="pre">inv_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trans_inv_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">fix_factor</span></code>,
-<code class="docutils literal notranslate"><span class="pre">var_factor</span></code>). Defaults to the first modeled year when omitted.
-Under uniform discount rates, shifting <code class="docutils literal notranslate"><span class="pre">base_year</span></code> uniformly
-scales the NPV objective without altering optimal buildouts or
-upfront public-debt accounting; under heterogeneous zonal or
-annual discount rates, shifting <code class="docutils literal notranslate"><span class="pre">base_year</span></code> changes relative
-discount weights across zones/years.</p></td>
+<td><p>可选正整数（须满足 <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">min(year)</span></code> ），统一指定所有成本折现系数（ <code class="docutils literal notranslate"><span class="pre">inv_factor</span></code> 、 <code class="docutils literal notranslate"><span class="pre">trans_inv_factor</span></code> 、 <code class="docutils literal notranslate"><span class="pre">fix_factor</span></code> 、 <code class="docutils literal notranslate"><span class="pre">var_factor</span></code> ）的净现值折现基准年 <code class="docutils literal notranslate"><span class="pre">y_min</span></code> ；省略时默认为首个建模年。在统一折现率下，调整 <code class="docutils literal notranslate"><span class="pre">base_year</span></code> 仅等比例缩放净现值目标函数，不改变最优装机方案与前置公共债务统计；在分区域或分年度异质折现率下，调整 <code class="docutils literal notranslate"><span class="pre">base_year</span></code> 会改变跨区域/跨年份的相对折现权重。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.price</span></code></p></td>
-<td><p>Unit price (<code class="docutils literal notranslate"><span class="pre">dollar/m**3</span></code>) for reservoir water-withdrawal
-income when <code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code>. Setting <code class="docutils literal notranslate"><span class="pre">price</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> disables
-reservoir water withdrawal (<code class="docutils literal notranslate"><span class="pre">withdraw</span> <span class="pre">=</span> <span class="pre">0</span></code>) so inflow is
-strictly conserved through storage, turbine flow, and spillage.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isinflow=true</span></code> 时水库取水收益单价（ <code class="docutils literal notranslate"><span class="pre">dollar/m**3</span></code> ）。当 <code class="docutils literal notranslate"><span class="pre">price</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> 时将禁用取水项（ <code class="docutils literal notranslate"><span class="pre">withdraw</span> <span class="pre">=</span> <span class="pre">0</span></code> ），使入库水量严格在库容、发电流量与弃水之间守恒。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">general_parameters.save_excel</span></code></p></td>
-<td><p>Optional boolean (default <code class="docutils literal notranslate"><span class="pre">true</span></code>). When <code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">save_result</span></code>
-writes only the NetCDF output (<code class="docutils literal notranslate"><span class="pre">*.nc</span></code>) and skips the <code class="docutils literal notranslate"><span class="pre">*.xlsx</span></code>
-export, avoiding multi-minute Excel writes on large 8,760-hour runs.</p></td>
+<td><p>可选布尔值（默认 <code class="docutils literal notranslate"><span class="pre">true</span></code> ）。设为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 时， <code class="docutils literal notranslate"><span class="pre">save_result</span></code> 仅输出 NetCDF 文件（ <code class="docutils literal notranslate"><span class="pre">*.nc</span></code> ）并跳过 <code class="docutils literal notranslate"><span class="pre">*.xlsx</span></code> 导出，避免 8,760 小时大规模算例耗时数分钟写 Excel。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydro_parameters.isinflow</span></code></p></td>
 <td><p>切换水电 / 水库约束。设为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 时模型会跳过所有水库相关计算。</p></td>
@@ -1508,81 +1419,53 @@ export, avoiding multi-minute Excel writes on large 8,760-hour runs.</p></td>
 <td><p>水头迭代的最大次数。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_dc_flow</span></code></p></td>
-<td><p>Enables linearised DC optimal power flow (Kirchhoff phase-angle
-constraints; default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>启用线性化直流最优潮流（基尔霍夫相角约束；默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.reference_zone</span></code></p></td>
-<td><p>Slack bus whose phase angle is fixed to <code class="docutils literal notranslate"><span class="pre">0</span></code> (defaults to the
-first zone).</p></td>
+<td><p>相角固定为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 的参考节点（平衡节点；默认取第一个区域）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dc_parameters.is_n1_secure</span></code></p></td>
-<td><p>Adds preventive N-1 security constraints for every line listed in
-<code class="docutils literal notranslate"><span class="pre">transmission_contingencies.csv</span></code> (requires <code class="docutils literal notranslate"><span class="pre">is_dc_flow=true</span></code>,
-default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>为 <code class="docutils literal notranslate"><span class="pre">transmission_contingencies.csv</span></code> 中列出的每条线路添加预防性 N-1 安全约束（需同时启用 <code class="docutils literal notranslate"><span class="pre">is_dc_flow=true</span></code> ；默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reserve_parameters.is_reserve</span></code></p></td>
-<td><p>Enables multi-product operating-reserve constraints (default
-<code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>启用多产品运行备用约束（默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.is_uc</span></code></p></td>
-<td><p>Enables clustered unit commitment (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>启用聚类机组组合约束（默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uc_parameters.uc_relaxation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;integer&quot;</span></code> (true MILP, default) or <code class="docutils literal notranslate"><span class="pre">&quot;continuous&quot;</span></code> (LP
-relaxation).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;integer&quot;</span></code> （严格 MILP，默认）或 <code class="docutils literal notranslate"><span class="pre">&quot;continuous&quot;</span></code> （线性松弛 LP）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cost_parameters.is_piecewise_heat_rate</span></code></p></td>
-<td><p>Enables convex piecewise-linear fuel heat-rate curves from
-<code class="docutils literal notranslate"><span class="pre">tech_heat_rate.csv</span></code> (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>启用来自 <code class="docutils literal notranslate"><span class="pre">tech_heat_rate.csv</span></code> 的凸分段线性燃料热耗曲线（默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.allow_load_shedding</span></code></p></td>
-<td><p>Adds a non-negative unserved-load slack variable (<code class="docutils literal notranslate"><span class="pre">lns</span></code>) to
-nodal power balance (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></td>
+<td><p>在节点电力平衡中添加非负切负荷松弛变量 <code class="docutils literal notranslate"><span class="pre">lns</span></code> （默认 <code class="docutils literal notranslate"><span class="pre">false</span></code> ）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_parameters.voll</span></code></p></td>
-<td><p>Value of lost load penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">10000</span></code>)
-applied to <code class="docutils literal notranslate"><span class="pre">lns</span></code> when load shedding is enabled.</p></td>
+<td><p>启用切负荷时施加于 <code class="docutils literal notranslate"><span class="pre">lns</span></code> 的失负荷价值惩罚（ <code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code> ，默认 <code class="docutils literal notranslate"><span class="pre">10000</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.year</span></code> / <code class="docutils literal notranslate"><span class="pre">horizon_h</span></code> / <code class="docutils literal notranslate"><span class="pre">step_h</span></code> / <code class="docutils literal notranslate"><span class="pre">cap_source</span></code></p></td>
-<td><p>Rolling-horizon Production Cost Modeling settings consumed by
-<a class="reference internal" href="api/prepshot.pcm.html#module-prepshot.pcm" title="prepshot.pcm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">prepshot.pcm</span></code></a> (modeled year, look-ahead window length in
-hours, commit step in hours, and optional capacity source).</p></td>
+<td><p>供 <a class="reference internal" href="api/prepshot.pcm.html#module-prepshot.pcm" title="prepshot.pcm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">prepshot.pcm</span></code></a> 使用的滚动时域生产成本建模参数（目标年份、前瞻窗口小时数、滚动步长小时数及可选固定装机容量来源）。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pcm_parameters.terminal_storage_penalty</span></code></p></td>
-<td><p>Soft penalty (<code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code>, default <code class="docutils literal notranslate"><span class="pre">0</span></code>) on end-of-window
-storage shortfall below the target state of charge in rolling
-PCM mode, preventing artificial window-end drawdown without
-risking infeasibility.</p></td>
+<td><p>滚动 PCM 模式下对窗口末端储能低于目标荷电状态的软惩罚（ <code class="docutils literal notranslate"><span class="pre">dollar/MWh</span></code> ，通过 <a class="reference internal" href="api/prepshot.pcm.html#module-prepshot.pcm" title="prepshot.pcm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">prepshot.pcm</span></code></a> 运行时默认 <code class="docutils literal notranslate"><span class="pre">50.0</span></code> ，设为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 可关闭，CEM 模式下不生效），用于防止窗口末端人为放空储能同时避免引入不可行解。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver</span></code></p></td>
-<td><p>Optimization solver: PyOptInterface solvers (<code class="docutils literal notranslate"><span class="pre">highs</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code>,
-<code class="docutils literal notranslate"><span class="pre">copt</span></code>, <code class="docutils literal notranslate"><span class="pre">mosek</span></code>, <code class="docutils literal notranslate"><span class="pre">xpress</span></code>), built-in direct-CSR matrix drivers
-(<code class="docutils literal notranslate"><span class="pre">cuopt</span></code>, <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>), or any installed
-<code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> entry-point plugin.</p></td>
+<td><p>优化求解器：支持 PyOptInterface 求解器（ <code class="docutils literal notranslate"><span class="pre">highs</span></code> 、 <code class="docutils literal notranslate"><span class="pre">gurobi</span></code> 、 <code class="docutils literal notranslate"><span class="pre">copt</span></code> 、 <code class="docutils literal notranslate"><span class="pre">mosek</span></code> 、 <code class="docutils literal notranslate"><span class="pre">xpress</span></code> ）、内置直出 CSR 矩阵驱动（ <code class="docutils literal notranslate"><span class="pre">cuopt</span></code> 、 <code class="docutils literal notranslate"><span class="pre">highs_matrix</span></code> 、 <code class="docutils literal notranslate"><span class="pre">scipy</span></code> ）以及任意已安装的 <code class="docutils literal notranslate"><span class="pre">prepshot.solvers</span></code> 入口点插件。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.backend</span></code></p></td>
-<td><p>Optional backend routing override inside <code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code>:
-<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;poi&quot;</span></code> (PyOptInterface), or <code class="docutils literal notranslate"><span class="pre">&quot;matrix&quot;</span></code>
-(direct-CSR <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code> 内的可选后端路由覆盖项： <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> （默认）、 <code class="docutils literal notranslate"><span class="pre">&quot;poi&quot;</span></code> （PyOptInterface）或 <code class="docutils literal notranslate"><span class="pre">&quot;matrix&quot;</span></code> （直出 CSR <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code> ）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.solver_path</span></code></p></td>
-<td><p>Path to the solver's dynamic library or runtime; only needed when
-auto-detection fails. See the
-<a class="reference external" href="https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers">PyOptInterface setup notes</a>.</p></td>
+<td><p>求解器动态库或运行时的路径，仅在自动检测失败时需要设置。详见 <a class="reference external" href="https://metab0t.github.io/PyOptInterface/getting_started.html#setup-of-optimizers">PyOptInterface 配置说明</a> 。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters.*</span></code></p></td>
-<td><p>Any additional keys inside <code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code> are forwarded as
-solver-specific options for <a class="reference external" href="https://docs.mosek.com/latest/capi/parameters.html">mosek</a>, <a class="reference external" href="https://www.gurobi.com/documentation/11.0/refman/parameters.html">gurobi</a>,
-<a class="reference external" href="https://ergo-code.github.io/HiGHS/dev/options/definitions/">highs</a>,
-<a class="reference external" href="https://guide.coap.online/copt/en-doc/parameter.html">copt</a>, and
-<a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> (e.g., <code class="docutils literal notranslate"><span class="pre">method</span></code>,
-<code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">mip_rel_gap</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solver_parameters</span></code> 中的其他键将作为求解器专属选项直接透传至 <a class="reference external" href="https://docs.mosek.com/latest/capi/parameters.html">mosek</a> 、 <a class="reference external" href="https://www.gurobi.com/documentation/11.0/refman/parameters.html">gurobi</a> 、 <a class="reference external" href="https://ergo-code.github.io/HiGHS/dev/options/definitions/">highs</a> 、 <a class="reference external" href="https://guide.coap.online/copt/en-doc/parameter.html">copt</a> 及 <a class="reference external" href="https://docs.nvidia.com/cuopt/">NVIDIA cuOpt</a> （例如 <code class="docutils literal notranslate"><span class="pre">method</span></code> 、 <code class="docutils literal notranslate"><span class="pre">tol</span></code> 、 <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> 、 <code class="docutils literal notranslate"><span class="pre">mip_rel_gap</span></code> ）。</p></td>
 </tr>
 </tbody>
 </table>
-<p>After tuning <code class="docutils literal notranslate"><span class="pre">config.json</span></code>, run the model as described in
-<a class="reference internal" href="Installation.html#installation"><span class="std std-ref">安装</span></a>. Each shipped scenario under <code class="docutils literal notranslate"><span class="pre">examples/</span></code> (such as
-<code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code>) is a working self-contained example.</p>
+<p>调整 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 后，按 <a class="reference internal" href="Installation.html#installation"><span class="std std-ref">安装</span></a> 中的步骤运行模型。 <code class="docutils literal notranslate"><span class="pre">examples/</span></code> 下的每个随附算例（如 <code class="docutils literal notranslate"><span class="pre">examples/three_zone/</span></code> ）均是可独立运行的完整示例。</p>
 </section>
 </section>
 

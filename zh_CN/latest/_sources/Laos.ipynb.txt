@@ -422,7 +422,7 @@
     "\n",
     "## See also\n",
     "\n",
-    "* PowNet Cambodia ([`Cambodia.ipynb`](../cambodia/Cambodia.ipynb))\n",
+    "* PowNet Cambodia ([`Cambodia.ipynb`](Cambodia.ipynb))\n",
     "  -- companion case, thermal-dominated."
    ]
   }

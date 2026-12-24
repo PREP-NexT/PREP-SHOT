@@ -11,7 +11,7 @@
 <meta property="og:description" content="PREP-SHOT validation against the canonical Hogan / PJM 5-bus DC-OPF example. This is the smallest and most-cited benchmark for nodal LMP / DC-OPF correctness in power-system modeling: 5 buses, 5 ge..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_PJM5_840191ee.png" />
+<meta property="og:image" content="_images/social_previews/summary_PJM5_161a0f6a.png" />
 <meta property="og:image:alt" content="PREP-SHOT validation against the canonical Hogan / PJM 5-bus DC-OPF example. This is the smallest and most-cited benchmark for nodal LMP / DC-OPF correctness in power-system modeling: 5 buses, 5 ge..." />
 <meta name="description" content="PREP-SHOT validation against the canonical Hogan / PJM 5-bus DC-OPF example. This is the smallest and most-cited benchmark for nodal LMP / DC-OPF correctness in power-system modeling: 5 buses, 5 ge..." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -98,7 +98,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -957,7 +957,7 @@
 <li><p>Runs PREP-SHOT’s PCM driver on the dataset.</p></li>
 <li><p>Validates total cost, per-tech dispatch, and per-bus LMP against MATPOWER’s published values.</p></li>
 </ol>
-<p>Total wall time: ~1 second. Test in <code class="docutils literal notranslate"><span class="pre">`tests/test_pjm5_benchmark.py</span></code> &lt;../../tests/test_pjm5_benchmark.py&gt;`__ wraps the validation as a regression.</p>
+<p>Total wall time: ~1 second. Test in <code class="docutils literal notranslate"><span class="pre">`tests/test_pjm5_benchmark.py</span></code> &lt;<a class="reference external" href="https://github.com/PREP-NexT/PREP-SHOT/blob/main/tests/test_pjm5_benchmark.py">https://github.com/PREP-NexT/PREP-SHOT/blob/main/tests/test_pjm5_benchmark.py</a>&gt;`__ wraps the validation as a regression.</p>
 <section id="1.-Data-source-and-references">
 <h2>1. Data source and references<a class="headerlink" href="#1.-Data-source-and-references" title="Link to this heading"></a></h2>
 <p><strong>Primary citation.</strong> Hogan, W. W. (2002). <em>Financial Transmission Rights, Locational Marginal Prices, and the Theory of Spot Pricing</em>. The 5-bus example originated as a teaching aid for FERC and PJM training material; numbers below are the canonical version reproduced in MATPOWER.</p>
@@ -1302,8 +1302,8 @@ Per-bus LMP ($/MWh):
 <section id="See-also">
 <h2>See also<a class="headerlink" href="#See-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>RTS-79 (<code class="docutils literal notranslate"><span class="pre">`RTS79.ipynb</span></code> &lt;../rts79/RTS79.ipynb&gt;`__) – next-tier benchmark, 24 buses + 32 gens + full-year hourly profile.</p></li>
-<li><p>RTS-96 (<code class="docutils literal notranslate"><span class="pre">`RTS96.ipynb</span></code> &lt;../rts96/RTS96.ipynb&gt;`__) – 3-area extension validating multi-area DC OPF.</p></li>
+<li><p>RTS-79 (<code class="docutils literal notranslate"><span class="pre">`RTS79.ipynb</span></code> &lt;RTS79.ipynb&gt;`__) – next-tier benchmark, 24 buses + 32 gens + full-year hourly profile.</p></li>
+<li><p>RTS-96 (<code class="docutils literal notranslate"><span class="pre">`RTS96.ipynb</span></code> &lt;RTS96.ipynb&gt;`__) – 3-area extension validating multi-area DC OPF.</p></li>
 </ul>
 </section>
 </section>

@@ -9,7 +9,7 @@
     "\n",
     "A walkthrough of the **Southeast Asia case study** that ships with PREP-SHOT: capacity expansion across **5 countries** (Cambodia, Laos, Myanmar, Thailand, Vietnam) from 2020 to 2030, with **57 cascading hydropower stations** in the Mekong basin and a **system-wide carbon cap** of 146 MtCO2 in 2030.\n",
     "\n",
-    "This notebook complements the [Quickstart](../doc/source/Quickstart.ipynb). The Quickstart uses a small synthetic 3-zone dataset and walks through running a solve in 5 minutes; this tutorial focuses on a **realistic dataset** -- understanding its structure, exploring the demand and existing fleet, and pointing you at the commands to run a full multi-zone, multi-year capacity-expansion solve.\n",
+    "This notebook complements the [Quickstart](Quickstart.ipynb). The Quickstart uses a small synthetic 3-zone dataset and walks through running a solve in 5 minutes; this tutorial focuses on a **realistic dataset** -- understanding its structure, exploring the demand and existing fleet, and pointing you at the commands to run a full multi-zone, multi-year capacity-expansion solve.\n",
     "\n",
     "**Run online:** [Open in Colab](https://colab.research.google.com/github/PREP-NexT/PREP-SHOT/blob/main/examples/southeast_asia/SoutheastAsia.ipynb) -- click and run.\n",
     "\n",
@@ -802,7 +802,7 @@
     "# results -> output/baseline_tight.nc\n",
     "```\n",
     "\n",
-    "PREP-SHOT registers a CLI flag for every `params.json` key; the flag value is appended as a suffix to the input file name and to the output netCDF. See [Model Inputs/Outputs](../../doc/source/Model_input_output.rst) for the full list of overrideable inputs."
+    "PREP-SHOT registers a CLI flag for every `params.json` key; the flag value is appended as a suffix to the input file name and to the output netCDF. See [Model Inputs/Outputs](Model_input_output.rst) for the full list of overrideable inputs."
    ]
   },
   {
@@ -812,7 +812,7 @@
    "source": [
     "## 7. Post-solve diagnostics: common plots from a solved baseline\n",
     "\n",
-    "Once `python run.py` finishes, results land in\n",
+    "Once `python -m prepshot` finishes, results land in\n",
     "`examples/southeast_asia/output/baseline.nc` (and `.xlsx`). The cells\n",
     "below load that file and produce the four plots that answer the most\n",
     "common questions about an expansion-planning result:\n",
@@ -854,7 +854,7 @@
     "OUT = SEA_DIR.parent / 'output' / 'baseline.xlsx'\n",
     "if not OUT.exists():\n",
     "    raise FileNotFoundError(\n",
-    "        f'No solved baseline at {OUT}. Run `python run.py` from '\n",
+    "        f'No solved baseline at {OUT}. Run `python -m prepshot` from '\n",
     "        f'examples/southeast_asia/ first.'\n",
     "    )\n",
     "xl = pd.ExcelFile(OUT)\n",
@@ -1161,12 +1161,12 @@
     "\n",
     "## Where to next\n",
     "\n",
-    "- [Quickstart](../../doc/source/Quickstart.ipynb) -- the simpler 3-zone walkthrough with a full executed solve.\n",
-    "- [Model Inputs/Outputs](../../doc/source/Model_input_output.rst) -- every input and output documented.\n",
-    "- [Mathematical Notation](../../doc/source/Mathematical_notations.rst) -- the underlying linear program.\n",
-    "- [Changelog](../../doc/source/Changelog.rst) -- v1.7 hydropower first-class, v1.8 PyPSA-style behavior flags, v1.9 finance module + LMPs.\n",
+    "- [Quickstart](Quickstart.ipynb) -- the simpler 3-zone walkthrough with a full executed solve.\n",
+    "- [Model Inputs/Outputs](Model_input_output.rst) -- every input and output documented.\n",
+    "- [Mathematical Notation](Mathematical_notations.rst) -- the underlying linear program.\n",
+    "- [Changelog](Changelog.rst) -- v1.7 hydropower first-class, v1.8 PyPSA-style behavior flags, v1.9 finance module + LMPs.\n",
     "\n",
-    "If you used PREP-SHOT in published work, please cite it (see the [Citation Guide](../../doc/source/Citations.rst)). Issues, discussions, and PRs welcome at [github.com/PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT)."
+    "If you used PREP-SHOT in published work, please cite it (see the [Citation Guide](Citations.rst)). Issues, discussions, and PRs welcome at [github.com/PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT)."
    ]
   }
  ],

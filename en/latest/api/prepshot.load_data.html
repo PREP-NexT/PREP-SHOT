@@ -11,7 +11,7 @@
 <meta property="og:description" content="This module contains functions for loading and processing data from JSON and Excel files." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_api_prepshot.load_data_0a9618d9.png" />
+<meta property="og:image" content="_images/social_previews/summary_api_prepshot.load_data_b56e73bc.png" />
 <meta property="og:image:alt" content="This module contains functions for loading and processing data from JSON and Excel files." />
 <meta name="description" content="This module contains functions for loading and processing data from JSON and Excel files." />
 <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -1007,16 +1007,14 @@ only ~212 pairs are active -- a ~470x reduction. We compute it
 here at load time so every downstream caller (incl. the per-PCM-
 window <code class="docutils literal notranslate"><span class="pre">create_model</span></code>) reuses the same precomputed sparsity
 instead of re-deriving it from the fleet dict each time.</p>
-<dl>
-<dt>Stamps:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">data_store['active_zt']</span></code>    -- sorted list of <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">te)</span></code> tuples
-<code class="docutils literal notranslate"><span class="pre">data_store['tech_zones']</span></code>   -- dict <code class="docutils literal notranslate"><span class="pre">te</span> <span class="pre">-&gt;</span> <span class="pre">[z,</span> <span class="pre">...]</span></code>
-<code class="docutils literal notranslate"><span class="pre">data_store['zone_techs']</span></code>   -- dict <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">-&gt;</span> <span class="pre">[te,</span> <span class="pre">...]</span></code>
-<code class="docutils literal notranslate"><span class="pre">data_store['active_zt_storage']</span></code> -- <code class="docutils literal notranslate"><span class="pre">active_zt</span></code> filtered to</p>
-<blockquote>
-<div><p>techs in <code class="docutils literal notranslate"><span class="pre">tech_registry</span></code> flagged <code class="docutils literal notranslate"><span class="pre">is_storage</span></code>.</p>
-</div></blockquote>
-</dd>
-</dl>
+<p>Stamps:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data_store['active_zt']</span></code> -- sorted list of <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">te)</span></code> tuples</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_store['tech_zones']</span></code> -- dict <code class="docutils literal notranslate"><span class="pre">te</span> <span class="pre">-&gt;</span> <span class="pre">[z,</span> <span class="pre">...]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_store['zone_techs']</span></code> -- dict <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">-&gt;</span> <span class="pre">[te,</span> <span class="pre">...]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_store['active_zt_storage']</span></code> -- <code class="docutils literal notranslate"><span class="pre">active_zt</span></code> filtered to
+techs in <code class="docutils literal notranslate"><span class="pre">tech_registry</span></code> flagged <code class="docutils literal notranslate"><span class="pre">is_storage</span></code></p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>data_store</strong> (<em>dict</em>)</p>

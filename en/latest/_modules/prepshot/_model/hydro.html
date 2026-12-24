@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../Thailand.html">Thailand (single-zone, CEM)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../Thailand.html#Existing-fleet-(2023)">Existing fleet (2023)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../Thailand.html#Per-station-hydropower-characteristics">Per-station hydropower characteristics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../Thailand.html#Inspect-a-solve-(after-running-python-run.py)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">run.py</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Thailand.html#Inspect-a-solve-(after-running-python--m-prepshot)">Inspect a solve (after running <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">prepshot</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../Thailand.html#Common-plots-from-a-solved-baseline">Common plots from a solved baseline</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../Thailand.html#Installed-capacity">Installed capacity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../Thailand.html#Annual-generation-mix">Annual generation mix</a></li>
@@ -986,23 +986,21 @@
 
 <span class="sd">2. Reservoir outflow</span>
 
-<span class="sd">The generation flow and spillage flow of the reservoir are limited by the</span>
-<span class="sd">maximum outflow capacity of turbines (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`)</span>
-<span class="sd">and spillway (:math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`), respectively.</span>
-<span class="sd">The sum of these two parts also needs to meet the minimum outflow required</span>
-<span class="sd">(:math:`{{\\rm{OUTFLOW}}}_s`) for other purposes</span>
-<span class="sd">(e.g., ecological flow, shipping flow). These constraints are summarized as:</span>
+<span class="sd">The turbine generation flow is bounded above by the maximum turbine flow</span>
+<span class="sd">capacity (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`), while total reservoir</span>
+<span class="sd">outflow (generation plus spillage) is bounded between the minimum required</span>
+<span class="sd">outflow (:math:`\\underline{{\\rm{OUTFLOW}}}_s`, e.g., ecological or</span>
+<span class="sd">navigation flow) and the maximum total outflow capacity</span>
+<span class="sd">(:math:`\\overline{{\\rm{OUTFLOW}}}_s`):</span>
 
 <span class="sd">.. math::</span>
-<span class="sd">    </span>
+
 <span class="sd">    {\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}\\le{\\rm{OUTFLOW}}_s^{\\rm{gen}}</span>
 <span class="sd">    \\quad\\forall s,h,m,y</span>
-<span class="sd">    </span>
-<span class="sd">    {\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\le</span>
-<span class="sd">    {\\rm{OUTFLOW}}_s^{\\rm{spillage}}\\quad\\forall s,h,m,y</span>
 
-<span class="sd">    {{\\rm{OUTFLOW}}}_s\\le {\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}</span>
-<span class="sd">    +{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\quad\\forall s,h,m,y</span>
+<span class="sd">    \\underline{{\\rm{OUTFLOW}}}_s\\le{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}</span>
+<span class="sd">    +{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\le</span>
+<span class="sd">    \\overline{{\\rm{OUTFLOW}}}_s\\quad\\forall s,h,m,y</span>
 
 <span class="sd">3. Reservoir storage</span>
 
