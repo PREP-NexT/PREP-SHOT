@@ -3,6 +3,56 @@ Changelog
 
 Here, you'll find notable changes for each version of PREP-SHOT.
 
+Version 1.30.0 - December 24, 2026
+----------------------------------
+
+First official PyPI release (``pip install prepshot``), complete top-level
+Python API, built-in ``prepshot init`` starter scenario generator, full
+CEM NetCDF cost-closure and optional-module exports, zero-warning EN/zh_CN
+documentation, and hardened CI/publishing workflows.
+
+Added
++++++
+
+* **PyPI packaging & Trusted Publishing (``pip install prepshot``):**
+  Modernized ``pyproject.toml`` to PEP 639 SPDX licensing
+  (``GPL-3.0-only``, Python 3.10--3.13), added ``pyarrow>=14.0.0`` to core
+  dependencies so rolling PCM Parquet export works out of the box, and
+  added ``.github/workflows/publish.yml`` with isolated wheel smoke tests
+  and OIDC Trusted Publishing for TestPyPI / PyPI.
+* **Top-level lazy Python API & ``prepshot init`` CLI:** Re-exported
+  ``initialize_environment``, ``create_model``, ``solve_model``,
+  ``save_result``, ``extract_results_non_hydro``,
+  ``extract_results_hydro``, ``run_cem``, ``run_pcm``, and
+  ``init_scenario`` lazily from ``prepshot``. Added ``prepshot init``
+  (minimal 2-zone runnable CEM/PCM template) and ``prepshot --version``.
+* **Complete CEM NetCDF exports:** Exported ``cost_carbon``,
+  ``cost_carbon_offset``, ``cost_uc``, and ``cost_lns`` scalars for exact
+  total-cost closure, plus conditional ``lns``, clustered UC
+  (``online``, ``startup``, ``shutdown``), and physical-unit
+  (:math:`\text{m}^3`) ``storage_reservoir`` trajectories.
+* **Scheduled external benchmarks workflow:** Added
+  ``.github/workflows/benchmarks.yml`` (weekly + manual dispatch) covering
+  the Cambodia, Laos, IEEE RTS-79, and IEEE RTS-96 validation suites.
+
+Fixed & Improved
+++++++++++++++++
+
+* **Console-script POSIX exit code:** Added ``prepshot.cli.cli_main()`` so
+  the ``prepshot`` CLI exits ``0`` on success (instead of
+  ``sys.exit(True) == 1``) while keeping ``prepshot.cli.main() -> bool``
+  unchanged for library callers.
+* **Documentation, examples, notebooks, and zh_CN i18n:** Aligned
+  ``Model_input_output.rst``, ``Mathematical_notations.rst``, ``Glossary.rst``,
+  ``hydro.py``, and ``pcm.py`` docstrings with the codebase (including
+  ``policy_carbon_offset_limit`` fraction units, PCM
+  ``terminal_storage_penalty`` default, and total-outflow bounds); switched
+  ``examples/thailand_pcm`` default solver to ``highs``; fixed notebook
+  ``python -m prepshot`` invocations and cross-links; synced and completed
+  all 15 core ``zh_CN`` pages; enforced ``sphinx-build -W --keep-going`` in
+  Docs CI; cleared all Dependabot alerts and upgraded GitHub Actions to
+  Node 24-native major versions.
+
 Version 1.29.0 - December 24, 2026
 ----------------------------------
 
