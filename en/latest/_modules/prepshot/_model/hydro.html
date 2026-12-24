@@ -1450,7 +1450,8 @@
 <div class="viewcode-block" id="AddHydropowerConstraints.storage_low_bound_rule"><a class="viewcode-back" href="../../../api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.storage_low_bound_rule">[docs]</a>    <span class="k">def</span> <span class="nf">storage_low_bound_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">s</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">h</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lower bound of reservoir storage (in :math:`\\text{Mm}^3`).</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lower bound of reservoir storage in :math:`\\text{Mm}^3`</span>
+<span class="sd">        (skipped when ``&lt;= 0``, since ``storage_reservoir`` has ``lb=0``).</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1465,21 +1466,24 @@
 <span class="sd">        </span>
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        poi.ConstraintIndex</span>
-<span class="sd">            The constraint of the model.</span>
+<span class="sd">        poi.ConstraintIndex or None</span>
+<span class="sd">            The constraint of the model, or ``None`` when redundant.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">min_storage</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;reservoir_storage_min&#39;</span><span class="p">][</span><span class="n">s</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">]</span>
             <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_storage_scale</span>
         <span class="p">)</span>
+        <span class="k">if</span> <span class="n">min_storage</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">storage_reservoir</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span> <span class="o">-</span> <span class="n">min_storage</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Geq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddHydropowerConstraints.storage_up_bound_rule"><a class="viewcode-back" href="../../../api/prepshot._model.hydro.html#prepshot._model.hydro.AddHydropowerConstraints.storage_up_bound_rule">[docs]</a>    <span class="k">def</span> <span class="nf">storage_up_bound_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">s</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">h</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">poi</span><span class="o">.</span><span class="n">ConstraintIndex</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Upper bound of reservoir storage (in :math:`\\text{Mm}^3`).</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Upper bound of reservoir storage in :math:`\\text{Mm}^3`</span>
+<span class="sd">        (skipped when infinite).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1494,14 +1498,16 @@
 <span class="sd">            </span>
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        poi.ConstraintIndex</span>
-<span class="sd">            The constraint of the model.</span>
+<span class="sd">        poi.ConstraintIndex or None</span>
+<span class="sd">            The constraint of the model, or ``None`` when unbounded.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">max_storage</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;reservoir_storage_max&#39;</span><span class="p">][</span><span class="n">s</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">]</span>
             <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_storage_scale</span>
         <span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">max_storage</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">storage_reservoir</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span> <span class="o">-</span> <span class="n">max_storage</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 

@@ -1069,6 +1069,13 @@
         <span class="n">_validate_base_year</span><span class="p">(</span><span class="n">raw_base_year</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">raw_base_year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="p">)</span>
+    <span class="n">raw_save_excel</span> <span class="o">=</span> <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;general_parameters&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;save_excel&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_save_excel</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;general_parameters.save_excel must be a boolean, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">raw_save_excel</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">save_excel</span> <span class="o">=</span> <span class="n">raw_save_excel</span>
     <span class="n">includes_hydrological_constraints</span> <span class="o">=</span>                                       \
         <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;hydro_parameters&#39;</span><span class="p">][</span><span class="s1">&#39;isinflow&#39;</span><span class="p">]</span>
     <span class="n">error_threshold</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
@@ -1130,6 +1137,7 @@
         <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="n">price</span><span class="p">,</span>
         <span class="s1">&#39;hours_in_year&#39;</span><span class="p">:</span> <span class="n">hours_in_year</span><span class="p">,</span>
         <span class="s1">&#39;base_year&#39;</span><span class="p">:</span> <span class="n">base_year</span><span class="p">,</span>
+        <span class="s1">&#39;save_excel&#39;</span><span class="p">:</span> <span class="n">save_excel</span><span class="p">,</span>
         <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">month</span> <span class="o">*</span> <span class="n">hour</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span> <span class="o">/</span> <span class="n">hours_in_year</span><span class="p">,</span>
         <span class="s1">&#39;solver&#39;</span><span class="p">:</span> <span class="n">config_data</span><span class="p">[</span><span class="s1">&#39;solver_parameters&#39;</span><span class="p">],</span>
         <span class="s1">&#39;isinflow&#39;</span><span class="p">:</span> <span class="n">includes_hydrological_constraints</span><span class="p">,</span>

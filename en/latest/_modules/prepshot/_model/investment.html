@@ -1014,11 +1014,7 @@
 
         <span class="c1"># Iterate sparse over (y, z, te) only where (z, te) is in the</span>
         <span class="c1"># active set. On Thai PCM 1*472*212 = 100k -&gt; 1*212 = 212.</span>
-        <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span>
-            <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span>
-        <span class="p">]</span>
+        <span class="n">active_yzt</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_yzt</span> <span class="o">=</span> <span class="n">active_yzt</span>
         <span class="n">model</span><span class="o">.</span><span class="n">remaining_technology</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tech_lifetime_rule</span>

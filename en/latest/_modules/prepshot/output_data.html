@@ -1199,10 +1199,15 @@
         <span class="n">ds</span> <span class="o">=</span> <span class="n">extract_results_non_hydro</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     <span class="n">ds</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">output_filename</span><span class="si">}</span><span class="s1">.nc&#39;</span><span class="p">)</span>
     <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Results are written to </span><span class="si">%s</span><span class="s2">.nc&quot;</span><span class="p">,</span> <span class="n">output_filename</span>
+        <span class="s2">&quot;Results are written to </span><span class="si">%s</span><span class="s2">.nc&quot;</span><span class="p">,</span> <span class="n">output_filename</span>
     <span class="p">)</span>
-    <span class="n">save_to_excel</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">output_filename</span><span class="p">)</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Results are written to separate excel files&quot;</span><span class="p">)</span></div>
+    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;save_excel&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="n">save_to_excel</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">output_filename</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Results are written to </span><span class="si">%s</span><span class="s2">.xlsx&quot;</span><span class="p">,</span> <span class="n">output_filename</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="s2">&quot;Skipping Excel export (general_parameters.save_excel=false).&quot;</span>
+        <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="update_output_filename"><a class="viewcode-back" href="../../api/prepshot.output_data.html#prepshot.output_data.update_output_filename">[docs]</a><span class="k">def</span> <span class="nf">update_output_filename</span><span class="p">(</span>

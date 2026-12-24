@@ -995,11 +995,8 @@
         <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">add_variables</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span>
         <span class="p">)</span>
-        <span class="n">active_yzt</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">year</span> <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_zt</span>
-        <span class="p">]</span>
         <span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
-            <span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">carbon_breakdown</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">active_yzt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">carbon_breakdown</span>
         <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">carbon_capacity</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">make_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span><span class="p">,</span>
@@ -1152,7 +1149,9 @@
 <span class="sd">            A constraint of the model.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">carbon_capacity</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">carbon_capacity</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCo2EmissionConstraints.emission_calc_by_zone_rule"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.emission_calc_by_zone_rule">[docs]</a>    <span class="k">def</span> <span class="nf">emission_calc_by_zone_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span>
@@ -1173,8 +1172,13 @@
 <span class="sd">            An expression for net zonal emissions.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>         \
-            <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">te</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone_techs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="p">)</span>
+            <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+        <span class="p">)</span></div>
 
 <div class="viewcode-block" id="AddCo2EmissionConstraints.carbon_offset_limit_rule"><a class="viewcode-back" href="../../../api/prepshot._model.co2.html#prepshot._model.co2.AddCo2EmissionConstraints.carbon_offset_limit_rule">[docs]</a>    <span class="k">def</span> <span class="nf">carbon_offset_limit_rule</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">y</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span> <span class="p">:</span> <span class="nb">str</span>
@@ -1215,7 +1219,10 @@
             <span class="k">if</span> <span class="n">raw_kt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">lhs</span> <span class="o">-=</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">raw_kt</span>
             <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">raw_emissions</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">))</span>
+        <span class="n">raw_emissions</span> <span class="o">=</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">carbon_breakdown</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">te</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">zone_techs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="p">)</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">inv_scale</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">carbon_offset</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
             <span class="o">-</span> <span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="n">inv_scale</span><span class="p">)</span> <span class="o">*</span> <span class="n">raw_emissions</span>
@@ -1246,8 +1253,15 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
         <span class="n">ef</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;emission_factor&#39;</span><span class="p">][</span><span class="n">te</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">ef</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">poi</span><span class="o">.</span><span class="n">ExprBuilder</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">w</span> <span class="o">*</span> <span class="n">ef</span> <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">))</span></div></div>
+        <span class="n">gen</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">ef</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+            <span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">month</span>
+            <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">hour</span>
+        <span class="p">)</span></div></div>
 </pre></div>
 
 </div>
