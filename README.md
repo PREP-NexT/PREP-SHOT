@@ -75,11 +75,18 @@ For a local setup follow the steps below.
 
 3. Run your first model
 
-    Each subdirectory of `examples/` is a self-contained scenario (`config.json` + `params.json` + `input/`). Pick one and run from inside it:
+    Each subdirectory of `examples/` is a self-contained scenario (`config.json` + `params.json` + `input/`). Pick a CEM scenario and run from inside it:
 
     ```bash
-    cd examples/three_zone     # or southeast_asia, thailand, thailand_pcm, pjm5, rts79, ...
+    cd examples/three_zone     # or southeast_asia, thailand
     python -m prepshot
+    ```
+
+    For rolling-horizon PCM scenarios (such as `thailand_pcm`, `pjm5`, `rts79`, `rts96`, `cambodia`, `laos`, `pypsa_germany`), use the PCM driver:
+
+    ```bash
+    cd examples/pjm5           # or thailand_pcm, rts79, ...
+    python -m prepshot.pcm .
     ```
 
     Equivalent entry points: `prepshot` (console script) or `python /path/to/run.py .`.
@@ -148,7 +155,6 @@ Please use the GitHub Issues for public discussions related to bugs, enhancement
 - [x] Pluggable direct-CSR matrix solver backends ([NVIDIA cuOpt](https://docs.nvidia.com/cuopt/) GPU support and `prepshot.solvers` plugin discovery)
 - [x] DC optimal power flow (DC-OPF with optional N-1 security), multi-product operating reserves, clustered unit commitment (MILP), piecewise-linear heat rates, project finance/WACC, and rolling-horizon PCM
 - [x] Support for input of cost–supply curves of technologies
-- [ ] `Benders` decomposition-based fast solution framework
 - [ ] Support for expanding conventional hydropower plants
 - [ ] Support for refurbishing conventional hydropower plants to pumped-storage schemes
 - [ ] Support for refurbishing carbon-emission plants to carbon capture and storage (CCS) schemes

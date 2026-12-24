@@ -1,5 +1,5 @@
-pygments>=2.20.0
-setuptools>=84.1.0
+pygments==2.21.1
+setuptools==84.2.1
 sphinx>=7.4,<9
 sphinx_rtd_theme>=2.0
 sphinx-tabs>=3.4.5

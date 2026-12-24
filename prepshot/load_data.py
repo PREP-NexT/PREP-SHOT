@@ -501,11 +501,12 @@ def compute_active_zone_tech(data_store : dict) -> None:
     instead of re-deriving it from the fleet dict each time.
 
     Stamps:
-      ``data_store['active_zt']``    -- sorted list of ``(z, te)`` tuples
-      ``data_store['tech_zones']``   -- dict ``te -> [z, ...]``
-      ``data_store['zone_techs']``   -- dict ``z -> [te, ...]``
-      ``data_store['active_zt_storage']`` -- ``active_zt`` filtered to
-        techs in ``tech_registry`` flagged ``is_storage``.
+
+    * ``data_store['active_zt']`` -- sorted list of ``(z, te)`` tuples
+    * ``data_store['tech_zones']`` -- dict ``te -> [z, ...]``
+    * ``data_store['zone_techs']`` -- dict ``z -> [te, ...]``
+    * ``data_store['active_zt_storage']`` -- ``active_zt`` filtered to
+      techs in ``tech_registry`` flagged ``is_storage``
     """
     active = set()
     fleet = data_store.get('existing_fleet') or {}

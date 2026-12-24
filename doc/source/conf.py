@@ -118,8 +118,13 @@ is_production = on_rtd or on_gh_pages
 if not on_rtd:
     notfound_urls_prefix = ''
 
-# Specify the site name for the Open Graph extension.
+# Specify the site name and social card image for the Open Graph extension.
+# html_logo is an SVG, which matplotlib/Pillow cannot rasterize for social cards;
+# point ogp_social_cards explicitly at the PNG logo so builds emit no warnings.
 ogp_site_name = "PREP-SHOT documentation"
+ogp_social_cards = {
+    "image": "img/300_crop_white-03.png",
+}
 
 if not os.getenv("SPHINX_NO_GDSCRIPT"):
     extensions.append("gdscript")

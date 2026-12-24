@@ -26,10 +26,10 @@ like::
 
 Table-format ("Group 3") lookups (such as carbon emission limits,
 generation and transmission expansion candidates, piecewise reservoir
-functions, water delay matrix, technology registry, piecewise heat-rate
-curves, and N-1 transmission contingencies) remain wide tables loaded as
-DataFrames -- they have multiple value columns and the model code slices
-them by name.
+functions, cascading water-delay edge lists, technology registry,
+piecewise heat-rate curves, and N-1 transmission contingencies) are
+loaded as DataFrames because they carry multiple structured columns
+sliced by name.
 
 The current input-file schema version is stamped at the top of
 ``params.json`` as ``"_schema_version": 2``. See ``Stability.rst`` and
@@ -110,7 +110,7 @@ Required inputs
     - Fuel price per tech and year.
     - tech_fuel_price
   * - tech emission factor [tCO2/MWh]
-    - Emission factor per tech, year, and zone.
+    - Emission factor per tech and year.
     - tech_emission_factor
   * - tech ramp up / ramp down [fraction of capacity per hour]
     - Hourly ramp limits per tech: the largest change in power output
@@ -182,7 +182,9 @@ the rest of the model.
     - Hourly inflow per station.
     - reservoir_inflow
   * - reservoir water delay time [hr]
-    - Travel time matrix between connected reservoirs (table format).
+    - Directed edge list ``(upstream_tech, downstream_tech, delay)``
+      giving water travel time between connected reservoirs (table
+      format).
     - reservoir_water_delay_time
   * - reservoir coefficient
     - Power-generation coefficient per station.
@@ -251,8 +253,9 @@ Optional inputs (skipped when absent)
   * - policy carbon offset price [dollar/tCO2]
     - Per-zone, per-year offset price. Default: ``0``.
     - policy_carbon_offset_price
-  * - policy carbon offset limit [tCO2]
-    - Per-zone, per-year limit on offsets that may be purchased.
+  * - policy carbon offset limit [fraction]
+    - Per-zone, per-year maximum fraction of gross zonal emissions
+      that may be offset (``carbon_offset <= rate * raw_emissions``).
       Default: ``0``.
     - policy_carbon_offset_limit
 
@@ -549,10 +552,11 @@ settings, grouped into top-level parameter blocks:
        :mod:`prepshot.pcm` (modeled year, look-ahead window length in
        hours, commit step in hours, and optional capacity source).
    * - ``pcm_parameters.terminal_storage_penalty``
-     - Soft penalty (``dollar/MWh``, default ``0``) on end-of-window
-       storage shortfall below the target state of charge in rolling
-       PCM mode, preventing artificial window-end drawdown without
-       risking infeasibility.
+     - Soft penalty (``dollar/MWh``, default ``50.0`` in rolling PCM
+       mode via :mod:`prepshot.pcm`; set to ``0`` to disable; inactive
+       in CEM mode) on end-of-window storage shortfall below the target
+       state of charge, preventing artificial window-end drawdown
+       without risking infeasibility.
    * - ``solver_parameters.solver``
      - Optimization solver: PyOptInterface solvers (``highs``, ``gurobi``,
        ``copt``, ``mosek``, ``xpress``), built-in direct-CSR matrix drivers

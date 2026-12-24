@@ -53,23 +53,21 @@ purposes such as agriculture irrigation and urban water supply)
 
 2. Reservoir outflow
 
-The generation flow and spillage flow of the reservoir are limited by the
-maximum outflow capacity of turbines (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`)
-and spillway (:math:`{\\rm{OUTFLOW}}_s^{\\rm{spillage}}`), respectively.
-The sum of these two parts also needs to meet the minimum outflow required
-(:math:`{{\\rm{OUTFLOW}}}_s`) for other purposes
-(e.g., ecological flow, shipping flow). These constraints are summarized as:
+The turbine generation flow is bounded above by the maximum turbine flow
+capacity (:math:`{\\rm{OUTFLOW}}_s^{\\rm{gen}}`), while total reservoir
+outflow (generation plus spillage) is bounded between the minimum required
+outflow (:math:`\\underline{{\\rm{OUTFLOW}}}_s`, e.g., ecological or
+navigation flow) and the maximum total outflow capacity
+(:math:`\\overline{{\\rm{OUTFLOW}}}_s`):
 
 .. math::
-    
+
     {\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}\\le{\\rm{OUTFLOW}}_s^{\\rm{gen}}
     \\quad\\forall s,h,m,y
-    
-    {\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\le
-    {\\rm{OUTFLOW}}_s^{\\rm{spillage}}\\quad\\forall s,h,m,y
 
-    {{\\rm{OUTFLOW}}}_s\\le {\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}
-    +{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\quad\\forall s,h,m,y
+    \\underline{{\\rm{OUTFLOW}}}_s\\le{\\rm{outflow}}_{s,h,m,y}^{\\rm{gen}}
+    +{\\rm{outflow}}_{s,h,m,y}^{\\rm{spillage}}\\le
+    \\overline{{\\rm{OUTFLOW}}}_s\\quad\\forall s,h,m,y
 
 3. Reservoir storage
 

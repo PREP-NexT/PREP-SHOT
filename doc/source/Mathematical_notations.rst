@@ -279,20 +279,20 @@ Parameter List
      - Description
      - Unit
 
-   * - :math:`{{C}}_{\it{y,z,e}}^{{\rm{vartech}}}`
-     - Variable O&M cost per unit power generation from technology :math:`e` in year :math:`y` in zone :math:`z`.
+   * - :math:`{{C}}_{\it{y,e}}^{{\rm{vartech}}}`
+     - Variable O&M cost per unit power generation from technology :math:`e` in year :math:`y`.
      - dollar/MWh
 
-   * - :math:`{{C}}_{\it{y,z,e}}^{\rm{fuel}}`
-     - Fuel cost per unit power generation from technology :math:`e` in year :math:`y` in zone :math:`z`.
+   * - :math:`{{C}}_{\it{y,e}}^{\rm{fuel}}`
+     - Fuel cost per unit power generation from technology :math:`e` in year :math:`y`.
      - dollar/MWh
 
-   * - :math:`{{C}}_{\it{y,z,e}}^{\rm{fixtech}}`
-     - Fixed O&M cost per year per unit existing capacity of technology :math:`e` in year :math:`y` in zone :math:`z`.
+   * - :math:`{{C}}_{\it{y,e}}^{\rm{fixtech}}`
+     - Fixed O&M cost per year per unit existing capacity of technology :math:`e` in year :math:`y`.
      - dollar/MW-yr
 
-   * - :math:`{{C}}_{\it{y,z,e}}^{\rm{invtech}}`
-     - Capital cost per unit installed capacity of technology :math:`e` in year :math:`y` in zone :math:`z`.
+   * - :math:`{{C}}_{\it{y,e}}^{\rm{invtech}}`
+     - Capital cost per unit installed capacity of technology :math:`e` in year :math:`y`.
      - dollar/MW
 
    * - :math:`{{C}}_{y,z_{\rm{from}},z_{\rm{to}}}^{\rm{varline}}`
@@ -307,8 +307,8 @@ Parameter List
      - Capital cost per unit capacity per unit length of transmission line from zone :math:`z_{\rm{from}}` to zone :math:`z_{\rm{to}}` in year :math:`y`.
      - dollar/MW-km
 
-   * - :math:`{\rm{CARBON}}_{\it{y,z,e}}`
-     - Carbon dioxide equivalent emission per unit power generation from technology :math:`e` in year :math:`y` in zone :math:`z`.
+   * - :math:`{\rm{CARBON}}_{\it{y,e}}`
+     - Carbon dioxide equivalent emission per unit power generation from technology :math:`e` in year :math:`y`.
      - tonne/MWh
 
    * - :math:`\overline{{\rm{CARBON}}}_{y}`
@@ -375,12 +375,12 @@ Parameter List
      - Maximum outflow that can be released through turbines of hydropower station :math:`s`.
      - :math:`{\rm m}^{\rm 3}/{\rm s}`
 
-   * - :math:`{\rm{OUTFLOW}}_s^{\rm{spillage}}`
-     - Maximum outflow that can be released through spillway of reservoir corresponding to hydropower station :math:`s`.
+   * - :math:`{\overline{{\rm{OUTFLOW}}}}_s`
+     - Maximum total outflow (generation plus spillage) that can be released from reservoir :math:`s`.
      - :math:`{\rm m}^{\rm 3}/{\rm s}`
 
-   * - :math:`{\rm{OUTFLOW}}_s`
-     - Minimum outflow of reservoir corresponding to hydropower station :math:`s` to meet water supply, environmental flow requirements, flood management, and others.
+   * - :math:`{\underline{{\rm{OUTFLOW}}}}_s`
+     - Minimum total outflow of reservoir corresponding to hydropower station :math:`s` to meet water supply, environmental flow requirements, flood management, and others.
      - :math:`{\rm m}^{\rm 3}/{\rm s}`
 
    * - :math:`\omega`
@@ -452,23 +452,23 @@ The cost equations are defined as follows:
 
 .. math::
   
-  \rm{cost}_{\rm{tech}}^{\rm{var}} &= \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
+  \rm{cost}_{\rm{tech}}^{\rm{var}} &= \sum_{h,m,y,z,\rm{e}}\frac{C_{y,\rm{e}}^{\rm{tech-var}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y,z}^{\rm{var}} 
   \\
   \\
-  \rm{cost}_{\rm{line}}^{\rm{var}} &= \frac{\sum_{h,m,y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
+  \rm{cost}_{\rm{line}}^{\rm{var}} &= \sum_{h,m,y,z_s,z_o}\frac{C_{y,z_s,z_o}^{\rm{line-var}}\times \rm{export}_{h,m,y,z_s,z_o}}{\omega} \times \rm{factor}_{y,z_s}^{\rm{var}} 
   \\
   \\
-  \rm{cost}^{\rm{fuel}} & = \frac{\sum_{h,m,y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y}^{\rm{var}} 
+  \rm{cost}^{\rm{fuel}} & = \sum_{h,m,y,z,\rm{e}}\frac{C_{y,\rm{e}}^{\rm{fuel}}\times \rm{gen}_{h,m,y,z,\rm{e}}}{\omega} \times \rm{factor}_{y,z}^{\rm{var}} 
   \\
   \\
-  \rm{cost}_{\rm{tech}}^{\rm{fix}} &= \sum_{y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-fix}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{existing-tech}}\times \rm{factor}_{y}^{\rm{fix}} \\
+  \rm{cost}_{\rm{tech}}^{\rm{fix}} &= \sum_{y,z,\rm{e}}C_{y,\rm{e}}^{\rm{tech-fix}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{existing-tech}}\times \rm{factor}_{y,z}^{\rm{fix}} \\
   \\
-  \rm{cost}_{\rm{line}}^{\rm{fix}} &= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-fix}}\times \rm{cap}_{y,z_s,z_o}^{\rm{existing-line}}\times L_{z_s,z_o}\times \rm{factor}_{y}^{\rm{fix}} \times 0.5 \\
+  \rm{cost}_{\rm{line}}^{\rm{fix}} &= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-fix}}\times \rm{cap}_{y,z_s,z_o}^{\rm{existing-line}}\times L_{z_s,z_o}\times \rm{factor}_{y,z_s}^{\rm{fix}} \times 0.5 \\
   \\
-  \rm{cost}_{\rm{tech}}^{\rm{inv}} &=  \sum_{y,z,\rm{e}}C_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{factor}_{y}^{\rm{inv}} \\
+  \rm{cost}_{\rm{tech}}^{\rm{inv}} &=  \sum_{y,z,\rm{e}}C_{y,\rm{e}}^{\rm{tech-inv}}\times \rm{cap}_{y,z,\rm{e}}^{\rm{tech-inv}}\times \rm{factor}_{y,z,\rm{e}}^{\rm{inv}} \\
   \\
   \\
-  \rm{cost}_{\rm{line}}^{\rm{inv}} &= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-inv}}\times \rm{cap}_{y,z_s,z_o}^{\rm{line-inv}}\times L_{z_s,z_o}\times \rm{factor}_{y}^{\rm{inv}} \times 0.5
+  \rm{cost}_{\rm{line}}^{\rm{inv}} &= \sum_{y,z_s,z_o}C_{y,z_s,z_o}^{\rm{line-inv}}\times \rm{cap}_{y,z_s,z_o}^{\rm{line-inv}}\times L_{z_s,z_o}\times \rm{factor}_{y,z_s}^{\rm{inv}} \times 0.5
 
 where :math:`L_{z_s,z_o}` is the length of the line. The fixed O&M cost and the capital cost of a line are multiplied by 0.5 because each line has one entry for each direction. The variable O&M cost applies to the flow in each direction, and has no such factor.
 
@@ -580,7 +580,7 @@ The model computes the carbon emissions for each year, based on the sum of carbo
 
 .. math::
 
-  {\rm{carbon}}_y=\sum_{e\in\mathcal{E}}\sum_{z\in\mathcal{Z}}\sum_{m\in\mathcal{M}}\sum_{h\in\mathcal{H}}\left({{\rm{CARBON}}}_{y,z,e}\times {\rm{gen}}_{h,m,y,z,e}\right)\quad\forall y \\
+  {\rm{carbon}}_y=\sum_{e\in\mathcal{E}}\sum_{z\in\mathcal{Z}}\sum_{m\in\mathcal{M}}\sum_{h\in\mathcal{H}}\left({{\rm{CARBON}}}_{y,e}\times {\rm{gen}}_{h,m,y,z,e}\right)\quad\forall y \\
   \\
 
 
@@ -710,15 +710,13 @@ Note that PREP-SHOT assumes a constant water travel (or propagation) time (:math
 Reservoir outflow
 ++++++++++++++++++
 
-The generation flow and spillage flow of the reservoir are limited by the maximum outflow capacity of turbines (:math:`{\rm{OUTFLOW}}_s^{\rm{gen}}`) and spillway (:math:`{\rm{OUTFLOW}}_s^{\rm{spillage}}`), respectively. The sum of these two parts also needs to meet the minimum outflow required (:math:`{{\rm{OUTFLOW}}}_s`) for other purposes (e.g., ecological flow, shipping flow). These constraints are summarized as:
+The turbine generation flow is limited by the maximum turbine flow capacity (:math:`{\rm{OUTFLOW}}_s^{\rm{gen}}`), while total reservoir outflow (generation plus spillage) must stay between the minimum required outflow (:math:`{\underline{{\rm{OUTFLOW}}}}_s`, e.g., ecological or navigation flow) and the maximum total outflow capacity (:math:`{\overline{{\rm{OUTFLOW}}}}_s`):
 
 .. math::
 
   {\rm{outflow}}_{s,h,m,y}^{\rm{gen}}&\le{\rm{OUTFLOW}}_s^{\rm{gen}}\quad\forall s,h,m,y\\
   \\
-  {\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}&\le{\rm{OUTFLOW}}_s^{\rm{spillage}}\quad\forall s,h,m,y\\
-  \\
-  {{\rm{OUTFLOW}}}_s & \le {\rm{outflow}}_{s,h,m,y}^{\rm{gen}}+{\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}\quad\forall s,h,m,y \\
+  {\underline{{\rm{OUTFLOW}}}}_s &\le {\rm{outflow}}_{s,h,m,y}^{\rm{gen}}+{\rm{outflow}}_{s,h,m,y}^{\rm{spillage}}\le{\overline{{\rm{OUTFLOW}}}}_s\quad\forall s,h,m,y \\
   \\
 
 Reservoir storage
@@ -789,7 +787,7 @@ Startup and no-load costs (:math:`C_e^{\rm{su}} U_e v_h + C_e^{\rm{nl}} U_e u_h 
 Piecewise-Linear Heat Rates and Load Shedding
 +++++++++++++++++++++++++++++++++++++++++++++
 
-* **Heat rates** (``cost_parameters.is_piecewise_heat_rate=true``): generation is partitioned across convex segments :math:`{\rm{gen}} = \sum_k {\rm{gen}}^{(k)}` with :math:`{\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h` and non-decreasing fuel-cost multipliers :math:`\mu_k`.
+* **Heat rates** (``cost_parameters.is_piecewise_heat_rate=true``): generation is partitioned across convex segments :math:`{\rm{gen}} = \sum_k {\rm{gen}}^{(k)}` with :math:`{\rm{gen}}^{(k)} \le (f_k - f_{k-1}){\rm{cap}}^{\rm{existingtech}}\Delta h` and non-decreasing fuel-cost multipliers :math:`\mu_k` (which also scale combustion CO2 emissions proportionally to fuel burn).
 * **Load shedding** (``reliability_parameters.allow_load_shedding=true``): a non-negative unserved-load variable :math:`{\rm{lns}}_{h,m,y,z} \le {\rm{DEMAND}}_{h,m,y,z}\Delta h` enters the nodal power balance and is penalized at :math:`{\rm{VOLL}}` (discounted by :math:`{\rm{factor}}_y^{\rm{var}} / \omega`).
 
 Project Finance (WACC) and Upfront Public-Debt Caps
@@ -799,5 +797,5 @@ When ``finance_public_debt_ratio.csv`` is supplied, each technology's capital-re
 
 .. math::
 
-  {\rm{public\_debt}}_{y,z,e} &= C_{y,z,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
+  {\rm{public\_debt}}_{y,z,e} &= C_{y,e}^{\rm{invtech}}\times {\rm{cap}}_{y,z,e}^{\rm{invtech}}\times r_e^{\rm{pub}} \\
   \sum_{z,e}{\rm{public\_debt}}_{y,z,e} &\le \overline{D_y^{\rm{sys}}}, \qquad \sum_{e}{\rm{public\_debt}}_{y,z,e} \le \overline{D_{y,z}^{\rm{zone}}}

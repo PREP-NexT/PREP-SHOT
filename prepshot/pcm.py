@@ -11,43 +11,32 @@ PowNet and PyPSA's ``optimize_with_rolling_horizon`` use.
 
 .. note::
 
-   **v1.14.1 status (alpha).** The rolling driver is wired end-to-end
-   with single-window solves working cleanly. Multi-window rolling
-   has TWO known limitations:
+   **Multi-window rolling state.** Cross-window carry-over is implemented
+   for storage state-of-charge (with optional soft
+   ``terminal_storage_penalty``), hydro reservoir levels, cascading hydro
+   upstream release lookback (``prior_outflow`` over ``max_delay`` hours),
+   thermal generation ramps (``prior_gen``), and clustered unit-commitment
+   online/uptime/downtime states.
 
-   1. **Cascading hydro cross-window state**: at the start of any
-      non-first window, downstream stations see only their natural
-      (incremental) inflow because the upstream's outflow during the
-      lookback period (``hour[0] - delay .. hour[0]``) is in the
-      previous window's solve and is not yet carried forward. When
-      the downstream's ``min_outflow`` exceeds its natural inflow,
-      water balance can drain storage below ``storage_min`` -> the
-      sub-problem is infeasible. v1.15+ will add cross-window cascade
-      state (carry the upstream's last ``max_delay`` outflow values
-      into the next window's ``inflow_rule`` lookup).
-   2. **Carbon cap rescaling**: the cap from ``policy_carbon_emission_
-      limit.csv`` is annual (full-year tonneCO2) but each window
-      only covers a fraction of the year. The naive filter applies
-      the full annual cap to a 48-hour window -- not binding for our
-      small examples but wrong on principle. Will rescale by
-      ``window_hours / hours_in_year`` in v1.15.
-
-   For now, recommend ``--horizon == --step == period_length``
-   (single-window PCM = fixed-capacity dispatch validation).
-   Multi-window rolling works on scenarios *without* binding
-   min-outflow constraints on cascaded hydro.
+   **Known limitation -- annual carbon caps in multi-window rolling:**
+   ``policy_carbon_emission_limit.csv`` is filtered by year and applied
+   as-is to each rolling window rather than rescaled by
+   ``window_hours / hours_in_year``. For multi-window PCM runs with
+   binding annual carbon caps, rely on a carbon price
+   (``policy_carbon_tax.csv``) or run a single full-period window.
 
 Why rolling horizon?
 ====================
 
 Solving dispatch on the full 8760-hour annual MILP/LP at once is
 intractable for realistic networks. Rolling horizon decomposes the
-problem into a sequence of short, overlapping subproblems:
+problem into a sequence of short, overlapping subproblems::
 
   while t < 8760:
       build LP for hours [t, t + horizon)
-      pin initial state (storage SOC, hydro reservoir level) from the
-        previous window's terminal solution
+      pin initial state (storage SOC, hydro reservoir level,
+        cascade lookback, thermal ramp/UC state) from the previous
+        window's terminal solution
       solve
       persist dispatch decisions for [t, t + step)
       advance t by step

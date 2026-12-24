@@ -43,7 +43,7 @@ dev = [
     "pytest>=7",
 ]
 docs = [
-    "sphinx>=5",
+    "sphinx>=7.4,<9",
     "sphinx-rtd-theme",
     "sphinx-tabs",
     "sphinx-notfound-page",

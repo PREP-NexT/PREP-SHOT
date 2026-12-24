@@ -5,11 +5,14 @@ from __future__ import annotations
 
 import argparse
 import os
+import tempfile
 from pathlib import Path
 
 import pandas as pd
 
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/matplotlib-cache")
+os.environ.setdefault(
+    "MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "matplotlib-cache")
+)
 import matplotlib
 
 matplotlib.use("Agg")
