@@ -530,6 +530,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1052,6 +1053,17 @@
     <span class="k">return</span> <span class="n">product</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;_down&#39;</span><span class="p">)</span>
 
 
+<span class="k">def</span> <span class="nf">_is_offline_product</span><span class="p">(</span><span class="n">product</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;``True`` for offline upward contingency reserves (e.g. ``non_spinning``).</span>
+
+<span class="sd">    Offline products may be supplied by uncommitted capacity up to</span>
+<span class="sd">    ``cap_existing``; all other upward products (``spinning``,</span>
+<span class="sd">    ``regulation_up``, etc.) require synchronized online capacity when UC</span>
+<span class="sd">    is active.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">product</span> <span class="o">==</span> <span class="s1">&#39;non_spinning&#39;</span> <span class="ow">or</span> <span class="n">product</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;non_spinning&#39;</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="AddReserveConstraints"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints">[文档]</a><span class="k">class</span> <span class="nc">AddReserveConstraints</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Granular operating-reserve constraints (multi-product).&quot;&quot;&quot;</span>
 
@@ -1084,6 +1096,13 @@
             <span class="n">t</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">)]]</span>
             <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">tech</span>
         <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_eligible_up_online_by_tech</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">t</span><span class="p">:</span> <span class="p">[</span>
+                <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_up</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">)]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_offline_product</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">tech</span>
+        <span class="p">}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_eligible_down_by_tech</span> <span class="o">=</span> <span class="p">{</span>
             <span class="n">t</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products_down</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_eligible</span><span class="p">[(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">)]]</span>
             <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">tech</span>
@@ -1098,6 +1117,16 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_zt</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">active_zt</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_storage_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;storage_tech&#39;</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_uc_eligible_techs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">set</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;uc_eligible_techs&#39;</span><span class="p">,</span> <span class="p">())</span> <span class="ow">or</span> <span class="p">())</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;online&#39;</span><span class="p">)</span>
+            <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_uc_unit_size</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">dict</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;uc_unit_size&#39;</span><span class="p">,</span> <span class="p">{})</span> <span class="ow">or</span> <span class="p">{})</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uc_eligible_techs</span>
+            <span class="k">else</span> <span class="p">{}</span>
+        <span class="p">)</span>
 
         <span class="c1"># Same p_max_pu / p_min_pu sources as gen_up_bound_rule.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_p_max_pu</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;max_gen_profile&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
@@ -1134,6 +1163,18 @@
         <span class="c1"># -- summing across eligible products in that direction.</span>
         <span class="n">model</span><span class="o">.</span><span class="n">reserve_headroom_up_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">headroom_up_rule</span>
+        <span class="p">)</span>
+        <span class="c1"># When UC is active, online upward reserves (spinning, regulation_up)</span>
+        <span class="c1"># are additionally bounded by committed online capacity</span>
+        <span class="c1"># ``online * unit_size * p_max_pu * dt`` while offline reserves</span>
+        <span class="c1"># (non_spinning) may still draw on uncommitted installed capacity.</span>
+        <span class="n">uc_active_hmyzte</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte</span>
+            <span class="k">if</span> <span class="n">key</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uc_eligible_techs</span>
+            <span class="ow">and</span> <span class="n">key</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_storage_set</span>
+        <span class="p">]</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">reserve_uc_online_headroom_up_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
+            <span class="n">uc_active_hmyzte</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">uc_online_headroom_up_rule</span>
         <span class="p">)</span>
         <span class="n">model</span><span class="o">.</span><span class="n">reserve_headroom_down_cons</span> <span class="o">=</span> <span class="n">sparse_tupledict</span><span class="p">(</span>
             <span class="n">model</span><span class="o">.</span><span class="n">active_hmyzte</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">headroom_down_rule</span>
@@ -1182,10 +1223,39 @@
             <span class="n">lhs</span> <span class="o">-=</span> <span class="n">model</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 
+<div class="viewcode-block" id="AddReserveConstraints.uc_online_headroom_up_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.uc_online_headroom_up_rule">[文档]</a>    <span class="k">def</span> <span class="nf">uc_online_headroom_up_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Online upward reserve headroom for UC-eligible thermal techs.</span>
+
+<span class="sd">        ``sum_{p in up_online} reserve[..., p] + gen</span>
+<span class="sd">        &lt;= online * unit_size * p_max_pu * dt``.</span>
+<span class="sd">        Ensures offline units cannot supply spinning or regulation_up</span>
+<span class="sd">        reserves while still allowing ``non_spinning`` up to installed</span>
+<span class="sd">        capacity via ``headroom_up_rule``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">elig_up_online</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eligible_up_online_by_tech</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">te</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">elig_up_online</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_uc_unit_size</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">p_max_pu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_max_pu</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;dt&#39;</span><span class="p">]</span>
+        <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">elig_up_online</span>
+            <span class="p">)</span>
+            <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
+            <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">online</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">p_max_pu</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
 <div class="viewcode-block" id="AddReserveConstraints.headroom_down_rule"><a class="viewcode-back" href="../../../api/prepshot._model.reserve.html#prepshot._model.reserve.AddReserveConstraints.headroom_down_rule">[文档]</a>    <span class="k">def</span> <span class="nf">headroom_down_rule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Power headroom for downward reserves.</span>
 
-<span class="sd">        Generators: ``sum_{p in down} reserve[..., p] &lt;= gen - cap * p_min * dt``.</span>
+<span class="sd">        Generators (non-UC): ``sum_{p in down} reserve[..., p]</span>
+<span class="sd">        &lt;= gen - cap * p_min * dt``.</span>
+<span class="sd">        Generators (UC-eligible): ``sum_{p in down} reserve[..., p]</span>
+<span class="sd">        &lt;= gen - online * unit_size * p_min * dt`` so offline units</span>
+<span class="sd">        (``online = 0, gen = 0``) stay feasible when ``p_min &gt; 0``.</span>
 <span class="sd">        Storage (bidirectional): ``sum_{p in down} reserve[..., p] + charge</span>
 <span class="sd">        - gen &lt;= cap * p_max * dt`` (reducing scheduled discharging and/or</span>
 <span class="sd">        increasing charging up to the inverter limit).</span>
@@ -1208,13 +1278,18 @@
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">p_min_pu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_min_pu</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">te</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">te</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uc_eligible_techs</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_uc_unit_size</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+            <span class="n">min_bound</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">online</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">p_min_pu</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">min_bound</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">p_min_pu</span> <span class="o">*</span> <span class="n">dt</span>
         <span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">poi</span><span class="o">.</span><span class="n">quicksum</span><span class="p">(</span>
                 <span class="n">model</span><span class="o">.</span><span class="n">reserve</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">,</span> <span class="n">p</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">elig_down</span>
             <span class="p">)</span>
             <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">gen</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span>
-            <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">cap_existing</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">te</span><span class="p">]</span> <span class="o">*</span> <span class="n">p_min_pu</span> <span class="o">*</span> <span class="n">dt</span>
+            <span class="o">+</span> <span class="n">min_bound</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Leq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 

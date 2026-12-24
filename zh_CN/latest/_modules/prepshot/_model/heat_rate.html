@@ -530,6 +530,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1136,6 +1137,28 @@
         <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">add_linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="n">poi</span><span class="o">.</span><span class="n">Eq</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div></div>
 
 
+<div class="viewcode-block" id="heat_rate_segments_by_tech"><a class="viewcode-back" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech">[文档]</a><span class="k">def</span> <span class="nf">heat_rate_segments_by_tech</span><span class="p">(</span><span class="n">model</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``{tech: [(frac_max, multiplier), ...]}`` sorted by ``frac_max``</span>
+<span class="sd">    when piecewise-linear heat rates are enabled and ``model.gen_segment``</span>
+<span class="sd">    exists; otherwise return an empty dict.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;is_piecewise_heat_rate&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;gen_segment&#39;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;heat_rate&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">df</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;iterrows&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">segs_by_tech</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">tech</span><span class="p">,</span> <span class="n">grp</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;tech&#39;</span><span class="p">):</span>
+        <span class="n">segs_by_tech</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">tech</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+            <span class="n">grp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;frac_max&#39;</span><span class="p">)[</span>
+                <span class="p">[</span><span class="s1">&#39;frac_max&#39;</span><span class="p">,</span> <span class="s1">&#39;multiplier&#39;</span><span class="p">]</span>
+            <span class="p">]</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">segs_by_tech</span></div>
+
+
 <div class="viewcode-block" id="build_heat_rate_fuel_breakdown"><a class="viewcode-back" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown">[文档]</a><span class="k">def</span> <span class="nf">build_heat_rate_fuel_breakdown</span><span class="p">(</span><span class="n">model</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Return per-``(year, zone, tech)`` NPV fuel cost expressions for</span>
 <span class="sd">    technologies using a piecewise-linear heat-rate curve.</span>
@@ -1144,26 +1167,13 @@
 <span class="sd">    curves are loaded.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">breakdown</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;is_piecewise_heat_rate&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">breakdown</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;gen_segment&#39;</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">breakdown</span>
-
-    <span class="n">df</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;heat_rate&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">df</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;iterrows&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+    <span class="n">segs_by_tech</span> <span class="o">=</span> <span class="n">heat_rate_segments_by_tech</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">segs_by_tech</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">breakdown</span>
 
     <span class="n">fuel_price</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;fuel_price&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="n">vf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;var_factor&#39;</span><span class="p">]</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
-
-    <span class="n">segs_by_tech</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">tech</span><span class="p">,</span> <span class="n">grp</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;tech&#39;</span><span class="p">):</span>
-        <span class="n">segs_by_tech</span><span class="p">[</span><span class="n">tech</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
-            <span class="n">grp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;frac_max&#39;</span><span class="p">)[</span>
-                <span class="p">[</span><span class="s1">&#39;frac_max&#39;</span><span class="p">,</span> <span class="s1">&#39;multiplier&#39;</span><span class="p">]</span>
-            <span class="p">]</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-        <span class="p">)</span>
 
     <span class="n">tech_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">tech</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">te</span><span class="p">,</span> <span class="n">segs</span> <span class="ow">in</span> <span class="n">segs_by_tech</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

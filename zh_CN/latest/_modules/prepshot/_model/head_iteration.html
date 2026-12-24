@@ -530,6 +530,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1001,12 +1002,12 @@
 <span class="sd">    float</span>
 <span class="sd">        The error of the water head.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">new_waterhead</span><span class="p">[</span><span class="n">new_waterhead</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">denom</span> <span class="o">=</span> <span class="n">new_waterhead</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">new_waterhead</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
     <span class="n">error</span> <span class="o">=</span> <span class="p">(</span>
         <span class="nb">abs</span><span class="p">(</span><span class="n">new_waterhead</span> <span class="o">-</span> <span class="n">old_waterhead</span><span class="p">)</span>
-        <span class="o">/</span> <span class="n">new_waterhead</span>
+        <span class="o">/</span> <span class="n">denom</span>
     <span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;columns&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">error</span></div>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">error</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="process_model_solution"><a class="viewcode-back" href="../../../api/prepshot._model.head_iteration.html#prepshot._model.head_iteration.process_model_solution">[文档]</a><span class="k">def</span> <span class="nf">process_model_solution</span><span class="p">(</span>
     <span class="n">model</span> <span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">stations</span> <span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">year</span> <span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">month</span> <span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>

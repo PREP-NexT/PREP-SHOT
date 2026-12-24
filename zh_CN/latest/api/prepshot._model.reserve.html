@@ -540,6 +540,7 @@
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.AddHeatRateConstraints"><code class="docutils literal notranslate"><span class="pre">AddHeatRateConstraints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.add_heat_rate_fuel_cost"><code class="docutils literal notranslate"><span class="pre">add_heat_rate_fuel_cost()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.build_heat_rate_fuel_breakdown"><code class="docutils literal notranslate"><span class="pre">build_heat_rate_fuel_breakdown()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.heat_rate_segments_by_tech"><code class="docutils literal notranslate"><span class="pre">heat_rate_segments_by_tech()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prepshot._model.heat_rate.html#prepshot._model.heat_rate.techs_with_heat_rate_curve"><code class="docutils literal notranslate"><span class="pre">techs_with_heat_rate_curve()</span></code></a></li>
 </ul>
 </li>
@@ -1065,7 +1066,11 @@ when off, no variables / constraints are built.</p>
 <dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.headroom_down_rule">
 <span class="sig-name descname"><span class="pre">headroom_down_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.headroom_down_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.headroom_down_rule" title="永久链接至目标">¶</a></dt>
 <dd><p>Power headroom for downward reserves.</p>
-<p>Generators: <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">&lt;=</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_min</span> <span class="pre">*</span> <span class="pre">dt</span></code>.
+<p>Generators (non-UC): <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span>
+<span class="pre">&lt;=</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_min</span> <span class="pre">*</span> <span class="pre">dt</span></code>.
+Generators (UC-eligible): <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span>
+<span class="pre">&lt;=</span> <span class="pre">gen</span> <span class="pre">-</span> <span class="pre">online</span> <span class="pre">*</span> <span class="pre">unit_size</span> <span class="pre">*</span> <span class="pre">p_min</span> <span class="pre">*</span> <span class="pre">dt</span></code> so offline units
+(<code class="docutils literal notranslate"><span class="pre">online</span> <span class="pre">=</span> <span class="pre">0,</span> <span class="pre">gen</span> <span class="pre">=</span> <span class="pre">0</span></code>) stay feasible when <code class="docutils literal notranslate"><span class="pre">p_min</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>.
 Storage (bidirectional): <code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">down}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">charge</span>
 <span class="pre">-</span> <span class="pre">gen</span> <span class="pre">&lt;=</span> <span class="pre">cap</span> <span class="pre">*</span> <span class="pre">p_max</span> <span class="pre">*</span> <span class="pre">dt</span></code> (reducing scheduled discharging and/or
 increasing charging up to the inverter limit).</p>
@@ -1110,6 +1115,17 @@ remainder without exceeding <code class="docutils literal notranslate"><span cla
 if upward reserve is deployed over the step, the unit first curtails
 scheduled charging (up to <code class="docutils literal notranslate"><span class="pre">charge</span></code>) and discharges any remainder
 from <code class="docutils literal notranslate"><span class="pre">storage[h-1]</span></code> without dropping below zero.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prepshot._model.reserve.AddReserveConstraints.uc_online_headroom_up_rule">
+<span class="sig-name descname"><span class="pre">uc_online_headroom_up_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">te</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/prepshot/_model/reserve.html#AddReserveConstraints.uc_online_headroom_up_rule"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a><a class="headerlink" href="#prepshot._model.reserve.AddReserveConstraints.uc_online_headroom_up_rule" title="永久链接至目标">¶</a></dt>
+<dd><p>Online upward reserve headroom for UC-eligible thermal techs.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sum_{p</span> <span class="pre">in</span> <span class="pre">up_online}</span> <span class="pre">reserve[...,</span> <span class="pre">p]</span> <span class="pre">+</span> <span class="pre">gen</span>
+<span class="pre">&lt;=</span> <span class="pre">online</span> <span class="pre">*</span> <span class="pre">unit_size</span> <span class="pre">*</span> <span class="pre">p_max_pu</span> <span class="pre">*</span> <span class="pre">dt</span></code>.
+Ensures offline units cannot supply spinning or regulation_up
+reserves while still allowing <code class="docutils literal notranslate"><span class="pre">non_spinning</span></code> up to installed
+capacity via <code class="docutils literal notranslate"><span class="pre">headroom_up_rule</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
